@@ -19888,6 +19888,8 @@ body{animation:pageIn .6s ease}
 .mu-cal-row .mu-cal-row-cd.u-crit{color:var(--bad)}
 .mu-cal-src{margin-top:1rem;font-size:.78rem;color:var(--t3)}
 .mu-cal-src a{color:var(--t2)}
+.mu-cal-warn{margin:.9rem 0 0;padding:.65rem .85rem;border-radius:10px;border:1px solid var(--br2);border-left:3px solid #FBBF24;background:var(--card);font-size:.82rem;line-height:1.45;color:var(--t2)}
+.mu-cal-warn a{color:var(--t1);text-decoration:underline}
 .mu-cal-actions{margin-top:.9rem}
 .mu-cal-ics{display:inline-flex;align-items:center;gap:.45rem;background:var(--lay1);border:1px solid var(--br2);color:var(--t1);border-radius:9px;padding:.55rem .85rem;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
 .mu-cal-ics:hover{border-color:var(--acc);background:var(--adim,var(--lay1))}
@@ -35782,6 +35784,8 @@ window.__muCalendario = function(elId, lang){
       '<div class="mu-cal-bar">'+segs+'</div>'+
     '</div>'+
     '<div class="mu-cal-nexts">'+proxHtml+'</div>'+
+    '<div class="mu-cal-warn">'+(en?'These dates may change because of the situation on campus. Always confirm in the ':'Estas fechas pueden cambiar por la situación en la sede. Confírmalas siempre en el ')+
+      '<a href="https://unal.edu.co/calendario-academico" target="_blank" rel="noopener">'+(en?'official UNAL calendar':'calendario oficial de la UNAL')+'</a>.</div>'+
     '<div class="mu-cal-actions">'+
       '<button type="button" class="mu-cal-ics" onclick="window.__muCalICS()">'+
         '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>'+
