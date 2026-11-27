@@ -23240,7 +23240,7 @@ function generatePlan(){
   try{
     var SS=window.SEMANA_SEMESTRE,DAY=86400000,ini=SS&&SS.inicio?new Date(SS.inicio+'T00:00:00'):null;
     if(SS&&SS.inicio&&hoy>=ini){
-      var nn=Math.max(1,Math.min(SS.total||16,Math.floor((hoy-ini)/(7*DAY))+1));
+      var nn=window.muNumSemana(SS,hoy);
       html+='<div style="margin-bottom:.8rem;font-size:.76rem;color:var(--t3)">'+(L?'You’re in week ':'Vas en la semana ')+nn+(L?' of ':' de ')+(SS.total||16)+(L?' of the term.':' del semestre.')+'</div>';
     }
   }catch(e){}
@@ -35831,7 +35831,39 @@ var CALENDARIO_ACADEMICO = {
     {f:'2026-12-19', t:'Reporte de notas final (100%) — hasta las 8:00 p.m.', tEn:'Final grade report (100%) — until 8:00 p.m.', sem:17, tipo:'corte'}
   ]
 };
+
+/* ── 2027-1S (Resolución 1183 de 2026, Rectoría). Entra solo el 20 dic 2026,
+   después del último reporte de 2026-2S. Es el calendario nacional: faltan los
+   cortes y fechas límite que publica el Consejo de Sede; agregarlos aquí. */
+(function(){
+  if(new Date() < new Date('2026-12-20T00:00:00')) return;
+  SEMANA_SEMESTRE = { inicio:'2027-02-01', fin:'2027-05-29', total:16, periodo:'2027-1',
+    receso:'2027-03-22', visible:true };
+  CALENDARIO_ACADEMICO = {
+    periodo: '2027-1S',
+    fuente: 'Resolución 1183 de 2026 · Rectoría UNAL (falta el detalle de la Sede)',
+    fuenteEn: 'Resolution 1183 of 2026 · UNAL Rector (campus details pending)',
+    fuenteUrl: 'https://unal.edu.co/calendario-academico',
+    eventos: [
+      {f:'2027-01-31', t:'Límite: inscripción de asignaturas', tEn:'Deadline: course registration', tipo:'limite'},
+      {f:'2027-02-01', t:'Inicio de clases', tEn:'Classes begin', sem:1, tipo:'inicio'},
+      {f:'2027-03-22', t:'Semana Santa (22 al 26 de marzo)', tEn:'Holy Week (March 22–26)', tipo:'limite'},
+      {f:'2027-05-29', t:'Fin de clases', tEn:'Classes end', sem:16, tipo:'inicio'},
+      {f:'2027-06-01', t:'Inicia el período intersemestral (hasta el 2 de julio)', tEn:'Intersession begins (until July 2)', tipo:'limite'},
+      {f:'2027-06-04', t:'Reporte de notas final (100%) — hasta las 5:00 p.m.', tEn:'Final grade report (100%) — until 5:00 p.m.', sem:17, tipo:'corte'}
+    ]
+  };
+  try{ window.SEMANA_SEMESTRE = SEMANA_SEMESTRE; }catch(e){}
+})();
 try{ window.CALENDARIO_ACADEMICO = CALENDARIO_ACADEMICO; }catch(e){}
+
+/* Semana lectiva (1..total) en la fecha dada; la semana de receso no cuenta. */
+function muNumSemana(SS, fecha){
+  var DAY=86400000, n=Math.floor((fecha-new Date(SS.inicio+'T00:00:00'))/(7*DAY))+1;
+  if(SS.receso && fecha >= new Date(new Date(SS.receso+'T00:00:00').getTime()+7*DAY)) n--;
+  return Math.max(1,Math.min(SS.total||16,n));
+}
+window.muNumSemana = muNumSemana;
 
 /* Pinta el calendario académico dentro del elemento id=elId. */
 window.__muCalendario = function(elId, lang){
@@ -35874,7 +35906,7 @@ window.__muCalendario = function(elId, lang){
   if(ini){
     if(today < ini){ var dd=Math.ceil((ini-today)/DAY); cab=(en?'Term starts in ':'El semestre empieza en ')+dd+(en?' day':' día')+(dd===1?'':'s'); }
     else if(SS.fin && today > d(SS.fin)){ cab=en?'Term finished':'Semestre finalizado'; segN=total; }
-    else { segN=Math.max(1,Math.min(total,Math.floor((today-ini)/(7*DAY))+1)); cab=(en?'Week ':'Semana ')+segN+(en?' of ':' de ')+total; }
+    else { segN=muNumSemana(SS,today); cab=(en?'Week ':'Semana ')+segN+(en?' of ':' de ')+total; }
   }
   var segs='';
   for(var i=1;i<=total;i++) segs+='<span class="mu-cal-seg'+(i<=segN?' on':'')+'"></span>';
@@ -35884,7 +35916,7 @@ window.__muCalendario = function(elId, lang){
     return '<div class="mu-cal-next" style="--dot:'+tp.c+'">'+
       '<div class="mu-cal-next-cd'+(ct.soon?' soon':'')+urg(d(e.f))+'">'+ct.txt+'</div>'+
       '<div class="mu-cal-next-t">'+(en?(e.tEn||e.t):e.t)+'</div>'+
-      '<div class="mu-cal-next-d">'+fmt(d(e.f))+' · '+(en?'wk ':'sem ')+e.sem+'</div>'+
+      '<div class="mu-cal-next-d">'+fmt(d(e.f))+(e.sem?' · '+(en?'wk ':'sem ')+e.sem:'')+'</div>'+
       (e.accion?'<a class="mu-cal-next-a" href="'+e.accion.href+'">'+(en?e.accion.txtEn:e.accion.txt)+' →</a>':'')+
     '</div>';
   }).join('');
@@ -35919,7 +35951,7 @@ window.__muCalendario = function(elId, lang){
     '</div>'+
     '<details class="mu-cal-more"><summary>'+(en?'See the full semester calendar':'Ver el calendario completo del semestre')+'</summary>'+
       '<div class="mu-cal-list">'+listHtml+'</div>'+
-      '<div class="mu-cal-src">'+(en?'Source: ':'Fuente: ')+(C.fuente||'')+
+      '<div class="mu-cal-src">'+(en?'Source: ':'Fuente: ')+((en&&C.fuenteEn)||C.fuente||'')+
         (C.fuenteUrl?' · <a href="'+C.fuenteUrl+'" target="_blank" rel="noopener">'+(en?'official document':'documento oficial')+'</a>':'')+'</div>'+
     '</details>';
 };
@@ -36942,7 +36974,7 @@ window.__muSemanaBanner = function(elId, lang){
   var now=new Date(), total=SS.total||16, en=(lang==='en'), titulo, segN;
   if(now<ini){ var d=Math.ceil((ini-now)/DAY); titulo=en?('Term starts in '+d+' day'+(d===1?'':'s')):('El semestre empieza en '+d+' día'+(d===1?'':'s')); segN=0; }
   else if(fin && now>fin){ titulo=en?'Term finished':'Semestre finalizado'; segN=total; }
-  else { var n=Math.max(1,Math.min(total,Math.floor((now-ini)/(7*DAY))+1)); titulo=(en?'Week ':'Semana ')+n+(en?' of ':' de ')+total; segN=n; }
+  else { var n=muNumSemana(SS,now); titulo=(en?'Week ':'Semana ')+n+(en?' of ':' de ')+total; segN=n; }
   var cal='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
   var segs='';
   for(var i=1;i<=total;i++){
