@@ -28513,8 +28513,11 @@ function _diagReiniciar(){
   _diagRenderMaterias();
   /* si venimos del paywall del simulacro, abrir en esa materia (tras que el router asiente) */
   try{
+    /* también acepta #diagnostico?mat=<código> (páginas por materia y correos de recordatorio) */
     var _pm=localStorage.getItem('mu-diag-mat');
-    if(_pm){ localStorage.removeItem('mu-diag-mat');
+    if(_pm) localStorage.removeItem('mu-diag-mat');
+    else { try{ _pm=window.__pageParams&&window.__pageParams.get('mat'); }catch(e){} if(_pm && !/^\d{5,9}$/.test(_pm)) _pm=null; }
+    if(_pm){
       setTimeout(function(){ if(typeof _diagPickMateria==='function' && !_diagMatSel) _diagPickMateria(_pm); }, 80); }
   }catch(e){}
 })();
@@ -32910,6 +32913,10 @@ function _renderNextStep(nota, en){
     }
     html+='</div>';
   }
+  /* BORRADOR dic 2026: captura "avísame antes del parcial" al terminar la versión gratis.
+     Guarda en mu_reminders (tabla y RLS que ya existen); el envío lo hace la función
+     mu-reminder-send (borrador, sin desplegar). */
+  try{ if(window.__muReminderCTA && !(window.__simPro && window.__simPro.isPro && window.__simPro.isPro((_exam&&_exam._slug)||undefined))) html+=window.__muReminderCTA(en); }catch(e){}
   host.innerHTML=html;
   _renderMath(host);
 }
@@ -36600,8 +36607,8 @@ window.__muAuthUI = (function(){
         '<button class="mu-auth-alt" onclick="window.__muAuthUI.back()">'+(E?'← Change email':'← Cambiar correo')+'</button>';
     }
     if(_msg) h+='<div class="mu-auth-msg'+(_msg[0]==='!'?' err':'')+'">'+_msg.replace(/^!/,'')+'</div>';
-    h+='<div class="mu-auth-ft">'+(E?'We only store your streak and learned formulas. Nothing else.'
-                                    :'Solo guardamos tu racha y las fórmulas que marcas como aprendidas. Nada más.')+'</div>'+
+    h+='<div class="mu-auth-ft">'+(E?'We only store your progress and the exam reminders you turn on. Nothing else.'
+                                    :'Solo guardamos tu progreso y los recordatorios de parcial que actives. Nada más.')+'</div>'+
       '</div>';
     _wrap.innerHTML=h;
     var f=_wrap.querySelector('input'); if(f) setTimeout(function(){ try{ f.focus(); }catch(e){} },40);
@@ -36645,6 +36652,7 @@ window.__muAuthUI = (function(){
     if(host && window.__muRacha) window.__muRacha.render('mu-racha-mount', window.curLang||'es');
     try{ if(window.__muAcctChip) window.__muAcctChip.render(); }catch(e){}
     try{ if(window.__simSyncPro) window.__simSyncPro(); }catch(e){}
+    try{ if(window.__muReminderFlush) window.__muReminderFlush(); }catch(e){}
     if(window.muTrack) try{ window.muTrack('auth_success'); }catch(e){}
   }
   return { open:open, close:close, back:back, submitEmail:submitEmail, submitCode:submitCode };
@@ -36686,6 +36694,58 @@ window.__muReminders = (function(){
       .then(function(){ return list(true); });
   }
   return { list:list, save:save, remove:remove };
+})();
+/* BORRADOR dic 2026 — "Avísame antes del parcial" en la pantalla de resultados.
+   Sin cuenta: guarda la intención en localStorage, abre el login y la completa en afterLogin. */
+(function(){
+  function en(){ return window.curLang==='en'; }
+  function ctx(){
+    var ex=window._exam||{}, tax=(window.SIM_TAX||{})[ex._slug]||{};
+    var code=tax.codigo||ex.codigo||'', name=tax.materia||ex.titulo||'';
+    return {code:String(code), name:name};
+  }
+  function today(){ var d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+  window.__muReminderCTA=function(E){
+    var c=ctx(); if(!c.code) return '';
+    if(window.muTrack) try{ window.muTrack('reminder_cta_view',{course_id:c.code}); }catch(e){}
+    return '<div class="nextstep-card mu-rem-cta" id="mu-rem-cta">'+
+      '<div class="nextstep-h">'+(E?'Want a heads-up before your exam?':'¿Te avisamos antes del parcial?')+'</div>'+
+      '<p style="margin:.2rem 0 .6rem;color:var(--t2);font-size:.9rem">'+(E
+        ?'Tell us the date of your '+c.name+' exam and we will email you 7 and 2 days before, with what to review.'
+        :'Dinos la fecha de tu parcial de '+c.name+' y te escribimos 7 y 2 días antes con lo que te conviene repasar.')+'</p>'+
+      '<div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">'+
+        '<input type="date" id="mu-rem-cta-date" min="'+today()+'" style="font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid var(--br);background:var(--lay2);color:var(--t1)">'+
+        '<button type="button" class="nextstep-cta" onclick="window.__muReminderSave()">'+(E?'Remind me':'Avísame')+'</button>'+
+      '</div>'+
+      '<div id="mu-rem-cta-msg" style="font-size:.82rem;color:var(--t3);margin-top:.45rem">'+(E
+        ?'Free. You only need an email; you can remove it anytime.'
+        :'Es gratis. Solo necesitas un correo y lo puedes quitar cuando quieras.')+'</div>'+
+    '</div>';
+  };
+  function msg(t){ var m=document.getElementById('mu-rem-cta-msg'); if(m) m.textContent=t; }
+  function doSave(p){
+    return window.__muReminders.save(p.code, p.name, p.date).then(function(){
+      try{ localStorage.removeItem('mu-pending-reminder'); }catch(e){}
+      if(window.muTrack) try{ window.muTrack('reminder_optin',{course_id:p.code}); }catch(e){}
+      msg(en()?'Done. We will email you before the exam.':'Listo. Te escribimos antes del parcial.');
+      if(window._muToast) window._muToast(en()?'Reminder saved ✓':'Recordatorio guardado ✓');
+    });
+  }
+  window.__muReminderSave=function(){
+    var c=ctx(), d=(document.getElementById('mu-rem-cta-date')||{}).value||'';
+    if(!d || d<today()){ msg(en()?'Pick your exam date.':'Elige la fecha de tu parcial.'); return; }
+    var p={code:c.code, name:c.name, date:d};
+    var a=window.__muAuth, s=a&&a.session&&a.session();
+    if(s && s.user){ doSave(p).catch(function(){ msg(en()?'Could not save it. Try again.':'No se pudo guardar. Intenta de nuevo.'); }); return; }
+    try{ localStorage.setItem('mu-pending-reminder', JSON.stringify(p)); }catch(e){}
+    if(window.__muAuthUI) window.__muAuthUI.open('reminder');
+  };
+  /* la llama afterLogin: completa el recordatorio que quedó pendiente */
+  window.__muReminderFlush=function(){
+    var p=null; try{ p=JSON.parse(localStorage.getItem('mu-pending-reminder')||'null'); }catch(e){}
+    if(!p || !p.code || !p.date || p.date<today()) return;
+    doSave(p).catch(function(){});
+  };
 })();
 window.__muAcctChip = (function(){
   var _open=false;
