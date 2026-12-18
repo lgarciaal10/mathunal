@@ -21871,14 +21871,15 @@ if(!window.__muModalEsc){window.__muModalEsc=true;
         <h4>Legal</h4>
         <ul>
           <li><a href="#privacidad">Privacidad</a></li>
+          <li><a href="#terminos">Términos y compras</a></li>
           <li><a href="#acerca">La historia</a></li>
           <li><a href="#aportar">Aportar material</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-b">
-      <p>© 2026 MathUNAL · Proyecto estudiantil independiente · No afiliado a la UNAL · <a href="#acerca" style="color:inherit;text-decoration:underline">La historia</a> · <a href="#privacidad" style="color:inherit;text-decoration:underline">Privacidad</a></p>
-      <p class="foot-legal" style="font-size:.82rem;opacity:.8;flex:1 1 100%;max-width:none;line-height:1.55;margin:0">El código, el diseño y los materiales originales de MathUNAL (resúmenes, formularios, juegos, transcripciones) tienen todos los derechos reservados © MathUNAL. Los parciales, talleres y programas son material académico de la Universidad Nacional de Colombia y se comparten sin ánimo de lucro con fines de estudio.</p>
+      <p>© 2026 MathUNAL · Proyecto estudiantil independiente · No afiliado a la UNAL · <a href="#acerca" style="color:inherit;text-decoration:underline">La historia</a> · <a href="#privacidad" style="color:inherit;text-decoration:underline">Privacidad</a> · <a href="#terminos" style="color:inherit;text-decoration:underline">Términos</a></p>
+      <p class="foot-legal" style="font-size:.82rem;opacity:.8;flex:1 1 100%;max-width:none;line-height:1.55;margin:0"><span data-marca>MathUNAL</span> es un proyecto independiente y no está afiliado a la Universidad Nacional de Colombia ni a ninguna otra universidad. Los parciales, talleres y programas son de sus autores y universidades; se comparten gratis, con fines de estudio, y no se venden. Lo que se cobra (Simulacro Pro) es el acceso a simulacros, soluciones y análisis elaborados por <span data-marca>MathUNAL</span>. El código, el diseño y los materiales originales tienen derechos reservados © <span data-marca>MathUNAL</span>. Si eres autor de algún material y quieres que lo retiremos, escríbenos.</p>
       <p style="flex:1 1 100%;text-align:right;margin:0">Hecho en Medellín <span style="color:var(--acc)">♥</span></p>
     </div>
   </div>
@@ -23895,6 +23896,7 @@ if(!window.__muSdClickBound){window.__muSdClickBound=true;document.addEventListe
     </div>
     <button type="button" class="sim-pw-diag" id="sim-pw-diag" onclick="window.__simPaywallToDiag&&window.__simPaywallToDiag()">¿Solo quieres probar? Haz el diagnóstico gratis →</button>
     <div class="sim-pw-note">Pago seguro con Wompi (tarjeta, Nequi, PSE, Bancolombia). El acceso se activa solo al confirmarse el pago.</div>
+    <div class="sim-pw-note sim-pw-terms" style="margin-top:.35rem">Al pagar aceptas los <a href="#terminos" onclick="window.__simPaywallClose&&window.__simPaywallClose()" style="color:inherit;text-decoration:underline">términos de compra</a>: 160 días de acceso, sin renovación automática.</div>
   </div>
 </div>
 
@@ -28528,30 +28530,89 @@ function _diagReiniciar(){
 </nav>
 <div style="max-width:720px;margin:0 auto;padding:5.5rem 1.5rem 4rem;line-height:1.7;color:var(--t2)">
   <h1 style="color:var(--t1);font-size:1.8rem;margin-bottom:.3rem" id="pv-title">Privacidad</h1>
-  <p style="font-size:.85rem;color:var(--t3);margin-bottom:2rem" id="pv-updated">Última actualización: agosto de 2026</p>
+  <p style="font-size:.85rem;color:var(--t3);margin-bottom:2rem" id="pv-updated">Última actualización: diciembre de 2026</p>
   <div id="pv-body"></div>
 </div>
 <script>
 window.muApplyLang_privacidad = function(){
   var en = (window.curLang==='en');
   document.getElementById('pv-title').textContent = en?'Privacy':'Privacidad';
-  document.getElementById('pv-updated').textContent = en?'Last updated: August 2026':'Última actualización: agosto de 2026';
+  document.getElementById('pv-updated').textContent = en?'Last updated: December 2026':'Última actualización: diciembre de 2026';
+  var M = window.MU_MARCA || 'MathUNAL';
   var sections = en ? [
-    ['What we collect','MathUNAL uses two analytics tools: <strong>Google Analytics 4</strong> and <strong>Microsoft Clarity</strong> (which records anonymized clicks, scrolling and mouse movement to see how people use the site — no keystrokes or form contents are captured). If you unlock premium solutions, we store the email you provide so we can verify your payment — nothing else.'],
-    ['Why','Exclusively to understand which parts of the site are useful, fix what\'s broken, and confirm premium payments. We don\'t sell or share this data with third parties, and we don\'t use it for advertising.'],
-    ['Your rights','Under Colombian law (Ley 1581 de 2012, Habeas Data) you can ask what data we have linked to your email and request it be deleted. Write to us on WhatsApp (see the footer) and we\'ll take care of it.'],
-    ['Cookies','Google Analytics and Microsoft Clarity set cookies to recognize repeat visits. You can block analytics cookies from your browser settings without losing any site functionality.']
+    ['Who is responsible', M+' is run by [COMPLETAR: nombre completo y cédula o NIT], Colombia. Contact: [COMPLETAR: correo] or WhatsApp (link in the footer).'],
+    ['What we collect','<strong>Without an account:</strong> anonymous usage analytics with Google Analytics 4 and Microsoft Clarity (clicks, scrolling and pages visited; no passwords or what you type in forms), anonymous mock-exam scores (to compute percentiles, with no name or email) and a temporary online-visitor counter. <strong>If you create an account:</strong> your email, your synced progress (streak, accuracy, formulas learned), the exam-date reminders you set and, if you buy Simulacro Pro, the purchase record (course, amount, date and Wompi reference). We never receive your card data: Wompi handles it.'],
+    ['Why','To make the site work (log you in, save your progress, enable what you paid for), to understand which parts are useful and fix what breaks, and to send you the reminders you ask for. We do not sell or share your data for advertising.'],
+    ['Who processes it','Supabase (database and accounts), Wompi (payments), Google Analytics and Microsoft Clarity (analytics). Some of these services store data outside Colombia.'],
+    ['Your rights','Under Colombian law (Ley 1581 de 2012, Habeas Data) you can ask what data we hold about you, correct it, or ask us to delete it and close your account. Write to us and we will answer within the legal deadlines.'],
+    ['Cookies','Google Analytics and Microsoft Clarity use cookies to recognize repeat visits. You can block analytics cookies in your browser without losing any site functionality.']
   ] : [
-    ['Qué recolectamos','MathUNAL usa dos herramientas de analítica: <strong>Google Analytics 4</strong> y <strong>Microsoft Clarity</strong> (que graban de forma anonimizada clics, scroll y movimiento del mouse para ver cómo se usa el sitio — no capturan lo que escribes en formularios ni contraseñas). Si desbloqueas soluciones premium, guardamos el correo que nos das para verificar tu pago — nada más.'],
-    ['Para qué','Únicamente para entender qué partes del sitio sirven, arreglar lo que falla, y confirmar pagos premium. No vendemos ni compartimos estos datos con terceros, y no los usamos para publicidad.'],
-    ['Tus derechos','Bajo la Ley 1581 de 2012 (Habeas Data, Colombia) puedes pedirnos que te digamos qué datos tenemos asociados a tu correo y solicitar que los borremos. Escríbenos por WhatsApp (link en el pie de página) y lo hacemos.'],
-    ['Cookies','Google Analytics y Microsoft Clarity usan cookies para reconocer visitas repetidas. Puedes bloquear cookies de analítica desde la configuración de tu navegador sin perder funcionalidad del sitio.']
+    ['Quién es el responsable', M+' está a cargo de [COMPLETAR: nombre completo y cédula o NIT], Colombia. Contacto: [COMPLETAR: correo] o WhatsApp (link en el pie de página).'],
+    ['Qué recolectamos','<strong>Sin cuenta:</strong> analítica anónima de uso con Google Analytics 4 y Microsoft Clarity (clics, scroll y páginas visitadas; nunca contraseñas ni lo que escribes en formularios), las notas anónimas de los simulacros (para calcular percentiles, sin nombre ni correo) y un contador temporal de personas en línea. <strong>Si creas una cuenta:</strong> tu correo, tu progreso sincronizado (racha, precisión, fórmulas aprendidas), los recordatorios de fechas de parcial que actives y, si compras Simulacro Pro, el registro de la compra (materia, monto, fecha y referencia de Wompi). Nunca recibimos los datos de tu tarjeta: los maneja Wompi.'],
+    ['Para qué','Para que el sitio funcione (iniciar sesión, guardar tu progreso, activar lo que pagaste), para entender qué partes sirven y arreglar lo que falla, y para enviarte los recordatorios que pidas. No vendemos ni compartimos tus datos para publicidad.'],
+    ['Quién los procesa','Supabase (base de datos y cuentas), Wompi (pagos), Google Analytics y Microsoft Clarity (analítica). Algunos de estos servicios guardan datos fuera de Colombia.'],
+    ['Tus derechos','Bajo la Ley 1581 de 2012 (Habeas Data) puedes pedirnos qué datos tenemos sobre ti, corregirlos o pedir que los borremos y cerremos tu cuenta. Escríbenos y respondemos dentro de los plazos de ley.'],
+    ['Cookies','Google Analytics y Microsoft Clarity usan cookies para reconocer visitas repetidas. Puedes bloquear las cookies de analítica en tu navegador sin perder funciones del sitio.']
   ];
   document.getElementById('pv-body').innerHTML = sections.map(function(s){
     return '<h2 style="color:var(--t1);font-size:1.1rem;margin:1.6rem 0 .5rem">'+s[0]+'</h2><p>'+s[1]+'</p>';
   }).join('');
 };
 window.muApplyLang_privacidad();
+</script>
+</template>
+
+<template id="tpl-terminos"><nav>
+  <a href="#home" class="logo"><span class="logo-ico">∫</span>
+    <span class="logo-txt"><span class="logo-m">MATH</span><span class="logo-u">UNAL</span></span></a>
+  <div class="nav-r" style="display:flex;align-items:center;gap:.9rem;margin-left:auto">
+    <a href="#home" class="mat-nav-back" style="font-size:.82rem;padding:.36rem .7rem;border-radius:7px;background:var(--lay2);border:1px solid var(--br);color:var(--t2);text-decoration:none">← Inicio</a>
+  </div>
+</nav>
+<div style="max-width:720px;margin:0 auto;padding:5.5rem 1.5rem 4rem;line-height:1.7;color:var(--t2)">
+  <h1 style="color:var(--t1);font-size:1.8rem;margin-bottom:.3rem" id="tc-title">Términos de uso y de compra</h1>
+  <p style="font-size:.85rem;color:var(--t3);margin-bottom:2rem" id="tc-updated">Última actualización: diciembre de 2026</p>
+  <div id="tc-body"></div>
+</div>
+<script>
+/* BORRADOR (dic 2026). Texto preparado para revisión de Luis; no es asesoría legal.
+   - El nombre visible sale de window.MU_MARCA (un solo lugar, definido junto a KNOWN).
+   - Los datos marcados [COMPLETAR] los pone Luis antes de publicar. */
+window.muApplyLang_terminos = function(){
+  var en = (window.curLang==='en');
+  var M  = window.MU_MARCA || 'MathUNAL';
+  var R  = { /* datos del responsable: completar antes de publicar */
+    nombre:  '[COMPLETAR: nombre completo del responsable]',
+    id:      '[COMPLETAR: cédula o NIT]',
+    correo:  '[COMPLETAR: correo de contacto]',
+    ciudad:  'Colombia'
+  };
+  document.getElementById('tc-title').textContent = en?'Terms of use and purchase':'Términos de uso y de compra';
+  document.getElementById('tc-updated').textContent = en?'Last updated: December 2026':'Última actualización: diciembre de 2026';
+  var S = en ? [
+    ['Who we are', M+' is an independent study project run by '+R.nombre+' ('+R.id+'), '+R.ciudad+'. Contact: '+R.correo+' or WhatsApp (link in the footer). '+M+' is <strong>not affiliated with, sponsored or endorsed by</strong> the Universidad Nacional de Colombia or any other university. University and course names are used only to describe which courses the material is useful for.'],
+    ['What is free','Browsing the site, the formula sheets, the games, the free diagnostic and the exams, worksheets and syllabi you can download. Exams, worksheets and syllabi belong to their authors and universities: they are shared for study purposes and <strong>are never sold</strong>.'],
+    ['What you pay for (Simulacro Pro)','Access, for one course, to the full mock exams by cut, the step-by-step solutions written by '+M+', and the progress analysis. Some practice questions are based on exams from previous terms, cited as study references; the payment is for the practice service and the original solutions, not for the exams themselves.'],
+    ['Price and access','The price shown before paying (currently <strong>$12.000 COP per course</strong>) is the total you pay. One payment, <strong>no automatic renewal</strong>. Access is linked to your account and lasts <strong>160 calendar days</strong> from the moment the payment is confirmed. Payments are processed by Wompi (Bancolombia group); '+M+' never sees or stores your card data.'],
+    ['If something goes wrong','If you paid and access was not enabled, write to us with your payment reference and we will enable it or refund you. If you paid and have not used Pro access yet, you can ask for a refund within 5 business days of the payment (right of withdrawal, art. 47 of Law 1480 of 2011). You can also file a claim with the Superintendencia de Industria y Comercio.'],
+    ['Fair use','Pro access is personal. Sharing your account or redistributing solutions can lead to access being suspended without refund.'],
+    ['Authors and removals','If you are the author of any material on the site and want it credited differently or removed, write to us and we will do it.'],
+    ['Changes','If these terms change, the new version applies to purchases made after the change. The date at the top shows the latest version.']
+  ] : [
+    ['Quiénes somos', M+' es un proyecto independiente de estudio a cargo de '+R.nombre+' ('+R.id+'), '+R.ciudad+'. Contacto: '+R.correo+' o WhatsApp (link en el pie de página). '+M+' <strong>no está afiliado, patrocinado ni avalado</strong> por la Universidad Nacional de Colombia ni por ninguna otra universidad. Los nombres de universidades y asignaturas se usan solo para describir a qué cursos sirve el material.'],
+    ['Qué es gratis','Navegar el sitio, los formularios, los juegos, el diagnóstico gratis y los parciales, talleres y programas que puedes descargar. Los parciales, talleres y programas son de sus autores y de las universidades: se comparten con fines de estudio y <strong>nunca se venden</strong>.'],
+    ['Qué pagas (Simulacro Pro)','El acceso, para una materia, a los simulacros completos por corte, las soluciones paso a paso escritas por '+M+' y el análisis de tu progreso. Algunas preguntas de práctica están basadas en parciales de semestres anteriores, citados como referencia de estudio; lo que pagas es el servicio de práctica y las soluciones propias, no los parciales.'],
+    ['Precio y acceso','El precio que ves antes de pagar (hoy <strong>$12.000 COP por materia</strong>) es el total que pagas. Es un solo pago, <strong>sin renovación automática</strong>. El acceso queda ligado a tu cuenta y dura <strong>160 días calendario</strong> desde que se confirma el pago. Los pagos los procesa Wompi (grupo Bancolombia); '+M+' nunca ve ni guarda los datos de tu tarjeta.'],
+    ['Si algo sale mal','Si pagaste y el acceso no se activó, escríbenos con la referencia del pago y lo activamos o te devolvemos el dinero. Si pagaste y todavía no has usado el acceso Pro, puedes pedir la devolución dentro de los 5 días hábiles siguientes al pago (derecho de retracto, art. 47 de la Ley 1480 de 2011). También puedes presentar tu queja ante la Superintendencia de Industria y Comercio.'],
+    ['Uso justo','El acceso Pro es personal. Compartir la cuenta o redistribuir las soluciones puede llevar a suspender el acceso sin devolución.'],
+    ['Autores y retiros','Si eres autor de algún material del sitio y quieres que se te cite de otra forma o que lo retiremos, escríbenos y lo hacemos.'],
+    ['Cambios','Si estos términos cambian, la versión nueva aplica a las compras hechas después del cambio. La fecha de arriba indica la versión vigente.']
+  ];
+  document.getElementById('tc-body').innerHTML = S.map(function(s){
+    return '<h2 style="color:var(--t1);font-size:1.1rem;margin:1.6rem 0 .5rem">'+s[0]+'</h2><p>'+s[1]+'</p>';
+  }).join('');
+};
+window.muApplyLang_terminos();
 </script>
 </template>
 
@@ -30805,7 +30866,11 @@ document.addEventListener('keydown',function(e){
 <script>
 
 /* ── MathUNAL SPA Router ── */
-var KNOWN = ['home','simulacro','materia','formulas','juegos','diagnostico','privacidad','acerca'];
+/* Nombre visible de la marca: UN SOLO lugar para cambiarlo (decisión 2 dic 2026).
+   Lo usan el aviso legal del pie, #terminos y #privacidad. */
+window.MU_MARCA = 'MathUNAL';
+document.querySelectorAll('[data-marca]').forEach(function(el){ el.textContent = window.MU_MARCA; });
+var KNOWN = ['home','simulacro','materia','formulas','juegos','diagnostico','privacidad','acerca','terminos'];
 
 /* Interruptor unico para toda la seccion de Simulacros.
    RAMA simulacros-pro: habilitado SOLO en local (localhost / 127.* / red
@@ -30868,7 +30933,8 @@ var MU_PAGE_TITLES = {
   juegos:     {es:'MathUNAL · Juegos',       en:'MathUNAL · Games'},
   diagnostico:{es:'MathUNAL · Diagnóstico',  en:'MathUNAL · Diagnostic'},
   privacidad: {es:'MathUNAL · Privacidad',   en:'MathUNAL · Privacy'},
-  acerca:     {es:'MathUNAL · La historia',  en:'MathUNAL · The story'}
+  acerca:     {es:'MathUNAL · La historia',  en:'MathUNAL · The story'},
+  terminos:   {es:'MathUNAL · Términos',     en:'MathUNAL · Terms'}
 };
 
 function muNav(href) {
@@ -34546,7 +34612,7 @@ var LANG_ES={
   "mu-msg-init":"Ingresa tus notas para calcular","sp-recall-q":"¿Recuerdas esta fórmula?","sp-hint":"Pulsa cuando estés listo","sp-ver":"Ver fórmula","sp-vistas":"vistas","sp-cta":"<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-2px'><path d='M6 4l14 8-14 8V4z' fill='currentColor' stroke='none'/></svg> Iniciar Modo Sprint →",
   "hs-l1":"PDFs","hs-ctx1":"parciales · talleres · libros","hs-l2":"Solucionarios","hs-ctx2":"paso a paso","hs-l3":"Materias","hs-ctx3":"núcleo completo","hs-l4":"Visitas/mes","hs-ctx4":"pico en parciales",
   "foot-made":"Hecho a mano en Medellín ♥",
-  "foot-legal":"El código, el diseño y los materiales originales de MathUNAL (resúmenes, formularios, juegos, transcripciones) tienen todos los derechos reservados © MathUNAL. Los parciales, talleres y programas son material académico de la Universidad Nacional de Colombia y se comparten sin ánimo de lucro con fines de estudio."
+  "foot-legal":"{MARCA} es un proyecto independiente y no está afiliado a la Universidad Nacional de Colombia ni a ninguna otra universidad. Los parciales, talleres y programas son de sus autores y universidades; se comparten gratis, con fines de estudio, y no se venden. Lo que se cobra (Simulacro Pro) es el acceso a simulacros, soluciones y análisis elaborados por {MARCA}. El código, el diseño y los materiales originales tienen derechos reservados © {MARCA}. Si eres autor de algún material y quieres que lo retiremos, escríbenos."
 };
 var LANG_EN={
   /* Nav */
@@ -34823,7 +34889,7 @@ var LANG_EN={
   "mu-msg-init":"Enter your grades to calculate","sp-recall-q":"Do you remember this formula?","sp-hint":"Press when you're ready","sp-ver":"See formula","sp-vistas":"seen","sp-cta":"<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-2px'><path d='M6 4l14 8-14 8V4z' fill='currentColor' stroke='none'/></svg> Start Sprint Mode →",
   "hs-l1":"PDFs","hs-ctx1":"exams · worksheets · books","hs-l2":"Solutions","hs-ctx2":"step by step","hs-l3":"Subjects","hs-ctx3":"core subjects","hs-l4":"Visits/month","hs-ctx4":"peak during exams",
   "foot-made":"Made in Medellín ♥",
-  "foot-legal":"MathUNAL's code, design and original materials (summaries, formula sheets, games, transcriptions) are © MathUNAL, all rights reserved. Exams, worksheets and syllabi are academic material from the Universidad Nacional de Colombia, shared non-commercially for study purposes."
+  "foot-legal":"{MARCA} is an independent project, not affiliated with the Universidad Nacional de Colombia or any other university. Exams, worksheets and syllabi belong to their authors and universities; they are shared free of charge for study purposes and are never sold. What is paid (Simulacro Pro) is access to mock exams, solutions and analysis made by {MARCA}. The code, design and original materials are © {MARCA}, all rights reserved. If you authored any material and want it removed, write to us."
 };
 var curLang="es";
 /* window.LANG_ES/LANG_EN/curLang/setLang: este bloque vive dentro de la IIFE
@@ -34854,7 +34920,7 @@ function setLang(lang){
   });
   var L = lang==="en" ? LANG_EN : LANG_ES;
 
-  function setText(sel, key){ var el=document.querySelector(sel); if(el&&L[key]!==undefined) el.textContent=L[key]; }
+  function setText(sel, key){ var el=document.querySelector(sel); if(el&&L[key]!==undefined) el.textContent=String(L[key]).replace(/\{MARCA\}/g, window.MU_MARCA||'MathUNAL'); }
   function setHTML(sel, key){ var el=document.querySelector(sel); if(el&&L[key]!==undefined) el.innerHTML=L[key]; }
   function setAll(sel, key){ document.querySelectorAll(sel).forEach(function(el){ if(L[key]!==undefined) el.textContent=L[key]; }); }
 
