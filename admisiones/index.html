@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es-CO" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<!-- BORRADOR: quitar noindex el día que se publique la preventa. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060B1E">
+<link rel="icon" href="/favicon.png">
+<script src="config.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KPYPGY35D3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KPYPGY35D3');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="admisiones.css">
+<title>Simulacros de admisión UNAL y UdeA · MathUNAL</title>
+<meta name="description" content="Diagnóstico gratis y simulacros de admisión para la UNAL (matemáticas) y la UdeA (razonamiento lógico), con preguntas originales y solución paso a paso.">
+</head>
+<body>
+<div class="draft" id="franja-borrador" hidden><div class="wrap">Borrador sin publicar. Nada de esta página cobra todavía.</div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">Math<span>UNAL</span></a>
+  <nav aria-label="Principal"><a href="./">Admisiones</a>
+    <button class="icon-btn" type="button" onclick="ADM.cambiarTema()" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+  </nav>
+</div></header>
+<script>if(ADM.borrador)document.getElementById('franja-borrador').hidden=false;</script>
+<main>
+  <section class="hero"><div class="wrap">
+    <h1>Practica el examen de admisión antes de inscribirte</h1>
+    <p class="lead">Haz un diagnóstico gratis de 10 preguntas para la UNAL (matemáticas) o la UdeA (razonamiento lógico). Al terminar ves en qué temas vas bien y cuáles te conviene reforzar, sin crear cuenta y sin pagar.</p>
+    <div class="cta-row">
+      <a class="btn btn-p" href="simulacro.html?e=unal" data-diag="unal">Hacer el diagnóstico UNAL</a>
+      <a class="btn btn-s" href="simulacro.html?e=udea" data-diag="udea">Hacer el diagnóstico UdeA</a>
+    </div>
+  </div></section>
+
+  <section id="examenes"><div class="wrap">
+    <h2>Así son los dos exámenes</h2>
+    <div class="grid2">
+      <article class="ficha">
+        <h3>Universidad Nacional</h3>
+        <div class="dato"><div><b>120</b><span>preguntas</span></div><div><b>3 h 30</b><span>de prueba</span></div><div><b>5</b><span>componentes</span></div></div>
+        <ul>
+          <li>Análisis textual, matemáticas, ciencias naturales y ciencias sociales tienen 25 preguntas cada uno, y análisis de la imagen tiene 20.</li>
+          <li>Todas son de opción múltiple con una sola respuesta correcta.</li>
+          <li>Aquí practicas el componente de matemáticas, con pensamiento numérico, variacional, espacial y métrico, y aleatorio.</li>
+        </ul>
+        <p class="fuente">Fuente <a href="https://admisiones.unal.edu.co/pregrado/prueba-de-admision/" rel="noopener" target="_blank">Dirección Nacional de Admisiones UNAL</a></p>
+      </article>
+      <article class="ficha">
+        <h3>Universidad de Antioquia</h3>
+        <div class="dato"><div><b>80</b><span>preguntas</span></div><div><b>3 h</b><span>como máximo</span></div><div><b>50 %</b><span>pesa cada prueba</span></div></div>
+        <ul>
+          <li>Son dos pruebas, competencia lectora y razonamiento lógico, y las respuestas malas no restan.</li>
+          <li>Si hay empate en el último cupo, después del beneficio de sufragante se mira el puntaje de razonamiento lógico.</li>
+          <li>Aquí practicas razonamiento lógico, con sucesiones, proporciones, problemas, lógica y conteo.</li>
+        </ul>
+        <p class="fuente">Fuente <a href="https://www.udea.edu.co/wps/wcm/connect/udea/f23e370f-0bfc-4ecf-a4c8-becbdc6f848d/Guia+aspirantes+nuevo+2026-1+publicaci%C3%B3nV3.pdf?MOD=AJPERES&amp;CVID=pz2PTZI" rel="noopener" target="_blank">Guía de inscripción UdeA 2026-1</a></p>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="preventa"><div class="wrap">
+    <h2>Preventa del simulacro completo</h2>
+    <p class="lead" style="margin-top:12px">Cada simulacro completo tiene 30 preguntas originales con la solución paso a paso de cada una y tu resultado por tema. El diagnóstico gratis son 10 de esas 30. Quienes aparten su cupo tienen acceso desde el <span class="js-fecha"></span>.</p>
+    <div class="planes">
+      <article class="plan">
+        <h3>UNAL · Matemáticas</h3>
+        <p class="precio" data-precio="unal"></p>
+        <ul><li>30 preguntas del componente de matemáticas</li><li>Solución paso a paso de cada pregunta</li><li>55 minutos, al ritmo del examen real</li></ul>
+        <a class="btn btn-s" data-plan="unal" target="_blank" rel="noopener">Apartar mi cupo</a>
+      </article>
+      <article class="plan">
+        <h3>UdeA · Razonamiento lógico</h3>
+        <p class="precio" data-precio="udea"></p>
+        <ul><li>30 preguntas de razonamiento lógico</li><li>Solución paso a paso de cada pregunta</li><li>70 minutos, al ritmo del examen real</li></ul>
+        <a class="btn btn-s" data-plan="udea" target="_blank" rel="noopener">Apartar mi cupo</a>
+      </article>
+      <article class="plan dest">
+        <h3>Los dos simulacros</h3>
+        <p class="precio" data-precio="ambos"></p>
+        <ul><li>UNAL y UdeA completos, 60 preguntas</li><li>Para quien se presenta a las dos universidades</li><li>Ahorras <span data-ahorro></span> frente a comprarlos por separado</li></ul>
+        <a class="btn btn-p" data-plan="ambos" target="_blank" rel="noopener">Apartar mi cupo</a>
+      </article>
+    </div>
+    <p class="garantia">Si el <span class="js-fecha"></span> no tienes acceso, te devolvemos el 100 % de lo que pagaste.</p>
+    <p class="estado" id="estado" role="status"></p>
+  </div></section>
+
+  <section id="preguntas"><div class="wrap narrow">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Son preguntas de exámenes reales?</summary><p>No. Son preguntas originales escritas con el formato y los temas que publica cada universidad, así que sirven para practicar sin copiar ningún examen.</p></details>
+    <details><summary>¿El resultado equivale a mi puntaje oficial?</summary><p>No. La UNAL calcula el puntaje con un modelo estadístico sobre los cinco componentes y la UdeA estandariza el total de las dos pruebas. Aquí ves tus aciertos y los temas que conviene reforzar.</p></details>
+    <details><summary>¿Cubre todo el examen?</summary><p>No. El de la UNAL practica matemáticas, que son 25 de las 120 preguntas, y el de la UdeA practica razonamiento lógico, que es la mitad del examen.</p></details>
+    <details><summary>¿Cómo aparto mi cupo y cómo pago?</summary><p>El botón abre WhatsApp con un mensaje listo. Cuando lo envías te respondemos con el medio de pago y la confirmación de tu cupo.</p></details>
+    <details><summary>¿Qué pasa si no recibo el acceso?</summary><p>Si el <span class="js-fecha"></span> no tienes acceso al simulacro que compraste, te devolvemos todo el dinero.</p></details>
+    <details><summary>¿MathUNAL hace parte de la UNAL o de la UdeA?</summary><p>No. MathUNAL es un proyecto independiente creado por un egresado de ingeniería de la UNAL Medellín y no tiene relación con ninguna de las dos universidades.</p></details>
+  </div></section>
+</main>
+<footer><div class="wrap"><p>MathUNAL es un proyecto independiente y no está afiliado a la Universidad Nacional de Colombia ni a la Universidad de Antioquia.</p><p><a href="/#privacidad">Política de privacidad</a></p></div></footer>
+<script>
+(function(){
+  var A=window.ADM;
+  document.querySelectorAll('.js-fecha').forEach(function(e){e.textContent=A.fechaAcceso;});
+  document.querySelectorAll('[data-precio]').forEach(function(e){e.innerHTML=A.pesos(A.precios[e.dataset.precio])+' <small>pago único</small>';});
+  var ah=document.querySelector('[data-ahorro]'); if(ah) ah.textContent=A.pesos(A.precios.unal+A.precios.udea-A.precios.ambos);
+  document.querySelectorAll('[data-plan]').forEach(function(a){
+    var plan=a.dataset.plan; a.href=A.linkPlan(plan,'la página de admisiones');
+    a.addEventListener('click',function(){
+      A.track('adm_oferta_click',{plan:plan,origen:'landing'});
+      if(!A.pagoUrl[plan]) document.getElementById('estado').textContent='Se abrió WhatsApp con el mensaje listo. Tu cupo queda apartado cuando lo envíes y te respondamos.';
+    });
+  });
+  document.querySelectorAll('[data-diag]').forEach(function(a){a.addEventListener('click',function(){A.track('adm_diag_click',{examen:a.dataset.diag,origen:'landing'});});});
+})();
+</script>
+</body>
+</html>
