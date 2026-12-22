@@ -20710,6 +20710,92 @@ customElements.define('glass-element', GlassElement);
     return window.__muWompiP;
   };
   </script>
+<style id="v3-inicio">
+/* ── Rediseño de Inicio 2027-1 (borrador) ──────────────────────────────────
+   Guía UX: §2 una acción domina por zona, §3 verbo + objeto, §4 contraste y
+   objetivos de 44-48 px, §6 checklist, §7 señales de plantilla, §8 escala.
+   Todo lo que toca secciones viejas va acotado a Inicio con :has(.v3-hero). */
+:root{
+  --v3-s2:.5rem; --v3-s3:.75rem; --v3-s4:1rem; --v3-s5:1.5rem; --v3-s6:2rem; --v3-s7:3rem; --v3-s8:4rem;
+  --v3-r:.625rem; --v3-r-sm:.375rem;
+  --v3-line:rgba(240,244,255,.12);
+  --v3-t-fast:100ms; --v3-ease:cubic-bezier(.2,0,0,1);
+}
+html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
+.v3-hero{padding:calc(var(--v3-s8) + 3.5rem) 0 var(--v3-s8);border-bottom:1px solid var(--v3-line)}
+.v3-hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--v3-s7);align-items:center}
+.v3-kicker{margin:0 0 var(--v3-s3);font:600 .95rem/1.4 'Space Grotesk',sans-serif;color:var(--t2)}
+.v3-hero h1{font-family:'Literata',Georgia,serif;font-weight:700;font-size:clamp(2rem,1.3rem + 2.6vw,3.2rem);line-height:1.12;letter-spacing:-.01em;color:var(--t1);margin:0 0 var(--v3-s4);max-width:17ch;text-wrap:balance}
+.v3-lead{font-size:1.125rem;line-height:1.55;color:var(--t2);max-width:36rem;margin:0 0 var(--v3-s5)}
+.v3-actions{display:flex;flex-wrap:wrap;gap:var(--v3-s3);margin:0 0 var(--v3-s4)}
+.v3-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:.7rem 1.25rem;border-radius:var(--v3-r);
+  font:600 1rem/1.2 'Space Grotesk',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;
+  transition:background-color var(--v3-t-fast) var(--v3-ease),border-color var(--v3-t-fast) var(--v3-ease),transform var(--v3-t-fast) var(--v3-ease)}
+.v3-btn--pri{background:var(--acc-btn,#C2410C);color:#fff}
+.v3-btn--sec{background:transparent;color:var(--t1);border-color:var(--v3-line)}
+@media (hover:hover) and (pointer:fine){
+  .v3-btn--pri:hover{background:#9A3412}
+  .v3-btn--sec:hover{border-color:var(--t2)}
+}
+.v3-btn:focus-visible{outline:2px solid var(--acc-text,var(--acc));outline-offset:3px}
+.v3-btn:active{transform:translateY(1px)}
+.v3-note{font-size:.92rem;color:var(--t2);max-width:36rem;margin:0;line-height:1.55}
+.v3-demo{margin:0;background:var(--card);border:1px solid var(--v3-line);border-radius:var(--v3-r);padding:var(--v3-s5)}
+.v3-demo-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--v3-s2) var(--v3-s3);font-size:.875rem;color:var(--t2);padding-bottom:var(--v3-s3);border-bottom:1px solid var(--v3-line);margin-bottom:var(--v3-s4)}
+.v3-num{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.v3-demo-q{margin:0 0 var(--v3-s2);color:var(--t1)}
+.v3-demo-math{font-family:'Literata',Georgia,serif;font-size:1.4rem;color:var(--t1);margin:0 0 var(--v3-s4);display:flex;align-items:center;gap:.5rem}
+.v3-lim{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05}
+.v3-lim small{font-size:.55em;color:var(--t2)}
+.v3-frac{display:inline-flex;flex-direction:column;text-align:center;line-height:1.25}
+.v3-frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25rem}
+.v3-demo-opts{list-style:none;margin:0 0 var(--v3-s4);padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--v3-s2)}
+.v3-demo-opts li{display:flex;gap:var(--v3-s3);align-items:center;min-height:44px;padding:.5rem .75rem;border:1px solid var(--v3-line);border-radius:var(--v3-r-sm);color:var(--t1)}
+.v3-demo-opts b{font-family:'IBM Plex Mono',monospace;color:var(--t2);font-weight:600}
+.v3-demo-opts .is-sel{border-color:var(--acc-text,var(--acc));box-shadow:inset 0 0 0 1px var(--acc-text,var(--acc))}
+.v3-demo figcaption{font-size:.875rem;color:var(--t2);line-height:1.5}
+.v3-sec{padding:var(--v3-s8) 0;border-bottom:1px solid var(--v3-line)}
+.v3-sec h2{font-family:'Literata',Georgia,serif;font-weight:700;font-size:clamp(1.5rem,1.15rem + 1vw,2rem);line-height:1.2;color:var(--t1);margin:0 0 var(--v3-s5)}
+.v3-steps{list-style:none;counter-reset:v3p;margin:0 0 var(--v3-s8);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--v3-s6)}
+.v3-steps li{counter-increment:v3p;color:var(--t2);line-height:1.55;padding-top:var(--v3-s4);border-top:1px solid var(--v3-line)}
+.v3-steps li::before{content:counter(v3p);font-family:'IBM Plex Mono',monospace;color:var(--t2);display:block;margin-bottom:var(--v3-s2)}
+.v3-steps strong{display:block;color:var(--t1);font-size:1.05rem;margin-bottom:var(--v3-s2)}
+.v3-table-wrap{overflow-x:auto;margin:0 0 var(--v3-s5)}
+.v3-table-wrap:focus-visible{outline:2px solid var(--acc-text,var(--acc));outline-offset:3px}
+.v3-table{width:100%;border-collapse:collapse;font-size:1rem;min-width:560px}
+.v3-table th,.v3-table td{text-align:start;padding:.8rem .75rem;border-bottom:1px solid var(--v3-line);vertical-align:top;line-height:1.45}
+.v3-table thead th{font-size:.9rem;color:var(--t2);font-weight:600}
+.v3-table thead th:last-child{color:var(--gold-text,var(--gold))}
+.v3-table tbody th{font-weight:500;color:var(--t1);width:38%}
+.v3-table td{color:var(--t2)}
+.v3-pro-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--v3-s4) var(--v3-s5)}
+.v3-pro-foot p{margin:0;color:var(--t2);max-width:40rem;line-height:1.55}
+@media (max-width:860px){
+  .v3-hero{padding:calc(var(--v3-s7) + 3.5rem) 0 var(--v3-s7)}
+  .v3-hero-grid{grid-template-columns:1fr;gap:var(--v3-s6)}
+  .v3-steps{grid-template-columns:1fr;gap:var(--v3-s4);margin-bottom:var(--v3-s7)}
+  .v3-sec{padding:var(--v3-s7) 0}
+  .v3-actions .v3-btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){ .v3-btn{transition:none} .v3-btn:active{transform:none} }
+
+/* Secciones que siguen en Inicio: se quitan las señales de plantilla del conteo
+   del 18 dic (rótulos con guion naranja, palabra de acento, brillos, badges). */
+#mu-app:has(.v3-hero) .sec-label,
+#mu-app:has(.v3-hero) .cp-tag{font:600 .95rem/1.4 'Space Grotesk',sans-serif;text-transform:none;letter-spacing:0;color:var(--t2)}
+#mu-app:has(.v3-hero) .sec-label::before,
+#mu-app:has(.v3-hero) .cp-tag::before{content:none;display:none}
+#mu-app:has(.v3-hero) section h2 i,
+#mu-app:has(.v3-hero) section h2 em{font-style:normal;color:inherit;background:none;-webkit-text-fill-color:currentColor}
+#mu-app:has(.v3-hero) section h2 br{display:none}
+#mu-app:has(.v3-hero) .btn-a{background:var(--acc-btn,#C2410C);box-shadow:none}
+#mu-app:has(.v3-hero) .btn-a::before,
+#mu-app:has(.v3-hero) .btn-a::after{content:none;display:none}
+#mu-app:has(.v3-hero) .mc:hover,
+#mu-app:has(.v3-hero) .cc:hover,
+#mu-app:has(.v3-hero) .sim-prev-card:hover{transform:none}
+#mu-app:has(.v3-hero) .sim-prev-card{border-color:var(--v3-line)}
+</style>
 </head>
 
 <body>
@@ -20878,380 +20964,79 @@ customElements.define('glass-element', GlassElement);
   <a href="#acerca" onclick="tmob()">Acerca de</a>
 </div>
 
-<!-- HERO -->
-<section class="hero">
-<div class="hero-bg">
-  <canvas id="hero-canvas" style="position:absolute;inset:0;width:100%;height:100%;opacity:.24;pointer-events:none;z-index:1"></canvas>
-  <div class="noise-overlay"></div>
-  <div class="lg-blob lg-blob-center"></div>
-  <div class="lg-blob lg-blob-tl"></div>
-  <div class="lg-blob lg-blob-tr"></div>
-  <div class="lg-glass"></div>
-  <!-- Símbolos matemáticos flotantes -->
-  <span class="math-float" style="top:13%;left:5%;font-size:10rem;filter:blur(52px);opacity:.065;animation-delay:0s">∫</span>
-  <span class="math-float" style="top:17%;right:7%;font-size:9rem;filter:blur(38px);opacity:.055;animation-delay:2.5s">π</span>
-  <span class="math-float" style="top:60%;left:2%;font-size:8rem;filter:blur(44px);opacity:.045;animation-delay:4s">Σ</span>
-  <span class="math-float" style="top:64%;right:5%;font-size:8.5rem;filter:blur(48px);opacity:.05;animation-delay:1.2s">∞</span>
-  <span class="math-float" style="top:39%;left:.5%;font-size:6rem;filter:blur(32px);opacity:.04;animation-delay:3.2s">∂</span>
-  <span class="math-float" style="top:27%;right:1%;font-size:5.5rem;filter:blur(28px);opacity:.035;animation-delay:5s">∇</span>
-  <!-- Beam borders removed: causaban líneas blancas -->
-</div>
-  <div class="hero-in fi">
-    <div class="tag-pill" id="mu-badge-pill" style="margin-bottom:.6rem"><span class="tag-dot"></span>UNAL Medellín · 2026</div>
-    <div class="tag-pill" id="mu-live-pill" style="display:none;margin-top:0;margin-bottom:0"><span class="tag-dot" style="background:var(--grn,#22c55e)"></span><strong id="mu-live-count">1</strong>&nbsp;<span id="mu-live-label">persona navegando ahora</span></div>
-    <h1 class="hero-title">
-      <span class="ht-top">MATH</span>
-      <span class="ht-bot">UNAL</span>
-    </h1>
-    <p class="hero-tagline">El cuaderno compartido de ingeniería</p>
-    <p class="hero-sub">Parciales resueltos, talleres organizados y formularios interactivos para las <strong>6 materias</strong> del núcleo de matemáticas · <strong>UNAL Medellín</strong></p>
-    <div class="hero-stats fi">
-      <div class="hs-item">
-        <span class="hs-n" data-n="0" data-mu-pdfs-n>0</span>
-        <span class="hs-l">PDFs</span>
-        <span class="hs-ctx">parciales · talleres · libros</span>
+<!-- HERO v3 (rediseño Inicio 2027-1, borrador). Una promesa, una acción principal y lo
+     que cuesta, sin fondo animado, sin cifras infladas. Textos EN en data-en (ver muV3Lang). -->
+<section class="v3-hero" aria-labelledby="v3-hero-h">
+  <div class="wrap v3-hero-grid">
+    <div class="v3-hero-txt">
+      <p class="v3-kicker" data-en="UNAL Medellín · core math courses in engineering">UNAL Medellín · matemáticas del núcleo de ingeniería</p>
+      <h1 id="v3-hero-h" data-en="Practice your math exam before you sit it">Practica el parcial de matemáticas antes de presentarlo</h1>
+      <p class="v3-lead" data-en="Timed mock exams in SIDEX format for the 12 core subjects. When you hand it in you see your grade, the topics you missed and what to review first.">Simulacros con cronómetro y en formato SIDEX para las 12 materias del núcleo. Al entregar ves tu nota, los temas que fallaste y qué repasar primero.</p>
+      <div class="v3-actions">
+        <a href="#diagnostico" class="v3-btn v3-btn--pri" data-en="Take the free diagnostic">Hacer el diagnóstico gratis</a>
+        <a href="#materias" class="v3-btn v3-btn--sec" data-en="See exams and worksheets">Ver parciales y talleres</a>
       </div>
-      <div class="hs-item">
-        <span class="hs-n" data-n="8">0</span>
-        <span class="hs-l">Solucionarios</span>
-        <span class="hs-ctx">paso a paso</span>
-      </div>
-      <div class="hs-item">
-        <span class="hs-n" data-n="6">0</span>
-        <span class="hs-l">Materias</span>
-        <span class="hs-ctx">núcleo completo</span>
-      </div>
-      <div class="hs-item">
-        <span class="hs-n" data-n="1200" data-stat="visitas">0</span>
-        <span class="hs-l">Visitas/mes</span>
-        <span class="hs-ctx">pico en parciales</span>
-      </div>
+      <p class="v3-note" data-en="Free, no sign-up: a 6-question diagnostic, past exams in PDF and formula sheets. The full mock for each corte costs $12,000 COP per subject, one payment for the whole semester.">Gratis y sin registro: diagnóstico de 6 preguntas, parciales en PDF y fórmulas. El simulacro completo de cada corte cuesta $12.000 por materia, un solo pago para todo el semestre.</p>
     </div>
-    <div class="hero-btns">
-      <a href="#materias" class="btn-a"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Ver Materias →</a>
-    </div>
-
-
+    <figure class="v3-demo">
+      <div class="v3-demo-bar"><span data-en="Differential Calculus · Corte 1">Cálculo Diferencial · Corte 1</span><span class="v3-num" data-en="Question 3 · 41:12 left">Pregunta 3 · quedan 41:12</span></div>
+      <p class="v3-demo-q" data-en="Find the limit">Calcula el límite</p>
+      <p class="v3-demo-math" aria-label="límite cuando x tiende a 0 de seno de 3x sobre x"><span class="v3-lim">lím<small>x→0</small></span><span class="v3-frac"><span>sen 3x</span><span>x</span></span></p>
+      <ol class="v3-demo-opts">
+        <li><b>A</b>0</li>
+        <li><b>B</b>1</li>
+        <li class="is-sel"><b>C</b>3</li>
+        <li><b>D</b><span data-en="Does not exist">No existe</span></li>
+      </ol>
+      <figcaption data-en="Example. When you hand it in: grade out of 5, the topics you missed and, with Pro, the step-by-step solution to every question.">Ejemplo. Al entregar: nota sobre 5, temas que fallaste y, con Pro, la solución paso a paso de cada pregunta.</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- AUDIENCIA -->
-<section class="au-s">
+<!-- CÓMO FUNCIONA + GRATIS VS PRO (v3). Reemplaza "Para quién es", "El problema que
+     resuelve" (sin/con MathUNAL) y el banner Pro: el precio y lo que incluye quedan a la vista. -->
+<section id="como-funciona" class="v3-sec" aria-labelledby="v3-como-h">
   <div class="wrap">
-    <div class="au-hd fi">
-      <div class="cp-tag">Para quién es MathUNAL</div>
-      <div class="au-title">Un solo proyecto, dos formas de usarlo</div>
-      <div class="au-subtitle" id="au-subtitle">MathUNAL es un banco de parciales reales, simulacros con cronómetro y material de estudio para las materias del núcleo de ingeniería — hecho por estudiantes de la Universidad Nacional, para estudiantes.</div>
+    <h2 id="v3-como-h" data-en="How a mock exam works">Cómo funciona un simulacro</h2>
+    <ol class="v3-steps">
+      <li><strong data-en="Pick subject and corte">Elige materia y corte</strong><span data-en="The questions follow the topics that each corte covers at UNAL Medellín.">Las preguntas siguen los temas que entran en cada corte de la UNAL Medellín.</span></li>
+      <li><strong data-en="Solve it on exam time">Resuélvelo con el tiempo del parcial</strong><span data-en="Timer and SIDEX format, without seeing the answers.">Cronómetro y formato SIDEX, sin ver las respuestas.</span></li>
+      <li><strong data-en="Check your result">Revisa tu resultado</strong><span data-en="Grade out of 5, the topics you missed and what to review before the exam.">Nota sobre 5, temas que fallaste y qué repasar antes del parcial.</span></li>
+    </ol>
+
+    <h2 id="pro" data-en="What is free and what is Pro">Qué es gratis y qué es Pro</h2>
+    <div class="v3-table-wrap" role="region" aria-labelledby="pro" tabindex="0">
+      <table class="v3-table">
+        <thead><tr>
+          <th scope="col" data-en="Included">Qué incluye</th>
+          <th scope="col" data-en="Free">Gratis</th>
+          <th scope="col" data-en="Pro · $12,000 COP per subject">Pro · $12.000 por materia</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row" data-en="Past exams, worksheets and books in PDF">Parciales, talleres y libros en PDF</th><td data-en="Yes">Sí</td><td data-en="Yes">Sí</td></tr>
+          <tr><th scope="row" data-en="Formula sheets and grade calculator">Fórmulas y calculadora de notas</th><td data-en="Yes">Sí</td><td data-en="Yes">Sí</td></tr>
+          <tr><th scope="row" data-en="6-question diagnostic">Diagnóstico de 6 preguntas</th><td data-en="Yes">Sí</td><td data-en="Yes">Sí</td></tr>
+          <tr><th scope="row" data-en="Mock exams">Simulacros</th><td data-en="Practice exam from past semesters">Parcial de práctica de semestres anteriores</td><td data-en="Every corte, as many times as you want">Cada corte, las veces que quieras</td></tr>
+          <tr><th scope="row" data-en="Step-by-step solution">Solución paso a paso</th><td data-en="Questions 1 to 4">Preguntas 1 a 4</td><td data-en="Every question, with the trick to spot it and a graph to check it">Todas, con el truco para reconocerla y la gráfica para comprobarla</td></tr>
+          <tr><th scope="row" data-en="Drill only the questions you missed">Entrenar solo las preguntas que fallaste</th><td data-en="No">No</td><td data-en="Yes">Sí</td></tr>
+          <tr><th scope="row" data-en="“My preparation” dashboard">Panel “Mi preparación”</th><td data-en="No">No</td><td data-en="Yes">Sí</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="au-tabs fi">
-      <button class="au-tab on" onclick="showAuTab(0,this)"><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg> Estudiante</button>
-      <button class="au-tab" onclick="showAuTab(1,this)"><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Monitor</button>
-    </div>
-    <div class="au-panels">
-      <div class="au-panel on" id="au-p0">
-        <div>
-          <div class="au-msg-title">Practica con parciales reales, gratis y sin registro</div>
-          <div class="au-msg-body">MathUNAL tiene los parciales que tus compañeros de semestres anteriores ya presentaron. No necesitas crear cuenta, no necesitas pagar.</div>
-          <div class="au-msg-list">
-            <div class="au-msg-item"><span class="au-msg-check">✓</span>Parciales organizados por materia y semestre</div>
-            <div class="au-msg-item"><span class="au-msg-check">✓</span>Formularios de referencia rápida con LaTeX</div>
-            <div class="au-msg-item"><span class="au-msg-check">✓</span>Simulacros con cronómetro y formato SIDEX, por corte</div>
-          </div>
-          <a href="#materias" class="au-msg-cta">Explorar materias →</a>
-        </div>
-        <div class="au-card">
-          <div class="au-card-label">Lo que ya tienen otros estudiantes</div>
-          <div class="au-stats">
-            <div class="au-stat"><span class="au-stat-n" data-mu-pdfs>0</span><span class="au-stat-l">PDFs listos</span></div>
-            <div class="au-stat"><span class="au-stat-n" data-mu-materias>4</span><span class="au-stat-l">Materias con parciales reales</span></div>
-            <div class="au-stat"><span class="au-stat-n">$0</span><span class="au-stat-l">Costo</span></div>
-          </div>
-          <div class="au-quote">"Aprender matemáticas de ingeniería no debería depender de con quién te sentaste en clase."</div>
-        </div>
-      </div>
-      <div class="au-panel" id="au-p1">
-        <div>
-          <div class="au-msg-title">Material listo para tus tutorías, sin preparar nada</div>
-          <div class="au-msg-body">Si eres monitor de una materia del núcleo, MathUNAL te ahorra horas de preparación con parciales listos para usar en tus tutorías.</div>
-          <div class="au-msg-list">
-            <div class="au-msg-item"><span class="au-msg-check">✓</span>Parciales listos para usar como ejercicio en tutoría</div>
-            <div class="au-msg-item"><span class="au-msg-check">✓</span>Simulacros con cronómetro para que tus tutorados practiquen solos</div>
-          </div>
-          <div class="au-monitor-invite" style="margin:.9rem 0;padding:.85rem 1rem;background:var(--adim);border:1px solid var(--bra);border-radius:9px;font-size:.95rem;color:var(--t2);line-height:1.6">
-            <strong style="color:var(--acc)">¿Quieres dar asesorías?</strong> Estamos armando un calendario de asesorías dentro de MathUNAL. Si eres monitor o egresado y quieres ofrecer tutorías a través de la plataforma, <a href="https://wa.me/573163480451?text=Soy%20monitor%2Fegresado%20y%20quiero%20ofrecer%20asesor%C3%ADas%20en%20MathUNAL" target="_blank" style="color:var(--acc);font-weight:600;text-decoration:underline">escríbenos</a> y lo coordinamos.
-          </div>
-          <a href="#materias" class="au-msg-cta">Ver materias →</a>
-        </div>
-        <div class="au-card">
-          <div class="au-card-label">Ahorro estimado para el monitor</div>
-          <div class="au-stats">
-            <div class="au-stat"><span class="au-stat-n">4h</span><span class="au-stat-l">Ahorro semanal</span></div>
-            <div class="au-stat"><span class="au-stat-n" data-mu-parciales>8</span><span class="au-stat-l">Parciales reales en el banco</span></div>
-          </div>
-          <div class="au-quote">"En vez de buscar material cada semana, lo tengo todo en un solo lugar. Mis tutorados practican solos entre sesiones."</div>
-        </div>
-      </div>
+    <div class="v3-pro-foot">
+      <p data-en="One payment per subject for the whole semester, no subscription. You pay with card, PSE or Nequi through Wompi.">Un solo pago por materia para todo el semestre, sin suscripción. Pagas con tarjeta, PSE o Nequi a través de Wompi.</p>
+      <a href="#simulacros" class="v3-btn v3-btn--sec" data-en="See mock exams by subject">Ver simulacros por materia</a>
     </div>
   </div>
 </section>
-
-<!-- HOY: racha + pregunta del día -->
-<section id="hoy" class="mu-hoy-s">
-  <div class="wrap">
-    <div class="mu-hoy-hd fi">
-      <div class="mu-hoy-date" id="mu-hoy-date" aria-live="off"></div>
-      <span class="cp-tag" id="hoy-tag">Vuelve cada día</span>
-      <h2 id="hoy-h">La pregunta del día</h2>
-      <p id="hoy-sub">Una pregunta rápida de parcial, distinta cada día. Respóndela y mantén tu racha — es la forma más simple de no llegar en blanco al parcial.</p>
-    </div>
-    <div class="mu-hoy-grid fi">
-      <div class="mu-hoy-card" id="mu-racha-mount"></div>
-      <div class="mu-hoy-side">
-        <div class="mu-hoy-mini" id="mu-hoy-cal"></div>
-        <div class="mu-hoy-dato" id="mu-hoy-dato"></div>
-        <div class="mu-hoy-how">
-          <div class="mu-hoy-how-t" id="hoy-how-t">Cómo funciona</div>
-          <ul class="mu-hoy-how-l">
-            <li id="hoy-how-1">1 pregunta nueva cada día</li>
-            <li id="hoy-how-2">Responder suma +1 a tu racha</li>
-            <li id="hoy-how-3">Fallar no la rompe — faltar un día, sí</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- RUTA DEL SEMESTRE -->
-<section class="ruta-s">
-  <div class="ruta-inner">
-    <div class="ruta-hd fi">
-      <span class="cp-tag">Guía del currículo · Ing. UNAL Medellín</span>
-      <h2>Tu ruta en matemáticas</h2>
-      <p>Las materias del núcleo, de nivelatorio a semestre 5. Haz clic en cualquiera para ir directo al material disponible.</p>
-    </div>
-    <div class="ruta-track fi">
-      <div class="ruta-sem">
-        <div class="ruta-sem-lbl">Nivelatorio</div>
-        <a href="#materia?s=1000011" class="ruta-mat">
-          <span class="ruta-mat-sym">∀∃</span>
-          <span class="ruta-mat-name">Fundamentos de Matemáticas</span>
-          <span class="ruta-mat-pdfs" data-mu-pdfs-mat="1000011" data-mu-pdfs-suffix=" PDFs">0 PDFs</span>
-        </a>
-        <a href="#materia?s=1000003" class="ruta-mat rm-pop">
-          <span class="ruta-mat-sym">π</span>
-          <span class="ruta-mat-name">Matemáticas Básicas</span>
-          <span class="ruta-mat-pdfs" data-mu-pdfs-mat="1000003" data-mu-pdfs-suffix=" PDFs">0 PDFs</span>
-        </a>
-      </div>
-      <div class="ruta-sem">
-        <div class="ruta-sem-lbl rl-hot">Semestre 1</div>
-        <a href="#materia?s=1000004" class="ruta-mat rm-pop">
-          <span class="ruta-mat-sym">∂</span>
-          <span class="ruta-mat-name">Cálculo Diferencial</span>
-          <span class="ruta-mat-pdfs" data-mu-pdfs-mat="1000004" data-mu-pdfs-suffix=" PDFs">0 PDFs</span>
-        </a>
-        <a href="#materia?s=1000013" class="ruta-mat">
-          <span class="ruta-mat-sym">→</span>
-          <span class="ruta-mat-name">Geometría Vectorial</span>
-          <span class="ruta-mat-pdfs" data-mu-pdfs-mat="1000013" data-mu-pdfs-suffix=" PDFs">0 PDFs</span>
-        </a>
-      </div>
-      <div class="ruta-sem">
-        <div class="ruta-sem-lbl">Semestre 2</div>
-        <a href="#materia?s=1000005" class="ruta-mat rm-pop">
-          <span class="ruta-mat-sym">∫</span>
-          <span class="ruta-mat-name">Cálculo Integral</span>
-          <span class="ruta-mat-pdfs" data-mu-pdfs-mat="1000005" data-mu-pdfs-suffix=" PDFs">0 PDFs</span>
-        </a>
-        <a href="#materia?s=1000006" class="ruta-mat rm-pop">
-          <span class="ruta-mat-sym">[ ]</span>
-          <span class="ruta-mat-name">Álgebra Lineal</span>
-          <span class="ruta-mat-pdfs" data-mu-pdfs-mat="1000006" data-mu-pdfs-suffix=" PDFs">0 PDFs</span>
-        </a>
-      </div>
-      <div class="ruta-sem">
-        <div class="ruta-sem-lbl">Semestre 3</div>
-        <a href="#materia?s=1000007" class="ruta-mat">
-          <span class="ruta-mat-sym">∇</span>
-          <span class="ruta-mat-name">Cálculo en Varias Variables</span>
-          <span class="ruta-mat-pdfs" data-mu-pdfs-mat="1000007" data-mu-pdfs-suffix=" PDFs">0 PDFs</span>
-        </a>
-      </div>
-      <div class="ruta-sem">
-        <div class="ruta-sem-lbl">Semestre 4</div>
-        <a href="#materia?s=1000008" class="ruta-mat">
-          <span class="ruta-mat-sym">y'</span>
-          <span class="ruta-mat-name">Ec. Diferenciales</span>
-          <span class="ruta-mat-pdfs" data-mu-pdfs-mat="1000008" data-mu-pdfs-suffix=" PDFs">0 PDFs</span>
-        </a>
-        <a href="#materia?s=1000009" class="ruta-mat">
-          <span class="ruta-mat-sym">f≈</span>
-          <span class="ruta-mat-name">Métodos Numéricos</span>
-          <span class="ruta-mat-pdfs" data-mu-pdfs-mat="1000009" data-mu-pdfs-suffix=" PDFs">0 PDFs</span>
-        </a>
-        <a href="#materia?s=1000012" class="ruta-mat">
-          <span class="ruta-mat-sym">∧∨</span>
-          <span class="ruta-mat-name">Matemáticas Discretas</span>
-          <span class="ruta-mat-pdfs" data-mu-pdfs-mat="1000012" data-mu-pdfs-suffix=" PDFs">0 PDFs</span>
-        </a>
-      </div>
-      <div class="ruta-sem">
-        <div class="ruta-sem-lbl">Semestre 5</div>
-        <a href="#materia?s=1000010" class="ruta-mat">
-          <span class="ruta-mat-sym">∇²</span>
-          <span class="ruta-mat-name">Matemáticas Especiales</span>
-          <span class="ruta-mat-pdfs" data-mu-pdfs-mat="1000010" data-mu-pdfs-suffix=" PDFs">0 PDFs</span>
-        </a>
-      </div>
-    </div>
-    <div class="ruta-cta fi">
-      <a href="#materias" class="btn-a" style="font-size:.9rem"><svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Ver todo el material →</a>
-      <span style="font-size:.88rem;color:var(--t2)">12 materias · <span data-mu-pdfs>0</span> PDFs · Actualizado constantemente</span>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-<!-- CICLO DEL PARCIAL — interactivo -->
-<section class="cp-s" id="ciclo-parcial">
-  <div class="wrap">
-    <div class="cp-hd fi">
-      <div class="cp-tag">El problema que resuelve MathUNAL</div>
-      <div class="cp-title" id="cp-title">El parcial llega.<br>¿Dónde practicas el <em>formato real</em>?</div>
-      <div class="cp-sub">Las matemáticas no son el problema. El problema es no tener dónde practicar en el formato real de tu examen.</div>
-    </div>
-
-    <!-- Selector de camino (sticky: hace de indicador de progreso mientras se baja) -->
-    <div class="cp-path-toggle fi">
-      <button class="cp-path-btn on" id="cpb-sin" onclick="cpSetPath('sin')">✗ Sin MathUNAL</button>
-      <button class="cp-path-btn" id="cpb-con" onclick="cpSetPath('con')">✓ Con MathUNAL</button>
-      <button class="cp-path-btn" id="cpb-vs" onclick="cpSetPath('vs')"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg> Comparar</button>
-    </div>
-
-    <!-- CAMINO: Sin MathUNAL (paso a paso) -->
-    <div class="cp-journey" id="cp-sin">
-      <div class="cp-j-steps" id="cp-sin-steps">
-        <div class="cp-j-step active" data-i="0" onclick="cpReveal('sin',0)">
-          <div class="cp-j-num" style="background:rgba(248,113,113,.12);color:var(--bad)">1</div>
-          <div class="cp-j-body">
-            <div class="cp-j-title">Buscas parciales anteriores</div>
-            <div class="cp-j-desc">En grupos de WhatsApp, drives de otros semestres, fotocopias sueltas. Pierdes 2 horas buscando material que no sabes si sirve.</div>
-          </div>
-          <div class="cp-j-action">↓ Sigue el paso 2</div>
-        </div>
-        <div class="cp-j-step" data-i="1" onclick="cpReveal('sin',1)">
-          <div class="cp-j-num" style="background:rgba(248,113,113,.12);color:var(--bad)">2</div>
-          <div class="cp-j-body">
-            <div class="cp-j-title">Encuentras 2 parciales, sin solucionario</div>
-            <div class="cp-j-desc">No sabes si las respuestas que circulan están bien. No hay procedimiento. Resuelves a ciegas.</div>
-          </div>
-        </div>
-        <div class="cp-j-step" data-i="2" onclick="cpReveal('sin',2)">
-          <div class="cp-j-num" style="background:rgba(248,113,113,.12);color:var(--bad)">3</div>
-          <div class="cp-j-body">
-            <div class="cp-j-title">Practicas sin condiciones reales</div>
-            <div class="cp-j-desc">Sin cronómetro, sin formato SIDEX, sin saber si vas bien o mal. El día del parcial todo se siente diferente.</div>
-          </div>
-        </div>
-        <div class="cp-j-step" data-i="3" onclick="cpReveal('sin',3)">
-          <div class="cp-j-num" style="background:rgba(248,113,113,.12);color:var(--bad)">4</div>
-          <div class="cp-j-body">
-            <div class="cp-j-title">Llegas al parcial sin confianza</div>
-            <div class="cp-j-desc">Primera vez que ves el formato real. El tiempo se siente diferente. Eso se refleja en la nota.</div>
-          </div>
-        </div>
-      </div>
-      <div class="cp-j-result" id="cp-sin-result">
-        <div class="cp-j-result-n" style="color:var(--bad)">?</div>
-        <div class="cp-j-result-l">Llegas al parcial sin saber en qué nivel estás ni qué te va a costar.</div>
-        <button class="cp-j-switch" onclick="cpSetPath('con')">¿Y con MathUNAL? →</button>
-      </div>
-    </div>
-
-    <!-- CAMINO: Con MathUNAL (paso a paso) -->
-    <div class="cp-journey" id="cp-con">
-      <div class="cp-j-steps" id="cp-con-steps">
-        <div class="cp-j-step active" data-i="0" onclick="cpReveal('con',0)">
-          <div class="cp-j-num" style="background:rgba(34,197,94,.1);color:var(--ok)">1</div>
-          <div class="cp-j-body">
-            <div class="cp-j-title">Abres tu materia en un clic</div>
-            <div class="cp-j-desc"><span data-mu-pdfs>0</span> PDFs organizados por semestre, tipo y materia. Todo verificado. Sin buscar en WhatsApp ni drives perdidos.</div>
-          </div>
-          <div class="cp-j-action" style="color:var(--ok)">↓ Sigue el paso 2</div>
-        </div>
-        <div class="cp-j-step" data-i="1" onclick="cpReveal('con',1)">
-          <div class="cp-j-num" style="background:rgba(34,197,94,.1);color:var(--ok)">2</div>
-          <div class="cp-j-body">
-            <div class="cp-j-title">Estudias con parciales reales organizados</div>
-            <div class="cp-j-desc">Todo agrupado por materia y semestre, sin perder tiempo buscando entre grupos de WhatsApp.</div>
-          </div>
-        </div>
-        <div class="cp-j-step" data-i="2" onclick="cpReveal('con',2)">
-          <div class="cp-j-num" style="background:rgba(34,197,94,.1);color:var(--ok)">3</div>
-          <div class="cp-j-body">
-            <div class="cp-j-title">Practicas con parciales reales, a tu ritmo</div>
-            <div class="cp-j-desc">Descargas el PDF, cierras el libro y resuelves con tu propio cronómetro. El simulacro con formato SIDEX automático llega pronto.</div>
-          </div>
-        </div>
-        <div class="cp-j-step" data-i="3" onclick="cpReveal('con',3)">
-          <div class="cp-j-num" style="background:rgba(34,197,94,.1);color:var(--ok)">4</div>
-          <div class="cp-j-body">
-            <div class="cp-j-title">Llegas preparado y con confianza</div>
-            <div class="cp-j-desc">Ya viste el formato. Ya mediste tu tiempo. Ya sabes que puedes. Eso se refleja en la nota.</div>
-          </div>
-        </div>
-      </div>
-      <div class="cp-j-result" id="cp-con-result">
-        <div class="cp-j-result-n" style="color:var(--ok)">✓</div>
-        <div class="cp-j-result-l">Sabes tu nivel, en qué temas fallas y exactamente qué repasar antes.</div>
-        <button class="cp-j-switch" onclick="cpSetPath('vs')"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg> Ver la comparación →</button>
-      </div>
-    </div>
-
-    <!-- COMPARACIÓN lado a lado -->
-    <div class="cp-journey" id="cp-vs">
-      <div class="cp-cols fi">
-        <div class="cp-col-left">
-          <div class="cp-col-hd">✗ Sin MathUNAL</div>
-          <div class="cp-steps">
-            <div class="cp-step v"><div class="cp-ico"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></div><div><div class="cp-txt-main">Buscar en WhatsApp</div></div></div>
-            <div class="cp-step v"><div class="cp-ico"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="9.5" y1="12.5" x2="14.5" y2="17.5"/><line x1="14.5" y1="12.5" x2="9.5" y2="17.5"/></svg></div><div><div class="cp-txt-main">Sin solucionario</div></div></div>
-            <div class="cp-step v"><div class="cp-ico"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 15,15"/></svg></div><div><div class="cp-txt-main">Sin simulacro real</div></div></div>
-            <div class="cp-step v"><div class="cp-ico"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><div><div class="cp-txt-main">Sin confianza</div></div></div>
-          </div>
-          <div class="cp-result"><span class="cp-result-big">?</span><span class="cp-result-sub">a ciegas</span></div>
-        </div>
-        <div class="cp-mid"><div class="cp-mid-line"></div><div class="cp-mid-or">VS</div><div class="cp-mid-line"></div></div>
-        <div class="cp-col-right">
-          <div class="cp-col-hd">✓ Con MathUNAL</div>
-          <div class="cp-steps">
-            <div class="cp-step v"><div class="cp-ico"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div><div><div class="cp-txt-main">Todo organizado</div></div></div>
-            <div class="cp-step v"><div class="cp-ico"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><path d="M9 15l2 2 4-4"/></svg></div><div><div class="cp-txt-main">Parciales resueltos reales</div></div></div>
-            <div class="cp-step v"><div class="cp-ico"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><polygon points="5,3 19,12 5,21" fill="currentColor" stroke="none"/></svg></div><div><div class="cp-txt-main">Cronómetro por tu cuenta</div></div></div>
-            <div class="cp-step v"><div class="cp-ico"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div><div><div class="cp-txt-main">Preparado y seguro</div></div></div>
-          </div>
-          <div class="cp-result"><span class="cp-result-big">✓</span><span class="cp-result-sub">con plan</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cp-quote fi">"No es que los estudiantes no quieran aprender. Es que nunca tuvieron dónde practicar con rigor."</div>
-  </div>
-</section>
-
 
 <!-- SIMULACROS -- fuera de produccion por ahora, ver SIMULACROS_HABILITADOS -->
 <section id="simulacros" class="section-pad" style="display:none">
   <div class="wrap">
     <div class="sec-split fi">
       <div class="sec-split-l">
-        <span class="sec-label">Simulacros interactivos</span>
-        <h2>¿Qué tan listo estás<br>para el parcial?</h2>
+        <span class="sec-label">Simulacros</span>
+        <h2>Elige la materia que estás viendo</h2>
       </div>
       <div class="sec-split-r">
         Haz un simulacro con cronómetro y formato SIDEX. Al final sabes tu nota, en qué temas fallas
@@ -21284,53 +21069,58 @@ customElements.define('glass-element', GlassElement);
       <div class="panic-l">
         <span class="panic-ico"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M7 12h10l2 8H5z"/><circle cx="12" cy="7" r="3"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/></svg></span>
         <div>
-          <h4>Modo Pánico activado</h4>
-          <p>¿Tienes parcial en menos de 24 horas? Esto es lo que necesitas hacer ahora mismo.</p>
+          <h4>¿Parcial en menos de 24 horas?</h4>
+          <p>Un plan de cinco pasos para la noche antes: qué repasar, qué simulacro hacer y cuándo dormir.</p>
         </div>
       </div>
       <button class="btn-panic" onclick="document.getElementById('panicModal').classList.add('open')"><svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg> Plan de emergencia</button>
     </div>
 
-    <!-- ── BLOQUE 3 · MathUNAL Pro (precio, al final) ──────────────────────── -->
-    <div class="sim-pro-banner sim-pro-banner-slim fi">
-      <div>
-        <span class="spb-tag">MathUNAL Pro</span>
-        <h3 id="spb-h">El entrenador completo, no solo el banco</h3>
-        <p id="spb-p">Simulacros ilimitados por corte · solución paso a paso + el truco de cada pregunta · gráficas para comprobarlo · entrenar solo tus errores · dashboard "Mi preparación".</p>
-        <div class="spb-price" id="spb-price">$12.000 por materia · un pago · acceso todo el semestre · sin suscripción</div>
-      </div>
-      <a href="#simulacro" class="btn-a" id="spb-cta" style="font-size:.92rem;white-space:nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5,3 19,12 5,21" fill="currentColor" stroke="none"/></svg> Probar un simulacro</a>
     </div>
   </div>
 </section>
 
-<!-- SIMULACROS -- sección premium (con SIMULACROS_HABILITADOS=false: el diagnóstico ya vive, el simulacro completo es de pago y "pronto") -->
-<section class="section-pad" id="sim-teaser">
+<!-- MATERIAS -->
+<section id="materias" class="section-pad" style="background:var(--bg2)">
   <div class="wrap">
-    <div class="fi sim-prem-card" style="max-width:720px;margin:0 auto">
-      <span class="sim-scan-fx" aria-hidden="true"></span>
-      <div style="position:relative">
-        <span class="sec-label sim-teaser-tag">MathUNAL Pro</span>
-        <h2 class="sim-teaser-h" style="margin:.5rem 0 .7rem">No un banco de preguntas.<br>Un entrenador para el parcial.</h2>
-        <p class="sim-teaser-p" style="color:var(--t2);max-width:520px;margin:0 auto 1.3rem;line-height:1.6">Simulacro con cronómetro y formato SIDEX real → tu nivel de preparación, en qué temas fallas y exactamente qué repasar. Con solución paso a paso, el truco de cada pregunta y gráficas para comprobarlo tú mismo.</p>
-        <div class="sim-loop" aria-hidden="true">
-          <span>Simulacro</span><i>→</i><span>Diagnóstico</span><i>→</i><span>Solución</span><i>→</i><span>Entrenar errores</span><i>→</i><span class="sim-loop-end">Listo</span>
-        </div>
+    <div class="sec-split">
+      <div class="sec-split-l">
+        <span class="sec-label">Escuela de Matemáticas · UNAL Medellín</span>
+        <h2>Elige tu materia</h2>
+      </div>
+      <div class="sec-split-r">
+        12 materias del núcleo de matemáticas. Desde nivelatorio hasta semestre 5.
+        <br><br><strong><span id="total-pdfs" data-mu-pdfs>0</span> PDFs disponibles</strong>
+      </div>
+    </div>
+    <div class="fi">
+      <div id="mu-home-semana" style="display:none;max-width:520px;margin:0 0 1.1rem"></div>
+      <div class="mat-uni-grid" id="mat-grid-uni"></div>
+    </div>
+  </div>
+</section>
 
-        <div class="sim-prem-cta">
-          <a href="#diagnostico" class="btn-a sim-prem-btn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <span class="sim-teaser-free">Hacer el diagnóstico gratis</span> →
-          </a>
-          <span class="sim-prem-sub"><span class="sim-teaser-pill">6 preguntas · sin registro · ya disponible</span></span>
-        </div>
-
-        <div class="sim-prem-pro">
-          <span class="sim-teaser-price">Simulacro completo — los 3 cortes, ilimitado, con solución paso a paso: <b>$12.000 por materia</b> · un pago · todo el semestre · sin suscripción</span>
-          <span class="sim-prem-soon">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/></svg>
-            <span class="sim-teaser-soon">Muy pronto</span>
-          </span>
+<!-- HOY: racha + pregunta del día -->
+<section id="hoy" class="mu-hoy-s">
+  <div class="wrap">
+    <div class="mu-hoy-hd fi">
+      <div class="mu-hoy-date" id="mu-hoy-date" aria-live="off"></div>
+      <span class="cp-tag" id="hoy-tag">Vuelve cada día</span>
+      <h2 id="hoy-h">La pregunta del día</h2>
+      <p id="hoy-sub">Una pregunta rápida de parcial, distinta cada día. Respóndela y mantén tu racha — es la forma más simple de no llegar en blanco al parcial.</p>
+    </div>
+    <div class="mu-hoy-grid fi">
+      <div class="mu-hoy-card" id="mu-racha-mount"></div>
+      <div class="mu-hoy-side">
+        <div class="mu-hoy-mini" id="mu-hoy-cal"></div>
+        <div class="mu-hoy-dato" id="mu-hoy-dato"></div>
+        <div class="mu-hoy-how">
+          <div class="mu-hoy-how-t" id="hoy-how-t">Cómo funciona</div>
+          <ul class="mu-hoy-how-l">
+            <li id="hoy-how-1">1 pregunta nueva cada día</li>
+            <li id="hoy-how-2">Responder suma +1 a tu racha</li>
+            <li id="hoy-how-3">Fallar no la rompe — faltar un día, sí</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -21349,62 +21139,6 @@ customElements.define('glass-element', GlassElement);
   </div>
 </section>
 
-<!-- MATERIAS -->
-<section id="materias" class="section-pad" style="background:var(--bg2)">
-  <div class="wrap">
-    <div class="sec-split">
-      <div class="sec-split-l">
-        <span class="sec-label">Escuela de Matemáticas · UNAL Medellín</span>
-        <h2>Elige tu materia</h2>
-      </div>
-      <div class="sec-split-r">
-        12 materias del núcleo de matemáticas. Desde nivelatorio hasta semestre 5.
-        <br><br><strong>● <span id="total-pdfs" data-mu-pdfs>0</span> PDFs disponibles</strong>
-      </div>
-    </div>
-    <div class="fi">
-      <div id="mu-home-semana" style="display:none;max-width:520px;margin:0 0 1.1rem"></div>
-      <div class="mat-uni-grid" id="mat-grid-uni"></div>
-    </div>
-  </div>
-</section>
-
-<!-- PRÓXIMAMENTE -->
-<section id="proximamente" class="section-pad">
-  <div class="wrap">
-    <div class="prox-header fi" style="text-align:center;margin-bottom:2rem">
-      <span class="sec-label">En desarrollo · 2026</span>
-      <h2>Más materias llegando pronto</h2>
-      <p>MathUNAL se expande más allá de matemáticas. Si tienes material de estas materias, puedes aportarlo desde ya.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
-      <div class="prox-card fi" style="transition-delay:0s">
-        <span class="prox-sym" aria-hidden="true">F</span>
-        <span class="prox-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg> Ciencias</span>
-        <div class="prox-name">Física I</div>
-        <div class="prox-sub">Mecánica, cinemática, dinámica y energía para ingeniería.</div>
-      </div>
-      <div class="prox-card fi" style="transition-delay:.08s">
-        <span class="prox-sym" aria-hidden="true">⚛</span>
-        <span class="prox-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M10 2v6.5L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 8.5V2"/><path d="M8 15h8"/></svg> Ciencias</span>
-        <div class="prox-name">Química General</div>
-        <div class="prox-sub">Estequiometría, termodinámica química y electroquímica.</div>
-      </div>
-      <div class="prox-card fi" style="transition-delay:.16s">
-        <span class="prox-sym" aria-hidden="true">σ</span>
-        <span class="prox-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="4" y2="14"/><line x1="12" y1="20" x2="12" y2="7"/><line x1="20" y1="20" x2="20" y2="4"/></svg> Matemáticas</span>
-        <div class="prox-name">Estadística</div>
-        <div class="prox-sub">Probabilidad, distribuciones y estadística inferencial.</div>
-      </div>
-      <div class="prox-card fi" style="transition-delay:.24s">
-        <span class="prox-sym" aria-hidden="true">τ</span>
-        <span class="prox-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="4"/><line x1="7" y1="10" x2="7" y2="4"/><line x1="17" y1="10" x2="17" y2="4"/><line x1="7" y1="20" x2="7" y2="14"/><line x1="17" y1="20" x2="17" y2="14"/></svg> Ingeniería</span>
-        <div class="prox-name">Mecánica de Sólidos</div>
-        <div class="prox-sub">Estática, resistencia de materiales y análisis estructural.</div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <div class="pm-overlay panic-modal" id="panicModal" role="dialog" aria-modal="true" aria-labelledby="panic-modal-title" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="pm-box">
@@ -21611,7 +21345,7 @@ if(!window.__muModalEsc){window.__muModalEsc=true;
         <span class="sec-label">Comunidad</span>
         <h2>No estudies solo, <i>únete</i></h2>
       </div>
-      <div class="sec-split-r">Más de 2.000 estudiantes activos. Parciales compartidos, dudas resueltas y actualizaciones de material cada semana.</div>
+      <div class="sec-split-r">Grupo de WhatsApp e Instagram de estudiantes de ingeniería de la UNAL Medellín: avisos de material nuevo y dudas entre compañeros.</div>
     </div>
     <div class="comm-grid fi">
       <a class="cc cc-wa" href="https://chat.whatsapp.com/EJIpLwYqKlQ81bQJ2EzUhq" target="_blank" rel="noopener">
@@ -21792,54 +21526,6 @@ if(!window.__muModalEsc){window.__muModalEsc=true;
           <span class="faq-ico">+</span>
         </div>
         <div class="faq-a">¡Sí! Cualquier estudiante, egresado o profesor puede enviar talleres, parciales, quices o apuntes. Lo revisamos y lo subimos para toda la comunidad — si quieres, con tu nombre como crédito. Escríbenos por WhatsApp.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TEASER: HISTORIA / ACERCA DE -->
-<section id="historia-teaser" class="section-pad">
-  <div class="wrap fi" style="max-width:640px;margin:0 auto;text-align:center">
-    <span class="sec-label" id="ht-tag" style="justify-content:center">La historia</span>
-    <h2 id="ht-h" style="margin:.4rem 0 .8rem">De rebuscar parciales en la papelería a esto</h2>
-    <p id="ht-p" style="color:var(--t2);line-height:1.75;max-width:540px;margin:0 auto 1.4rem">MathUNAL empezó en 2023 como la idea de un estudiante cansado de pedir parciales prestados. Sobrevivió dos pasantías, un cambio de ciudad y un grado. Hoy sigue creciendo.</p>
-    <a href="#acerca" class="btn-o" id="ht-cta">Conoce la historia completa →</a>
-  </div>
-</section>
-
-<!-- MAPA DEL SITIO -->
-<section class="smap-s">
-  <div class="smap-inner">
-    <div class="smap-hd fi">
-      <span class="smap-hd-tag">Mapa del sitio</span>
-      <h2>Todo MathUNAL de un vistazo</h2>
-    </div>
-    <div class="smt" id="smap-tree">
-      <div class="smt-root"><span class="smt-root-ico">∫</span>MathUNAL</div>
-      <div class="smt-branches-outer">
-        <div class="smt-branches">
-          <div class="smt-branch smt-branch-wide">
-            <div class="smt-branch-node"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> <span id="smt-b-materias">Materias</span></div>
-            <div class="smt-leaves smt-leaves-2col" id="smt-leaves-materias"></div>
-          </div>
-          <div class="smt-branch">
-            <div class="smt-branch-node"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> <span id="smt-b-herr">Herramientas</span></div>
-            <div class="smt-leaves" id="smt-leaves-herr"></div>
-          </div>
-          <div class="smt-branch">
-            <div class="smt-branch-node"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="11"/><line x1="12" y1="8" x2="12" y2="8"/></svg> <span id="smt-b-info">Información</span></div>
-            <div class="smt-leaves" id="smt-leaves-info"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="smap-divider"></div>
-    <div class="smap-bottom">
-      <span class="smap-bottom-l">MathUNAL v2 · 2026 · Proyecto estudiantil independiente</span>
-      <div class="smap-bottom-r">
-        <a href="#home" class="smap-quick-btn">↑ Volver arriba</a>
-        <a href="#materias" class="smap-quick-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Materias</a>
-        <a href="#formulas" class="smap-quick-btn">∑ Formulario</a>
       </div>
     </div>
   </div>
@@ -22098,25 +21784,23 @@ function renderMaterias(){
   })();
   grid.innerHTML=SUBS.map(function(s){
     var tags = en && s.tagsEn ? s.tagsEn : s.tags;
-    var tagsHtml=tags?'<div class="mc-tags">'+tags.map(function(t){return '<span class="mc-tag-item">'+t+'</span>';}).join('')+'</div>':'';
+    var tagsHtml=tags?'<p class="mc-tags-line">'+tags.join(' · ')+'</p>':'';
     var dispName = en && s.dispNameEn ? s.dispNameEn : s.dispName;
     var desc = en && s.descEn ? s.descEn : s.desc;
     var sem = en && s.semEn ? s.semEn : s.sem;
     var verMaterial = en ? 'See material →' : 'Ver material →';
     var popLabel = en ? '● POPULAR' : '● POPULAR';
     return '<a href="#materia?s='+s.code+'" class="mc">'
-      +'<div class="mc-sym" aria-hidden="true">'+s.sym+'</div>'
       +'<div class="mc-top">'
         +'<span class="mc-sem">'+sem+'</span>'
-        +(s.pop?'<span class="mc-pop">'+popLabel+'</span>':'')
       +'</div>'
       +'<div class="mc-title">'+dispName+'</div>'
       +'<div class="mc-desc">'+desc+'</div>'
       +tagsHtml
       +'<div class="mc-foot">'
         +(function(){var _n=(typeof muPdfsDeMateria==='function')?muPdfsDeMateria(s.code):0;
-            return _n>0 ? '<span class="mc-pdfs">\u25a1 '+_n+' PDFs</span>'
-                        : '<span class="mc-pdfs" style="opacity:.6">\u25a1 '+(window.curLang==='en'?'coming soon':'pr\u00f3ximamente')+'</span>';})()
+            return _n>0 ? '<span class="mc-pdfs">'+_n+' PDFs</span>'
+                        : '<span class="mc-pdfs" style="opacity:.6">'+(window.curLang==='en'?'coming soon':'pr\u00f3ximamente')+'</span>';})()
         +'<span class="mc-arrow">'+verMaterial+'</span>'
       +'</div>'
       +'</a>';
@@ -22275,14 +21959,13 @@ function renderSimPreview(){
   function card(slug, hidden){
     var m=mats[slug], col=m.color, sym=SYM[slug]||'∑';
     var nm = en ? (NAME_EN[slug]||slug) : (NAMES[slug]||slug);
-    var meta = _isProMat(slug) ? '' : (m.n+(en?' practice exams':' parciales de práctica'));
+    var meta = _isProMat(slug) ? (en?'Practice exam free · every corte with Pro':'Parcial de práctica gratis · cada corte con Pro') : (m.n+(en?' practice exams':' parciales de práctica'));
     return '<a href="#simulacro" class="sim-prev-card'+(_isProMat(slug)?' sim-prev-pro':'')+(hidden?' sim-prev-hid':'')+'"'+(hidden?' hidden':'')+' data-col="'+col+'">'
-      +'<div class="sim-prev-ico" style="background:'+col+'22;color:'+col+'">'+sym+'</div>'
       +'<div class="sim-prev-info">'
-        +'<div class="sim-prev-name">'+nm+(_isProMat(slug)?' <span class="smp-pro">PRO</span>':'')+'</div>'
+        +'<div class="sim-prev-name">'+nm+'</div>'
         +(meta?'<div class="sim-prev-meta">'+meta+'</div>':'')
       +'</div>'
-      +'<span class="sim-prev-arr" style="color:'+col+'">→</span>'
+      +'<span class="sim-prev-arr" aria-hidden="true">→</span>'
     +'</a>';
   }
 
@@ -22806,8 +22489,7 @@ renderSimPreview();
   } else {
     /* el link "Simulacros" del nav apunta a #simulacros; con la feature apagada
        esa sección está oculta, así que le pasamos el ancla al teaser premium. */
-    if(full) full.id='simulacros-full';
-    if(teaser) teaser.id='simulacros';
+    if(full && teaser){ full.id='simulacros-full'; teaser.id='simulacros'; }
   }
 })();
 renderContentMap();
@@ -34361,10 +34043,10 @@ var LANG_ES={
   "mat-label":"Escuela de Matemáticas · UNAL Medellín","mat-h":"Elige tu materia",
   "mat-sub":"12 materias del núcleo de matemáticas. Desde nivelatorio hasta semestre 5.",
   /* Simulacros */
-  "sim-label":"Practica en condiciones reales",
-  "sim-h":"Simula antes<br>de que sea real.","sim-sub":"Parciales de semestres anteriores como PDF descargable. Pon el cronómetro, cierra el libro y practica.",
+  "sim-label":"Simulacros",
+  "sim-h":"Elige la materia que estás viendo","sim-sub":"El parcial de práctica de cada materia es gratis. El simulacro completo de cada corte, con la solución de todas las preguntas, es Pro.",
   "sim-f-all":"Todos","sim-f-cd":"Cálculo Dif.","sim-f-ci":"Cálculo Int.","sim-f-al":"Álgebra Lin.","sim-f-mb":"Mat. Básicas","sim-f-edo":"EDO",
-  "panic-title":"Modo Pánico activado","panic-sub":"¿Tienes parcial en menos de 24 horas? Esto es lo que necesitas hacer ahora mismo.",
+  "panic-title":"¿Parcial en menos de 24 horas?","panic-sub":"Un plan de cinco pasos para la noche antes: qué repasar, qué simulacro hacer y cuándo dormir.",
   "panic-btn":"<svg width='13' height='13' viewBox='0 0 24 24' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none' style='vertical-align:-2px'><path d='M7 18v-6a5 5 0 0 1 10 0v6'/><line x1='12' y1='2' x2='12' y2='4'/><rect x='4' y='18' width='16' height='4' rx='1'/></svg> Plan de emergencia",
   /* Banco */
   "banco-label":"Generado con IA · Claude Sonnet","banco-h":"Banco de Exámenes","banco-hi":"con Solución",
@@ -34386,7 +34068,7 @@ var LANG_ES={
   "calc-pill1":"2, 3 o 4 cortes","calc-pill2":"Escala 0–5","calc-pill3":"Pasa con 3.0 (UNAL)",
   /* Comunidad */
   "comm-label":"Comunidad","comm-hi":"únete",
-  "comm-sub":"Más de 2.400 estudiantes de ingeniería ya hacen parte de la comunidad MathUNAL.",
+  "comm-sub":"Grupo de WhatsApp e Instagram de estudiantes de ingeniería de la UNAL Medellín: avisos de material nuevo y dudas entre compañeros.",
   /* Aportar */
   "aportar-label":"Contribuye al banco","aportar-h":"¿Tienes material?","aportar-hi":"Compártelo.",
   "aportar-sub":"Cualquier estudiante, egresado o profesor puede aportar talleres, parciales, quices o apuntes.",
@@ -34516,7 +34198,7 @@ var LANG_ES={
   "calc-msg":"Ingresa los datos para calcular",
   /* Comunidad */
   "comm-lbl":"Comunidad","comm-h":"No estudies solo, <i>únete</i>",
-  "comm-p":"Más de 2.000 estudiantes activos. Parciales compartidos, dudas resueltas y actualizaciones de material cada semana.",
+  "comm-p":"Grupo de WhatsApp e Instagram de estudiantes de ingeniería de la UNAL Medellín: avisos de material nuevo y dudas entre compañeros.",
   "comm-wa-t":"Grupo de WhatsApp","comm-wa-d":"Dudas rápidas, avisos de nuevos materiales y comunidad activa de estudiantes.","comm-wa-l":"Unirse al grupo →",
   "comm-tg-t":"Canal de Telegram","comm-tg-d":"Notificaciones de nuevos PDFs, actualizaciones del solucionario y anuncios.","comm-tg-l":"Seguir canal →",
   "comm-dc-t":"Servidor Discord","comm-dc-d":"Canales por materia, sesiones de estudio en voz y resolución colaborativa.","comm-dc-l":"Entrar al servidor →",
@@ -34638,10 +34320,10 @@ var LANG_EN={
   "mat-label":"School of Mathematics · UNAL Medellín","mat-h":"Choose your subject",
   "mat-sub":"12 core math subjects. From pre-calculus to semester 5.",
   /* Simulacros */
-  "sim-label":"Practice under real conditions",
-  "sim-h":"Simulate before<br>it gets real.","sim-sub":"Past exams as downloadable PDFs. Set the timer, close the book, and practice.",
+  "sim-label":"Mock exams",
+  "sim-h":"Pick the subject you are taking","sim-sub":"Each subject's practice exam is free. The full mock for every corte, with the solution to every question, is Pro.",
   "sim-f-all":"All","sim-f-cd":"Differential Calc.","sim-f-ci":"Integral Calc.","sim-f-al":"Linear Algebra","sim-f-mb":"Basic Math","sim-f-edo":"Diff. Eq.",
-  "panic-title":"Panic Mode activated","panic-sub":"Exam in less than 24 hours? Here's what you need to do right now.",
+  "panic-title":"Exam in less than 24 hours?","panic-sub":"A five-step plan for the night before: what to review, which mock to take and when to sleep.",
   "panic-btn":"<svg width='13' height='13' viewBox='0 0 24 24' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none' style='vertical-align:-2px'><path d='M7 18v-6a5 5 0 0 1 10 0v6'/><line x1='12' y1='2' x2='12' y2='4'/><rect x='4' y='18' width='16' height='4' rx='1'/></svg> Emergency plan",
   /* Banco */
   "banco-label":"AI-generated · Claude Sonnet","banco-h":"Exam Bank","banco-hi":"with Solutions",
@@ -34663,7 +34345,7 @@ var LANG_EN={
   "calc-pill1":"2, 3 or 4 periods","calc-pill2":"Scale 0–5","calc-pill3":"Pass with 3.0 (UNAL)",
   /* Comunidad */
   "comm-label":"Community","comm-hi":"join us",
-  "comm-sub":"Over 2,400 engineering students are already part of the MathUNAL community.",
+  "comm-sub":"WhatsApp group and Instagram for UNAL Medellín engineering students: notices about new material and questions between classmates.",
   /* Aportar */
   "aportar-label":"Contribute to the bank","aportar-h":"Have study material?","aportar-hi":"Share it.",
   "aportar-sub":"Any student, graduate, or professor can contribute workshops, exams, quizzes, or notes.",
@@ -34793,7 +34475,7 @@ var LANG_EN={
   "calc-msg":"Enter the data to calculate",
   /* Comunidad */
   "comm-lbl":"Community","comm-h":"Don't study alone, <i>join in</i>",
-  "comm-p":"Over 2,000 active students. Shared exams, answered questions, and new material every week.",
+  "comm-p":"WhatsApp group and Instagram for UNAL Medellín engineering students: notices about new material and questions between classmates.",
   "comm-wa-t":"WhatsApp Group","comm-wa-d":"Quick questions, new material alerts and an active student community.","comm-wa-l":"Join the group →",
   "comm-tg-t":"Telegram Channel","comm-tg-d":"Notifications for new PDFs, solution updates and announcements.","comm-tg-l":"Follow the channel →",
   "comm-dc-t":"Discord Server","comm-dc-d":"Channels per subject, voice study sessions and collaborative problem-solving.","comm-dc-l":"Join the server →",
@@ -35022,10 +34704,17 @@ function setLang(lang){
     if(lbl){
       var span = lbl.querySelector('#total-pdfs');
       if(span){
-        lbl.innerHTML = '● ' + span.outerHTML + (lang==='en' ? ' PDFs available' : ' PDFs disponibles');
+        lbl.innerHTML = span.outerHTML + (lang==='en' ? ' PDFs available' : ' PDFs disponibles');
       }
     }
   })();
+
+  /* v3: textos con data-en (hero, cómo funciona, tabla Gratis/Pro). El español
+     original se guarda en data-es la primera vez para poder volver. */
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    if(el.dataset.es===undefined) el.dataset.es = el.textContent;
+    el.textContent = en ? el.dataset.en : el.dataset.es;
+  });
 
   /* SIMULACROS section */
   setText('#simulacros .sec-label', 'sim-label');
