@@ -20782,6 +20782,29 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
 }
 @media (prefers-reduced-motion:reduce){ .v3-btn{transition:none} .v3-btn:active{transform:none} }
 
+/* Materia (v3) */
+.v3-mat-kicker{margin:0 0 .35rem;font:600 .9rem/1.4 'Space Grotesk',sans-serif;color:var(--t2)}
+.mu-ruta-hero .mu-chip-line{font:400 .9rem/1.4 'Space Grotesk',sans-serif;color:var(--t2)}
+.v3-mat-sim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--v3-s4) var(--v3-s5);
+  margin:var(--v3-s4) 0;padding:var(--v3-s5);border:1px solid var(--v3-line);border-radius:var(--v3-r);background:var(--card)}
+.v3-mat-sim h2{font:700 1.15rem/1.3 'Literata',Georgia,serif;color:var(--t1);margin:0 0 var(--v3-s2)}
+.v3-mat-sim p{margin:0;color:var(--t2);line-height:1.55;max-width:44rem}
+@media(max-width:600px){ .v3-mat-sim{padding:var(--v3-s4)} .v3-mat-sim .v3-btn{flex:1 1 100%} }
+.mu-exp-lbl,.mu-rel-hd{font:600 1rem/1.3 'Space Grotesk',sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--t1)!important}
+.mu-prereq-card{border-left-width:1px!important}
+.mu-exp-badge.free{background:none!important;border:0!important;color:var(--t2)!important;padding:0!important;font-weight:500!important}
+
+/* Simulacros (v3): tarjetas sin rótulo de color, acceso visible, un solo naranja */
+.sim-card .sim-card-title{font:700 1.05rem/1.3 'Space Grotesk',sans-serif;color:var(--t1)}
+.sim-card .sim-card-sem{text-transform:none!important;letter-spacing:0!important;font:400 .9rem/1.45 'Space Grotesk',sans-serif;color:var(--t2);margin-top:.2rem}
+.sim-card-acc{flex-shrink:0;font:600 .8rem/1.3 'Space Grotesk',sans-serif;color:var(--t2);padding:.2rem .5rem;border:1px solid var(--v3-line);border-radius:.375rem;white-space:nowrap}
+.sim-card-acc.is-pro{color:var(--gold-text,var(--gold));border-color:currentColor}
+.sim-card .sim-card-btn{background:transparent;color:var(--t1);border:1px solid var(--v3-line);box-shadow:none;min-height:44px}
+@media (hover:hover){ .sim-card .sim-card-btn:hover{border-color:var(--t2);filter:none;transform:none} }
+.sim-sel-title em{color:inherit}
+.sim-onb-lbl,.sim-lp-lbl,.sim-sel-lbl{text-transform:none!important;letter-spacing:0!important;font-family:'Space Grotesk',sans-serif!important}
+.smp-pro{display:none}
+
 /* Secciones que siguen en Inicio: se quitan las señales de plantilla del conteo
    del 18 dic (rótulos con guion naranja, palabra de acento, brillos, badges). */
 #mu-app:has(.v3-hero) .sec-label,
@@ -23284,10 +23307,7 @@ document.addEventListener('keydown',function(e){
       <div id="mu-subj-desc" class="mu-ruta-hero-sub"></div>
       <div id="mu-chips" style="margin-top:.35rem;font-size:.75rem;color:var(--t3)"></div>
     </div>
-    <div style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:.3rem">
-      <span style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--t3)" class="mu-code-lbl">CÓDIGO</span>
-      <span id="mu-codeplate-val" style="font-family:'IBM Plex Mono',monospace;font-size:.9rem;color:var(--t1);font-weight:700"></span>
-    </div>
+    <span id="mu-codeplate-val" hidden></span>
   </div>
 
   <!-- Banner "semana actual del semestre" (editable a mano en SEMANA_SEMESTRE) -->
@@ -23380,8 +23400,7 @@ if(!window.__muSdClickBound){window.__muSdClickBound=true;document.addEventListe
   <!-- HEADER -->
   <div class="sim-sel-hd">
     <div>
-      <div class="sim-sel-tag">▶ MathUNAL · Simulacros</div>
-      <h1 class="sim-sel-title">Elige tu <em>simulacro</em></h1>
+            <h1 class="sim-sel-title">Elige tu simulacro</h1>
       <div class="mu-guia-bar">
         <button type="button" class="mu-guia-btn" id="mu-guia-btn" onclick="window.__muGuiaSim.open()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span id="mu-guia-btn-t">Guía</span></button>
         <div class="mu-guia-hint" id="mu-guia-hint" hidden><span id="mu-guia-q">¿Primera vez aquí?</span><button type="button" class="mu-guia-go" id="mu-guia-go" onclick="window.__muGuiaSim.open()">Ver guía</button><button type="button" class="mu-guia-no" id="mu-guia-no" aria-label="Cerrar aviso" onclick="window.__muGuiaSim.dismiss()">×</button></div>
@@ -23588,7 +23607,7 @@ if(!window.__muSdClickBound){window.__muSdClickBound=true;document.addEventListe
       <li>Dashboard "Mi preparación" + estimación de nota</li>
     </ul>
     <div class="sim-pw-price"><b>$12.000</b> <span>por esta materia · un pago · acceso todo el semestre · sin renovación automática</span></div>
-    <div class="sim-pw-anchor" id="sim-pw-anchor">Menos que una hora de tutoría particular — y te queda todo el semestre.</div>
+    <div class="sim-pw-anchor" id="sim-pw-anchor">Pagas una vez y queda activo para esta materia todo el semestre.</div>
     <div class="submit-actions">
       <button class="qbtn" onclick="window.__simPaywallClose&&window.__simPaywallClose()">Ahora no</button>
       <button class="qbtn primary" id="sim-pw-pay">Pagar $12.000 →</button>
@@ -23708,8 +23727,7 @@ window.muApplyLang_simulacro = function(){
   var pauseBtn=document.getElementById('pause-btn'); if(pauseBtn) pauseBtn.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-1px"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg> '+(en?'Pause':'Pausa');
   document.querySelectorAll('.timer-bar .tbtn').forEach(function(b){ swp(b,'Entregar','Submit'); });
   // SELECTOR HEADER
-  T('.sim-sel-tag','▶ MathUNAL · Simulacros','▶ MathUNAL · Mock Exams');
-  H('.sim-sel-title','Elige tu <em>simulacro</em>','Choose your <em>mock exam</em>');
+  H('.sim-sel-title','Elige tu simulacro','Choose your mock exam');
   // FILTROS
   document.querySelectorAll('.sim-lp-lbl').forEach(function(el){
     swp(el,'Materia','Subject'); swp(el,'Tipo de examen','Exam type'); swp(el,'Vista rápida','Quick view');
@@ -23804,8 +23822,8 @@ window.muApplyLang_simulacro = function(){
     '<b>$12.000</b> <span>por esta materia · un pago · acceso todo el semestre · sin renovación automática</span>',
     '<b>$12,000</b> <span>for this subject · one payment · access all semester · no auto-renewal</span>');
   T('#sim-pw-overlay .sim-pw-anchor',
-    'Menos que una hora de tutoría particular — y te queda todo el semestre.',
-    'Less than one hour of private tutoring — and it lasts you the whole semester.');
+    'Pagas una vez y queda activo para esta materia todo el semestre.',
+    'You pay once and it stays active for this subject the whole semester.');
   document.querySelectorAll('#sim-pw-overlay .qbtn').forEach(function(b){
     if(/Ahora no|Not now/.test(b.textContent)) b.textContent = en?'Not now':'Ahora no';
     if(b.id==='sim-pw-pay') b.textContent = window.__SIM_LOCAL
@@ -23936,6 +23954,9 @@ function _renderMatPills(){
      Ahora: un <select> compacto en la cabecera. Por defecto muestra la materia
      que el estudiante eligió en "¿Qué vas a presentar?" (mu-sim-materia); puede
      cambiar a "Todas las materias". */
+  try{ var _qm=window.__pageParams&&window.__pageParams.get('m');
+    if(_qm && window.SIM_TAX && window.SIM_TAX[_qm] && !window.__simQmDone){ window.__simQmDone=true; _selFilter=_qm; _selFilterInit=true;
+      try{ localStorage.setItem('mu-sim-materia',_qm); }catch(e){} } }catch(e){}
   if(!_selFilterInit){
     _selFilterInit=true;
     try{ var m=localStorage.getItem('mu-sim-materia');
@@ -24016,17 +24037,20 @@ function _renderCards(){
     var nopts=ex.preguntas[0]&&ex.preguntas[0].opciones?ex.preguntas[0].opciones.length:5;
     var isPrem=meta.premium;
 
+    /* v3: el tipo es el título; la materia solo se repite si se ven todas. */
+    var _isCorte=!!ex._corte, _proOk=_isCorte && window.__simPro && window.__simPro.isPro && window.__simPro.isPro(ex._slug||meta.mat);
+    var _acc=_isCorte ? (_proOk ? (en?'Included in your Pro':'Incluido en tu Pro') : (en?'Pro · $12,000 per subject':'Pro · $12.000 por materia')) : (en?'Free':'Gratis');
+    var _tipoTxt=String(meta.tipo||'').replace(/^Simulacro\s*·\s*/,en?'Mock · ':'Simulacro del ');
     html+='<div class="sim-card'+nb+'" data-key="'+key+'">'
       +'<div class="sim-card-top">'
         +'<div style="flex:1;min-width:0">'
-          +'<div class="sim-card-tipo" style="color:'+meta.color+'">'+meta.tipo+'</div>'
-          +'<div class="sim-card-title">'+muSubjEN(ex.titulo.replace(/\s*[—–-]\s*\d{4}-\d+\s*$/, '').trim() || ex.titulo)+'</div>'
-          +'<div class="sim-card-sem" style="display:flex;align-items:center;gap:.3rem">'
-            +'<span style="width:5px;height:5px;border-radius:50%;background:'+meta.color+';flex-shrink:0;display:inline-block"></span>'
+          +'<div class="sim-card-title">'+_tipoTxt+'</div>'
+          +'<div class="sim-card-sem">'
+            +(_selFilter==='all'?muSubjEN(ex.titulo.replace(/\s*[—–-]\s*\d{4}-\d+\s*$/, '').trim() || ex.titulo)+' · ':'')
             +ex.semestre
           +'</div>'
         +'</div>'
-        +(meta.nuevo?'<span class="sim-card-matbadge" style="background:#22c55e18;color:var(--ok);border:1px solid #22c55e44;flex-shrink:0">'+(en?'New':'Nuevo')+'</span>':'')
+        +'<span class="sim-card-acc'+(_isCorte&&!_proOk?' is-pro':'')+'">'+_acc+'</span>'
       +'</div>'
       +'<div class="sim-card-stats" style="margin-top:.1rem">'
         +'<span class="sim-card-stat" style="font-size:.68rem">⏱ '+ex.tiempo+' min</span>'
@@ -28206,7 +28230,7 @@ function _diagMostrarResultados(){
             ? 'MathUNAL Pro turns it into the full trainer: unlimited mock exams per corte, every step-by-step solution + the trick, practice by topic, and drilling only your mistakes.'
             : 'MathUNAL Pro lo vuelve el entrenador completo: simulacros ilimitados por corte, cada solución paso a paso + el truco, práctica por tema y entrenar solo tus errores.')+'</p>'
         + '<div class="diag-pro-price"><b>$12.000</b>'+(en?'per subject · one payment · all semester · no auto-renewal':'por materia · un pago · todo el semestre · sin renovación automática')+'</div>'
-        + '<div class="diag-pro-anchor">'+(en?'Less than one hour of private tutoring — and it lasts you the whole semester.':'Menos que una hora de tutoría particular — y te queda todo el semestre.')+'</div>'
+        + '<div class="diag-pro-anchor">'+(en?'You pay once and it stays active for this subject the whole semester.':'Pagas una vez y queda activo para esta materia todo el semestre.')+'</div>'
         + '<a class="diag-btn" href="#simulacro" style="text-decoration:none">'+(en?'See MathUNAL Pro →':'Ver MathUNAL Pro →')+'</a>'
         + '</div>';
     }
@@ -37616,7 +37640,24 @@ function _renderRutaEstudio(sub, mats, lang){
     html += '</div>';
   }
 
-  if(examKey){
+  if(examKey && window.SIMULACROS_HABILITADOS){
+    /* v3: un solo bloque que dice qué hay, cuánto cuesta y un botón. */
+    var _slug=String(examKey).split('_')[0], _nm=(en?(sub.nameEn||sub.nameEs):(sub.dispName||sub.nameEs));
+    var _proOk=!!(window.__simPro && window.__simPro.isPro && window.__simPro.isPro(_slug));
+    var _estado = simState==='done' ? (en?'Your last grade on the practice exam: ':'Tu última nota en el parcial de práctica: ')+done.nota+'. '
+                : simState==='now' ? (en?'You are on question ':'Vas en la pregunta ')+(prog.currentQ+1)+(en?' of ':' de ')+total+'. ' : '';
+    var _txt = _proOk
+      ? (en?'Your Pro is active: every corte, as many times as you want, with the solution to every question.':'Tu Pro está activo: cada corte, las veces que quieras, con la solución de todas las preguntas.')
+      : (en?'The practice exam is free. Mock exams for each corte, with the solution to every question, are Pro: $12,000 COP for the whole semester.'
+           :'El parcial de práctica es gratis. Los simulacros de cada corte, con la solución de todas las preguntas, son Pro: $12.000 para todo el semestre.');
+    var _btn = simState==='now' ? (en?'Continue the mock exam':'Seguir el simulacro') : (en?'Go to the mock exams':'Ir a los simulacros');
+    html += '<section class="v3-mat-sim" aria-labelledby="v3-mat-sim-h">'
+      + '<div><h2 id="v3-mat-sim-h">'+(en?'Mock exams · ':'Simulacros de ')+_nm+'</h2>'
+      + '<p>'+_estado+_txt+'</p></div>'
+      + '<a class="v3-btn v3-btn--pri" href="#simulacro?m='+_slug+'">'+_btn+'</a>'
+      + '</section>';
+  }
+  if(false){
     // Fila de KPIs (reemplaza el anillo grande de antes) -- los 2 exactos de
     // la maqueta acordada. Ambos 100% reales: simPct ya viene de mu-prog/mu-results,
     // el conteo de archivos viene directo de mats.
@@ -37634,7 +37675,7 @@ function _renderRutaEstudio(sub, mats, lang){
   // de Programa/Libro quedaron redundantes con el banco de archivos de abajo).
   // Se conservan SOLO las 2 acciones con valor real: continuar el simulacro y
   // desbloquear el pack -- como franja compacta, no como lista de pasos.
-  var ctaSteps = steps.filter(function(s){ return s.kind==='sim' || s.kind==='sol'; });
+  var ctaSteps = steps.filter(function(s){ return s.kind==='sol'; }); /* v3: el simulacro ya tiene su bloque */
   if(ctaSteps.length){
     html += '<div class="mu-ruta-ctarow">';
     ctaSteps.forEach(function(s){ html += (s.fileHtml||''); });
@@ -37848,8 +37889,7 @@ window.__muMateriaInit = function(){
 
     var badges = document.getElementById('mu-badges');
     if(badges) badges.innerHTML =
-      '<span class="sbadge sb-sem">'+sm+'</span>'+
-      '<span class="sbadge '+sub.diff+'">'+dl+'</span>';
+      '<p class="v3-mat-kicker">'+sm+' · '+(lang==='en'?'Code ':'Código ')+sub.code+'</p>';
     var ttl = document.getElementById('mu-subj-title');
     if(ttl) ttl.textContent = nm;
     // Símbolo de la materia como marca de agua en el hero (se ilumina al hover,
@@ -37858,8 +37898,7 @@ window.__muMateriaInit = function(){
       var heroEl = ttl.closest('.mu-ruta-hero');
       if(heroEl){
         var symD = heroEl.querySelector('.mu-hero-sym');
-        if(!symD){ symD = document.createElement('div'); symD.className='mu-hero-sym'; symD.setAttribute('aria-hidden','true'); heroEl.insertBefore(symD, heroEl.firstChild); }
-        symD.textContent = sub.sym || '∑';
+        if(symD) symD.remove(); /* v3: sin glifo de marca de agua */
       }
     }
     var cpv = document.getElementById('mu-codeplate-val');
@@ -37868,8 +37907,9 @@ window.__muMateriaInit = function(){
     if(dsc) dsc.textContent = ds;
     var chips = document.getElementById('mu-chips');
     if(chips) chips.innerHTML =
-      '<div class="mu-chip-line">'+((mats.free||[]).length+(mats.premium||[]).length)+(lang==='en'?' files':' archivos')+' · '+orderedSems.length+(lang==='en'?' semesters':' semestres')+
-      ' · <span style="color:var(--grn)">'+mats.free.length+(lang==='en'?' free':' gratis')+'</span> · <span style="color:var(--yel)">'+mats.premium.length+' premium</span></div>';
+      '<div class="mu-chip-line">'+(function(){ var nF=(mats.free||[]).length, nP=(mats.premium||[]).length, n=nF+nP;
+        if(!n) return lang==='en'?'No files uploaded yet':'Todavía no hay archivos';
+        return n+(lang==='en'?' files':' archivos')+(nP? (lang==='en'?', '+nF+' free':', '+nF+' gratis') : (lang==='en'?', all free':', todos gratis')); })()+'</div>';
 
     // Banner "Semana N de 16" — ver window.__muSemanaBanner (junto a SEMANA_SEMESTRE).
     if(typeof window.__muSemanaBanner==='function') window.__muSemanaBanner('mu-semana-banner', lang);
@@ -37917,7 +37957,8 @@ window.__muMateriaInit = function(){
     // clase → formularios → libro), luego la práctica (talleres → quices),
     // y al final lo de evaluación (parciales → simulacros). Así el estudiante
     // no tiene que bajar hasta el fondo para encontrar las guías de clase.
-    var TYPE_ORDER = {programa:1, notas:2, formulario:3, libro:4, taller:5, quice:6, parcial:7, simulacro:8, solucionario:9, tarea:10};
+    /* v3: lo que más se busca antes de un parcial va primero (parciales y solucionarios). */
+    var TYPE_ORDER = {parcial:1, solucionario:2, simulacro:3, quice:4, taller:5, formulario:6, notas:7, programa:8, libro:9, tarea:10};
     function typeRank(t){ return TYPE_ORDER[t] || 50; }
     function expBytes(sizeStr){
       if(!sizeStr || sizeStr==='—') return 0;
