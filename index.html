@@ -21016,7 +21016,7 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
         <a href="#diagnostico" class="v3-btn v3-btn--pri" data-en="Take the free diagnostic">Hacer el diagnóstico gratis</a>
         <a href="#materias" class="v3-btn v3-btn--sec" data-en="See exams and worksheets">Ver parciales y talleres</a>
       </div>
-      <p class="v3-note" data-en="Free, no sign-up: a 6-question diagnostic, past exams in PDF and formula sheets. The full mock for each corte costs $12,000 COP per subject, one payment for the whole semester.">Gratis y sin registro: diagnóstico de 6 preguntas, parciales en PDF y fórmulas. El simulacro completo de cada corte cuesta $12.000 por materia, un solo pago para todo el semestre.</p>
+      <p class="v3-note" data-en="Free, no sign-up: a 6-question diagnostic, the Corte 1 mock once per subject, past exams in PDF and formula sheets. Every corte as many times as you want costs $12,000 COP per subject, one payment for the whole semester.">Gratis y sin registro: diagnóstico de 6 preguntas, el simulacro del Corte 1 una vez por materia, parciales en PDF y fórmulas. Todos los cortes, las veces que quieras, cuestan $12.000 por materia, un solo pago para todo el semestre.</p>
     </div>
     <figure class="v3-demo">
       <div class="v3-demo-bar"><span data-en="Differential Calculus · Corte 1">Cálculo Diferencial · Corte 1</span><span class="v3-num" data-en="Question 3 · 41:12 left">Pregunta 3 · quedan 41:12</span></div>
@@ -21056,7 +21056,7 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
           <tr><th scope="row" data-en="Past exams, worksheets and books in PDF">Parciales, talleres y libros en PDF</th><td data-en="Yes">Sí</td><td data-en="Yes">Sí</td></tr>
           <tr><th scope="row" data-en="Formula sheets and grade calculator">Fórmulas y calculadora de notas</th><td data-en="Yes">Sí</td><td data-en="Yes">Sí</td></tr>
           <tr><th scope="row" data-en="6-question diagnostic">Diagnóstico de 6 preguntas</th><td data-en="Yes">Sí</td><td data-en="Yes">Sí</td></tr>
-          <tr><th scope="row" data-en="Mock exams">Simulacros</th><td data-en="Practice exam from past semesters">Parcial de práctica de semestres anteriores</td><td data-en="Every corte, as many times as you want">Cada corte, las veces que quieras</td></tr>
+          <tr><th scope="row" data-en="Mock exams">Simulacros</th><td data-en="Corte 1 once per subject, plus practice exams from past semesters">Corte 1 una vez por materia, y parciales de práctica de semestres anteriores</td><td data-en="Every corte, as many times as you want">Cada corte, las veces que quieras</td></tr>
           <tr><th scope="row" data-en="Step-by-step solution">Solución paso a paso</th><td data-en="Questions 1 to 4">Preguntas 1 a 4</td><td data-en="Every question, with the trick to spot it and a graph to check it">Todas, con el truco para reconocerla y la gráfica para comprobarla</td></tr>
           <tr><th scope="row" data-en="Drill only the questions you missed">Entrenar solo las preguntas que fallaste</th><td data-en="No">No</td><td data-en="Yes">Sí</td></tr>
           <tr><th scope="row" data-en="“My preparation” dashboard">Panel “Mi preparación”</th><td data-en="No">No</td><td data-en="Yes">Sí</td></tr>
@@ -21544,7 +21544,7 @@ if(!window.__muModalEsc){window.__muModalEsc=true;
           ¿El material es gratuito?
           <span class="faq-ico">+</span>
         </div>
-        <div class="faq-a">Sí — todo el material es gratis: programas, libros guía, formularios, notas de clase, talleres y parciales. Sin registro, sin costo, sin límites. Lo único de pago es MathUNAL Pro: los simulacros con solución paso a paso, el truco de cada pregunta y el análisis de en qué fallas. El diagnóstico y la pregunta del día también son gratis.</div>
+        <div class="faq-a">Sí — todo el material es gratis: programas, libros guía, formularios, notas de clase, talleres y parciales. Sin registro, sin costo, sin límites. Lo único de pago es MathUNAL Pro: los simulacros con solución paso a paso, el truco de cada pregunta y el análisis de en qué fallas. El diagnóstico, la pregunta del día y el simulacro del Corte 1 (una vez por materia) también son gratis.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
@@ -21999,7 +21999,7 @@ function renderSimPreview(){
   function card(slug, hidden){
     var m=mats[slug], col=m.color, sym=SYM[slug]||'∑';
     var nm = en ? (NAME_EN[slug]||slug) : (NAMES[slug]||slug);
-    var meta = _isProMat(slug) ? (en?'Free practice · cortes with Pro':'Práctica gratis · cortes con Pro') : (m.n+(en?' practice exams':' parciales de práctica'));
+    var meta = _isProMat(slug) ? (en?'Corte 1 free once · the rest with Pro':'Corte 1 gratis una vez · el resto con Pro') : (m.n+(en?' practice exams':' parciales de práctica'));
     return '<a href="#simulacro" class="sim-prev-card'+(_isProMat(slug)?' sim-prev-pro':'')+(hidden?' sim-prev-hid':'')+'"'+(hidden?' hidden':'')+' data-col="'+col+'">'
       +'<div class="sim-prev-info">'
         +'<div class="sim-prev-name">'+nm+'</div>'
@@ -24039,7 +24039,8 @@ function _renderCards(){
 
     /* v3: el tipo es el título; la materia solo se repite si se ven todas. */
     var _isCorte=!!ex._corte, _proOk=_isCorte && window.__simPro && window.__simPro.isPro && window.__simPro.isPro(ex._slug||meta.mat);
-    var _acc=_isCorte ? (_proOk ? (en?'Included in your Pro':'Incluido en tu Pro') : (en?'Pro · $12,000 per subject':'Pro · $12.000 por materia')) : (en?'Free':'Gratis');
+    var _trialOk=_isCorte && !_proOk && window.__simTrial && window.__simTrial.ok(ex);
+    var _acc=_isCorte ? (_proOk ? (en?'Included in your Pro':'Incluido en tu Pro') : _trialOk ? (en?'Free once':'Gratis una vez') : (en?'Pro · $12,000 per subject':'Pro · $12.000 por materia')) : (en?'Free':'Gratis');
     var _tipoTxt=String(meta.tipo||'').replace(/^Simulacro\s*·\s*/,en?'Mock · ':'Simulacro del ');
     html+='<div class="sim-card'+nb+'" data-key="'+key+'">'
       +'<div class="sim-card-top">'
@@ -24050,7 +24051,7 @@ function _renderCards(){
             +ex.semestre
           +'</div>'
         +'</div>'
-        +'<span class="sim-card-acc'+(_isCorte&&!_proOk?' is-pro':'')+'">'+_acc+'</span>'
+        +'<span class="sim-card-acc'+(_isCorte&&!_proOk&&!_trialOk?' is-pro':'')+'">'+_acc+'</span>'
       +'</div>'
       +'<div class="sim-card-stats" style="margin-top:.1rem">'
         +'<span class="sim-card-stat" style="font-size:.68rem">⏱ '+ex.tiempo+' min</span>'
@@ -24960,6 +24961,7 @@ document.addEventListener('keydown',function(e){
 function _finishExam(){
   clearInterval(_timerInt);
   if(window.__muTimerInt){ clearInterval(window.__muTimerInt); window.__muTimerInt=null; }
+  try{ if(_exam && _exam._trial && window.__simTrial) window.__simTrial.mark(_exam._slug); }catch(e){}
   if(window._modoReal){ try{ if(document.fullscreenElement && document.exitFullscreen){ var _xp=document.exitFullscreen(); if(_xp&&_xp.catch) _xp.catch(function(){}); } }catch(e){} window._modoReal=false; }
   // Capturar tiempo de la última pregunta vista
   if(_lastQ>=0 && _qStartTime){ _qTimes[_lastQ]=(_qTimes[_lastQ]||0)+(Date.now()-_qStartTime)/1000; _qStartTime=null; }
@@ -33787,11 +33789,11 @@ window.__SIMPRO_DEV = /[?&]simpro=1/.test(location.href) || !!window.__SIM_LOCAL
       : (_en()?'Secure payment via Wompi. Access unlocks automatically once payment is confirmed.':'Pago seguro con Wompi (tarjeta, Nequi, PSE, Bancolombia). El acceso se activa solo al confirmarse el pago.');
     var b=document.getElementById('sim-pw-body');
     if(b) b.textContent = ((_en()?{
-      corte:'The full mock exam — the 3 cortes, as many as you want, with step-by-step solutions — is MathUNAL Pro. The free version is the diagnostic.',
+      corte:'Mock exams for the 3 cortes, as many times as you want and with the solution to every question, are MathUNAL Pro. Corte 1 is free once per subject'+((window.__simTrial&&window.__simTrial.used(_slug))?' and you already took it for this one.':'.'),
       analisis:'The full diagnosis — mastery of each topic, what kind of mistake you make and the plan — is MathUNAL Pro.',
       solucion:'Every step-by-step solution, with the trick and the interactive graph, is MathUNAL Pro.'
     }:{
-      corte:'El simulacro completo — los 3 cortes, cuantos quieras, con solución paso a paso — es de MathUNAL Pro. Gratis puedes hacer el diagnóstico.',
+      corte:'Los simulacros de los 3 cortes, las veces que quieras y con la solución de cada pregunta, son de MathUNAL Pro. El Corte 1 se puede hacer gratis una vez por materia'+((window.__simTrial&&window.__simTrial.used(_slug))?' y ya lo hiciste en esta.':'.'),
       analisis:'El diagnóstico completo — dominio de cada tema, qué tipo de error cometes y el plan — es de MathUNAL Pro.',
       solucion:'Cada solución paso a paso, con el truco y la gráfica interactiva, es de MathUNAL Pro.'
     })[ctx]) || _t('Esta parte es de MathUNAL Pro.','This part is MathUNAL Pro.');
@@ -33885,10 +33887,24 @@ window.__SIMPRO_DEV = /[?&]simpro=1/.test(location.href) || !!window.__SIM_LOCAL
     if(_slug){ var c=(typeof _courseOf==='function')&&_courseOf(_slug); if(c){ try{ localStorage.setItem('mu-diag-mat', c); }catch(e){} } }
     location.hash='#diagnostico';
   };
+  /* Corte 1 gratis una vez por materia (decisión de Luis, 21 dic 2026).
+     Se cuenta en este navegador al entregar el simulacro; no es un candado de
+     servidor. Las soluciones siguen como antes: preguntas 1 a 4 abiertas, el
+     resto con Pro. */
+  window.__simTrial={
+    key:'mu-c1-gratis',
+    list:function(){ try{ return JSON.parse(localStorage.getItem(this.key)||'[]')||[]; }catch(e){ return []; } },
+    used:function(slug){ return this.list().indexOf(slug||'calcdif')>=0; },
+    mark:function(slug){ try{ var a=this.list(); slug=slug||'calcdif'; if(a.indexOf(slug)<0){ a.push(slug); localStorage.setItem(this.key, JSON.stringify(a)); } }catch(e){} },
+    ok:function(ex){ return !!(ex && ex._corte===1 && !ex._reto && !ex._srs && !this.used(ex._slug)); }
+  };
   /* gate: devuelve true si puede continuar */
   window.__simProGate=function(ex){
     if(!ex || !ex._corte || ex._reto || ex._srs) return true;
     if(window.__simPro.isPro(ex._slug||'calcdif')) return true;
+    if(window.__simTrial.ok(ex)){ ex._trial=true;
+      try{ window.muTrack && window.muTrack('sim_trial_start',{materia:String(ex._slug||'')}); }catch(e){}
+      return true; }
     if(/[?&]freeplay=1/.test(location.href)) return true; /* bypass solo para pruebas locales */
     /* El simulacro completo por corte es MathUNAL Pro. La versión gratis es
        el diagnóstico (#diagnostico) — 6 preguntas + nivel de preparación. */
@@ -34100,7 +34116,7 @@ var LANG_ES={
   "mat-sub":"12 materias del núcleo de matemáticas. Desde nivelatorio hasta semestre 5.",
   /* Simulacros */
   "sim-label":"Simulacros",
-  "sim-h":"Elige la materia que estás viendo","sim-sub":"El parcial de práctica de cada materia es gratis. El simulacro completo de cada corte, con la solución de todas las preguntas, es Pro.",
+  "sim-h":"Elige la materia que estás viendo","sim-sub":"En cada materia puedes hacer gratis el parcial de práctica y, una vez, el simulacro del Corte 1. Los tres cortes, las veces que quieras y con la solución de todas las preguntas, son Pro.",
   "sim-f-all":"Todos","sim-f-cd":"Cálculo Dif.","sim-f-ci":"Cálculo Int.","sim-f-al":"Álgebra Lin.","sim-f-mb":"Mat. Básicas","sim-f-edo":"EDO",
   "panic-title":"¿Parcial en menos de 24 horas?","panic-sub":"Un plan de cinco pasos para la noche antes: qué repasar, qué simulacro hacer y cuándo dormir.",
   "panic-btn":"<svg width='13' height='13' viewBox='0 0 24 24' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none' style='vertical-align:-2px'><path d='M7 18v-6a5 5 0 0 1 10 0v6'/><line x1='12' y1='2' x2='12' y2='4'/><rect x='4' y='18' width='16' height='4' rx='1'/></svg> Plan de emergencia",
@@ -34320,7 +34336,7 @@ var LANG_ES={
   /* FAQ */
   "faq-lbl":"Preguntas frecuentes","faq-h":"Todo lo que necesitas saber",
   "faq-q1":"¿El material es gratuito?",
-  "faq-a1":"Sí — todo el material es gratis: programas, libros guía, formularios, notas de clase, talleres y parciales. Sin registro, sin costo, sin límites. Lo único de pago es MathUNAL Pro: los simulacros con solución paso a paso, el truco de cada pregunta y el análisis de en qué fallas. El diagnóstico y la pregunta del día también son gratis.",
+  "faq-a1":"Sí — todo el material es gratis: programas, libros guía, formularios, notas de clase, talleres y parciales. Sin registro, sin costo, sin límites. Lo único de pago es MathUNAL Pro: los simulacros con solución paso a paso, el truco de cada pregunta y el análisis de en qué fallas. El diagnóstico, la pregunta del día y el simulacro del Corte 1 (una vez por materia) también son gratis.",
   "faq-q2":"¿Cómo descargo los PDFs?",
   "faq-a2":"Se descargan directamente desde la página de cada materia. Solo haz clic en \"Descargar\". No necesitas crear cuenta ni registrarte.",
   "faq-q3":"¿El sitio tiene afiliación oficial con la UNAL?",
@@ -34377,7 +34393,7 @@ var LANG_EN={
   "mat-sub":"12 core math subjects. From pre-calculus to semester 5.",
   /* Simulacros */
   "sim-label":"Mock exams",
-  "sim-h":"Pick the subject you are taking","sim-sub":"Each subject's practice exam is free. The full mock for every corte, with the solution to every question, is Pro.",
+  "sim-h":"Pick the subject you are taking","sim-sub":"In every subject the practice exam is free, and so is the Corte 1 mock once. All three cortes, as many times as you want and with the solution to every question, are Pro.",
   "sim-f-all":"All","sim-f-cd":"Differential Calc.","sim-f-ci":"Integral Calc.","sim-f-al":"Linear Algebra","sim-f-mb":"Basic Math","sim-f-edo":"Diff. Eq.",
   "panic-title":"Exam in less than 24 hours?","panic-sub":"A five-step plan for the night before: what to review, which mock to take and when to sleep.",
   "panic-btn":"<svg width='13' height='13' viewBox='0 0 24 24' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none' style='vertical-align:-2px'><path d='M7 18v-6a5 5 0 0 1 10 0v6'/><line x1='12' y1='2' x2='12' y2='4'/><rect x='4' y='18' width='16' height='4' rx='1'/></svg> Emergency plan",
@@ -34597,7 +34613,7 @@ var LANG_EN={
   /* FAQ */
   "faq-lbl":"Frequently asked questions","faq-h":"Everything you need to know",
   "faq-q1":"Is the material free?",
-  "faq-a1":"Yes — all the material is free: syllabi, textbooks, formula sheets, class notes, worksheets and past exams. No sign-up, no cost, no limits. The only paid thing is MathUNAL Pro: mock exams with step-by-step solutions, the trick for each question and an analysis of where you're failing. The diagnostic and the question of the day are free too.",
+  "faq-a1":"Yes — all the material is free: syllabi, textbooks, formula sheets, class notes, worksheets and past exams. No sign-up, no cost, no limits. The only paid thing is MathUNAL Pro: mock exams with step-by-step solutions, the trick for each question and an analysis of where you're failing. The diagnostic, the question of the day and the Corte 1 mock (once per subject) are free too.",
   "faq-q2":"How do I download the PDFs?",
   "faq-a2":"They download directly from each subject's page. Just click \"Download\". No account or sign-up needed.",
   "faq-q3":"Is the site officially affiliated with UNAL?",
@@ -37648,8 +37664,11 @@ function _renderRutaEstudio(sub, mats, lang){
                 : simState==='now' ? (en?'You are on question ':'Vas en la pregunta ')+(prog.currentQ+1)+(en?' of ':' de ')+total+'. ' : '';
     var _txt = _proOk
       ? (en?'Your Pro is active: every corte, as many times as you want, with the solution to every question.':'Tu Pro está activo: cada corte, las veces que quieras, con la solución de todas las preguntas.')
-      : (en?'The practice exam is free. Mock exams for each corte, with the solution to every question, are Pro: $12,000 COP for the whole semester.'
-           :'El parcial de práctica es gratis. Los simulacros de cada corte, con la solución de todas las preguntas, son Pro: $12.000 para todo el semestre.');
+      : (window.__simTrial && window.__simTrial.used(_slug))
+        ? (en?'You already took your free Corte 1. All three cortes, as many times as you want and with every solution, are Pro: $12,000 COP for the whole semester.'
+             :'Ya hiciste tu Corte 1 gratis. Los tres cortes, las veces que quieras y con todas las soluciones, son Pro: $12.000 para todo el semestre.')
+        : (en?'The practice exam is free, and so is the Corte 1 mock once. All three cortes, as many times as you want and with every solution, are Pro: $12,000 COP for the whole semester.'
+             :'El parcial de práctica es gratis, y el simulacro del Corte 1 también, una vez. Los tres cortes, las veces que quieras y con todas las soluciones, son Pro: $12.000 para todo el semestre.');
     var _btn = simState==='now' ? (en?'Continue the mock exam':'Seguir el simulacro') : (en?'Go to the mock exams':'Ir a los simulacros');
     html += '<section class="v3-mat-sim" aria-labelledby="v3-mat-sim-h">'
       + '<div><h2 id="v3-mat-sim-h">'+(en?'Mock exams · ':'Simulacros de ')+_nm+'</h2>'
