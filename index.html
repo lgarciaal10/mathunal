@@ -20722,7 +20722,7 @@ customElements.define('glass-element', GlassElement);
   --v3-t-fast:100ms; --v3-ease:cubic-bezier(.2,0,0,1);
 }
 html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
-.v3-hero{padding:calc(var(--v3-s8) + 3.5rem) 0 var(--v3-s8);border-bottom:1px solid var(--v3-line)}
+.v3-hero{padding:calc(var(--v3-s8) + 3.5rem) 2rem var(--v3-s8);border-bottom:1px solid var(--v3-line)}
 .v3-hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--v3-s7);align-items:center}
 .v3-kicker{margin:0 0 var(--v3-s3);font:600 .95rem/1.4 'Space Grotesk',sans-serif;color:var(--t2)}
 .v3-hero h1{font-family:'Literata',Georgia,serif;font-weight:700;font-size:clamp(2rem,1.3rem + 2.6vw,3.2rem);line-height:1.12;letter-spacing:-.01em;color:var(--t1);margin:0 0 var(--v3-s4);max-width:17ch;text-wrap:balance}
@@ -20754,7 +20754,7 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
 .v3-demo-opts b{font-family:'IBM Plex Mono',monospace;color:var(--t2);font-weight:600}
 .v3-demo-opts .is-sel{border-color:var(--acc-text,var(--acc));box-shadow:inset 0 0 0 1px var(--acc-text,var(--acc))}
 .v3-demo figcaption{font-size:.875rem;color:var(--t2);line-height:1.5}
-.v3-sec{padding:var(--v3-s8) 0;border-bottom:1px solid var(--v3-line)}
+.v3-sec{padding:var(--v3-s8) 2rem;border-bottom:1px solid var(--v3-line)}
 .v3-sec h2{font-family:'Literata',Georgia,serif;font-weight:700;font-size:clamp(1.5rem,1.15rem + 1vw,2rem);line-height:1.2;color:var(--t1);margin:0 0 var(--v3-s5)}
 .v3-steps{list-style:none;counter-reset:v3p;margin:0 0 var(--v3-s8);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--v3-s6)}
 .v3-steps li{counter-increment:v3p;color:var(--t2);line-height:1.55;padding-top:var(--v3-s4);border-top:1px solid var(--v3-line)}
@@ -20771,10 +20771,13 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
 .v3-pro-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--v3-s4) var(--v3-s5)}
 .v3-pro-foot p{margin:0;color:var(--t2);max-width:40rem;line-height:1.55}
 @media (max-width:860px){
-  .v3-hero{padding:calc(var(--v3-s7) + 3.5rem) 0 var(--v3-s7)}
+  .v3-hero{padding:calc(var(--v3-s7) + 3.5rem) 1.5rem var(--v3-s7)}
   .v3-hero-grid{grid-template-columns:1fr;gap:var(--v3-s6)}
   .v3-steps{grid-template-columns:1fr;gap:var(--v3-s4);margin-bottom:var(--v3-s7)}
-  .v3-sec{padding:var(--v3-s7) 0}
+  .v3-sec{padding:var(--v3-s7) 1.5rem}
+  .v3-table{min-width:0;font-size:.9rem}
+  .v3-table th,.v3-table td{padding:.7rem .4rem}
+  .v3-table tbody th{width:36%}
   .v3-actions .v3-btn{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){ .v3-btn{transition:none} .v3-btn:active{transform:none} }
@@ -20787,7 +20790,6 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
 #mu-app:has(.v3-hero) .cp-tag::before{content:none;display:none}
 #mu-app:has(.v3-hero) section h2 i,
 #mu-app:has(.v3-hero) section h2 em{font-style:normal;color:inherit;background:none;-webkit-text-fill-color:currentColor}
-#mu-app:has(.v3-hero) section h2 br{display:none}
 #mu-app:has(.v3-hero) .btn-a{background:var(--acc-btn,#C2410C);box-shadow:none}
 #mu-app:has(.v3-hero) .btn-a::before,
 #mu-app:has(.v3-hero) .btn-a::after{content:none;display:none}
@@ -20795,6 +20797,21 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
 #mu-app:has(.v3-hero) .cc:hover,
 #mu-app:has(.v3-hero) .sim-prev-card:hover{transform:none}
 #mu-app:has(.v3-hero) .sim-prev-card{border-color:var(--v3-line)}
+#mu-app:has(.v3-hero) .sim-prev-meta{font:400 .85rem/1.4 'Space Grotesk',sans-serif;color:var(--t2)}
+#mu-app:has(.v3-hero) .sim-home-hd{font:600 1.05rem/1.3 'Space Grotesk',sans-serif;letter-spacing:0;text-transform:none;color:var(--t1)}
+/* Una acción principal por zona: elegir materias y empezar pasan a secundarios. */
+#mu-app:has(.v3-hero) .sim-mat-pick .btn-a,
+#mu-app:has(.v3-hero) #mu-progreso button{background:transparent!important;color:var(--t1)!important;border:1px solid var(--v3-line)!important;min-height:44px}
+#mu-app:has(.v3-hero) #mu-progreso .btn-a{background:transparent;color:var(--t1);border:1px solid var(--v3-line);min-height:44px}
+#mu-app:has(.v3-hero) .sim-mat-pick{background:transparent;border-color:var(--v3-line)}
+/* "¿Parcial en menos de 24 horas?": aviso normal, no alarma roja. */
+#mu-app:has(.v3-hero) .panic-bar{background:transparent;border:1px solid var(--v3-line);color:var(--t1)}
+#mu-app:has(.v3-hero) .panic-bar p{color:var(--t2);font-weight:400}
+#mu-app:has(.v3-hero) .panic-ico{color:var(--t2)}
+#mu-app:has(.v3-hero) .btn-panic{background:transparent;border:1px solid var(--v3-line);color:var(--t1);min-height:44px}
+#mu-app:has(.v3-hero) .btn-panic:hover{transform:none;border-color:var(--t2)}
+.mc-tags-line{margin:0 0 .8rem;font-size:.85rem;line-height:1.45;color:var(--t2)}
+@media(max-width:600px){ .mc-tags-line{display:none} }
 </style>
 </head>
 
@@ -21131,7 +21148,7 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
 <section id="calendario" class="mu-cal-s">
   <div class="wrap">
     <div class="mu-cal-hd fi">
-      <span class="cp-tag" id="cal-tag">UNAL Medellín · 2026-2S</span>
+      <span class="cp-tag" id="cal-tag">UNAL Medellín · fechas oficiales</span>
       <h2 id="cal-h">Calendario académico</h2>
       <p id="cal-sub">Cortes, cancelaciones y fechas límite del semestre — con la cuenta regresiva. Se actualiza solo.</p>
     </div>
@@ -21773,7 +21790,7 @@ function renderMaterias(){
     var H={ 'hoy-tag':[en?'Come back every day':'Vuelve cada día'],
       'hoy-h':[en?'Question of the day':'La pregunta del día'],
       'hoy-sub':[en?'One quick exam question, different every day. Answer it and keep your streak — the simplest way to not show up blank to the exam.':'Una pregunta rápida de parcial, distinta cada día. Respóndela y mantén tu racha — es la forma más simple de no llegar en blanco al parcial.'],
-      'cal-tag':[en?'UNAL Medellín · 2026-2S':'UNAL Medellín · 2026-2S'],
+      'cal-tag':[en?'UNAL Medellín · academic calendar':'UNAL Medellín · fechas oficiales'],
       'cal-h':[en?'Academic calendar':'Calendario académico'],
       'cal-sub':[en?'Cuts, drop deadlines and key dates of the term — with a countdown. Updates itself.':'Cortes, cancelaciones y fechas límite del semestre — con la cuenta regresiva. Se actualiza solo.'],
       'hoy-how-t':[en?'How it works':'Cómo funciona'],
@@ -21959,7 +21976,7 @@ function renderSimPreview(){
   function card(slug, hidden){
     var m=mats[slug], col=m.color, sym=SYM[slug]||'∑';
     var nm = en ? (NAME_EN[slug]||slug) : (NAMES[slug]||slug);
-    var meta = _isProMat(slug) ? (en?'Practice exam free · every corte with Pro':'Parcial de práctica gratis · cada corte con Pro') : (m.n+(en?' practice exams':' parciales de práctica'));
+    var meta = _isProMat(slug) ? (en?'Free practice · cortes with Pro':'Práctica gratis · cortes con Pro') : (m.n+(en?' practice exams':' parciales de práctica'));
     return '<a href="#simulacro" class="sim-prev-card'+(_isProMat(slug)?' sim-prev-pro':'')+(hidden?' sim-prev-hid':'')+'"'+(hidden?' hidden':'')+' data-col="'+col+'">'
       +'<div class="sim-prev-info">'
         +'<div class="sim-prev-name">'+nm+'</div>'
