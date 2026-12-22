@@ -24323,9 +24323,17 @@ function _updateSidexHeader(){
 function _startTimer(){
   var bar=_el('timer-bar'); if(bar) bar.style.display='flex';
   _updateTimerDisplay();
-  _timerInt=setInterval(function(){
-    if(!_paused){ _timerSec--; _updateTimerDisplay(); _updateQTimeChip(); if(_timerSec<=0){clearInterval(_timerInt);_finishExam();} }
+  /* Un solo cronómetro vivo. El <script> de esta plantilla se re-ejecuta en cada
+     visita y `var _timerInt=null` perdía la referencia al intervalo anterior, que
+     seguía corriendo: al llegar a 0 hacía clearInterval del intervalo nuevo (no de
+     sí mismo) y llamaba _finishExam cada segundo. Eso dejaba ráfagas de 40-67 notas
+     por minuto en sim_attempt_scores (~1.200 de 1.592 filas hasta dic 2026). */
+  if(window.__muTimerInt) clearInterval(window.__muTimerInt);
+  var _tid=setInterval(function(){
+    if(!_paused){ _timerSec--; _updateTimerDisplay(); _updateQTimeChip();
+      if(_timerSec<=0){ clearInterval(_tid); if(window.__muTimerInt===_tid) window.__muTimerInt=null; _finishExam(); } }
   },1000);
+  _timerInt=_tid; window.__muTimerInt=_tid;
 }
 function _updateTimerDisplay(){
   var m=Math.floor(_timerSec/60),s=_timerSec%60;
@@ -24927,6 +24935,7 @@ document.addEventListener('keydown',function(e){
 
 function _finishExam(){
   clearInterval(_timerInt);
+  if(window.__muTimerInt){ clearInterval(window.__muTimerInt); window.__muTimerInt=null; }
   if(window._modoReal){ try{ if(document.fullscreenElement && document.exitFullscreen){ var _xp=document.exitFullscreen(); if(_xp&&_xp.catch) _xp.catch(function(){}); } }catch(e){} window._modoReal=false; }
   // Capturar tiempo de la última pregunta vista
   if(_lastQ>=0 && _qStartTime){ _qTimes[_lastQ]=(_qTimes[_lastQ]||0)+(Date.now()-_qStartTime)/1000; _qStartTime=null; }
@@ -25104,6 +25113,9 @@ function _simPoolKey(){
   return _examKey||'x';
 }
 function _simRecordAttemptScore(nota){
+  /* Nadie entrega dos simulacros en 20 s: si llega otra nota tan seguida es un
+     reenvío (doble clic, cronómetro duplicado) y no se guarda. */
+  var _now=Date.now(); if(_now-(window.__muLastScoreAt||0)<20000) return; window.__muLastScoreAt=_now;
   try{
     fetch(MU_SB_URL+'/rest/v1/sim_attempt_scores',{
       method:'POST',
@@ -30691,6 +30703,9 @@ function _loadPage(hash) {
   var qs    = parts[1] || '';
   if ((page==='simulacro'||page==='simulacros') && !SIMULACROS_HABILITADOS && !window.__SIMPRO_DEV) { page='home'; qs=''; hash='#home'; }
   if (page!=='home' && window.__muPresenciaInt){ clearInterval(window.__muPresenciaInt); window.__muPresenciaInt=null; }
+  /* Al salir del simulacro se detiene su cronómetro (si no, seguía contando y
+     entregaba el examen solo, desde otra página). */
+  if (page!=='simulacro' && window.__muTimerInt){ clearInterval(window.__muTimerInt); window.__muTimerInt=null; }
   window.__muCurrentPage = page;
   if (MU_PAGE_TITLES[page]) {
     document.title = (window.curLang==='en') ? MU_PAGE_TITLES[page].en : MU_PAGE_TITLES[page].es;
