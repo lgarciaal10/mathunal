@@ -15994,9 +15994,10 @@ html[lang="en"] .sidex-meta-code::before{content:''}
 .grade-stamp-n{font-family:'Literata',Georgia,serif;font-weight:900;font-size:3.2rem;line-height:1;color:var(--grn,var(--ok))}
 .grade-stamp-lbl{font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:.75rem;color:var(--t3);margin-top:.2rem;text-transform:uppercase;letter-spacing:.06em}
 .grade-stamp-verdict{font-family:'Literata',Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--t1);margin-top:.5rem}
-.resrow{display:grid;grid-template-columns:1fr 1fr 1fr;border:2px solid var(--br2);border-radius:12px;margin-bottom:1.8rem;overflow:hidden}
+.resrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--br2);border-radius:12px;margin-bottom:1.8rem;overflow:hidden}
 .resrow-c{padding:.8rem;text-align:center;border-right:1px solid var(--br)}
 .resrow-c:last-child{border-right:none}
+@media(max-width:600px){.resrow{grid-template-columns:repeat(2,minmax(0,1fr))}.resrow-c:nth-child(2){border-right:none}.resrow-c:nth-child(-n+2){border-bottom:1px solid var(--br)}}
 .resrow-c .n{font-weight:700;font-size:1.3rem;font-family:'Literata',Georgia,serif;color:var(--t1)}
 .resrow-c .l{font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:.72rem;color:var(--t3)}
 
@@ -23922,6 +23923,7 @@ if(!window.__muSdClickBound){window.__muSdClickBound=true;document.addEventListe
   <div class="resrow">
     <div class="resrow-c"><div class="n" id="r-correct" style="color:var(--grn,var(--ok))">0</div><div class="l">correctas (MCQ)</div></div>
     <div class="resrow-c"><div class="n" id="r-wrong" style="color:var(--red,var(--bad))">0</div><div class="l">incorrectas (MCQ)</div></div>
+    <div class="resrow-c"><div class="n" id="r-skipped">0</div><div class="l">sin responder (MCQ)</div></div>
     <div class="resrow-c"><div class="n" id="r-time">—</div><div class="l">tiempo usado</div></div>
   </div>
 
@@ -24065,7 +24067,7 @@ window.muApplyLang_simulacro = function(){
   var gradeLbl=document.querySelector('.grade-stamp-lbl'); if(gradeLbl) swp(gradeLbl,'nota estimada sobre 5.0','estimated grade out of 5.0');
   var resultTitle=document.getElementById('result-title'); if(resultTitle) swp(resultTitle,'Resultados','Results');
   document.querySelectorAll('.resrow-c .l').forEach(function(el){
-    swp(el,'correctas (MCQ)','correct (MCQ)'); swp(el,'incorrectas (MCQ)','incorrect (MCQ)'); swp(el,'tiempo usado','time used');
+    swp(el,'correctas (MCQ)','correct (MCQ)'); swp(el,'incorrectas (MCQ)','incorrect (MCQ)'); swp(el,'sin responder (MCQ)','unanswered (MCQ)'); swp(el,'tiempo usado','time used');
   });
   var scTitle=document.querySelector('.sc-title'); if(scTitle) scTitle.textContent = en?'MathUNAL Mock Exam':'Simulacro MathUNAL';
   var scLabel=document.getElementById('sc-label'); if(scLabel) swp(scLabel,'/ 5.0 · Nota estimada','/ 5.0 · Estimated grade');
@@ -25240,9 +25242,14 @@ function _finishExam(){
   if(_lastQ>=0 && _qStartTime){ _qTimes[_lastQ]=(_qTimes[_lastQ]||0)+(Date.now()-_qStartTime)/1000; _qStartTime=null; }
   var total=_exam.preguntas.length;
   var mcq_tot=_exam.preguntas.filter(function(q){return q.tipo==='mcq';}).length;
-  var mcq_ok=0, open_pts=0, open_max=0;
+  var mcq_ok=0, mcq_wrong=[], mcq_skipped=[], open_pts=0, open_max=0;
   _exam.preguntas.forEach(function(q,i){
-    if(q.tipo==='mcq'){ if(_answers[i]===q.correcta) mcq_ok++; }
+    if(q.tipo==='mcq'){
+      var answer=_answers[i];
+      if(answer===q.correcta) mcq_ok++;
+      else if(Number.isInteger(answer)&&answer>=0) mcq_wrong.push(i);
+      else mcq_skipped.push(i);
+    }
     else if(q.tipo==='numerica'){
       // Auto-calificada: entra al mismo bucket de puntaje que las abiertas,
       // pero sin depender de que el estudiante se autoevalue.
@@ -25294,7 +25301,8 @@ function _finishExam(){
   }
 
   var rc=_el('r-correct'); if(rc) rc.textContent=mcq_ok;
-  var rw=_el('r-wrong');   if(rw) rw.textContent=mcq_tot-mcq_ok;
+  var rw=_el('r-wrong');   if(rw) rw.textContent=mcq_wrong.length;
+  var ru=_el('r-skipped'); if(ru) ru.textContent=mcq_skipped.length;
   var rtt=_el('r-time');   if(rtt) rtt.textContent=_timeUsed();
 
   var sm=_el('sc-mat');  if(sm) sm.textContent=muSubjEN(_exam.titulo)+' - '+muSemEN(_exam.semestre);
@@ -25307,7 +25315,7 @@ function _finishExam(){
   _renderTopicBreakdown(en);
   _renderNextStep(nota, en);
   _saveResult({exam:_examKey,nota:nota,fecha:new Date().toLocaleDateString('es-CO'),tiempo:_timeUsed(),ts:Date.now()});
-  _renderPanelExito(nota, passed, mcq_ok, mcq_tot);
+  _renderPanelExito(nota, passed, mcq_ok, mcq_tot, mcq_wrong, mcq_skipped);
   try{ if(window.__simResultHook) window.__simResultHook({nota:nota,passed:passed}); }catch(e){}
   try{ _renderProgressChart(en); }catch(e){}
   var pph=_el('pph-date'); if(pph) pph.textContent=(muSubjEN(_exam.titulo)+' · '+muSemEN(_exam.semestre))+' — '+new Date().toLocaleDateString(en?'en-US':'es-CO');
@@ -25523,7 +25531,8 @@ function _renderSimHeatmap(){
   });
 }
 
-function _renderPanelExito(nota, passed, mcq_ok, mcq_tot){
+function _renderPanelExito(nota, passed, mcq_ok, mcq_tot, wrong, skipped){
+  var en=(window.curLang==='en');
   var _ico={
     win:  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="16 12 11 17 8 14"/></svg>',
     lose: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
@@ -25556,24 +25565,29 @@ function _renderPanelExito(nota, passed, mcq_ok, mcq_tot){
     if(maxT>ref*1.4){
       insights.push({k:'warn',ico:_ico.time,t:'Pregunta '+(maxIdx+1)+': te tom\u00f3 '+timeStr,
         d:'Es la que m\u00e1s tiempo consumi\u00f3. El promedio para este tipo es ~'+refMin+'min. En el parcial real, ese tiempo de m\u00e1s puede costarte otra pregunta.'});
-    } else {
+    } else if(skipped.length===0){
       insights.push({k:'win',ico:_ico.win,t:'Buen ritmo general',
         d:'Tu pregunta m\u00e1s lenta (la '+(maxIdx+1)+') tom\u00f3 '+timeStr+', dentro del rango esperado. Administras bien el tiempo.'});
     }
   }
 
-  // INSIGHT 2: Preguntas falladas y su costo
-  var wrong=[];
-  preguntas.forEach(function(q,i){
-    if(q.tipo==='mcq' && _answers[i]!==q.correcta && _answers[i]!==-1) wrong.push(i);
-  });
-  if(wrong.length>0){
-    var potBoost=(wrong.length/Math.max(1,mcq_tot))*0.6*5;
-    insights.push({k:'lose',ico:_ico.lose,t:'Fallaste '+wrong.length+' pregunta'+(wrong.length>1?'s':'')+' de opci\u00f3n m\u00faltiple',
-      d:'Preguntas '+wrong.map(function(i){return (i+1);}).join(', ')+'. Si las hubieras acertado, tu nota subir\u00eda hasta <strong>+'+potBoost.toFixed(1)+' puntos</strong>. Revisa esos temas en el Formulario.'});
-  } else if(mcq_tot>0){
-    insights.push({k:'win',ico:_ico.win,t:'Perfecto en opci\u00f3n m\u00faltiple',
-      d:'Acertaste las '+mcq_tot+' preguntas de selecci\u00f3n. Dominas la teor\u00eda de este parcial.'});
+  // INSIGHT 2: Aciertos, errores y omisiones de selección múltiple.
+  // Las omisiones puntúan cero, pero no son respuestas incorrectas.
+  if(mcq_tot>0){
+    var summary=en
+      ? mcq_ok+' correct · '+wrong.length+' incorrect · '+skipped.length+' unanswered (MCQ).'
+      : mcq_ok+' correctas · '+wrong.length+' incorrectas · '+skipped.length+' sin responder (MCQ).';
+    insights.push({k:mcq_ok===mcq_tot?'win':'warn',ico:mcq_ok===mcq_tot?_ico.win:_ico.warn,
+      t:mcq_ok===mcq_tot?(en?'All multiple-choice answers correct':'Todas las de selección correctas'):(en?'Multiple-choice results':'Resultados de selección múltiple'),
+      d:summary});
+    if(wrong.length){
+      insights.push({k:'lose',ico:_ico.lose,t:en?'Review incorrect answers':'Revisa las respuestas incorrectas',
+        d:(en?'Questions ':'Preguntas ')+wrong.map(function(i){return i+1;}).join(', ')+(en?'. Review those topics in the formula guide.':'. Repasa esos temas en el Formulario.')});
+    }
+    if(skipped.length){
+      insights.push({k:'warn',ico:_ico.warn,t:en?'Questions left unanswered':'Preguntas sin responder',
+        d:(en?'Questions ':'Preguntas ')+skipped.map(function(i){return i+1;}).join(', ')+(en?'. Plan time to attempt them before submitting.':'. Reserva tiempo para intentar resolverlas antes de entregar.')});
+    }
   }
 
   // INSIGHT 3: Uso de pistas
@@ -25585,9 +25599,9 @@ function _renderPanelExito(nota, passed, mcq_ok, mcq_tot){
   // INSIGHT 4: tiempo total vs disponible
   var tiempoTotal=_exam.tiempo*60;
   var usado=_timerSec!==undefined?(tiempoTotal-_timerSec):totalTime;
-  if(usado < tiempoTotal*0.5 && wrong.length>0){
-    insights.push({k:'warn',ico:_ico.spd,t:'Terminaste muy r\u00e1pido',
-      d:'Usaste menos de la mitad del tiempo. Con errores presentes, vale la pena revisar antes de entregar \u2014 te sobraba tiempo.'});
+  if(usado < tiempoTotal*0.5 && (wrong.length>0 || skipped.length>0)){
+    insights.push({k:'warn',ico:_ico.spd,t:en?'You finished very quickly':'Terminaste muy rápido',
+      d:en?'You used less than half the time. Review your incorrect or unanswered questions before submitting.':'Usaste menos de la mitad del tiempo. Revisa las preguntas incorrectas o sin responder antes de entregar.'});
   }
 
   var insightsHtml=insights.map(function(ins){
@@ -25605,7 +25619,7 @@ function _renderPanelExito(nota, passed, mcq_ok, mcq_tot){
     var tStr=(mins>0?mins+':'+(secs<10?'0':'')+secs:secs+'s');
     var pct=Math.round((t/maxTime)*100);
     var correct=q.tipo==='mcq'?(_answers[i]===q.correcta):((_selfGrades[i]||0)>=0.6);
-    var answered=q.tipo==='mcq'?(_answers[i]!==-1)
+    var answered=q.tipo==='mcq'?(Number.isInteger(_answers[i])&&_answers[i]>=0)
                 : q.tipo==='numerica'?(String(_numAns[i]||'').length>0)
                 :((_openAns[i]||'').length>0);
     var barColor=!answered?'rgba(255,255,255,.15)':correct?'var(--ok)':'var(--bad)';
