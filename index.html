@@ -24565,6 +24565,7 @@ function _renderIntroHistory(){
 ════════════════════════════════════════════════════════ */
 function startExam(){
   if(window.__simProGate && !window.__simProGate(_exam)) return;
+  window.__muExamFinished=false; _paused=false;
   _clearProgress();
   _answers=new Array(_exam.preguntas.length).fill(-1);
   _selfGrades=new Array(_exam.preguntas.length).fill(null);
@@ -24590,13 +24591,14 @@ function startExam(){
 function resumeExam(){
   var prog=_loadProgress();
   if(!prog||!prog.answers){ startExam(); return; }
+  window.__muExamFinished=false; _paused=false;
   _answers=prog.answers;
   _selfGrades=prog.selfGrades||new Array(_exam.preguntas.length).fill(null);
   _openAns=prog.openAns||new Array(_exam.preguntas.length).fill('');
   _checked=prog.checked||new Array(_exam.preguntas.length).fill(false);
   _flagged=prog.flagged||new Array(_exam.preguntas.length).fill(false);
   _currentQ=prog.currentQ||0;
-  _timerSec=prog.timerSec||_exam.tiempo*60;
+  _timerSec=Number.isFinite(prog.timerSec)?Math.max(0,prog.timerSec):_exam.tiempo*60;
   _startTime=Date.now();
   _updateSidexHeader();
   _showScreen('screen-q');
@@ -24616,9 +24618,17 @@ function _updateSidexHeader(){
 function _startTimer(){
   var bar=_el('timer-bar'); if(bar) bar.style.display='flex';
   _updateTimerDisplay();
-  _timerInt=setInterval(function(){
-    if(!_paused){ _timerSec--; _updateTimerDisplay(); _updateQTimeChip(); if(_timerSec<=0){clearInterval(_timerInt);_finishExam();} }
+  /* Un solo cronómetro vivo. La referencia en window sobrevive al remontaje de la plantilla.
+     Cada callback comprueba que todavía sea el intervalo activo. */
+  if(window.__muTimerInt) clearInterval(window.__muTimerInt);
+  var _tid=setInterval(function(){
+    if(window.__muTimerInt!==_tid){ clearInterval(_tid); return; }
+    if(!_paused){
+      _timerSec=Math.max(0,_timerSec-1); _updateTimerDisplay(); _updateQTimeChip();
+      if(_timerSec<=0){ clearInterval(_tid); window.__muTimerInt=null; _finishExam(); }
+    }
   },1000);
+  _timerInt=_tid; window.__muTimerInt=_tid;
 }
 function _updateTimerDisplay(){
   var m=Math.floor(_timerSec/60),s=_timerSec%60;
@@ -25219,7 +25229,12 @@ document.addEventListener('keydown',function(e){
 });
 
 function _finishExam(){
-  clearInterval(_timerInt);
+  // Idempotencia del intento actual en esta página (reloj + clic manual).
+  // Se habilita un nuevo intento únicamente en startExam/resumeExam.
+  if(!_exam || window.__muExamFinished) return;
+  window.__muExamFinished=true;
+  clearInterval(_timerInt); _timerInt=null;
+  if(window.__muTimerInt){ clearInterval(window.__muTimerInt); window.__muTimerInt=null; }
   if(window._modoReal){ try{ if(document.fullscreenElement && document.exitFullscreen){ var _xp=document.exitFullscreen(); if(_xp&&_xp.catch) _xp.catch(function(){}); } }catch(e){} window._modoReal=false; }
   // Capturar tiempo de la última pregunta vista
   if(_lastQ>=0 && _qStartTime){ _qTimes[_lastQ]=(_qTimes[_lastQ]||0)+(Date.now()-_qStartTime)/1000; _qStartTime=null; }
@@ -30912,6 +30927,9 @@ function _loadPage(hash) {
   var qs    = parts[1] || '';
   if ((page==='simulacro'||page==='simulacros') && !SIMULACROS_HABILITADOS && !window.__SIMPRO_DEV) { page='home'; qs=''; hash='#home'; }
   if (page!=='home' && window.__muPresenciaInt){ clearInterval(window.__muPresenciaInt); window.__muPresenciaInt=null; }
+  /* Al salir del simulacro se detiene su cronómetro (si no, seguía contando y
+     entregaba el examen solo, desde otra página). */
+  if (page!=='simulacro' && window.__muTimerInt){ clearInterval(window.__muTimerInt); window.__muTimerInt=null; }
   window.__muCurrentPage = page;
   if (MU_PAGE_TITLES[page]) {
     document.title = (window.curLang==='en') ? MU_PAGE_TITLES[page].en : MU_PAGE_TITLES[page].es;
