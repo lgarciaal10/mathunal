@@ -35832,7 +35832,7 @@ var CALENDARIO_ACADEMICO = {
     eventos: [
       {f:'2027-01-31', t:'Límite: inscripción de asignaturas', tEn:'Deadline: course registration', tipo:'limite'},
       {f:'2027-02-01', t:'Inicio de clases', tEn:'Classes begin', sem:1, tipo:'inicio'},
-      {f:'2027-03-22', t:'Semana Santa (22 al 26 de marzo)', tEn:'Holy Week (March 22–26)', tipo:'limite'},
+      {f:'2027-03-22', fin:'2027-03-26', t:'Semana Santa (22 al 26 de marzo)', tEn:'Holy Week (March 22–26)', tipo:'limite'},
       {f:'2027-05-29', t:'Fin de clases', tEn:'Classes end', sem:16, tipo:'inicio'},
       {f:'2027-06-01', t:'Inicia el período intersemestral (hasta el 2 de julio)', tEn:'Intersession begins (until July 2)', tipo:'limite'},
       {f:'2027-06-04', t:'Reporte de notas final (100%) — hasta las 5:00 p.m.', tEn:'Final grade report (100%) — until 5:00 p.m.', sem:17, tipo:'corte'}
@@ -35951,11 +35951,15 @@ window.__muCalICS = function(){
   var lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MathUNAL//Calendario Academico//ES','CALSCALE:GREGORIAN'];
   C.eventos.forEach(function(e,i){
     var d = e.f.replace(/-/g,'');
+    // DTEND is exclusive for all-day iCalendar events (RFC 5545).
+    var end = new Date((e.fin||e.f)+'T00:00:00Z');
+    end.setUTCDate(end.getUTCDate()+1);
+    var endDate = end.toISOString().slice(0,10).replace(/-/g,'');
     lines.push('BEGIN:VEVENT');
     lines.push('UID:mathunal-'+(C.periodo||'')+'-'+i+'@mathunal');
     lines.push('DTSTAMP:'+stamp(now));
     lines.push('DTSTART;VALUE=DATE:'+d);
-    lines.push('DTEND;VALUE=DATE:'+d);
+    lines.push('DTEND;VALUE=DATE:'+endDate);
     lines.push('SUMMARY:'+(e.t||'').replace(/[,;\\]/g,' '));
     lines.push('DESCRIPTION:'+(C.fuente||'')+' — mathunal.com');
     lines.push('BEGIN:VALARM');
