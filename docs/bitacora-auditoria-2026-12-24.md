@@ -44,3 +44,24 @@ Autor de la solicitud: Luis García. Revisión técnica: Dot (OpenAI). Trabajo a
 5. Rediseño nacional en PR independiente: navegación por objetivo/materia, currículo opcional por universidad, estructura de URL, módulos y marca. No mezcla con estas correcciones.
 
 **Criterio de salida:** pruebas de rama y de permisos en entorno controlado, revisión del diff, merge explícito y comprobación de producción posterior. No declarar el banco completo verificado ni Pro asegurado sin esas pruebas.
+
+
+## Consolidación del cronómetro — 24/12/2026, fase 2
+Luis autorizó preparar el primer candidato consolidado después del [mapa de integración](mapa-integracion-pr-2026-12-24.md). Se incorporó el arreglo aislado del cronómetro de Claude ([9fe313b](https://github.com/lgarciaal10/mathunal/commit/9fe313b)) a este PR, no el rediseño completo.
+
+**Commit de código:** [7992b56](https://github.com/lgarciaal10/mathunal/commit/7992b56bc288d9bf1079b4d0d0b5e22d160fe7cc).
+- Un intervalo activo, cancelado al remontar o salir de simulacros; los callbacks obsoletos no avanzan ni entregan el examen.
+- Una finalización por intento en la página, incluso con clics repetidos y vencimiento del reloj. Se reinicia la protección al empezar o reanudar un intento legítimo.
+- Se omitió la ventana global de 20 segundos del commit original para no descartar dos intentos diferentes realizados muy seguidos.
+- Al reanudar un intento guardado con 0 segundos se conserva el 0 (no se restaura el tiempo completo); pausa y valores negativos se controlan.
+- No se modifica el precio, el banco adicional, el servidor, el esquema de Supabase, Wompi ni los resultados históricos. El bloqueo es en este cliente; idempotencia entre pestañas/dispositivos requiere servidor.
+
+### Evidencia reproducible
+1. `node tests/trust-audit.cjs index.html` — pasó: 365 enlaces, 12 materias, 9 con parciales; estructura de 245 + 644 entradas. La exactitud de todas las preguntas sigue pendiente.
+2. `node tests/timer-regression.cjs index.html` — pasó cinco escenarios con reloj y efectos simulados: remontaje, callback viejo, vencimiento y doble clic; dos intentos rápidos distintos; pausa/reanudación; salida de la ruta; intento guardado vencido. La prueba comprueba nota, estadísticas y resultado local, no escribe en Supabase.
+3. `node tests/dom-smoke-trust.cjs index.html` — pasó el recorrido DOM real de la aplicación con jsdom: portada (365 enlaces/153 parciales/12 materias/9 con parciales), Cálculo Diferencial (56 archivos), diagnóstico gratuito completo de seis preguntas, primer simulacro histórico con vencimiento y repetición de entrega (una escritura interceptada), segundo intento distinto (dos escrituras interceptadas acumuladas), cambio a EN y calendario 2027-1S. Se interceptaron 72 solicitudes y se hicieron **cero solicitudes de red**; sin errores capturados en consola/jsdom. Resultados de diagnóstico de prueba aleatorios no son datos de estudiantes.
+   - El test DOM requiere jsdom 26.1.0, solo en desarrollo. Ejemplo Linux/macOS sin instalar dependencias dentro del repo: `npm install --prefix /tmp/mathunal-qa --cache /tmp/mathunal-qa/cache --no-audit --no-fund --ignore-scripts jsdom@26.1.0` y `NODE_PATH=/tmp/mathunal-qa/node_modules node tests/dom-smoke-trust.cjs index.html`.
+   - jsdom valida DOM y lógica, no píxeles, contraste, gráficos ni responsive real. El navegador Chromium de prueba no estaba instalado y su distribución devolvió HTTP 403. Queda pendiente una prueba visual real de la rama, móvil/escritorio, y el flujo de cuentas/acceso Pro en staging sin datos reales.
+4. El blob del index.html subido coincide con el candidato probado localmente (`6e4f572e996cb950c45bacda38ff85d272bb160e`).
+
+**Estado:** candidato consolidado en el PR #19, todavía borrador. No se fusionó ni desplegó. No se ejecutó ninguna eliminación o ajuste de estadísticas antiguas. Los pendientes legales, SEO, rediseño y otros productos conservan su secuencia del mapa de integración.
