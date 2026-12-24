@@ -24591,6 +24591,7 @@ function startExam(){
 }
 
 function resumeExam(){
+  if(window.__simProGate && !window.__simProGate(_exam)) return;
   var prog=_loadProgress();
   if(!prog||!prog.answers){ startExam(); return; }
   window.__muExamFinished=false; _paused=false;
@@ -33759,29 +33760,99 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
   function _courseOf(slug){
     return (slug && (window.SIM_TAX||{})[slug] && window.SIM_TAX[slug].codigo) || null;
   }
-  window.__simPro={
-    /* sync: cache local (entitlement de Supabase se refresca en syncFromServer).
-       'mu-sim-pro' = mock de dev (todas las materias);
-       'mu-sim-pro-srv-<course>' = último resultado real por materia. */
-    isPro:function(arg){
+  /* Derechos verificados en memoria, asociados a una identidad de sesión.
+     El servidor sigue siendo la autoridad. Sin sesión válida o RPC confirmada
+     no se concede acceso Pro (el mock continúa solo en desarrollo local). */
+  var _proOwner=null, _proRights=Object.create(null), _proEpoch=0, _proPending=null, _proRetry=false;
+  var _solEpoch=0, _solPending=null, _solOriginals=new Map();
+  window.__simSolBySrc=Object.create(null);
+  window.__simSolEnBySrc=Object.create(null);
+  window.__simSolReady=false;
+  var _SOL_FIELDS = ['pasos','solucion','rubrica','antibobo','reconocer',
+                     'concepto','quePregunta','resultado','errorComun','resumen',
+                     'texto','opciones'];
+  function _proIdentity(s){
+    return s && s.access_token && s.user && s.user.id &&
+      (!s.expires_at || s.expires_at>Date.now()) ? String(s.user.id) : null;
+  }
+  function _proSession(){
+    var au=window.__muAuth;
+    return au && au.session && au.session();
+  }
+  function _clearLegacyRights(){
+    try{
+      Object.keys(localStorage).filter(function(k){return k.indexOf('mu-sim-pro-srv-')===0;})
+        .forEach(function(k){localStorage.removeItem(k);});
+      if(!window.__SIM_LOCAL) localStorage.removeItem('mu-sim-pro');
+    }catch(e){}
+  }
+  function _clearSol(leaveView){
+    _solEpoch++; _solPending=null;
+    _solOriginals.forEach(function(fields,q){
+      Object.keys(fields).forEach(function(k){
+        if(fields[k].own) q[k]=fields[k].value; else delete q[k];
+      });
+    });
+    _solOriginals.clear();
+    window.__simSolBySrc=Object.create(null);
+    window.__simSolEnBySrc=Object.create(null);
+    window.__simSolReady=false;
+    if(leaveView){
+      // No dejar una explicación de la sesión anterior ya pintada en pantalla.
       try{
-        if(window.__SIM_LOCAL && localStorage.getItem('mu-sim-pro')==='1') return true;  // mock dev = todo
-        var course = arg;
+        var screen=document.getElementById('screen-q'), result=document.getElementById('screen-results');
+        var active=screen&&screen.classList.contains('active');
+        var finished=result&&result.classList.contains('active');
+        if(active&&typeof window._saveProgress==='function') window._saveProgress();
+        ['expl-steps','expl-summary','expl-result','review-list'].forEach(function(id){
+          var el=document.getElementById(id); if(el) el.textContent='';
+        });
+        if(active||finished){
+          if(window.__muTimerInt){clearInterval(window.__muTimerInt); window.__muTimerInt=null;}
+          if(window._timerInt){clearInterval(window._timerInt); window._timerInt=null;}
+          if(typeof window._showScreen==='function') window._showScreen('screen-sel');
+        }
+      }catch(e){}
+    }
+  }
+  function _setProOwner(id){
+    if(_proOwner===id) return;
+    var had=Object.keys(_proRights).some(function(k){return _proRights[k]===true;})||_solOriginals.size>0;
+    _proEpoch++; _proPending=null;
+    _proOwner=id; _proRights=Object.create(null); _proRetry=false;
+    _clearLegacyRights(); _clearSol(had);
+    if(had) try{if(window._renderCards) window._renderCards();}catch(e){}
+  }
+  function _proCurrent(){
+    var id=_proIdentity(_proSession());
+    _setProOwner(id);
+    return id;
+  }
+  function _localPro(){
+    try{return !!(window.__SIM_LOCAL&&localStorage.getItem('mu-sim-pro')==='1');}catch(e){return false;}
+  }
+  _clearLegacyRights();
+  window.__simPro={
+    isPro:function(arg){
+      if(_localPro()) return true;
+      if(!_proCurrent()) return false;
+      var course=arg;
+      try{
         if(!course){
           var ex=window._exam;
-          course = (ex && (_courseOf(ex._slug) || ex.codigo)) ||
-                   _courseOf(localStorage.getItem('mu-sim-materia')) || '1000004';
-        } else if(!/^\d+$/.test(course)){ course = _courseOf(course) || course; }
-        return localStorage.getItem('mu-sim-pro-srv-'+course)==='1';
-      }catch(e){}
-      return false;
+          course=(ex&&(_courseOf(ex._slug)||ex.codigo))||_courseOf(localStorage.getItem('mu-sim-materia'))||'1000004';
+        }else if(!/^\d+$/.test(course)){course=_courseOf(course)||course;}
+      }catch(e){return false;}
+      return _proRights[course]===true;
     },
     anyPro:function(){
-      try{
-        if(window.__SIM_LOCAL && localStorage.getItem('mu-sim-pro')==='1') return true;
-        return PRO_COURSES.some(function(c){ return localStorage.getItem('mu-sim-pro-srv-'+c)==='1'; });
-      }catch(e){ return false; }
+      if(_localPro()) return true;
+      if(!_proCurrent()) return false;
+      return PRO_COURSES.some(function(c){return _proRights[c]===true;});
     },
+    sessionChanged:function(s){_setProOwner(_proIdentity(s));},
+    isChecking:function(){return !!(_proCurrent() && _proPending);},
+    needsRetry:function(){return !!(_proCurrent() && _proRetry);},
     unlock:function(){ if(!window.__SIM_LOCAL) return; try{ localStorage.setItem('mu-sim-pro','1'); }catch(e){}
       try{ if(window._renderCards) window._renderCards(); }catch(e){}
       try{ if(window.__simFetchSol) window.__simFetchSol(); }catch(e){} },
@@ -33791,97 +33862,92 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
         try{ localStorage.setItem('mu-sim-lic',id); }catch(e){} }
       return id;
     },
-    /* llama a la RPC sim_has_pro si el usuario está logueado y la función existe.
-       Degrada en silencio (tabla/función aún no creada → sigue con el mock). */
     syncFromServer:function(){
-      var au=window.__muAuth, s=au&&au.session&&au.session();
-      if(!au||!s||!s.access_token) return Promise.resolve(false);
-      return Promise.all(PRO_COURSES.map(function(course){
-        return au.api('/rest/v1/rpc/sim_has_pro',{method:'POST',body:JSON.stringify({p_course:course})})
-          .then(function(r){ return r.ok? r.json() : null; })
-          .then(function(v){ try{ localStorage.setItem('mu-sim-pro-srv-'+course, v===true?'1':'0'); }catch(e){} return v===true; })
-          .catch(function(){ return false; });
+      var au=window.__muAuth, id=_proCurrent();
+      if(!id||!au||!au.api) return Promise.resolve(false);
+      if(_proPending) return _proPending;
+      var epoch=_proEpoch, unavailable=false;
+      var p=Promise.all(PRO_COURSES.map(function(course){
+        return Promise.resolve().then(function(){
+          if(epoch!==_proEpoch||_proIdentity(_proSession())!==id) return false;
+          return au.api('/rest/v1/rpc/sim_has_pro',{method:'POST',body:JSON.stringify({p_course:course})})
+            .then(function(r){if(!r.ok){unavailable=true;return false;} return r.json();})
+            .then(function(v){if(typeof v!=='boolean') unavailable=true; return v===true;});
+        }).catch(function(){unavailable=true;return false;});
       })).then(function(res){
-        var any=res.some(Boolean);
-        if(any){ try{ if(window._renderCards) window._renderCards(); }catch(e){} }
-        return any;
-      });
+        if(epoch!==_proEpoch||_proIdentity(_proSession())!==id) return false;
+        var next=Object.create(null);
+        PRO_COURSES.forEach(function(c,i){next[c]=res[i]===true;});
+        var changed=PRO_COURSES.some(function(c){return !!_proRights[c]!==!!next[c];});
+        var lost=PRO_COURSES.some(function(c){return _proRights[c]===true&&!next[c];});
+        _proRights=next; _proRetry=unavailable;
+        if(changed) _clearSol(lost);
+        try{if(window._renderCards) window._renderCards();}catch(e){}
+        return res.some(Boolean);
+      }).finally(function(){if(_proPending===p) _proPending=null;});
+      _proPending=p; return p;
     }
   };
-  /* ── contenido Pro desde el servidor ───────────────────────────────────────
-     El inline solo trae lo renderizable + el resumen (teaser). Los pasos, "el
-     truco", "cómo reconocerlo" y las soluciones/rúbricas de las abiertas están
-     en Supabase → sim_solutions, con RLS (sim_has_pro). Aquí se traen UNA vez
-     para el usuario Pro y se fusionan sobre los MISMOS objetos-pregunta que ya
-     usan EXAMS / SIM_POOL / los simulacros por corte (identidad preservada). */
-  window.__simSolBySrc = window.__simSolBySrc || {};
-  window.__simSolEnBySrc = window.__simSolEnBySrc || {};
-  window.__simSolReady = false;
-  var _SOL_FIELDS = ['pasos','solucion','rubrica','antibobo','reconocer',
-                     'concepto','quePregunta','resultado','errorComun','resumen',
-                     'texto','opciones'];
+  /* Los datos devueltos por el servidor se fusionan temporalmente; al cambiar
+     sesión o derechos se restaura cada propiedad original de cada objeto. */
   function __simMergeSol(){
-    var map = window.__simSolBySrc, mapEn = window.__simSolEnBySrc, n=0;
-    var useEn = (window.curLang==='en');
+    if(!window.__simPro.anyPro()) return 0;
+    var map=window.__simSolBySrc, mapEn=window.__simSolEnBySrc, n=0;
+    var useEn=window.curLang==='en';
     function apply(q){
-      if(!q || !q._src) return;
-      var b = map[q._src]; if(!b) return;
-      var be = useEn ? mapEn[q._src] : null;
+      if(!q||!q._src) return;
+      var b=map[q._src]; if(!b) return;
+      var be=useEn?mapEn[q._src]:null;
+      var originals=_solOriginals.get(q);
+      if(!originals){originals=Object.create(null);_solOriginals.set(q,originals);}
       _SOL_FIELDS.forEach(function(k){
-        var v = (be && be[k]!=null) ? be[k] : b[k];
-        if(v==null) return;
-        if(Array.isArray(v) && !v.length) return;
-        q[k] = v;
+        var v=(be&&be[k]!=null)?be[k]:b[k];
+        if(v==null||(Array.isArray(v)&&!v.length)) return;
+        if(!Object.prototype.hasOwnProperty.call(originals,k)){
+          originals[k]={own:Object.prototype.hasOwnProperty.call(q,k),value:q[k]};
+        }
+        q[k]=v;
       });
       n++;
     }
-    Object.keys(EX).forEach(function(k){
-      (EX[k].preguntas||[]).forEach(apply);
-    });
-    Object.keys(window.SIM_POOL||{}).forEach(function(sl){
-      (window.SIM_POOL[sl]||[]).forEach(apply);
-    });
+    Object.keys(EX).forEach(function(k){(EX[k].preguntas||[]).forEach(apply);});
+    Object.keys(window.SIM_POOL||{}).forEach(function(sl){(window.SIM_POOL[sl]||[]).forEach(apply);});
     return n;
   }
-  window.__simMergeSol = __simMergeSol;
+  window.__simMergeSol=__simMergeSol;
   function __simApplySrcMap(rows){
     (rows||[]).forEach(function(row){
-      if(!row || !row.src) return;
-      window.__simSolBySrc[row.src] = row.body||{};
-      if(row.body_en) window.__simSolEnBySrc[row.src] = row.body_en;
+      if(!row||!row.src) return;
+      window.__simSolBySrc[row.src]=row.body||{};
+      if(row.body_en) window.__simSolEnBySrc[row.src]=row.body_en;
     });
-    window.__simSolReady = true;
+    window.__simSolReady=true;
     __simMergeSol();
     try{
-      var ec = document.getElementById('expl-card');
-      if(ec && ec.classList.contains('show') && window._renderExpl && window._currentQ!=null){
-        window._renderExpl(window._currentQ);
-      }
+      var ec=document.getElementById('expl-card');
+      if(ec&&ec.classList.contains('show')&&window._renderExpl&&window._currentQ!=null) window._renderExpl(window._currentQ);
     }catch(e){}
   }
-  window.__simFetchSol = function(){
+  window.__simFetchSol=function(){
+    if(!window.__simPro.anyPro()) return Promise.resolve(false);
     if(window.__simSolReady) return Promise.resolve(true);
-    if(!window.__simPro || !window.__simPro.anyPro()) return Promise.resolve(false);
-    /* local: espejo gitignored, sin servidor */
-    if(window.__SIM_LOCAL && window.__SIM_SOL_DEV){
-      var _en = window.__SIM_SOL_EN_DEV || {};
-      __simApplySrcMap(Object.keys(window.__SIM_SOL_DEV).map(function(k){
-        return { src:k, body:window.__SIM_SOL_DEV[k], body_en:_en[k]||null };
-      }));
+    if(_solPending) return _solPending;
+    if(_localPro()&&window.__SIM_SOL_DEV){
+      var en=window.__SIM_SOL_EN_DEV||{};
+      __simApplySrcMap(Object.keys(window.__SIM_SOL_DEV).map(function(k){return {src:k,body:window.__SIM_SOL_DEV[k],body_en:en[k]||null};}));
       return Promise.resolve(true);
     }
-    var au = window.__muAuth, s = au && au.session && au.session();
-    if(!au || !s || !s.access_token) return Promise.resolve(false);
-    /* sin filtro de course: la RLS (sim_has_pro por course_id) devuelve solo las
-       materias que el usuario compró. */
-    return au.api('/rest/v1/sim_solutions?select=src,body,body_en', {method:'GET'})
-      .then(function(r){ return r.ok ? r.json() : []; })
+    var au=window.__muAuth, id=_proCurrent(), epoch=_proEpoch, se=_solEpoch;
+    if(!id||!au||!au.api) return Promise.resolve(false);
+    var p=au.api('/rest/v1/sim_solutions?select=src,body,body_en',{method:'GET'})
+      .then(function(r){return r.ok?r.json():[];})
       .then(function(rows){
-        if(!Array.isArray(rows) || !rows.length) return false;
-        __simApplySrcMap(rows);
-        return true;
-      })
-      .catch(function(){ return false; });
+        if(epoch!==_proEpoch||se!==_solEpoch||_proIdentity(_proSession())!==id||!window.__simPro.anyPro()) return false;
+        if(!Array.isArray(rows)||!rows.length) return false;
+        __simApplySrcMap(rows); return true;
+      }).catch(function(){return false;})
+      .finally(function(){if(_solPending===p) _solPending=null;});
+    _solPending=p; return p;
   };
 
   /* ── Red de seguridad de pagos ─────────────────────────────────────────────
@@ -33932,10 +33998,11 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
         else { try{ window.__simVerifyPayments(); }catch(e){} }   // ¿pagó y el webhook no llegó?
       });
     }catch(e){}
-    /* si ya venía Pro por cache local, no esperes al RPC */
-    if(window.__simPro && window.__simPro.anyPro()) try{ window.__simFetchSol(); }catch(e){}
+    /* No solicitar soluciones a partir de derechos antiguos. Solo mock local. */
+    if(_localPro()) try{ window.__simFetchSol(); }catch(e){}
   }
   window.__simSyncPro = __simSyncPro;
+  if(window.addEventListener) window.addEventListener('online',__simSyncPro);
   __simSyncPro();
   /* __muAuth se define MÁS ABAJO en el archivo — esta IIFE corre antes.
      Reintenta enganchar onChange (y disparar un sync inicial) hasta que exista. */
@@ -34071,6 +34138,14 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
   window.__simProGate=function(ex){
     if(!ex || !ex._corte || ex._reto || ex._srs) return true;
     if(window.__simPro.isPro(ex._slug||'calcdif')) return true;
+    if(window.__simPro.isChecking&&window.__simPro.isChecking()){
+      try{if(window._muToast) window._muToast(_t('Verificando tu acceso… Intenta de nuevo en un momento.','Checking your access… Try again in a moment.'));}catch(e){}
+      return false;
+    }
+    if(window.__simPro.needsRetry&&window.__simPro.needsRetry()){
+      try{window.__simSyncPro&&window.__simSyncPro(); if(window._muToast) window._muToast(_t('No pudimos verificar tu acceso. Revisa tu conexión e intenta de nuevo.','We could not verify your access. Check your connection and try again.'));}catch(e){}
+      return false;
+    }
     if(window.__SIM_LOCAL && /[?&]freeplay=1/.test(location.href)) return true; /* bypass solo para pruebas locales */
     /* El simulacro completo por corte es MathUNAL Pro. La versión gratis es
        el diagnóstico (#diagnostico) — 6 preguntas + nivel de preparación. */
@@ -36019,7 +36094,7 @@ window.__muCalICS = function(){
 window.__muAuth = (function(){
   var URL_ = (window.MU_SB_URL||'https://goxhxrdchfyphkenixng.supabase.co');
   var ANON = (window.MU_SB_ANON||'sb_publishable_rR_f3qmPj_L-tuwrGUYxnA__MWGwobe');
-  var SKEY='mu-auth', _s=null, _subs=[];
+  var SKEY='mu-auth', _s=null, _subs=[], _verifySeq=0;
   function load(){ try{ _s=JSON.parse(localStorage.getItem(SKEY)||'null'); }catch(e){ _s=null; } return _s; }
   /* Al cerrar sesion (o si el refresh falla) se borra de Cache Storage lo que
      un service worker viejo haya guardado de Supabase y no sea publico: solo se
@@ -36043,14 +36118,24 @@ window.__muAuth = (function(){
       }).catch(function(){});
     }catch(e){}
   }
-  function store(s){ _s=s; try{ s?localStorage.setItem(SKEY,JSON.stringify(s)):localStorage.removeItem(SKEY); }catch(e){} if(!s) purgeUserCaches(); _subs.forEach(function(f){try{f(s);}catch(e){}}); }
+  function notifySession(s){
+    if(!s) purgeUserCaches();
+    try{if(window.__simPro&&window.__simPro.sessionChanged) window.__simPro.sessionChanged(s);}catch(e){}
+    _subs.forEach(function(f){try{f(s);}catch(e){}});
+  }
+  function store(s){ _s=s; try{ s?localStorage.setItem(SKEY,JSON.stringify(s)):localStorage.removeItem(SKEY); }catch(e){} notifySession(s); }
+  // Other tabs cannot keep using a session that was explicitly changed elsewhere.
+  if(window.addEventListener) window.addEventListener('storage',function(e){
+    if(e.key!==SKEY&&e.key!==null) return;
+    _verifySeq++; load(); notifySession(_s);
+  });
   function onChange(f){ _subs.push(f); }
   function session(){ return _s; }
   function email(){ return _s && _s.user && _s.user.email; }
   function _setFromTokenResp(j){
     if(!j || !j.access_token) return null;
     var s={ access_token:j.access_token, refresh_token:j.refresh_token,
-      expires_at: Date.now() + (j.expires_in||3600)*1000, user: j.user||_s&&_s.user };
+      expires_at: Date.now() + (j.expires_in||3600)*1000, user: Object.prototype.hasOwnProperty.call(j,'user')?j.user:(_s&&_s.user) };
     store(s); return s;
   }
   function sendCode(mail){
@@ -36060,24 +36145,28 @@ window.__muAuth = (function(){
     }).then(function(r){ return r.ok ? {ok:true} : r.json().then(function(e){ return {ok:false, err:(e&&(e.msg||e.error_description||e.message))||('HTTP '+r.status)}; }); });
   }
   function verify(mail, code){
+    var seq=++_verifySeq;
     return fetch(URL_+'/auth/v1/verify', {method:'POST',
       headers:{'Content-Type':'application/json', apikey:ANON},
       body: JSON.stringify({ email: mail, token: String(code).trim(), type:'email' })
     }).then(function(r){ return r.json().then(function(j){
+        if(seq!==_verifySeq) return {ok:false,err:'La sesión cambió. Intenta de nuevo.'};
         if(r.ok && j.access_token){ _setFromTokenResp(j); return {ok:true}; }
         return {ok:false, err:(j&&(j.msg||j.error_description||j.message))||'Código inválido'};
       }); });
   }
   function refresh(){
     if(!_s||!_s.refresh_token) return Promise.resolve(null);
+    var started=_s;
     return fetch(URL_+'/auth/v1/token?grant_type=refresh_token', {method:'POST',
       headers:{'Content-Type':'application/json', apikey:ANON},
       body: JSON.stringify({ refresh_token: _s.refresh_token })
     }).then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(j){ if(j&&j.access_token) return _setFromTokenResp(j); store(null); return null; })
+      .then(function(j){ if(_s!==started) return _s; if(j&&j.access_token) return _setFromTokenResp(j); store(null); return null; })
       .catch(function(){ return _s; });
   }
   function signOut(){
+    _verifySeq++;
     var s=_s;
     if(s&&s.access_token){ try{ fetch(URL_+'/auth/v1/logout',{method:'POST',headers:{apikey:ANON,Authorization:'Bearer '+s.access_token}}); }catch(e){} }
     store(null);
@@ -36102,12 +36191,14 @@ window.__muAuth = (function(){
     if(h.indexOf('access_token=')<0) return false;
     var p=new URLSearchParams(h.replace(/^#/,''));
     if(p.get('access_token')){
+      _verifySeq++;
       _setFromTokenResp({ access_token:p.get('access_token'), refresh_token:p.get('refresh_token'),
         expires_in:+(p.get('expires_in')||3600), user:null });
+      var captured=_s;
       /* limpia el hash y trae el user */
       try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
       api('/auth/v1/user',{method:'GET'}).then(function(r){return r.ok?r.json():null;}).then(function(u){
-        if(u&&u.id && _s){ _s.user=u; store(_s); }
+        if(u&&u.id && _s===captured){ _s.user=u; store(_s); }
       });
       return true;
     }
@@ -38567,7 +38658,7 @@ window.__muMateriaInit = function(){
     ls('mu-racha', JSON.stringify(r));
   }
 
-  function isPro(){ return lg('mu-sim-pro','')==='1' || !!lsKeys().filter(function(k){return k.indexOf('mu-sim-pro-srv-')===0;}).length; }
+  function isPro(){ return !!(window.__simPro&&window.__simPro.anyPro()); }
   function estado(){
     var res=[]; try{ res=JSON.parse(lg('mu-results','[]'))||[]; }catch(e){}
     var sims=res.filter(function(r){ return r.exam; }).length;
