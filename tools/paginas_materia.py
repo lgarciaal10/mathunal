@@ -202,9 +202,17 @@ open(os.path.join(RAIZ, 'simulacro', 'index.html'), 'w', encoding='utf8').write(
   f'</div></body></html>\n')
 urls.insert(1, (f'{DOM}/simulacro/', 'monthly', '0.9'))
 
+# conserva las URL que otras partes del sitio ya pusieron en el sitemap (p. ej. /biblioteca/)
+_prev = os.path.join(RAIZ, 'sitemap.xml')
+if os.path.exists(_prev):
+    _ya = {u for u, _, _ in urls}
+    for loc, freq in re.findall(r'<loc>([^<]+)</loc>(?:\s*<lastmod>[^<]*</lastmod>)?\s*(?:<changefreq>([^<]+)</changefreq>)?', open(_prev, encoding='utf8').read()):
+        if loc not in _ya and not loc.startswith(f'{DOM}/simulacro/'):
+            urls.append((loc, freq or 'monthly', '0.6')); _ya.add(loc)
+
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u, f, p in urls:
     sm += f'  <url>\n    <loc>{u}</loc>\n    <lastmod>{hoy}</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{p}</priority>\n  </url>\n'
 sm += '</urlset>\n'
 open(os.path.join(RAIZ, 'sitemap.xml'), 'w', encoding='utf8').write(sm)
-print(f'{len(urls)-2} páginas de materia + índice + sitemap con {len(urls)} URL')
+print(f'sitemap con {len(urls)} URL')

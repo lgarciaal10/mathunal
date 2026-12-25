@@ -18231,6 +18231,8 @@ html[lang="en"] .review-item:nth-child(2) .ri-ans::after{content:'✓ Solution a
 
 /* ── Más materias llegando pronto ── */
 .prox-card{background:var(--card);border:2px solid var(--br2);border-radius:12px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;transition:all .2s;position:relative;overflow:hidden}
+.prox-card:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+a.prox-card{text-decoration:none;color:inherit}
 .prox-card:hover{border-color:var(--bra);transform:translateY(-3px);box-shadow:var(--shadow-hover)}
 .prox-card > *:not(.prox-sym){position:relative;z-index:1}
 .prox-sym{position:absolute;right:8px;top:50%;font-family:'Literata',serif;font-weight:700;font-size:3.7rem;line-height:1;
@@ -20820,6 +20822,8 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
 #mu-app:has(.v3-hero) .cc:hover,
 #mu-app:has(.v3-hero) .sim-prev-card:hover{transform:none}
 #mu-app:has(.v3-hero) .sim-prev-card{border-color:var(--v3-line)}
+#mu-app:has(.v3-hero) .prox-sym{display:none}
+#mu-app:has(.v3-hero) .prox-card:hover{transform:none}
 #mu-app:has(.v3-hero) .sim-prev-meta{font:400 .85rem/1.4 'Space Grotesk',sans-serif;color:var(--t2)}
 #mu-app:has(.v3-hero) .sim-home-hd{font:600 1.05rem/1.3 'Space Grotesk',sans-serif;letter-spacing:0;text-transform:none;color:var(--t1)}
 /* Una acción principal por zona: elegir materias y empezar pasan a secundarios. */
@@ -20891,6 +20895,7 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
     <a href="#formulas">Fórmulas</a>
     <a href="#simulacros">Simulacros</a>
     <a href="#diagnostico">Diagnóstico</a>
+    <a href="/biblioteca/" id="mu-bib-nav">Biblioteca</a>
   </div>
 
   <!-- Más ▾ dropdown -->
@@ -20996,6 +21001,7 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
   <a href="#formulas" onclick="tmob()">Fórmulas</a>
   <a href="#simulacros" onclick="tmob()">Simulacros</a>
   <a href="#diagnostico" onclick="tmob()">Diagnóstico</a>
+  <a href="/biblioteca/" id="mu-bib-mob">Biblioteca nacional</a>
   <a href="#juegos" onclick="tmob()">Juegos</a>
   <a href="#hoy" onclick="tmob()" id="mob-hoy">Pregunta del día</a>
   <a href="#calendario" onclick="tmob()" id="mob-cal">Calendario académico</a>
@@ -21137,6 +21143,44 @@ html[data-theme="light"]{ --v3-line:rgba(15,23,42,.14); }
       <div id="mu-home-semana" style="display:none;max-width:520px;margin:0 0 1.1rem"></div>
       <div class="mat-uni-grid" id="mat-grid-uni"></div>
     </div>
+  </div>
+</section>
+
+<!-- BIBLIOTECA NACIONAL (llegó de main el 25 dic; reemplaza a "Próximamente") -->
+<section id="proximamente" class="section-pad">
+  <div class="wrap">
+    <div class="prox-header fi" style="text-align:center;margin-bottom:2rem">
+      <span class="sec-label">Biblioteca nacional · Nueva</span>
+      <h2>Más materias para estudiar</h2>
+      <p>Explora las nuevas rutas de estudio, ejercicios propios y referencias para colegio y universidad.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1rem">
+      <a href="/biblioteca/fisica/" class="prox-card fi" style="transition-delay:0s">
+        <span class="prox-sym" aria-hidden="true">F</span>
+        <span class="prox-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg> Ciencias</span>
+        <div class="prox-name">Física</div>
+        <div class="prox-sub">Mecánica, movimiento, energía y electricidad.</div>
+      </a>
+      <a href="/biblioteca/quimica/" class="prox-card fi" style="transition-delay:.08s">
+        <span class="prox-sym" aria-hidden="true">⚛</span>
+        <span class="prox-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M10 2v6.5L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 8.5V2"/><path d="M8 15h8"/></svg> Ciencias</span>
+        <div class="prox-name">Química</div>
+        <div class="prox-sub">Materia, reacciones, soluciones y equilibrio.</div>
+      </a>
+      <a href="/biblioteca/estadistica/" class="prox-card fi" style="transition-delay:.16s">
+        <span class="prox-sym" aria-hidden="true">σ</span>
+        <span class="prox-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="4" y2="14"/><line x1="12" y1="20" x2="12" y2="7"/><line x1="20" y1="20" x2="20" y2="4"/></svg> Matemáticas</span>
+        <div class="prox-name">Estadística</div>
+        <div class="prox-sub">Probabilidad, distribuciones y estadística inferencial.</div>
+      </a>
+      <a href="/biblioteca/materiales/" class="prox-card fi" style="transition-delay:.24s">
+        <span class="prox-sym" aria-hidden="true">τ</span>
+        <span class="prox-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="4"/><line x1="7" y1="10" x2="7" y2="4"/><line x1="17" y1="10" x2="17" y2="4"/><line x1="7" y1="20" x2="7" y2="14"/><line x1="17" y1="20" x2="17" y2="14"/></svg> Ingeniería</span>
+        <div class="prox-name">Ciencia de Materiales</div>
+        <div class="prox-sub">Propiedades, estructura y comportamiento de materiales.</div>
+      </a>
+    </div>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-top:1.2rem"><a class="btn-o" href="/biblioteca/" id="mu-bib-home">Ver biblioteca nacional →</a><a class="btn-o" href="/biblioteca/universidades/" id="mu-bib-unis">Universidades de Colombia →</a></div>
   </div>
 </section>
 
@@ -34233,12 +34277,12 @@ var LANG_ES={
   "tl-tag":"La historia detrás","tl-title":"De un PDF suelto a 60.000 visitas",
   "tl-sub":"MathUNAL no nació como proyecto. Nació como necesidad.",
   /* Proximamente */
-  "prox-tag":"En desarrollo · 2026","prox-h":"Más materias llegando pronto",
-  "prox-p":"MathUNAL se expande más allá de matemáticas. Si tienes material de estas materias, puedes aportarlo desde ya.",
-  "prox-1-cat":"Ciencias","prox-1-n":"Física I","prox-1-d":"Mecánica, cinemática, dinámica y energía para ingeniería.",
-  "prox-2-cat":"Ciencias","prox-2-n":"Química General","prox-2-d":"Estequiometría, termodinámica química y electroquímica.",
+  "prox-tag":"Biblioteca nacional · Nueva","prox-h":"Más materias para estudiar",
+  "prox-p":"Explora las nuevas rutas de estudio, ejercicios propios y referencias para colegio y universidad.",
+  "prox-1-cat":"Ciencias","prox-1-n":"Física","prox-1-d":"Mecánica, movimiento, energía y electricidad.",
+  "prox-2-cat":"Ciencias","prox-2-n":"Química","prox-2-d":"Materia, reacciones, soluciones y equilibrio.",
   "prox-3-cat":"Matemáticas","prox-3-n":"Estadística","prox-3-d":"Probabilidad, distribuciones y estadística inferencial.",
-  "prox-4-cat":"Ingeniería","prox-4-n":"Mecánica de Sólidos","prox-4-d":"Estática, resistencia de materiales y análisis estructural.",
+  "prox-4-cat":"Ingeniería","prox-4-n":"Ciencia de Materiales","prox-4-d":"Propiedades, estructura y comportamiento de materiales.",
   /* Pack v2 (visible) */
   "pk-tag":"Para ir más lejos","pk-h1":"Todo ya es gratis.","pk-h2":"El solucionario, no.",
   "pk-sub":"Practicar parciales sin saber dónde fallaste es estudiar a ciegas. El Pack te da el procedimiento completo — paso a paso, con la misma lógica del examen real.",
@@ -34510,12 +34554,12 @@ var LANG_EN={
   "tl-tag":"The story behind it","tl-title":"From a loose PDF to 60,000 visits",
   "tl-sub":"MathUNAL wasn't born as a project. It was born out of necessity.",
   /* Proximamente */
-  "prox-tag":"In development · 2026","prox-h":"More subjects coming soon",
-  "prox-p":"MathUNAL is expanding beyond math. If you have material for these subjects, you can contribute it now.",
-  "prox-1-cat":"Sciences","prox-1-n":"Physics I","prox-1-d":"Mechanics, kinematics, dynamics and energy for engineering.",
-  "prox-2-cat":"Sciences","prox-2-n":"General Chemistry","prox-2-d":"Stoichiometry, chemical thermodynamics and electrochemistry.",
+  "prox-tag":"National library · New","prox-h":"More subjects to study",
+  "prox-p":"Explore study paths, original exercises and references for school and university (in Spanish).",
+  "prox-1-cat":"Sciences","prox-1-n":"Physics","prox-1-d":"Mechanics, motion, energy and electricity.",
+  "prox-2-cat":"Sciences","prox-2-n":"Chemistry","prox-2-d":"Matter, reactions, solutions and equilibrium.",
   "prox-3-cat":"Mathematics","prox-3-n":"Statistics","prox-3-d":"Probability, distributions and inferential statistics.",
-  "prox-4-cat":"Engineering","prox-4-n":"Solid Mechanics","prox-4-d":"Statics, strength of materials and structural analysis.",
+  "prox-4-cat":"Engineering","prox-4-n":"Materials Science","prox-4-d":"Properties, structure and behavior of materials.",
   /* Pack v2 (visible) */
   "pk-tag":"To go further","pk-h1":"Everything is already free.","pk-h2":"The solutions, not so much.",
   "pk-sub":"Practicing exams without knowing where you went wrong is studying blind. The Pack gives you the full procedure — step by step, with the same logic as the real exam.",
@@ -35001,6 +35045,8 @@ function setLang(lang){
   setText('#proximamente .sec-label','prox-tag'); setText('#proximamente h2','prox-h'); setText('#proximamente > .wrap > p, #proximamente p','prox-p');
   var proxH2=document.querySelector('#proximamente h2'); if(proxH2&&L['prox-h']) proxH2.textContent=L['prox-h'];
   var proxP=document.querySelector('#proximamente .prox-header p'); if(proxP&&L['prox-p']) proxP.textContent=L['prox-p'];
+  var bibEN=(L['prox-h']==='More subjects to study');
+  [['mu-bib-nav','Biblioteca','Library (ES)'],['mu-bib-mob','Biblioteca nacional','National library (ES)'],['mu-bib-home','Ver biblioteca nacional →','National library (ES) →'],['mu-bib-unis','Universidades de Colombia →','Colombian universities (ES) →']].forEach(function(b){var a=document.getElementById(b[0]);if(a)a.textContent=b[bibEN?2:1];});
   var proxCards=document.querySelectorAll('#proximamente .prox-card');
   var proxKeys=[['prox-1-cat','prox-1-n','prox-1-d'],['prox-2-cat','prox-2-n','prox-2-d'],['prox-3-cat','prox-3-n','prox-3-d'],['prox-4-cat','prox-4-n','prox-4-d']];
   proxCards.forEach(function(el,i){ if(!proxKeys[i])return;
@@ -35696,7 +35742,7 @@ var CALENDARIO_ACADEMICO = {
     eventos: [
       {f:'2027-01-31', t:'Límite: inscripción de asignaturas', tEn:'Deadline: course registration', tipo:'limite'},
       {f:'2027-02-01', t:'Inicio de clases', tEn:'Classes begin', sem:1, tipo:'inicio'},
-      {f:'2027-03-22', t:'Semana Santa (22 al 26 de marzo)', tEn:'Holy Week (March 22–26)', tipo:'limite'},
+      {f:'2027-03-22', fin:'2027-03-26', t:'Semana Santa (22 al 26 de marzo)', tEn:'Holy Week (March 22–26)', tipo:'limite'},
       {f:'2027-05-29', t:'Fin de clases', tEn:'Classes end', sem:16, tipo:'inicio'},
       {f:'2027-06-01', t:'Inicia el período intersemestral (hasta el 2 de julio)', tEn:'Intersession begins (until July 2)', tipo:'limite'},
       {f:'2027-06-04', t:'Reporte de notas final (100%) — hasta las 5:00 p.m.', tEn:'Final grade report (100%) — until 5:00 p.m.', sem:17, tipo:'corte'}
@@ -35815,11 +35861,15 @@ window.__muCalICS = function(){
   var lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MathUNAL//Calendario Academico//ES','CALSCALE:GREGORIAN'];
   C.eventos.forEach(function(e,i){
     var d = e.f.replace(/-/g,'');
+    // DTEND is exclusive for all-day iCalendar events (RFC 5545).
+    var end = new Date((e.fin||e.f)+'T00:00:00Z');
+    end.setUTCDate(end.getUTCDate()+1);
+    var endDate = end.toISOString().slice(0,10).replace(/-/g,'');
     lines.push('BEGIN:VEVENT');
     lines.push('UID:mathunal-'+(C.periodo||'')+'-'+i+'@mathunal');
     lines.push('DTSTAMP:'+stamp(now));
     lines.push('DTSTART;VALUE=DATE:'+d);
-    lines.push('DTEND;VALUE=DATE:'+d);
+    lines.push('DTEND;VALUE=DATE:'+endDate);
     lines.push('SUMMARY:'+(e.t||'').replace(/[,;\\]/g,' '));
     lines.push('DESCRIPTION:'+(C.fuente||'')+' — mathunal.com');
     lines.push('BEGIN:VALARM');
