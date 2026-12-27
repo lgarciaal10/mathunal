@@ -1,0 +1,569 @@
+{
+ "carrera": {
+  "nombre": "Ingeniería Mecánica",
+  "sede": "Medellín",
+  "facultad": "Facultad de Minas",
+  "plan": "programa curricular vigente (malla actualizada)",
+  "version": "borrador",
+  "fuente": "https://minas.medellin.unal.edu.co/images/Mallas-Actualizadas/Programa_Curricular_Ingenieria_Mecanica.pdf",
+  "creditos_totales": 180,
+  "semestres_plan": 10,
+  "componentes": {
+   "F": 45,
+   "P": 99,
+   "L": 36
+  },
+  "tipologias": {
+   "F": "Fundamentación",
+   "P": "Formación disciplinar o profesional",
+   "L": "Libre elección"
+  },
+  "creditos_por_semestre_pdf": [
+   19,
+   18,
+   21,
+   19,
+   17,
+   17,
+   15,
+   21,
+   18,
+   15
+  ],
+  "universidad": "Universidad Nacional de Colombia",
+  "universidad_corta": "UNAL",
+  "pais": "Colombia",
+  "slug": "ing-mecanica-medellin",
+  "estado": "borrador",
+  "periodo": "semestre",
+  "revision": "2026-11-19"
+ },
+ "materias": [
+  {
+   "id": "1000008-M",
+   "nombre": "Geometría Vectorial y Analítica",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [],
+   "semestre_sugerido": 1
+  },
+  {
+   "id": "1000004-M",
+   "nombre": "Cálculo Diferencial",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [],
+   "semestre_sugerido": 1
+  },
+  {
+   "id": "1000003-M",
+   "nombre": "Álgebra Lineal",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [
+    "1000008-M"
+   ],
+   "semestre_sugerido": 2
+  },
+  {
+   "id": "1000005-M",
+   "nombre": "Cálculo Integral",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [
+    "1000004-M"
+   ],
+   "semestre_sugerido": 2
+  },
+  {
+   "id": "1000006-M",
+   "nombre": "Cálculo en Varias Variables",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [
+    "1000005-M"
+   ],
+   "semestre_sugerido": 3
+  },
+  {
+   "id": "1000007-M",
+   "nombre": "Ecuaciones Diferenciales",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [
+    "1000005-M",
+    "1000003-M"
+   ],
+   "semestre_sugerido": 3
+  },
+  {
+   "id": "3010651",
+   "nombre": "Estadística I",
+   "creditos": 3,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [
+    "1000005-M"
+   ],
+   "semestre_sugerido": 4,
+   "nota": "Discrepancia en el PDF oficial: escribe el código 1000004-M (Cálculo Diferencial) con el nombre Cálculo Integral. Se usa Cálculo Integral. Verificar en el SIA."
+  },
+  {
+   "id": "1000019-M",
+   "nombre": "Física Mecánica",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Física",
+   "prerrequisitos": [
+    "1000004-M",
+    "1000008-M"
+   ],
+   "semestre_sugerido": 2
+  },
+  {
+   "id": "1000017-M",
+   "nombre": "Física de Electricidad y Magnetismo",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Física",
+   "prerrequisitos": [
+    "1000019-M",
+    "1000005-M"
+   ],
+   "semestre_sugerido": 3,
+   "nota": "Discrepancia entre fuentes: el sitio de asignaturas solo lista Física Mecánica; la malla oficial pide además Cálculo Integral."
+  },
+  {
+   "id": "3006829",
+   "nombre": "Química General",
+   "creditos": 3,
+   "tipologia": "F",
+   "componente": "Química",
+   "prerrequisitos": [],
+   "semestre_sugerido": 1
+  },
+  {
+   "id": "3010435",
+   "nombre": "Fundamentos de Programación",
+   "creditos": 3,
+   "tipologia": "F",
+   "componente": "Herramientas de informática",
+   "prerrequisitos": [
+    "1000003-M"
+   ],
+   "semestre_sugerido": 3
+  },
+  {
+   "id": "3007796",
+   "nombre": "Introducción a la Ingeniería Mecánica",
+   "creditos": 2,
+   "tipologia": "P",
+   "componente": "Introducción a la ingeniería",
+   "prerrequisitos": [],
+   "semestre_sugerido": 1
+  },
+  {
+   "id": "3010475",
+   "nombre": "Electrónica Básica",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Mecatrónica",
+   "prerrequisitos": [
+    "1000017-M"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar.",
+   "semestre_sugerido": 4
+  },
+  {
+   "id": "3010418",
+   "nombre": "Modelamiento: Electromecánica",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Mecatrónica",
+   "prerrequisitos": [
+    "1000017-M",
+    "1000007-M"
+   ],
+   "semestre_sugerido": 6
+  },
+  {
+   "id": "3007753",
+   "nombre": "Fundamentos de Control",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Mecatrónica",
+   "prerrequisitos": [
+    "1000007-M"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar.",
+   "semestre_sugerido": 8
+  },
+  {
+   "id": "3010456",
+   "nombre": "Diseño Mecatrónico",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Mecatrónica",
+   "prerrequisitos": [
+    "3010475",
+    "3010435"
+   ],
+   "correquisitos": [
+    "3010654"
+   ],
+   "semestre_sugerido": 8
+  },
+  {
+   "id": "3010478",
+   "nombre": "Termodinámica General",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Máquinas y sistemas termofluídicos",
+   "prerrequisitos": [
+    "1000019-M"
+   ],
+   "semestre_sugerido": 3
+  },
+  {
+   "id": "3010409",
+   "nombre": "Fundamentos de Termo-Fluidos",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Máquinas y sistemas termofluídicos",
+   "prerrequisitos": [
+    "1000007-M",
+    "3010478"
+   ],
+   "semestre_sugerido": 4
+  },
+  {
+   "id": "3010427",
+   "nombre": "Transferencia de Calor",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Máquinas y sistemas termofluídicos",
+   "prerrequisitos": [
+    "3010409"
+   ],
+   "semestre_sugerido": 5
+  },
+  {
+   "id": "3010474",
+   "nombre": "Conversión de Energía en Sistemas Termofluídicos",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Máquinas y sistemas termofluídicos",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "3010409"
+   ],
+   "nota": "Discrepancia entre fuentes: la malla oficial lo marca como correquisito de Fundamentos de Termo-Fluidos; el sitio de asignaturas lo lista como prerrequisito.",
+   "semestre_sugerido": 5
+  },
+  {
+   "id": "3010467",
+   "nombre": "Laboratorio de Ciencias Térmicas",
+   "creditos": 2,
+   "tipologia": "P",
+   "componente": "Máquinas y sistemas termofluídicos",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "3010427"
+   ],
+   "nota": "Discrepancia entre fuentes: la malla oficial lo marca como correquisito de Transferencia de Calor; el sitio de asignaturas lo lista como prerrequisito.",
+   "semestre_sugerido": 6
+  },
+  {
+   "id": "3010441",
+   "nombre": "Dibujo Mecánico",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Mecánica y diseño",
+   "prerrequisitos": [],
+   "semestre_sugerido": 1
+  },
+  {
+   "id": "3010434",
+   "nombre": "Estática",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Mecánica y diseño",
+   "prerrequisitos": [
+    "1000019-M"
+   ],
+   "semestre_sugerido": 3
+  },
+  {
+   "id": "3010442",
+   "nombre": "Dinámica",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Mecánica y diseño",
+   "prerrequisitos": [
+    "3010434"
+   ],
+   "semestre_sugerido": 4
+  },
+  {
+   "id": "3010417",
+   "nombre": "Mecánica de Sólidos",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Mecánica y diseño",
+   "prerrequisitos": [
+    "3010434"
+   ],
+   "semestre_sugerido": 4
+  },
+  {
+   "id": "3010433",
+   "nombre": "Elementos de Máquinas",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Mecánica y diseño",
+   "prerrequisitos": [
+    "3010417"
+   ],
+   "semestre_sugerido": 5
+  },
+  {
+   "id": "3011065",
+   "nombre": "Diseño Mecánico: Básico",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Mecánica y diseño",
+   "prerrequisitos": [
+    "3010441",
+    "3010433"
+   ],
+   "semestre_sugerido": 6
+  },
+  {
+   "id": "3010654",
+   "nombre": "Diseño Mecánico: Conceptual",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Mecánica y diseño",
+   "prerrequisitos": [
+    "3011065"
+   ],
+   "nota": "Discrepancia entre fuentes: créditos y prerrequisitos de Conceptual y Computacional aparecen intercambiados entre la malla oficial y el sitio de asignaturas. Además, el PDF oficial escribe Diseño Mecánico: Básico con el código 3010443 y la malla con 3011065. Verificar.",
+   "semestre_sugerido": 7
+  },
+  {
+   "id": "3010653",
+   "nombre": "Diseño Mecánico: Computacional",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Mecánica y diseño",
+   "prerrequisitos": [
+    "3010417",
+    "1000003-M"
+   ],
+   "semestre_sugerido": 7,
+   "nota": "Discrepancia entre fuentes: créditos y prerrequisitos de Conceptual y Computacional aparecen intercambiados entre la malla oficial y el sitio de asignaturas. Verificar."
+  },
+  {
+   "id": "3010432",
+   "nombre": "Diseño Mecánico: Integrado",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Mecánica y diseño",
+   "prerrequisitos": [
+    "3010653"
+   ],
+   "semestre_sugerido": 8
+  },
+  {
+   "id": "3007309",
+   "nombre": "Ciencia de Materiales",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Materiales y procesos de manufactura",
+   "prerrequisitos": [
+    "3006829"
+   ],
+   "semestre_sugerido": 2
+  },
+  {
+   "id": "3010470",
+   "nombre": "Selección de Materiales",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Materiales y procesos de manufactura",
+   "prerrequisitos": [
+    "3007309"
+   ],
+   "correquisitos": [
+    "3010417"
+   ],
+   "semestre_sugerido": 5,
+   "nota": "Discrepancia entre fuentes: la malla oficial pide Mecánica de Sólidos como correquisito; el sitio de asignaturas la lista como prerrequisito."
+  },
+  {
+   "id": "3010419",
+   "nombre": "Procesos de Manufactura I",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Materiales y procesos de manufactura",
+   "prerrequisitos": [
+    "3010470"
+   ],
+   "semestre_sugerido": 6
+  },
+  {
+   "id": "3010420",
+   "nombre": "Procesos de Manufactura II",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Materiales y procesos de manufactura",
+   "prerrequisitos": [
+    "3010419"
+   ],
+   "semestre_sugerido": 7
+  },
+  {
+   "id": "3010416",
+   "nombre": "Laboratorio de Fabricación",
+   "creditos": 2,
+   "tipologia": "P",
+   "componente": "Materiales y procesos de manufactura",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "3010420"
+   ],
+   "semestre_sugerido": 7,
+   "nota": "Discrepancia entre fuentes: la malla oficial lo marca como correquisito de Procesos de Manufactura II; el sitio de asignaturas lo lista como prerrequisito."
+  },
+  {
+   "id": "3010466",
+   "nombre": "Laboratorio de Materiales",
+   "creditos": 1,
+   "tipologia": "P",
+   "componente": "Materiales y procesos de manufactura",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "3010470"
+   ],
+   "semestre_sugerido": 5,
+   "nota": "Discrepancia entre fuentes: la malla oficial lo marca como correquisito de Selección de Materiales; el sitio de asignaturas lo lista como prerrequisito."
+  },
+  {
+   "id": "3010408",
+   "nombre": "Fundamentos de Proyectos en Ingeniería",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Proyectos en ingeniería",
+   "prerrequisitos": [
+    "3007796"
+   ],
+   "avance": [
+    {
+     "c": "F",
+     "p": 40
+    }
+   ],
+   "semestre_sugerido": 4
+  },
+  {
+   "id": "3010407",
+   "nombre": "Estructuración y Evaluación de Proyectos de Ingeniería",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Proyectos en ingeniería",
+   "prerrequisitos": [
+    "3010408"
+   ],
+   "avance": [
+    {
+     "c": "P",
+     "p": 20
+    }
+   ],
+   "semestre_sugerido": 6
+  },
+  {
+   "id": "3010439",
+   "nombre": "Proyecto Integrado de Ingeniería",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Proyectos en ingeniería",
+   "prerrequisitos": [
+    "3010407"
+   ],
+   "avance": [
+    {
+     "c": "F",
+     "p": 100
+    },
+    {
+     "c": "P",
+     "p": 70
+    }
+   ],
+   "semestre_sugerido": 8
+  },
+  {
+   "id": "3007438",
+   "nombre": "Trabajo de Grado",
+   "creditos": 6,
+   "tipologia": "P",
+   "componente": "Trabajo de grado",
+   "prerrequisitos": [],
+   "avance": [
+    {
+     "c": "P",
+     "p": 80
+    },
+    {
+     "c": "F",
+     "p": 100
+    }
+   ],
+   "nota": "Alternativas de 6 créditos según la malla: Práctica de Extensión (3010683) o Cursos de Posgrado (3007439). El sitio de asignaturas lista otro código (3007440) y solo el 80 % de formación profesional.",
+   "semestre_sugerido": 10
+  }
+ ],
+ "bolsas": [
+  {
+   "id": "opt_fund",
+   "nombre": "Optativa de fundamentación",
+   "tipologia": "F",
+   "creditos_requeridos": 4,
+   "semestres": {
+    "5": 4
+   }
+  },
+  {
+   "id": "opt_disc",
+   "nombre": "Optativas disciplinares",
+   "tipologia": "P",
+   "creditos_requeridos": 9,
+   "semestres": {
+    "6": 3,
+    "9": 6
+   }
+  },
+  {
+   "id": "libre",
+   "nombre": "Libre elección",
+   "tipologia": "L",
+   "creditos_requeridos": 36,
+   "semestres": {
+    "1": 3,
+    "2": 3,
+    "7": 3,
+    "8": 6,
+    "9": 12,
+    "10": 9
+   }
+  }
+ ],
+ "aviso": "Borrador: plan vigente de Ingeniería Mecánica según la malla publicada por la Facultad de Minas. Los semestres vienen del sitio de asignaturas de la Facultad (no oficial) y coinciden con los créditos por semestre de la malla. Las materias con nota tienen datos por confirmar. Confirma tu situación con la facultad."
+}

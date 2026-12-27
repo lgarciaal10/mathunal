@@ -1,0 +1,576 @@
+{
+ "carrera": {
+  "nombre": "Ingeniería de Sistemas",
+  "universidad": "Universidad de los Llanos",
+  "universidad_corta": "Unillanos",
+  "sede": "Villavicencio",
+  "facultad": "Facultad de Ciencias Básicas e Ingeniería",
+  "plan": "PIS 603, Acuerdo Académico 020 de 2017",
+  "version": "2018-borrador",
+  "fuente": "https://fcbi.unillanos.edu.co/fcbi/is/",
+  "creditos_totales": 165,
+  "semestres_plan": 10,
+  "componentes": {
+   "T": 165
+  },
+  "tipologias": {
+   "T": "Plan de estudios",
+   "*": "Plan de estudios"
+  },
+  "pais": "Colombia",
+  "slug": "ing-sistemas-unillanos-villavicencio",
+  "estado": "borrador",
+  "periodo": "semestre",
+  "revision": "2026-12-27"
+ },
+ "aviso": "Borrador: plan PIS 603 de Ingeniería de Sistemas de Unillanos, para quienes entraron desde 2018-II. Materias, créditos y requisitos comparados con la tabla de la Facultad. La fuente no publica correquisitos. No está confirmado que siga igual para 2027. Confirma tu situación con el programa.",
+ "materias": [
+  {
+   "id": "603101",
+   "nombre": "Algoritmia y Programación",
+   "creditos": 4,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603102",
+   "nombre": "Introducción a la Ingeniería de Sistemas",
+   "creditos": 4,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603103",
+   "nombre": "Cálculo Diferencial",
+   "creditos": 4,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603104",
+   "nombre": "Desarrollo del Pensamiento Lógico Matemático",
+   "creditos": 2,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603105",
+   "nombre": "Procesos Comunicativos",
+   "creditos": 2,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603201",
+   "nombre": "Programación Orientada a Objetos",
+   "creditos": 4,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603101"
+   ]
+  },
+  {
+   "id": "603202",
+   "nombre": "Sistemas Digitales",
+   "creditos": 3,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603203",
+   "nombre": "Cálculo Integral",
+   "creditos": 4,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": [
+    "603103"
+   ]
+  },
+  {
+   "id": "603204",
+   "nombre": "Álgebra Lineal",
+   "creditos": 3,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603205",
+   "nombre": "Física Mecánica",
+   "creditos": 4,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": [
+    "603103"
+   ]
+  },
+  {
+   "id": "603301",
+   "nombre": "Estructuras de Datos",
+   "creditos": 4,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603201"
+   ]
+  },
+  {
+   "id": "603302",
+   "nombre": "Máquinas Digitales",
+   "creditos": 3,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603202"
+   ]
+  },
+  {
+   "id": "603303",
+   "nombre": "Cálculo Multivariado",
+   "creditos": 4,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": [
+    "603203",
+    "603204"
+   ]
+  },
+  {
+   "id": "603304",
+   "nombre": "Electricidad y Magnetismo",
+   "creditos": 4,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": [
+    "603205"
+   ]
+  },
+  {
+   "id": "603305",
+   "nombre": "Democracias y Paz",
+   "creditos": 2,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Complementaria",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603401",
+   "nombre": "Bases de Datos",
+   "creditos": 4,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603301"
+   ]
+  },
+  {
+   "id": "603402",
+   "nombre": "Sistemas Operativos",
+   "creditos": 4,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603301",
+    "603302"
+   ]
+  },
+  {
+   "id": "603403",
+   "nombre": "Ecuaciones Diferenciales y Modelado Matemático",
+   "creditos": 3,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": [
+    "603303"
+   ]
+  },
+  {
+   "id": "603404",
+   "nombre": "Estadística y Probabilidad",
+   "creditos": 4,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": [
+    "603303"
+   ]
+  },
+  {
+   "id": "603405",
+   "nombre": "Oscilaciones y Ondas",
+   "creditos": 3,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": [
+    "603304"
+   ]
+  },
+  {
+   "id": "603501",
+   "nombre": "Ingeniería de Software I",
+   "creditos": 4,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603401"
+   ]
+  },
+  {
+   "id": "603502",
+   "nombre": "Pensamiento Sistémico",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603503",
+   "nombre": "Matemáticas Especiales",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Básica",
+   "prerrequisitos": [
+    "603403"
+   ]
+  },
+  {
+   "id": "603504",
+   "nombre": "Procesos Estocásticos",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603404"
+   ]
+  },
+  {
+   "id": "603505",
+   "nombre": "Sistemas de Comunicaciones",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603405"
+   ]
+  },
+  {
+   "id": "603506",
+   "nombre": "Ciencias, Tecnología y Desarrollo",
+   "creditos": 2,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Complementaria",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603601",
+   "nombre": "Ingeniería de Software II",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603501"
+   ]
+  },
+  {
+   "id": "603602",
+   "nombre": "Métodos Numéricos",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603503"
+   ]
+  },
+  {
+   "id": "603603",
+   "nombre": "Procesamiento de Señales e Imágenes",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603503"
+   ]
+  },
+  {
+   "id": "603604",
+   "nombre": "Optimización",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603504"
+   ]
+  },
+  {
+   "id": "603605",
+   "nombre": "Redes de Computadores",
+   "creditos": 4,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603505"
+   ]
+  },
+  {
+   "id": "603606",
+   "nombre": "Administración Financiera para Ingeniería",
+   "creditos": 2,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Complementaria",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603701",
+   "nombre": "Metodología de Investigación",
+   "creditos": 3,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603502"
+   ]
+  },
+  {
+   "id": "603702",
+   "nombre": "Tecnologías Avanzadas",
+   "creditos": 3,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603601"
+   ]
+  },
+  {
+   "id": "603703",
+   "nombre": "Ética y Humanistica",
+   "creditos": 2,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Complementaria",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603704",
+   "nombre": "Sistemas Distribuidos",
+   "creditos": 3,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603605"
+   ]
+  },
+  {
+   "id": "603705",
+   "nombre": "Seguridad de la Información",
+   "creditos": 3,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603605"
+   ]
+  },
+  {
+   "id": "603706",
+   "nombre": "Formulación y Gestión de Proyectos TI",
+   "creditos": 3,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Complementaria",
+   "prerrequisitos": [
+    "603606"
+   ]
+  },
+  {
+   "id": "603801",
+   "nombre": "Curso I Profundización",
+   "creditos": 3,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Profundización",
+   "prerrequisitos": [],
+   "nota": "Espacio electivo. Los requisitos dependen de la materia que elijas."
+  },
+  {
+   "id": "603802",
+   "nombre": "Electiva Profesional I",
+   "creditos": 3,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [],
+   "nota": "Espacio electivo. Los requisitos dependen de la materia que elijas."
+  },
+  {
+   "id": "603803",
+   "nombre": "Simulación Computacional",
+   "creditos": 3,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603502"
+   ]
+  },
+  {
+   "id": "603804",
+   "nombre": "Arquitectura Empresarial",
+   "creditos": 3,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603805",
+   "nombre": "Trabajo de Grado I",
+   "creditos": 2,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603701"
+   ]
+  },
+  {
+   "id": "603806",
+   "nombre": "Cátedra Orinoquia",
+   "creditos": 2,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Complementaria",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603901",
+   "nombre": "Curso II Profundización",
+   "creditos": 3,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Profundización",
+   "prerrequisitos": [],
+   "nota": "Discrepancia: la tabla de la Facultad pide Curso I Profundización y el Acuerdo 020 de 2017 solo lo sugiere. Aquí no bloquea. Por verificar."
+  },
+  {
+   "id": "603902",
+   "nombre": "Electiva Profesional II",
+   "creditos": 3,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [],
+   "nota": "Espacio electivo. Los requisitos dependen de la materia que elijas."
+  },
+  {
+   "id": "603903",
+   "nombre": "Electiva Profesional III",
+   "creditos": 3,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [],
+   "nota": "Espacio electivo. Los requisitos dependen de la materia que elijas."
+  },
+  {
+   "id": "603904",
+   "nombre": "Lenguajes de Programación",
+   "creditos": 3,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": []
+  },
+  {
+   "id": "603905",
+   "nombre": "Electiva Profesional IV",
+   "creditos": 3,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [],
+   "nota": "Espacio electivo. Los requisitos dependen de la materia que elijas."
+  },
+  {
+   "id": "603001",
+   "nombre": "Curso III Profundización",
+   "creditos": 3,
+   "semestre_sugerido": 10,
+   "tipologia": "T",
+   "componente": "Profundización",
+   "prerrequisitos": [],
+   "nota": "Discrepancia: la tabla de la Facultad pide Curso II Profundización y el Acuerdo 020 de 2017 solo lo sugiere. Aquí no bloquea. Por verificar."
+  },
+  {
+   "id": "603002",
+   "nombre": "Electiva Profesional V",
+   "creditos": 3,
+   "semestre_sugerido": 10,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [],
+   "nota": "Espacio electivo. Los requisitos dependen de la materia que elijas."
+  },
+  {
+   "id": "603003",
+   "nombre": "Trabajo de Grado II",
+   "creditos": 4,
+   "semestre_sugerido": 10,
+   "tipologia": "T",
+   "componente": "Profesional",
+   "prerrequisitos": [
+    "603805"
+   ]
+  },
+  {
+   "id": "603004",
+   "nombre": "Electiva Complementaria",
+   "creditos": 2,
+   "semestre_sugerido": 10,
+   "tipologia": "T",
+   "componente": "Complementaria",
+   "prerrequisitos": [],
+   "nota": "Espacio electivo. Los requisitos dependen de la materia que elijas."
+  }
+ ],
+ "bolsas": []
+}

@@ -1,0 +1,52 @@
+/* Tema de la malla (/malla/) y del horario (/horario/). Cambia aquí un color o una letra y cambia en las dos.
+   Los cuatro temas son los del inicio y se guardan en la misma clave, mu-theme. */
+@font-face{font-family:"Literata";font-weight:900;font-display:swap;src:url(fuentes/literata-900.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fuentes/space-grotesk-400.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fuentes/space-grotesk-500.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fuentes/space-grotesk-700.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(fuentes/ibm-plex-mono-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(fuentes/ibm-plex-mono-500.woff2) format("woff2")}
+
+:root{
+  /* Oscuro, el principal */
+  --bg:#060B1E;--card:#0E1D3C;--alt:#142649;--ink:#EDF1FA;--mut:#A5B2CD;--line:#22365F;
+  --acc:#E8632A;--accink:#060B1E;--acctx:#F58A5B;          /* acctx es el acento cuando va como texto */
+  --ok:#62C7A4;--okb:#0E2E3A;                              /* vista */
+  --cur:#8FB0FF;--curb:#152C5E;                            /* cursando */
+  --warn:#F0B866;--warnb:#2A2536;--bad:#FF9A8F;
+  --evL:27%;--evS:34%;--evT:92%;--evD:64%;                 /* bloques de clase en la semana */
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 30px rgba(0,0,0,.28);
+  color-scheme:dark;
+  --r:16px;--sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Literata",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --tint:var(--alt);--hl:var(--acc);--grid:var(--line);--sh:var(--shadow);
+  --av:var(--acc);--avb:var(--card);--fr:var(--cur);--frb:var(--curb)
+}
+:root[data-theme="light"]{
+  --bg:#F4F6FB;--card:#FFFFFF;--alt:#EAEEF7;--ink:#0E1D3C;--mut:#4F5D7C;--line:#D3DAEA;
+  --acc:#C04309;--accink:#FFFFFF;--acctx:#B03C06;--ok:#12694F;--okb:#E3F2ED;--cur:#2850B8;--curb:#E6ECFB;
+  --warn:#855000;--warnb:#FBF1DF;--bad:#B3261E;--evL:90%;--evS:45%;--evT:18%;--evD:42%;
+  --shadow:0 1px 2px rgba(14,29,60,.05),0 10px 26px rgba(14,29,60,.06);color-scheme:light
+}
+/* Gris y Negro, con las mismas superficies que usa el inicio de MathUNAL */
+:root[data-theme="gray"]{
+  --bg:#292930;--card:#35353D;--alt:#3F3F48;--ink:#FAFAFC;--mut:#B9B9C6;--line:#50505B;
+  --accink:#14141A;--acctx:#FF9E75;--okb:#27433E;--cur:#A9C2FF;--curb:#34405F;--warnb:#463C2E;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 30px rgba(0,0,0,.22)
+}
+:root[data-theme="black"]{
+  --bg:#000000;--card:#0D0D0D;--alt:#1C1C1C;--ink:#F5F5F5;--mut:#A3A3A3;--line:#2B2B2B;
+  --accink:#000000;--okb:#0A211B;--curb:#101C38;--warnb:#231B10;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 30px rgba(0,0,0,.5)
+}
+:where(h1,h2){font-family:var(--disp);font-weight:900;letter-spacing:-.015em}
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:-.01em}
+
+/* Selector de tema, igual en todas */
+.theme{display:flex;width:max-content;padding:3px;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:99px}
+.theme button{border:0;background:transparent;padding:5px 12px;font:500 .84rem/1.5 var(--sans);color:var(--mut);border-radius:99px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;min-height:0;transform:none!important;box-shadow:none}
+.theme button:hover{color:var(--ink);background:transparent}
+.theme button[aria-pressed=true],.theme button[aria-pressed=true]:hover{background:var(--alt);color:var(--ink)}
+@media (max-width:520px){.theme button{padding:5px 9px;font-size:.8rem}}
+@media (max-width:400px){.theme{gap:0}.theme button{padding:5px 7px;font-size:.76rem}}
+@media (max-width:340px){.theme button{padding:5px 5px;font-size:.72rem}}
+@media (pointer:coarse){.theme button{min-height:38px}}
