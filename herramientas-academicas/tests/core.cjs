@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict'),C=require('../core.js');
+let count=0;function test(name,fn){fn();console.log("PASS "+name);count++}function near(a,b){assert.ok(Math.abs(a-b)<1e-9,a+" != "+b)}
+test("nota pendiente 40%",()=>{const v=C.required(0,5,3,[{weight:30,grade:3.5},{weight:30,grade:2.8},{weight:40,grade:""}]);near(v.required,2.775);assert.equal(v.status,"possible")});
+test("escala 0-100, cero es nota registrada",()=>{const v=C.required(0,100,70,[{weight:20,grade:0},{weight:80,grade:""}]);near(v.required,87.5);assert.equal(v.current,20)});
+test("escala no estándar 1-7",()=>near(C.required(1,7,4,[{weight:50,grade:3},{weight:50,grade:""}]).required,5));
+test("imposible",()=>assert.equal(C.required(0,5,4,[{weight:80,grade:2},{weight:20,grade:""}]).status,"impossible"));
+test("asegurada",()=>assert.equal(C.required(0,5,3,[{weight:80,grade:4},{weight:20,grade:""}]).status,"secured"));
+test("final aprobada y no aprobada",()=>{assert.equal(C.required(0,5,3,[{weight:100,grade:3}]).status,"done");assert.equal(C.required(0,5,3,[{weight:100,grade:2}]).status,"missed")});
+test("rechaza pesos incompletos y escala",()=>{assert.throws(()=>C.required(0,5,3,[{weight:50,grade:""}]));assert.throws(()=>C.required(5,0,3,[{weight:100,grade:""}]))});
+test("rechaza nota fuera de rango y peso 0",()=>{assert.throws(()=>C.required(0,5,3,[{weight:100,grade:6}]));assert.throws(()=>C.required(0,5,3,[{weight:0,grade:0},{weight:100,grade:5}]))});
+test("promedio ponderado",()=>near(C.weighted(0,5,[{credits:4,grade:4.2},{credits:3,grade:3.6},{credits:2,grade:4.5}]).average,36.6/9));
+test("promedio con filas vacías",()=>near(C.weighted(0,5,[{credits:"",grade:""},{credits:3,grade:0}]).average,0));
+test("validación promedio",()=>{assert.throws(()=>C.weighted(0,5,[{credits:1,grade:""}]));assert.throws(()=>C.weighted(0,5,[{credits:-1,grade:2}]))});
+const a={name:"Física",day:1,start:"08:00",end:"10:00",id:"a",room:"B;204"};
+const b={name:"Matemáticas",day:1,start:"09:30",end:"11:00",id:"b"};
+test("cruce real y bloques contiguos",()=>{assert.equal(C.conflicts([a,b]).length,1);assert.equal(C.conflicts([a,{...b,start:"10:00"}]).length,0);assert.equal(C.conflicts([a,{...b,day:2}]).length,0)});
+test("hora invertida e inválida",()=>{assert.throws(()=>C.validateClass({...a,end:"07:00"}));assert.throws(()=>C.validateClass({...a,start:"24:00"}))});
+test("ICS UTC Bogotá y recurrencia inclusiva",()=>{const x=C.createICS([a],"2027-01-25","2027-02-08",new Date("2026-12-25T22:00:00Z"));assert.ok(x.text.includes("DTSTART:20270125T130000Z"));assert.ok(x.text.includes("DTEND:20270125T150000Z"));assert.ok(x.text.includes("RRULE:FREQ=WEEKLY;COUNT=3"));assert.ok(x.text.includes("LOCATION:B\\;204"));assert.equal(x.count,1)});
+test("ICS conversión hasta el siguiente día UTC",()=>{const x=C.createICS([{...a,start:"20:00",end:"23:59"}],"2027-01-25","2027-01-25");assert.ok(x.text.includes("DTSTART:20270126T010000Z"));assert.ok(x.text.includes("DTEND:20270126T045900Z"));});
+test("ICS pliegue UTF8 y CRLF",()=>{const x=C.createICS([{...a,name:"Físíca ".repeat(14)}],"2027-01-25","2027-02-01");assert.ok(x.text.endsWith("\r\n"));assert.ok(x.text.split("\r\n").every(l=>Buffer.byteLength(l)<=75));assert.ok(x.text.includes("\r\n "));});
+test("ICS rechaza fecha errónea, invertida o solape",()=>{assert.throws(()=>C.createICS([a],"2027-02-30","2027-03-30"));assert.throws(()=>C.createICS([a],"2027-02-01","2027-01-01"));assert.throws(()=>C.createICS([a,b],"2027-01-25","2027-02-01"));});
+test("estadística",()=>{const v=C.stats("12,14,15,18");near(v.mean,14.75);near(v.median,14.5);near(v.sd,Math.sqrt(4.6875));});
+test("cuadrática real y compleja",()=>{const v=C.quadratic(1,-5,6);assert.deepEqual([v.x1,v.x2].sort(),[2,3]);near(C.quadratic(1,0,1).im,1);assert.throws(()=>C.quadratic(0,1,1))});
+test("trigonometría y asíntota",()=>{near(C.trig(30,"deg").sin,.5);assert.equal(C.trig(90,"deg").tan,null)});
+test("ley de Ohm",()=>{near(C.ohm("v",2,5).v,10);near(C.ohm("i",10,5).v,2);near(C.ohm("r",10,2).v,5);assert.throws(()=>C.ohm("i",10,0))});
+console.log(count+" casos pasaron");

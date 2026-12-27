@@ -1,0 +1,17 @@
+(function(root){
+"use strict";
+function day(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||""))throw Error("Selecciona una fecha válida.");const d=new Date(v+"T00:00:00Z");if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==v)throw Error("Fecha inválida.");return d;}
+function bogotaToday(now=new Date()){return new Date(+now-5*3600000).toISOString().slice(0,10);}
+function plusDays(v,n){const d=day(v);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+const kinds={exam:"Parcial",delivery:"Entrega",study:"Estudio",other:"Otro"},priorities={high:"Alta",medium:"Media",low:"Baja"};
+function validate(task){if(!String(task.title||"").trim())throw Error("Escribe el nombre de la actividad.");if(String(task.title).length>100||String(task.subject||"").length>80||String(task.notes||"").length>500)throw Error("Un campo supera su tamaño máximo.");day(task.date);if(task.time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(task.time))throw Error("Hora inválida.");if(!Object.hasOwn(kinds,task.kind)||!Object.hasOwn(priorities,task.priority))throw Error("Selecciona tipo y prioridad.");if(typeof task.completed!=="boolean")throw Error("Estado inválido.");return task}
+function view(tasks,today=bogotaToday()){day(today);tasks.forEach(validate);const pending=tasks.filter(x=>!x.completed),last=plusDays(today,6),sorted=[...tasks].sort((a,b)=>a.date.localeCompare(b.date)||(a.time||"99:99").localeCompare(b.time||"99:99")||({high:0,medium:1,low:2}[a.priority]-{high:0,medium:1,low:2}[b.priority])||a.title.localeCompare(b.title));return {sorted,pending:pending.length,due7:pending.filter(x=>x.date>=today&&x.date<=last).length,late:pending.filter(x=>x.date<today).length,completed:tasks.length-pending.length,today,last}}
+function escapeICS(v){return String(v).replace(/\\/g,"\\\\").replace(/\r\n|\r|\n/g,"\\n").replace(/;/g,"\\;").replace(/,/g,"\\,")}
+function icsDate(d){return d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z")}
+function fold(line){let out="",current="",len=0;for(const ch of line){const n=new TextEncoder().encode(ch).length;if(len+n>75){out+=current+"\r\n";current=" ";len=1;}current+=ch;len+=n;}return out+current}
+function exportICS(tasks,now=new Date()){const items=tasks.filter(x=>!x.completed);items.forEach(validate);if(!items.length)throw Error("No tienes actividades pendientes para exportar.");const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MathUNAL//Agenda academica//ES","CALSCALE:GREGORIAN","X-WR-CALNAME:Agenda de estudio","X-WR-TIMEZONE:America/Bogota"];
+for(const t of items){let fields;if(t.time){const d=day(t.date);const [h,m]=t.time.split(":").map(Number);d.setUTCHours(h+5,m);fields=["DTSTART:"+icsDate(d),"DTEND:"+icsDate(new Date(+d+30*60000))];}else fields=["DTSTART;VALUE=DATE:"+t.date.replaceAll("-",""),"DTEND;VALUE=DATE:"+plusDays(t.date,1).replaceAll("-","")];
+lines.push("BEGIN:VEVENT","UID:"+escapeICS(t.id||t.title)+"@mathunal-agenda.local","DTSTAMP:"+icsDate(now),...fields,"SUMMARY:"+escapeICS(kinds[t.kind]+": "+t.title),"DESCRIPTION:"+escapeICS([t.subject&&"Materia: "+t.subject,"Prioridad: "+priorities[t.priority],t.notes,t.time?"Hora de Colombia. Bloque de 30 min para referencia.":"Evento de día completo."].filter(Boolean).join("\n")),"TRANSP:TRANSPARENT","END:VEVENT");}
+lines.push("END:VCALENDAR");return {text:lines.map(fold).join("\r\n")+"\r\n",count:items.length};}
+const api={day,bogotaToday,plusDays,kinds,priorities,validate,view,exportICS};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.AgendaCore=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
