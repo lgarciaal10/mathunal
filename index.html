@@ -15158,9 +15158,10 @@ html[data-theme="light"] .nav-more-btn:hover,html[data-theme="light"] .nav-more-
 .nav-more-btn.open .nav-more-arr{transform:rotate(180deg)}
 .nav-more-dd{
   display:none;position:absolute;top:calc(100% + .6rem);left:50%;
-  transform:translateX(-50%);min-width:220px;
+  transform:translateX(-50%);min-width:290px;
   background:var(--card);border:2px solid var(--br2);border-radius:14px;
   padding:.5rem;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:300;
+  max-height:calc(100vh - 6rem);overflow-y:auto;overscroll-behavior:contain;
 }
 .nav-more-dd.open{display:block;animation:navDdIn .18s ease}
 @keyframes navDdIn{from{opacity:0;transform:translateX(-50%) translateY(-6px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
@@ -20781,6 +20782,30 @@ customElements.define('glass-element', GlassElement);
 </svg></span>
         <div><div class="nmd-title">Calcular Promedio</div><div class="nmd-sub">Simula tu nota final</div></div>
       </a>
+      <a href="/rutas-aprendizaje/">
+        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h6"/>
+</svg></span>
+        <div><div class="nmd-title">Rutas de aprendizaje</div><div class="nmd-sub">Diagnósticos y plan de estudio</div></div>
+      </a>
+      <a href="/aprender-interactivo/">
+        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/>
+</svg></span>
+        <div><div class="nmd-title">Práctica interactiva</div><div class="nmd-sub">Cambia los datos y resuelve</div></div>
+      </a>
+      <a href="/herramientas-academicas/">
+        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 12h.01M12 12h.01M16 12h.01M8 17h.01M12 17h.01M16 17h.01"/>
+</svg></span>
+        <div><div class="nmd-title">Herramientas académicas</div><div class="nmd-sub">Notas, horario y agenda</div></div>
+      </a>
+      <a href="/docentes/">
+        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>
+</svg></span>
+        <div><div class="nmd-title">Taller para docentes</div><div class="nmd-sub">Genera guías de ejercicios</div></div>
+      </a>
       <a href="#aportar" onclick="closeNavMore()">
         <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -20873,6 +20898,10 @@ customElements.define('glass-element', GlassElement);
   <a href="#simulacros" onclick="tmob()">Simulacros</a>
   <a href="#diagnostico" onclick="tmob()">Diagnóstico</a>
   <a href="/biblioteca/" id="mu-bib-mob">Biblioteca nacional</a>
+  <a href="/rutas-aprendizaje/" id="mu-mod-rutas">Rutas de aprendizaje</a>
+  <a href="/aprender-interactivo/" id="mu-mod-practica">Práctica interactiva</a>
+  <a href="/herramientas-academicas/" id="mu-mod-herr">Herramientas académicas</a>
+  <a href="/docentes/" id="mu-mod-doc">Taller para docentes</a>
   <a href="#juegos" onclick="tmob()">Juegos</a>
   <a href="#hoy" onclick="tmob()" id="mob-hoy">Pregunta del día</a>
   <a href="#calendario" onclick="tmob()" id="mob-cal">Calendario académico</a>
@@ -35098,6 +35127,10 @@ function setLang(lang){
   var nmdMap = {
     '#materias':[L['nmd-1-t']||'Banco PDF', L['nmd-1-s']||'Todos los parciales y talleres'],
     '#promedio':[L['nmd-2-t']||'Calcular Promedio', L['nmd-2-s']||'Simula tu nota final'],
+    '/rutas-aprendizaje/':[en?'Learning paths':'Rutas de aprendizaje', en?'Diagnostics and study plan':'Diagnósticos y plan de estudio'],
+    '/aprender-interactivo/':[en?'Interactive practice':'Práctica interactiva', en?'Change the data and solve':'Cambia los datos y resuelve'],
+    '/herramientas-academicas/':[en?'Academic tools':'Herramientas académicas', en?'Grades, schedule and planner':'Notas, horario y agenda'],
+    '/docentes/':[en?'Teacher workshop':'Taller para docentes', en?'Generate exercise worksheets':'Genera guías de ejercicios'],
     '#aportar':[L['nmd-3-t']||'Aportar', L['nmd-3-s']||'Sube material al repositorio'],
     '#calendario':[L['nmd-cal-t']||'Calendario académico', L['nmd-cal-s']||'Cortes y fechas del semestre'],
     '#juegos':[en?'Games':'Juegos', en?'Practice by playing':'Practica jugando'],
@@ -35256,7 +35289,7 @@ function setLang(lang){
   var proxH2=document.querySelector('#proximamente h2'); if(proxH2&&L['prox-h']) proxH2.textContent=L['prox-h'];
   var proxP=document.querySelector('#proximamente .prox-header p'); if(proxP&&L['prox-p']) proxP.textContent=L['prox-p'];
   var bibEN=(L['prox-h']==='More subjects to study');
-  [['mu-bib-hero','Nuevas materias →','New subjects (ES) →'],['mu-bib-nav','Biblioteca','Library (ES)'],['mu-bib-mob','Biblioteca nacional','National library (ES)'],['mu-bib-home','Ver biblioteca nacional →','National library (ES) →'],['mu-bib-unis','Universidades de Colombia →','Colombian universities (ES) →']].forEach(function(b){var a=document.getElementById(b[0]);if(a)a.textContent=b[bibEN?2:1];});
+  [['mu-bib-hero','Nuevas materias →','New subjects (ES) →'],['mu-bib-nav','Biblioteca','Library (ES)'],['mu-bib-mob','Biblioteca nacional','National library (ES)'],['mu-mod-rutas','Rutas de aprendizaje','Learning paths'],['mu-mod-practica','Práctica interactiva','Interactive practice'],['mu-mod-herr','Herramientas académicas','Academic tools'],['mu-mod-doc','Taller para docentes','Teacher workshop'],['mu-bib-home','Ver biblioteca nacional →','National library (ES) →'],['mu-bib-unis','Universidades de Colombia →','Colombian universities (ES) →']].forEach(function(b){var a=document.getElementById(b[0]);if(a)a.textContent=b[bibEN?2:1];});
   var proxCards=document.querySelectorAll('#proximamente .prox-card');
   var proxKeys=[['prox-1-cat','prox-1-n','prox-1-d'],['prox-2-cat','prox-2-n','prox-2-d'],['prox-3-cat','prox-3-n','prox-3-d'],['prox-4-cat','prox-4-n','prox-4-d']];
   proxCards.forEach(function(el,i){ if(!proxKeys[i])return;
@@ -35721,7 +35754,11 @@ function _renderSitemapTree(en){
       ['#formulas', en?'∫ Interactive formula sheet':'∫ Formulario interactivo'],
       ['#calculadora', en?'≡ Grade calculator':'≡ Calculadora de notas'],
       ['#promedio', en?'π Weighted average':'π Promedio por créditos'],
-      ['#juegos', en?'♦ Games':'♦ Juegos']
+      ['#juegos', en?'♦ Games':'♦ Juegos'],
+      ['/rutas-aprendizaje/', en?'→ Learning paths':'→ Rutas de aprendizaje'],
+      ['/aprender-interactivo/', en?'→ Interactive practice':'→ Práctica interactiva'],
+      ['/herramientas-academicas/', en?'→ Academic tools':'→ Herramientas académicas'],
+      ['/docentes/', en?'→ Teacher workshop':'→ Taller para docentes']
     ].map(function(l){ return '<a href="'+l[0]+'" class="smt-leaf">'+l[1]+'</a>'; }).join('');
   }
   var li=_el('smt-leaves-info');
