@@ -1,6 +1,6 @@
 # Hoja de ruta común
 
-Última revisión: 27 de diciembre de 2026, sobre `main` en `e5e6162`.
+Última revisión: 27 de diciembre de 2026, sobre `main` en `5eee6e5`.
 Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditoría de V27](auditoria-v27-2026-12-26.md).
 
 **Estado: el reparto y el motor de mallas se decidieron el 27 de diciembre, por encargo de Luis. Solo se han aplicado las correcciones de datos del paso 1, con el sí de Luis. Los PR 20 y 21 entraron a `main` ese día. Nada más se fusiona ni se publica sin su sí.**
@@ -25,7 +25,7 @@ Cada paso es un PR pequeño. Los que tocan `index.html` se fusionan de a uno, y 
 - [x] Copia completa del repositorio, 25 ramas, restaurada y comparada con `main` (la tiene Luis en los archivos del proyecto).
 - [x] Copia del paquete V27 tal como llegó.
 - [ ] Rama `backup/main-2026-12-26` en `b598a28`.
-- [ ] Copia de las tablas de Supabase y del código de las tres funciones de pago. Hoy ese código **no está en el repositorio**. Lo hace Claude junto con el paso 2.
+- [x] Copia de las tablas de Supabase y del código de las tres funciones de pago, con la restauración de las tablas probada. La tiene Luis en privado. No incluye las cuentas de usuario ni los archivos de materiales.
 
 ### 1. Soluciones Pro desactualizadas (primero, afecta a quien ya pagó)
 El 24 y 25 de diciembre se corrigieron 14 preguntas en `index.html`, pero no en `sim_solutions`. Para quien tiene Pro, la copia del servidor reemplaza a la corregida.
@@ -39,7 +39,8 @@ El 24 y 25 de diciembre se corrigieron 14 preguntas en `index.html`, pero no en 
 ### 2. Acceso Pro ligado a la cuenta
 Lo hace Claude en el PR 22.
 Portar a una rama nueva desde `main` lo único del PR 19 que falta: `a162846` y sus 17 pruebas (`18a52f0`). Se toma la versión de V27, que también liga el pago en curso a la cuenta.
-- Terminado cuando: pasan los 17 casos y se hace una compra de prueba en el sandbox de Wompi. Luego se cierra el PR 19 como reemplazado.
+- Dos de los 17 casos se cambiaron a propósito: le quitaban el acceso a quien pagó al vencer el token o al fallar la red. El PR 22 lo explica.
+- Terminado cuando: pasan las pruebas, Luis autoriza publicar y hace una compra real de $12.000 con otra cuenta suya (lo prefirió al sandbox). Los pasos y la reversa están en el PR 22. Luego se cierra el PR 19 como reemplazado.
 - No incluye el cambio de racha y progreso de V27 (ver paso 5).
 
 ### 3. PR 20, Geometría Vectorial
