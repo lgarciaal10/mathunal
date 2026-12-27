@@ -3,13 +3,13 @@
 Última revisión: 27 de diciembre de 2026, sobre `main` en `e5e6162`.
 Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditoría de V27](auditoria-v27-2026-12-26.md).
 
-**Estado: el reparto y el motor de mallas se decidieron el 27 de diciembre, por encargo de Luis. Solo se han aplicado las correcciones de datos del paso 1, con el sí de Luis. El PR 20 ya está fusionado. Nada más se fusiona ni se publica sin su sí.**
+**Estado: el reparto y el motor de mallas se decidieron el 27 de diciembre, por encargo de Luis. Solo se han aplicado las correcciones de datos del paso 1, con el sí de Luis. Los PR 20 y 21 entraron a `main` ese día. Nada más se fusiona ni se publica sin su sí.**
 
 ## Turnos
 
 | Zona | La tiene | Desde | PR |
 |---|---|---|---|
-| `index.html`, `exam-en.json`, `sw.js` | Claude. Orden de fusión: 21 y después 22 | 27 de diciembre | 21 y 22 |
+| `index.html`, `exam-en.json`, `sw.js` | Claude | 27 de diciembre | 22 |
 | Supabase y pagos | Claude | 27 de diciembre | |
 | Mallas y horario | Claude | 27 de diciembre | |
 | Carpetas de los módulos del paso 6 | ChatGPT (Dot) | 27 de diciembre | 23, 24, 25 y 26 |
@@ -33,8 +33,8 @@ El 24 y 25 de diciembre se corrigieron 14 preguntas en `index.html`, pero no en 
 - [x] Aplicado en producción el 27 de diciembre, con el sí de Luis. Se comprobó después: los 28 textos (14 en español y 14 en inglés) son los aprobados, los demás campos quedaron igual y no cambió ninguna otra fila. La copia previa y la reversa las tiene Luis. No están aquí porque incluyen contenido Pro.
 - [ ] Prueba que falle si `main` y `sim_solutions` vuelven a separarse.
 - [x] Segunda tanda en el servidor: `especiales_p2_6`, `geovec_p1_7`, `geovec_p3_7` y `calcint_pa_7`. Aplicada y comprobada el 27 de diciembre, con el sí de Luis, con copia previa y reversa.
-- [ ] Segunda tanda en el sitio: `metnum_p1_7`, `discretas_p3_4` y `discretas_p3_5`. Está en el PR 21, ya puesto al día con el PR 20.
-- Terminado cuando: las tres casillas están marcadas.
+- [x] Segunda tanda en el sitio: `metnum_p1_7`, `discretas_p3_4` y `discretas_p3_5`. Entró con el PR 21.
+- Terminado cuando: todas las casillas están marcadas.
 
 ### 2. Acceso Pro ligado a la cuenta
 Lo hace Claude en el PR 22.
@@ -43,7 +43,7 @@ Portar a una rama nueva desde `main` lo único del PR 19 que falta: `a162846` y 
 - No incluye el cambio de racha y progreso de V27 (ver paso 5).
 
 ### 3. PR 20, Geometría Vectorial
-Fusionado el 27 de diciembre. Su SQL se corre enseguida, en el mismo turno.
+Fusionado el 27 de diciembre. Su SQL también se aplicó y se comprobó ese día.
 
 ### 4. Pasos completos solo desde el servidor
 Quitar de `index.html` y `exam-en.json` los pasos que ya están en `sim_solutions`, como hace V27. **Depende del paso 1**: sin él, Pro se queda solo con la versión vieja. Hay que ajustar `tests/trust-audit.cjs`, que hoy busca esos pasos en el archivo público.
@@ -83,7 +83,7 @@ Se hicieron fuera de este repositorio.
 | PR | Propuesta |
 |---|---|
 | 20 Geometría | Fusionado |
-| 22 Acceso Pro | Paso 2. Se fusiona después del 21 |
+| 22 Acceso Pro | Paso 2. Es el siguiente en fusionarse |
 | 23, 24, 25 y 26 Módulos | Paso 6. Los revisa Claude |
 | 19 Confianza | No fusionar. Rescatar el paso 2 y cerrar |
 | 18 Admisiones | En espera. Es otro producto |
