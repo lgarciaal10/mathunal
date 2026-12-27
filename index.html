@@ -33769,6 +33769,7 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
      El servidor sigue siendo la autoridad. Sin sesión válida o RPC confirmada
      no se concede acceso Pro (el mock continúa solo en desarrollo local). */
   var _proOwner=null, _proRights=Object.create(null), _proEpoch=0, _proPending=null, _proRetry=false;
+  var _proOkAt=0, _proRetries=0, PRO_GRACE=12*36e5;
   var _solEpoch=0, _solPending=null, _solOriginals=new Map();
   window.__simSolBySrc=Object.create(null);
   window.__simSolEnBySrc=Object.create(null);
@@ -33776,9 +33777,12 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
   var _SOL_FIELDS = ['pasos','solucion','rubrica','antibobo','reconocer',
                      'concepto','quePregunta','resultado','errorComun','resumen',
                      'texto','opciones'];
+  /* El access_token vence cada hora. Mientras haya refresh_token la sesión sigue
+     abierta y api() la renueva: vencido no es lo mismo que cerrado. Si Supabase
+     rechaza la renovación, __muAuth borra la sesión y aquí se pierde el acceso. */
   function _proIdentity(s){
     return s && s.access_token && s.user && s.user.id &&
-      (!s.expires_at || s.expires_at>Date.now()) ? String(s.user.id) : null;
+      (!s.expires_at || s.expires_at>Date.now() || s.refresh_token) ? String(s.user.id) : null;
   }
   function _proSession(){
     var au=window.__muAuth;
@@ -33824,7 +33828,7 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
     if(_proOwner===id) return;
     var had=Object.keys(_proRights).some(function(k){return _proRights[k]===true;})||_solOriginals.size>0;
     _proEpoch++; _proPending=null;
-    _proOwner=id; _proRights=Object.create(null); _proRetry=false;
+    _proOwner=id; _proRights=Object.create(null); _proRetry=false; _proOkAt=0; _proRetries=0;
     _clearLegacyRights(); _clearSol(had);
     if(had) try{if(window._renderCards) window._renderCards();}catch(e){}
   }
@@ -33858,6 +33862,19 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
     sessionChanged:function(s){_setProOwner(_proIdentity(s));},
     isChecking:function(){return !!(_proCurrent() && _proPending);},
     needsRetry:function(){return !!(_proCurrent() && _proRetry);},
+    /* true = todavía no se sabe si esta cuenta tiene Pro (consulta en curso o sin
+       conexión). Avisa y evita ofrecerle pagar a alguien que quizá ya pagó. */
+    unresolved:function(){
+      if(window.__simPro.isChecking()){
+        try{if(window._muToast) window._muToast(_t('Verificando tu acceso… Intenta de nuevo en un momento.','Checking your access… Try again in a moment.'));}catch(e){}
+        return true;
+      }
+      if(window.__simPro.needsRetry()){
+        try{window.__simSyncPro&&window.__simSyncPro(); if(window._muToast) window._muToast(_t('No pudimos verificar tu acceso. Revisa tu conexión e intenta de nuevo.','We could not verify your access. Check your connection and try again.'));}catch(e){}
+        return true;
+      }
+      return false;
+    },
     unlock:function(){ if(!window.__SIM_LOCAL) return; try{ localStorage.setItem('mu-sim-pro','1'); }catch(e){}
       try{ if(window._renderCards) window._renderCards(); }catch(e){}
       try{ if(window.__simFetchSol) window.__simFetchSol(); }catch(e){} },
@@ -33867,28 +33884,43 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
         try{ localStorage.setItem('mu-sim-lic',id); }catch(e){} }
       return id;
     },
-    syncFromServer:function(){
+    /* opts.fresh: no reutiliza una consulta que empezó antes (p. ej. antes de que
+       se registrara el pago); espera a que termine y vuelve a preguntar. */
+    syncFromServer:function(opts){
       var au=window.__muAuth, id=_proCurrent();
       if(!id||!au||!au.api) return Promise.resolve(false);
-      if(_proPending) return _proPending;
+      if(_proPending){
+        if(!(opts&&opts.fresh)) return _proPending;
+        return _proPending.then(function(){return window.__simPro.syncFromServer();});
+      }
       var epoch=_proEpoch, unavailable=false;
+      /* true/false = respuesta del servidor; null = no se pudo preguntar */
       var p=Promise.all(PRO_COURSES.map(function(course){
         return Promise.resolve().then(function(){
-          if(epoch!==_proEpoch||_proIdentity(_proSession())!==id) return false;
+          if(epoch!==_proEpoch||_proIdentity(_proSession())!==id) return null;
           return au.api('/rest/v1/rpc/sim_has_pro',{method:'POST',body:JSON.stringify({p_course:course})})
-            .then(function(r){if(!r.ok){unavailable=true;return false;} return r.json();})
-            .then(function(v){if(typeof v!=='boolean') unavailable=true; return v===true;});
-        }).catch(function(){unavailable=true;return false;});
+            .then(function(r){return r.ok?r.json():null;})
+            .then(function(v){return typeof v==='boolean'?v:null;});
+        }).catch(function(){return null;})
+          .then(function(v){if(v===null) unavailable=true; return v;});
       })).then(function(res){
         if(epoch!==_proEpoch||_proIdentity(_proSession())!==id) return false;
+        /* Una falla de red no es una revocación: se conserva lo que el servidor ya
+           confirmó para ESTA cuenta en esta página, por tiempo limitado. Nunca
+           concede algo nuevo, y las soluciones las sigue protegiendo la RLS. */
+        var grace=_proOkAt>0&&Date.now()-_proOkAt<PRO_GRACE;
         var next=Object.create(null);
-        PRO_COURSES.forEach(function(c,i){next[c]=res[i]===true;});
+        PRO_COURSES.forEach(function(c,i){next[c]=res[i]===null?(grace&&_proRights[c]===true):res[i];});
         var changed=PRO_COURSES.some(function(c){return !!_proRights[c]!==!!next[c];});
         var lost=PRO_COURSES.some(function(c){return _proRights[c]===true&&!next[c];});
         _proRights=next; _proRetry=unavailable;
+        if(!unavailable){_proOkAt=Date.now(); _proRetries=0;}
+        else if(_proRetries<3&&typeof setTimeout==='function'){
+          setTimeout(function(){if(epoch===_proEpoch&&_proRetry&&window.__simSyncPro) window.__simSyncPro();},5000*Math.pow(3,_proRetries++));
+        }
         if(changed) _clearSol(lost);
         try{if(window._renderCards) window._renderCards();}catch(e){}
-        return res.some(Boolean);
+        return PRO_COURSES.some(function(c){return next[c]===true;});
       }).finally(function(){if(_proPending===p) _proPending=null;});
       _proPending=p; return p;
     }
@@ -33963,33 +33995,63 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
      navegador (flag mu-sim-checkout, 7 días) o si se fuerza / abre el paywall,
      y como mucho una vez cada 2 min. opts: {force, ignoreFlag, silent,
      transactionId, reference}. Devuelve Promise<boolean> = ¿ya tiene Pro? */
+  /* El pago en curso se guarda por cuenta: en un computador compartido, el pago
+     de una persona no puede activar ni consultar nada en la sesión de otra. */
+  function _checkoutKey(uid){return 'mu-sim-checkout-v2:'+encodeURIComponent(uid);}
+  function _verifyKey(uid){return 'mu-sim-verify-at-v2:'+encodeURIComponent(uid);}
+  function _paymentIdentity(){var s=_proSession(); return (s&&s.user&&s.user.id)||null;}
+  /* referencia mu_<materia>_<cuenta>_<fecha> → materia, solo si es de esta cuenta */
+  function _refCourse(ref,uid){
+    var m=typeof ref==='string'&&ref.match(/^mu_(\d+)_([0-9a-fA-F-]{36})_\d+$/);
+    return m&&uid&&m[2].toLowerCase()===String(uid).toLowerCase()&&PRO_COURSES.indexOf(m[1])>=0?m[1]:null;
+  }
+  function _readCheckout(uid){
+    var key=_checkoutKey(uid), flag=null;
+    try{
+      flag=JSON.parse(localStorage.getItem(key)||'null');
+      /* marca anterior (sin cuenta): pasa a la cuenta que dice su referencia */
+      var old=JSON.parse(localStorage.getItem('mu-sim-checkout')||'null');
+      if(old){
+        var mine=_refCourse(old.ref,uid), expired=!(Date.now()-old.ts<=7*864e5);
+        if(mine&&!expired&&!flag){flag={ref:old.ref,course:mine,ts:old.ts}; localStorage.setItem(key,JSON.stringify(flag));}
+        if(mine||expired) localStorage.removeItem('mu-sim-checkout');
+      }
+      if(flag&&!(Date.now()-flag.ts<=7*864e5)){flag=null; localStorage.removeItem(key);}
+    }catch(e){}
+    return flag;
+  }
+  /* opts.course: exige que el pago aprobado sea de esa materia. */
   window.__simVerifyPayments=function(opts){
     opts=opts||{};
-    var au=window.__muAuth, s=au&&au.session&&au.session();
-    if(window.__SIM_LOCAL || !au || !s || !s.user) return Promise.resolve(false);
-    var flag=null; try{ flag=JSON.parse(localStorage.getItem('mu-sim-checkout')||'null'); }catch(e){}
-    if(flag && Date.now()-flag.ts>7*864e5){ flag=null; try{ localStorage.removeItem('mu-sim-checkout'); }catch(e){} }
+    var au=window.__muAuth, uid=_paymentIdentity();
+    if(window.__SIM_LOCAL || !au || !uid) return Promise.resolve(false);
+    var key=_checkoutKey(uid), vkey=_verifyKey(uid), flag=_readCheckout(uid);
     if(!opts.force && !opts.ignoreFlag && !flag) return Promise.resolve(false);
-    var last=0; try{ last=+localStorage.getItem('mu-sim-verify-at')||0; }catch(e){}
+    var last=0; try{ last=+localStorage.getItem(vkey)||0; }catch(e){}
     if(!opts.force && Date.now()-last<120000) return Promise.resolve(false);
-    try{ localStorage.setItem('mu-sim-verify-at', String(Date.now())); }catch(e){}
+    try{ localStorage.setItem(vkey, String(Date.now())); }catch(e){}
     var body={};
     if(opts.transactionId) body.transaction_id=opts.transactionId;
-    var ref=opts.reference||(flag&&flag.ref); if(ref) body.reference=ref;
+    /* con id de transacción no se mezcla una referencia vieja guardada aquí */
+    var ref=opts.reference||(!opts.transactionId&&flag&&flag.ref); if(ref) body.reference=ref;
     return au.api('/functions/v1/sim-wompi-verify',{method:'POST',body:JSON.stringify(body)})
       .then(function(r){ return r.ok? r.json():null; })
       .then(function(j){
-        if(!j||!j.ok) return false;
-        var approved=(j.results||[]).some(function(x){ return x.status==='APPROVED'; });
-        if(!approved) return false;
-        try{ localStorage.removeItem('mu-sim-checkout'); }catch(e){}
-        return window.__simPro.syncFromServer().then(function(any){
-          if(any){
+        if(!j||!j.ok||_paymentIdentity()!==uid) return false;
+        var paid=(j.results||[]).filter(function(x){ return x.status==='APPROVED'&&_refCourse(x.reference,uid); });
+        /* solo se borra si se aprobó: tras un rechazo se puede reintentar con la misma referencia */
+        if(flag && paid.some(function(x){ return x.reference===flag.ref; })) try{ localStorage.removeItem(key); }catch(e){}
+        if(opts.course) paid=paid.filter(function(x){ return _refCourse(x.reference,uid)===String(opts.course); });
+        if(!paid.length) return false;
+        return window.__simPro.syncFromServer({fresh:true}).then(function(){
+          if(_paymentIdentity()!==uid) return false;
+          var active=paid.some(function(x){ return window.__simPro.isPro(_refCourse(x.reference,uid)); });
+          if(active){
             try{ window.__simFetchSol(); }catch(e){}
             try{ if(window._renderCards) window._renderCards(); }catch(e){}
             if(j.granted && !opts.silent && window._muToast) window._muToast(_t('MathUNAL Pro activado ✓','MathUNAL Pro enabled ✓'));
           }
-          return any;
+          return active;
         });
       })
       .catch(function(){ return false; });
@@ -34023,6 +34085,7 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
     var ov=document.getElementById('sim-pw-overlay');
     if(!ov){ /* fuera de la pantalla del simulacro (p.ej. diagnóstico): lleva al chooser */
       try{ location.hash='#simulacro'; }catch(e){} return; }
+    if(window.__simPro.unresolved()) return;
     /* materia de contexto (para el título del modal y qué SKU se vende) */
     var _ex=window._exam, _slug=(_ex&&_ex._slug)||_lsGet('mu-sim-materia')||'calcdif';
     var _tax=(window.SIM_TAX||{})[_slug]||{};
@@ -34057,7 +34120,7 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
     ov.classList.add('open');
     /* ¿ya pagó y el webhook no llegó? Se resuelve aquí en silencio (si hay Pro, cierra el paywall). */
     try{
-      var _vp=window.__simVerifyPayments && window.__simVerifyPayments({ignoreFlag:true});
+      var _vp=window.__simVerifyPayments && window.__simVerifyPayments({ignoreFlag:true, course:_courseOf(_slug)||'1000004'});
       if(_vp && _vp.then) _vp.then(function(any){ if(any) ov.classList.remove('open'); });
     }catch(e){}
     var pay=document.getElementById('sim-pw-pay');
@@ -34080,7 +34143,7 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
         return;
       }
       /* REAL: pide referencia + firma a Supabase y abre el WidgetCheckout de Wompi. */
-      var course = _courseOf(_slug) || '1000004';
+      var course = _courseOf(_slug) || '1000004', payUid=_paymentIdentity();
       pay.disabled=true;
       var _wompiP = window.muLoadWompi ? window.muLoadWompi() : Promise.resolve(!!window.WidgetCheckout);  /* descarga en paralelo con la firma */
       window.__muAuth.api('/functions/v1/sim-wompi-sign',{method:'POST',body:JSON.stringify({course_id:course})})
@@ -34088,13 +34151,14 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
         .then(function(cfg){ return _wompiP.then(function(){ return cfg; }); })
         .then(function(cfg){
           pay.disabled=false;
+          if(_paymentIdentity()!==payUid) return;   // cambió la cuenta mientras se preparaba el pago
           if(!cfg || !cfg.configured || !cfg.publicKey || !window.WidgetCheckout){
             if(window._muToast) window._muToast(_t('El pago todavía no está activo. Escríbeme y te doy acceso.',
                                                    'Payment is not live yet. Message me and I will grant access.'));
             return;
           }
           /* marca local: "esta persona inició un pago" → habilita la red de seguridad (__simVerifyPayments) */
-          try{ localStorage.setItem('mu-sim-checkout', JSON.stringify({ref:cfg.reference, ts:Date.now()})); }catch(e){}
+          try{ localStorage.setItem(_checkoutKey(payUid), JSON.stringify({ref:cfg.reference, course:course, ts:Date.now()})); }catch(e){}
           var checkout = new window.WidgetCheckout({
             currency: cfg.currency, amountInCents: cfg.amountInCents,
             reference: cfg.reference, publicKey: cfg.publicKey,
@@ -34103,6 +34167,7 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
             redirectUrl: location.origin + location.pathname + location.search + '#simulacro'
           });
           checkout.open(function(result){
+            if(_paymentIdentity()!==payUid) return;   // la marca queda guardada para la cuenta que pagó
             var tx = result && result.transaction;
             if(tx && String(tx.status).toUpperCase()==='APPROVED'){
               ov.classList.remove('open');
@@ -34111,8 +34176,9 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
               function startPoll(){
                 (function poll(){
                   tries++;
-                  window.__simPro.syncFromServer().then(function(any){
-                    if(any){ try{ window.__simFetchSol(); }catch(e){} try{ if(window._renderCards) window._renderCards(); }catch(e){}
+                  window.__simPro.syncFromServer({fresh:true}).then(function(){
+                    if(_paymentIdentity()!==payUid) return;
+                    if(window.__simPro.isPro(course)){ try{ window.__simFetchSol(); }catch(e){} try{ if(window._renderCards) window._renderCards(); }catch(e){}
                       if(window._muToast) window._muToast(_t('MathUNAL Pro activado ✓','MathUNAL Pro enabled ✓')); }
                     else if(tries<6) setTimeout(poll, 2500);
                   });
@@ -34120,7 +34186,7 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
               }
               /* primero la red de seguridad (le pregunta a Wompi ya mismo, sin esperar al webhook);
                  el sondeo de abajo sigue igual y cubre el caso en que el webhook sí llegue. */
-              Promise.resolve(window.__simVerifyPayments({force:true, silent:true, transactionId:tx.id, reference:cfg.reference}))
+              Promise.resolve(window.__simVerifyPayments({force:true, silent:true, transactionId:tx.id, reference:cfg.reference, course:course}))
                 .then(startPoll, startPoll);
             } else if(tx){
               if(window._muToast) window._muToast(_t('El pago quedó en "'+tx.status+'". Si te cobraron y no se activó, escríbeme.',
@@ -34143,14 +34209,7 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
   window.__simProGate=function(ex){
     if(!ex || !ex._corte || ex._reto || ex._srs) return true;
     if(window.__simPro.isPro(ex._slug||'calcdif')) return true;
-    if(window.__simPro.isChecking&&window.__simPro.isChecking()){
-      try{if(window._muToast) window._muToast(_t('Verificando tu acceso… Intenta de nuevo en un momento.','Checking your access… Try again in a moment.'));}catch(e){}
-      return false;
-    }
-    if(window.__simPro.needsRetry&&window.__simPro.needsRetry()){
-      try{window.__simSyncPro&&window.__simSyncPro(); if(window._muToast) window._muToast(_t('No pudimos verificar tu acceso. Revisa tu conexión e intenta de nuevo.','We could not verify your access. Check your connection and try again.'));}catch(e){}
-      return false;
-    }
+    if(window.__simPro.unresolved()) return false;
     if(window.__SIM_LOCAL && /[?&]freeplay=1/.test(location.href)) return true; /* bypass solo para pruebas locales */
     /* El simulacro completo por corte es MathUNAL Pro. La versión gratis es
        el diagnóstico (#diagnostico) — 6 preguntas + nivel de preparación. */
@@ -34170,26 +34229,39 @@ window.__SIMPRO_DEV = !!window.__SIM_LOCAL;
       var retId=''; try{ retId=decodeURIComponent(m[1]); }catch(e){ retId=m[1]; }
       try{ history.replaceState(null,'',location.pathname+location.search.replace(/[?&]id=[^&]+/,'').replace(/^&/,'?')+location.hash); }catch(e){}
       if(window._muToast) window._muToast(_t('Confirmando tu pago…','Confirming your payment…'));
-      var tries=0;
+      var tries=0, uid=null, course=null;
       /* red de seguridad: con el id que trae Wompi en el redirect, le preguntamos directo
-         (no depende del webhook). __muAuth se define más abajo → espera a que exista. */
+         (no depende del webhook). __muAuth se define más abajo → espera a que exista.
+         Nequi y PSE pueden volver aún PENDIENTES: por eso se insiste unos segundos. */
       (function waitAuth(n){
         if(window.__muAuth && window.__simVerifyPayments){
-          window.__simVerifyPayments({force:true, silent:true, transactionId:retId}).then(startPoll, startPoll);
+          uid=_paymentIdentity();
+          var flag=uid&&_readCheckout(uid); course=(flag&&flag.course)||null;
+          check();
         } else if(n>0){ setTimeout(function(){ waitAuth(n-1); }, 200); }
-        else startPoll();
       })(30);
-      function startPoll(){ poll(); }
-      function poll(){
+      function done(){
+        if(window._muToast) window._muToast(_t('MathUNAL Pro activado ✓','MathUNAL Pro enabled ✓'));
+      }
+      function check(){
         tries++;
-        if(!window.__simPro || !window.__simPro.syncFromServer) return;
-        window.__simPro.syncFromServer().then(function(any){
-          if(any){
+        if(!uid){
+          if(window._muToast) window._muToast(_t('Entra con la cuenta con la que pagaste para activar tu Pro.','Sign in with the account you paid with to enable Pro.'));
+          return;
+        }
+        if(_paymentIdentity()!==uid) return;
+        /* a Wompi se le pregunta al volver, a mitad y al final; entre medias, solo al servidor */
+        var ask=(tries===1||tries===4||tries===8)
+          ? window.__simVerifyPayments({force:true, silent:true, transactionId:retId})
+          : window.__simPro.syncFromServer({fresh:true}).then(function(){ return !!(course&&window.__simPro.isPro(course)); });
+        ask.then(function(active){
+          if(_paymentIdentity()!==uid) return;
+          if(active||(course&&window.__simPro.isPro(course))){
             try{ window.__simFetchSol && window.__simFetchSol(); }catch(e){}
             try{ window._renderCards && window._renderCards(); }catch(e){}
-            if(window._muToast) window._muToast(_t('MathUNAL Pro activado ✓','MathUNAL Pro enabled ✓'));
-          } else if(tries<8){ setTimeout(poll, 2500); }
-          else if(window._muToast) window._muToast(_t('Tu pago quedó registrado pero no se activó solo — escríbeme y lo activo a mano.','Your payment went through but did not auto-activate — message me and I will enable it manually.'));
+            done();
+          } else if(tries<8){ setTimeout(check, 2500); }
+          else if(window._muToast) window._muToast(_t('Todavía no vemos confirmado tu pago. Si te cobraron y no se activa en unos minutos, escríbeme.','We do not see your payment confirmed yet. If you were charged and it does not unlock in a few minutes, message me.'));
         });
       }
     }catch(e){}
@@ -36101,7 +36173,8 @@ window.__muCalICS = function(){
 window.__muAuth = (function(){
   var URL_ = (window.MU_SB_URL||'https://goxhxrdchfyphkenixng.supabase.co');
   var ANON = (window.MU_SB_ANON||'sb_publishable_rR_f3qmPj_L-tuwrGUYxnA__MWGwobe');
-  var SKEY='mu-auth', _s=null, _subs=[], _verifySeq=0;
+  var SKEY='mu-auth', _s=null, _subs=[], _verifySeq=0, _refreshing=null;
+  function _uid(){ return (_s && _s.user && _s.user.id) || null; }
   function load(){ try{ _s=JSON.parse(localStorage.getItem(SKEY)||'null'); }catch(e){ _s=null; } return _s; }
   /* Al cerrar sesion (o si el refresh falla) se borra de Cache Storage lo que
      un service worker viejo haya guardado de Supabase y no sea publico: solo se
@@ -36134,7 +36207,9 @@ window.__muAuth = (function(){
   // Other tabs cannot keep using a session that was explicitly changed elsewhere.
   if(window.addEventListener) window.addEventListener('storage',function(e){
     if(e.key!==SKEY&&e.key!==null) return;
-    _verifySeq++; load(); notifySession(_s);
+    var before=_uid(); load();
+    if(_uid()!==before) _verifySeq++;   // renovar el token en otra pestaña no cambia de cuenta
+    notifySession(_s);
   });
   function onChange(f){ _subs.push(f); }
   function session(){ return _s; }
@@ -36164,13 +36239,25 @@ window.__muAuth = (function(){
   }
   function refresh(){
     if(!_s||!_s.refresh_token) return Promise.resolve(null);
-    var started=_s;
-    return fetch(URL_+'/auth/v1/token?grant_type=refresh_token', {method:'POST',
+    if(_refreshing && _refreshing.of===_s) return _refreshing.p;   // una sola renovación a la vez
+    var started=_s, uid=_uid();
+    var p=fetch(URL_+'/auth/v1/token?grant_type=refresh_token', {method:'POST',
       headers:{'Content-Type':'application/json', apikey:ANON},
       body: JSON.stringify({ refresh_token: _s.refresh_token })
-    }).then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(j){ if(_s!==started) return _s; if(j&&j.access_token) return _setFromTokenResp(j); store(null); return null; })
-      .catch(function(){ return _s; });
+    }).then(function(r){
+        if(r.ok) return r.json();
+        if(r.status===429||r.status>=500) throw Error('HTTP '+r.status);   // falla pasajera: no cierra la sesión
+        return null;
+      })
+      .then(function(j){
+        if(_s!==started) return _s;
+        if(j&&j.access_token&&!(uid&&j.user&&j.user.id&&j.user.id!==uid)) return _setFromTokenResp(j);
+        _verifySeq++; store(null); return null;
+      })
+      .catch(function(){ return _s; })
+      .finally(function(){ if(_refreshing&&_refreshing.p===p) _refreshing=null; });
+    _refreshing={of:started, p:p};
+    return p;
   }
   function signOut(){
     _verifySeq++;
@@ -36178,18 +36265,42 @@ window.__muAuth = (function(){
     if(s&&s.access_token){ try{ fetch(URL_+'/auth/v1/logout',{method:'POST',headers:{apikey:ANON,Authorization:'Bearer '+s.access_token}}); }catch(e){} }
     store(null);
   }
-  /* fetch autenticado contra el REST de Supabase, con auto-refresh si expiró */
+  /* fetch autenticado contra el REST de Supabase, con auto-refresh si expiró.
+     Queda atado a la cuenta que lo pidió: si la sesión cambia en el camino, no se
+     envía ni se repite con las credenciales de otra persona, y su respuesta se descarta. */
   function api(path, opts){
     opts=opts||{};
-    var run=function(){
-      var h=Object.assign({apikey:ANON, Authorization:'Bearer '+(_s&&_s.access_token), 'Content-Type':'application/json'}, opts.headers||{});
+    var epoch=_verifySeq, uid=_uid();
+    function same(){ return !!(_s && _s.access_token && epoch===_verifySeq && _uid()===uid); }
+    function cancelled(){
+      var data={message:'La sesión cambió; operación cancelada.'};
+      return {ok:false, status:409, json:function(){return Promise.resolve(data);}, text:function(){return Promise.resolve(data.message);}};
+    }
+    function run(){
+      var h=Object.assign({'Content-Type':'application/json'}, opts.headers||{}, {apikey:ANON, Authorization:'Bearer '+_s.access_token});
       return fetch(URL_+path, Object.assign({}, opts, {headers:h}));
-    };
-    var pre = (_s && _s.expires_at && Date.now() > _s.expires_at - 60000) ? refresh() : Promise.resolve();
-    return pre.then(run).then(function(r){
-      if(r.status===401){ return refresh().then(function(ns){ return ns?run():r; }); }
+    }
+    if(!same()) return Promise.resolve(cancelled());
+    var pre = (_s.expires_at && Date.now() > _s.expires_at - 60000) ? refresh() : Promise.resolve();
+    return pre.then(function(){ return same() ? run() : cancelled(); }).then(function(r){
+      if(r.status===401 && same()){ return refresh().then(function(ns){ return ns&&same() ? run() : r; }); }
+      return r;
+    }).then(function(r){
+      if(!same()) return cancelled();
+      ['json','text'].forEach(function(k){
+        if(typeof r[k]!=='function') return;
+        var read=r[k].bind(r);
+        r[k]=function(){ return read().then(function(body){ if(!same()) throw Error('La sesión cambió.'); return body; }); };
+      });
       return r;
     });
+  }
+  /* sesión sin datos de la persona (magic-link recién abierto, o esa consulta falló) */
+  function fetchUser(){
+    var captured=_s;
+    return api('/auth/v1/user',{method:'GET'}).then(function(r){return r.ok?r.json():null;}).then(function(u){
+      if(u&&u.id && _s && _s.access_token===captured.access_token){ _s.user=u; store(_s); }
+    }).catch(function(){});
   }
   /* magic-link: si el correo trae link en vez de código, al abrirlo llega
      #access_token=...&refresh_token=... en la URL → lo capturamos */
@@ -36201,17 +36312,15 @@ window.__muAuth = (function(){
       _verifySeq++;
       _setFromTokenResp({ access_token:p.get('access_token'), refresh_token:p.get('refresh_token'),
         expires_in:+(p.get('expires_in')||3600), user:null });
-      var captured=_s;
       /* limpia el hash y trae el user */
       try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
-      api('/auth/v1/user',{method:'GET'}).then(function(r){return r.ok?r.json():null;}).then(function(u){
-        if(u&&u.id && _s===captured){ _s.user=u; store(_s); }
-      });
+      fetchUser();
       return true;
     }
     return false;
   }
   load();
+  if(_s && _s.access_token && !_uid()) fetchUser();
   return { session:session, email:email, onChange:onChange, sendCode:sendCode, verify:verify,
            refresh:refresh, signOut:signOut, api:api, captureHash:captureHash };
 })();

@@ -12,12 +12,13 @@ const tax={calcdif:{codigo:'1000004'},alglin:{codigo:'1000006'}};
 const mockRow={A:{src:'QA-A',body:{pasos:['SYNTHETIC_A']},body_en:{pasos:['SYNTHETIC_A_EN']}},B:{src:'QA-B',body:{pasos:['SYNTHETIC_B']}}};
 function init(){
  const data={},calls=[],paywall=[],rights={A:new Set(['1000004']),B:new Set(['1000006']),F:new Set()};
- let hold=false,pending=[],fail=false,holdSol=false,pendingSol=[],holdRefresh=false,pendingRefresh=[],listeners={};
+ let hold=false,pending=[],fail=false,holdSol=false,pendingSol=[],holdRefresh=false,pendingRefresh=[],rejectRefresh=false,offset=0,listeners={};
+ class FakeDate extends Date{static now(){return Date.now()+offset}}
  const storage=new Proxy(data,{get(t,k){if(k==='getItem')return x=>Object.hasOwn(t,x)?t[x]:null;if(k==='setItem')return(x,v)=>{t[x]=String(v)};if(k==='removeItem')return x=>{delete t[x]};return t[k]}});
  const resp=(body,status=200)=>({ok:status>=200&&status<300,status,json:async()=>body});
  const window={addEventListener:(event,f)=>{(listeners[event]||(listeners[event]=[])).push(f)},__SIM_LOCAL:false,curLang:'es',SIM_TAX:tax,SIM_POOL:{calcdif:[{_src:'QA-A',resumen:'A free teaser',pasos:['ORIGINAL_FREE']}],alglin:[{_src:'QA-B',resumen:'B free teaser'}]},__simPaywall:ctx=>paywall.push(ctx),MU_SB_URL:'https://synthetic.invalid',MU_SB_ANON:'fake-publishable'};
  const EX={a:{preguntas:[window.SIM_POOL.calcdif[0]]},b:{preguntas:[window.SIM_POOL.alglin[0]]}};
- const ctx={window,EX,localStorage:storage,location:{href:'https://qa.invalid/',hash:''},document:{getElementById:()=>null},_open:false,render:()=>{},console,
+ const ctx={window,EX,localStorage:storage,location:{href:'https://qa.invalid/',hash:''},document:{getElementById:()=>null},_open:false,render:()=>{},console,Date:FakeDate,
   fetch:async (url,opts={})=>{
    assert(url.startsWith('https://synthetic.invalid'),'unexpected network URL');
    const u=new URL(url),who=String(opts.headers?.Authorization||'').replace('Bearer token-',''),body=opts.body?JSON.parse(opts.body):{};
@@ -25,6 +26,7 @@ function init(){
    if(u.pathname==='/auth/v1/verify'){const id=body.email.split('@')[0];assert(['A','B','F'].includes(id));return resp({access_token:'token-'+id,refresh_token:'refresh-'+id,user:{id,email:body.email},expires_in:3600});}
    if(u.pathname==='/auth/v1/logout')return resp({});
    if(u.pathname==='/auth/v1/token'){
+     if(rejectRefresh)return resp({},400);
      const id=body.refresh_token.replace('refresh-','');
      const answer=resp({access_token:'token-'+id,refresh_token:'refresh-'+id,user:{id,email:id+'@qa.invalid'},expires_in:3600});
      if(holdRefresh)return new Promise(resolve=>pendingRefresh.push(()=>resolve(answer)));
@@ -47,7 +49,7 @@ function init(){
  vm.createContext(ctx);vm.runInContext(auth+core+gate+accountLogout,ctx);
  const login=id=>window.__muAuth.verify(id+'@qa.invalid','000000');
  return {ctx,window,storage,calls,paywall,rights,login,sync:()=>window.__simPro.syncFromServer(),fetchSol:()=>window.__simFetchSol(),
-  setHold:v=>hold=v,release:()=>{const todo=pending;pending=[];todo.forEach(f=>f())},setFail:v=>fail=v,setHoldSol:v=>holdSol=v,releaseSol:()=>{pendingSol.splice(0).forEach(f=>f())},setHoldRefresh:v=>holdRefresh=v,releaseRefresh:()=>{pendingRefresh.splice(0).forEach(f=>f())},storageEvent:()=>{(listeners.storage||[]).forEach(f=>f({key:'mu-auth'}))}};
+  setHold:v=>hold=v,release:()=>{const todo=pending;pending=[];todo.forEach(f=>f())},setFail:v=>fail=v,setRejectRefresh:v=>rejectRefresh=v,advance:ms=>offset+=ms,setHoldSol:v=>holdSol=v,releaseSol:()=>{pendingSol.splice(0).forEach(f=>f())},setHoldRefresh:v=>holdRefresh=v,releaseRefresh:()=>{pendingRefresh.splice(0).forEach(f=>f())},storageEvent:()=>{(listeners.storage||[]).forEach(f=>f({key:'mu-auth'}))}};
 }
 const results=[];
 function observed(name,pass,detail){results.push({name,status:pass?'PASS':'FAIL',detail});}
@@ -65,8 +67,15 @@ function observed(name,pass,detail){results.push({name,status:pass?'PASS':'FAIL'
  observed('Account B with separate course',p.isPro('alglin')&&!p.isPro('calcdif')&&gate(qaB)&&!gate(qaA)&&w.SIM_POOL.alglin[0].pasos?.[0]==='SYNTHETIC_B'&&w.SIM_POOL.calcdif[0].pasos?.[0]==='ORIGINAL_FREE','B retrieves its own course after A logout; original A data restored.');
  const y=init();await y.login('A');await y.sync();y.window.__muAuth.signOut();
  observed('Central auth logout clears access',!y.window.__simPro.anyPro()&&!y.window.__simProGate(qaA),'Central signOut immediately clears rights regardless of entry point.');
- const z=init();await z.login('A');await z.sync();z.rights.A.clear();z.setFail(true);await z.sync();
- observed('Rights lookup exception fails closed',!z.window.__simPro.anyPro()&&!z.window.__simProGate(qaA),'Rejected RPC denies stale positive access.');
+ const z0=init();await z0.login('A');z0.setFail(true);await z0.sync();
+ observed('Rights lookup exception fails closed',!z0.window.__simPro.anyPro()&&!z0.window.__simProGate(qaA)&&z0.paywall.length===0,'Outage without a previous confirmation denies access and does not offer to pay.');
+ // Changed on purpose (Dec 27): a network failure is not a revocation. See PR notes.
+ const z=init();await z.login('A');await z.sync();await z.fetchSol();z.setFail(true);await z.sync();
+ const kept=z.window.__simPro.isPro('calcdif')&&z.window.__simSolReady&&!z.window.__simPro.isPro('alglin');
+ z.advance(12*36e5+1);await z.window.__muAuth.refresh();await z.sync();
+ observed('Outage keeps confirmed rights for a limited time',kept&&!z.window.__simPro.anyPro()&&!z.window.__simProGate(qaA),'Same identity keeps what the server confirmed, gains nothing, and loses it after 12 h.');
+ const z2=init();await z2.login('A');await z2.sync();z2.setFail(true);await z2.sync();z2.setFail(false);z2.rights.A.clear();await z2.sync();
+ observed('Confirmed revocation after outage',!z2.window.__simPro.anyPro()&&!z2.window.__simProGate(qaA),'First successful answer revokes immediately.');
  const r=init();await r.login('A');r.setHold(true);const task=r.sync();for(let i=0;i<8;i++)await Promise.resolve();r.ctx.signOut();r.release();await task;
  observed('Logout during pending entitlement refresh',!r.window.__simPro.anyPro()&&!r.window.__simProGate(qaA),'Late entitlement response is discarded after logout.');
  const v=init();await v.login('A');await v.sync();v.setHoldSol(true);const sol=v.fetchSol();for(let i=0;i<8;i++)await Promise.resolve();v.ctx.signOut();v.releaseSol();await sol;
@@ -75,8 +84,14 @@ function observed(name,pass,detail){results.push({name,status:pass?'PASS':'FAIL'
  observed('Additional entitlement same identity',h.window.__simPro.isPro('alglin')&&h.window.SIM_POOL.alglin[0].pasos?.[0]==='SYNTHETIC_B','Adding a course invalidates solution fetch and reloads both granted courses.');
  h.rights.A.delete('1000004');await h.sync();await h.fetchSol();
  observed('Revocation of one course',!h.window.__simPro.isPro('calcdif')&&h.window.__simPro.isPro('alglin')&&h.window.SIM_POOL.calcdif[0].pasos[0]==='ORIGINAL_FREE'&&h.window.SIM_POOL.alglin[0].pasos[0]==='SYNTHETIC_B','Revoked course restores original data; remaining grant works.');
+ // Changed on purpose (Dec 27): the access token expires every hour; a session that can be renewed is not closed.
  const e=init();await e.login('A');await e.sync();await e.fetchSol();e.window.__muAuth.session().expires_at=Date.now()-1;
- observed('Expired session',!e.window.__simPro.anyPro()&&!e.window.__simSolReady&&e.window.SIM_POOL.calcdif[0].pasos[0]==='ORIGINAL_FREE','Expired identity fails closed and restores original fields.');
+ const during=e.window.__simPro.isPro('calcdif')&&e.window.__simSolReady;await e.sync();
+ observed('Expired token renews without losing access',during&&e.window.__simPro.isPro('calcdif')&&e.window.__simSolReady&&e.calls.filter(x=>x.path==='/auth/v1/token').length===1,'Eleven parallel checks trigger a single renewal.');
+ const e2=init();await e2.login('A');await e2.sync();await e2.fetchSol();e2.window.__muAuth.session().expires_at=Date.now()-1;delete e2.window.__muAuth.session().refresh_token;
+ observed('Expired session',!e2.window.__simPro.anyPro()&&!e2.window.__simSolReady&&e2.window.SIM_POOL.calcdif[0].pasos[0]==='ORIGINAL_FREE','Expired identity that cannot be renewed fails closed and restores original fields.');
+ const e3=init();await e3.login('A');await e3.sync();await e3.fetchSol();e3.window.__muAuth.session().expires_at=Date.now()-1;e3.setRejectRefresh(true);await e3.sync();
+ observed('Rejected renewal closes the session',!e3.window.__muAuth.session()&&!e3.window.__simPro.anyPro()&&!e3.window.__simSolReady,'Server rejects the refresh token: access ends.');
  const c=init();await c.login('A');await c.sync();await c.fetchSol();c.storage.removeItem('mu-auth');c.storageEvent();
  observed('Logout in another tab',!c.window.__muAuth.session()&&!c.window.__simPro.anyPro()&&!c.window.__simSolReady,'Storage event invalidates in-memory session and solution cache.');
  const j=init();await j.login('A');await j.sync();j.setHoldRefresh(true);const refresher=j.window.__muAuth.refresh();for(let i=0;i<8;i++)await Promise.resolve();j.ctx.signOut();j.releaseRefresh();await refresher;
