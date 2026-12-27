@@ -3,27 +3,29 @@
 Última revisión: 27 de diciembre de 2026, sobre `main` en `b598a28`.
 Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditoría de V27](auditoria-v27-2026-12-26.md).
 
-**Estado: plan propuesto. Solo se han aplicado las correcciones de datos del paso 1, con el sí de Luis. Nada está fusionado en `main`. Cada paso siguiente espera su sí.**
+**Estado: el reparto y el motor de mallas se decidieron el 27 de diciembre, por encargo de Luis. Solo se han aplicado las correcciones de datos del paso 1, con el sí de Luis. Nada está fusionado en `main` ni publicado, y nada se fusiona ni se publica sin su sí.**
 
 ## Turnos
 
 | Zona | La tiene | Desde | PR |
 |---|---|---|---|
-| `index.html`, `exam-en.json`, `sw.js` | Claude (el PR 20 está listo y en espera; toca la misma línea) | 27 de diciembre | 21 |
-| Supabase (`sim_solutions`) | Libre | | |
+| `index.html`, `exam-en.json`, `sw.js` | Claude (el PR 20 está listo y en espera; toca la misma línea). El paso 2 también lo usará, en su propia rama | 27 de diciembre | 21 |
+| Supabase y pagos | Claude | 27 de diciembre | |
+| Mallas y horario | Claude | 27 de diciembre | |
+| Carpetas de los módulos del paso 6 | ChatGPT (Dot) | 27 de diciembre | |
 | `biblioteca/` | Libre | | |
 
 Para tomar un turno se cambia esta tabla en el primer commit del PR. Se libera al fusionar o cerrar.
 
 ## Orden de integración
 
-Cada paso es un PR pequeño. No se empieza el siguiente sobre `index.html` hasta cerrar el anterior.
+Cada paso es un PR pequeño. Los que tocan `index.html` se fusionan de a uno, y el siguiente se pone al día con el `main` nuevo. El paso 6 avanza en paralelo, porque vive en sus carpetas.
 
 ### 0. Respaldo
 - [x] Copia completa del repositorio, 25 ramas, restaurada y comparada con `main` (la tiene Luis en los archivos del proyecto).
 - [x] Copia del paquete V27 tal como llegó.
 - [ ] Rama `backup/main-2026-12-26` en `b598a28`.
-- [ ] Copia de las tablas de Supabase y del código de las tres funciones de pago. Hoy ese código **no está en el repositorio**.
+- [ ] Copia de las tablas de Supabase y del código de las tres funciones de pago. Hoy ese código **no está en el repositorio**. Lo hace Claude junto con el paso 2.
 
 ### 1. Soluciones Pro desactualizadas (primero, afecta a quien ya pagó)
 El 24 y 25 de diciembre se corrigieron 14 preguntas en `index.html`, pero no en `sim_solutions`. Para quien tiene Pro, la copia del servidor reemplaza a la corregida.
@@ -35,6 +37,7 @@ El 24 y 25 de diciembre se corrigieron 14 preguntas en `index.html`, pero no en 
 - Terminado cuando: las tres casillas están marcadas.
 
 ### 2. Acceso Pro ligado a la cuenta
+Lo hace Claude, en su propia rama y su propio PR.
 Portar a una rama nueva desde `main` lo único del PR 19 que falta: `a162846` y sus 17 pruebas (`18a52f0`). Se toma la versión de V27, que también liga el pago en curso a la cuenta.
 - Terminado cuando: pasan los 17 casos y se hace una compra de prueba en el sandbox de Wompi. Luego se cierra el PR 19 como reemplazado.
 - No incluye el cambio de racha y progreso de V27 (ver paso 5).
@@ -46,22 +49,34 @@ Listo y sin conflictos. Al fusionar se corre enseguida su SQL.
 Quitar de `index.html` y `exam-en.json` los pasos que ya están en `sim_solutions`, como hace V27. **Depende del paso 1**: sin él, Pro se queda solo con la versión vieja. Hay que ajustar `tests/trust-audit.cjs`, que hoy busca esos pasos en el archivo público.
 
 ### 5. Inicio: esfera y buscador
+Lo hace Claude, porque toca `index.html`.
 - Traer `hero-original.js`. En `main` la esfera no se dibuja. V27 lo arregla y conserva la geometría y los colores.
 - Traer el buscador con teclado, con sus textos en inglés.
 - La racha por cuenta solo entra si migra sola lo que cada persona ya tiene y mantiene la sincronización.
 
 ### 6. Módulos nuevos en carpetas propias
-En este orden, un PR por módulo, sin `noindex` y sin los archivos de la vista privada:
-1. `/herramientas-academicas/`. Reemplaza las calculadoras que repita.
-2. `/aprender-interactivo/`, corrigiendo la tolerancia en los resultados pequeños.
-3. `/rutas-aprendizaje/`, unificado con el banco de estudio que V27 trae repetido dentro de `index.html`.
+Los hace ChatGPT. En este orden, un PR en borrador por módulo, sin `noindex` y sin los archivos de la vista privada:
+1. `/herramientas-academicas/`. En el PR, listar qué calculadoras del sitio repite.
+2. `/aprender-interactivo/`, corrigiendo la tolerancia fija de 0,005, que acepta errores de hasta 20 % en resultados pequeños.
+3. `/rutas-aprendizaje/`, con el banco de estudio solo en su carpeta. V27 lo trae repetido dentro de `index.html`, y esa copia no se lleva.
 4. `/docentes/`.
 
+En todos se corrigen los enlaces rotos a `/v11.html`. Los enlaces desde el inicio y el retiro de calculadoras repetidas los hace Claude en `index.html`, cuando el módulo esté aprobado.
+
 ### 7. Mallas
-Un solo motor. Propuesta: Rumbo, porque ya se conecta con el horario, y convertir a su formato los cuatro planes que no tiene (UIS, UTP, Univalle, Unillanos). Del visor de V27 se rescata la simulación de semestres. Antes de publicar, contrastar las dudas de cada plan con la universidad.
+Las hace Claude. Motor único: Rumbo, conectado con el horario de Trazo. Se convierten a su formato los cuatro planes de V27 que no tiene (UIS, UTP, Univalle, Unillanos). Del visor de V27 se rescata la simulación de semestres. Antes de publicar, contrastar las dudas de cada plan con la universidad y probar Trazo con un horario real del SIA. Falta ese horario.
 
 ### 8. Vida universitaria
-De último. Son 228 fechas y 48 convocatorias que vencen. Entra solo si se define quién las revisa y cada cuánto. Cada dato muestra su fuente y la fecha de revisión, y lo vencido se oculta solo.
+En espera, sin responsable. Son 228 fechas y 48 convocatorias que vencen. Entra solo si se define quién las revisa y cada cuánto. Cada dato muestra su fuente y la fecha de revisión, y lo vencido se oculta solo.
+
+### 9. Otras herramientas de MathUNAL
+Se hicieron fuera de este repositorio.
+
+| Herramienta | Estado |
+|---|---|
+| Kinema (mecanismos) | Entra después del paso 7, como módulo aparte en su carpeta |
+| Videos de Manim | Esperan el nombre definitivo, porque llevan la marca adentro |
+| Atalaya (becas) | Espera fuentes de becas para estudiantes |
 
 ## Qué hacer con cada PR abierto
 
@@ -76,11 +91,11 @@ De último. Son 228 fechas y 48 convocatorias que vencen. Entra solo si se defin
 | 11 Skill de Instagram | Aparte. No toca el sitio |
 | 4 y 1 Reportes | Cerrar cuando se pasen aquí los pendientes que sigan vigentes |
 
-## Quién hace qué (propuesta)
+## Quién hace qué
 
 | Claude | ChatGPT (Dot) |
 |---|---|
-| Pasos 1, 2, 3, 4 y 7 | Pasos 5, 6 y 8 |
+| Respaldo y pasos 1, 2, 3, 4, 5 y 7 | Paso 6 |
 | Revisa los PR de Dot | Revisa los PR de Claude |
 
 ## Cómo se revierte
@@ -93,7 +108,7 @@ De último. Son 228 fechas y 48 convocatorias que vencen. Entra solo si se defin
 ## Decisiones que son de Luis
 
 1. ~~Aplicar la corrección de las 14 soluciones en Supabase.~~ Hecho el 27 de diciembre. La segunda tanda del servidor también. Queda fusionar la del sitio.
-2. Un solo motor de mallas y cuál.
+2. ~~Un solo motor de mallas y cuál.~~ Rumbo, decidido el 27 de diciembre por encargo de Luis.
 3. Qué pasa con el PR 17.
 4. Si vida universitaria se mantiene, y quién la actualiza.
 5. El nombre definitivo, antes de invertir en páginas nuevas con la marca actual.
