@@ -73,16 +73,15 @@ function exercise(challenge){
   visual={kind:'materials',force,A,E,L,sigma,eps,delta:eps*L};
  }
  givens=fields[area].filter(r=>active[area][level].includes(r[0]));
- // Strict rounding at the displayed precision; tiny nonzero magnitudes never round to zero.
+ // The requested precision also sets the acceptance interval.
  const precision=answerPrecision(answer);
  return {precision,id:[area,level,...active[area][level].map(key=>p[key])].join(':'),title,story,unit,answer,hints,error,assume,givens,visual};
 }
-// Exact integers (including zero); otherwise at least two decimal places and
-// at least three significant digits. Ties round away from zero consistently.
-// Comparing rounded values also accepts higher-precision correct input.
+// Exact integers (including zero); all nonintegers request four significant
+// digits. Noninteger values below 1 obtain the corresponding decimal scale.
 function answerPrecision(answer){
- if(Object.is(answer,-0)||Number.isInteger(answer))return {exact:true,decimals:0};
- return {exact:false,decimals:Math.max(2,2-Math.floor(Math.log10(Math.abs(answer))))};
+ if(Number.isInteger(answer))return {exact:true,decimals:0};
+ return {exact:false,decimals:3-Math.floor(Math.log10(Math.abs(answer)))};
 }
 function roundAnswer(value,decimals){
  const factor=10**decimals,scaled=Math.abs(value)*factor;
@@ -92,14 +91,26 @@ function roundAnswer(value,decimals){
 }
 function displayAnswer(e,lang='es'){
  const {exact,decimals}=e.precision;
- return (exact?e.answer:roundAnswer(e.answer,decimals)).toLocaleString(lang==='en'?'en-US':'es-CO',{minimumFractionDigits:decimals,maximumFractionDigits:decimals,useGrouping:false});
+ const fractionDigits=Math.max(0,decimals);
+ return (exact?e.answer:roundAnswer(e.answer,decimals)).toLocaleString(lang==='en'?'en-US':'es-CO',{minimumFractionDigits:fractionDigits,maximumFractionDigits:fractionDigits,useGrouping:false});
 }
 function parseAnswer(raw){
  if(typeof raw!=='string')return null;let s=raw.trim().replace('−','-');
  if(!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:[eE][+-]?\d{1,3})?$/.test(s))return null;
  let n=Number(s.replace(',','.'));if(!Number.isFinite(n)||(n===0&&/[1-9]/.test(s.split(/[eE]/)[0])))return null;return n;
 }
-function grade(e,raw){const n=parseAnswer(raw);const p=e.precision||answerPrecision(e.answer);const correct=n!==null&&(p.exact?n===e.answer:roundAnswer(n,p.decimals)===roundAnswer(e.answer,p.decimals));return {valid:n!==null,correct,value:n};}
+function grade(e,raw){
+ const n=parseAnswer(raw),p=e.precision||answerPrecision(e.answer);
+ if(n===null)return {valid:false,correct:false,value:null};
+ if(p.exact)return {valid:true,correct:n===e.answer,value:n};
+ // Grade against the unrounded answer, never round the student's input again.
+ // Half a unit at the requested scale accepts correct additional digits even
+ // when they would round in the opposite direction a second time.
+ const step=10**(-p.decimals),tol=step/2;
+ const noise=4*Number.EPSILON*Math.max(Math.abs(e.answer),Math.abs(n),step);
+ const correct=Math.abs(n-e.answer)<=tol+noise;
+ return {valid:true,correct,value:n};
+}
 function dayKey(date=new Date()){
  const f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'});const v=Object.fromEntries(f.formatToParts(date).map(p=>[p.type,p.value]));return [v.year,v.month,v.day].join('-');
 }

@@ -8,14 +8,18 @@ Abrir `/aprender-interactivo/` desde un servidor HTTP que sirva el repositorio. 
 
 ### Precisión numérica
 
-La versión anterior comparaba el resultado numérico con ±0,005. En una dilución cuya respuesta es 0,025 mol/L, eso admitía tanto 0,020 como 0,030 (±20 %).
+En V27 se comparaba con ±0,005 sin tener en cuenta la escala; la primera versión de este PR corrigió ese error, pero el redondeo doble rechazaba algunas respuestas con mayor precisión. La corrección de revisión del 27 de diciembre aplica estas reglas:
 
-- Si el valor es un entero, incluido cero, se pide el resultado exacto.
-- Para resultados fraccionarios, el módulo pide al menos dos decimales y al menos tres cifras significativas: `max(2, 2 - floor(log10(abs(respuesta))))` decimales. La retroalimentación presenta esa misma precisión.
-- Se acepta una respuesta de mayor precisión si redondea al mismo valor que el resultado matemático, en la escala solicitada; las mitades se redondean alejándose del cero. No se aplica una tolerancia absoluta fija.
+- Si el resultado es un entero (incluido cero), se pide y comprueba el valor exacto.
+- Para resultados no enteros, se piden **cuatro cifras significativas**: `3 - floor(log10(abs(respuesta)))` determina el número de decimales (o la potencia de diez de redondeo si es negativo). La instrucción y el resultado mostrado indican la precisión solicitada.
+- La respuesta se compara con el valor matemático sin redondear: la diferencia absoluta debe ser menor o igual a media unidad del último decimal pedido, más un margen exclusivamente para ruido de coma flotante. No se redondea la entrada. Se acepta mayor precisión dentro de ese intervalo, incluidas las mitades.
 - Coma, punto decimal y notación científica son válidos (sin separadores de miles ni unidades). Se rechazan entradas vacías, ambiguas y no finitas.
 
-Ejemplos: dilución de 0,0250 mol/L acepta 0,025; rechaza 0,020 y 0,030. Alargamiento de 0,01190476... mm acepta 0,0119 o mayor precisión que redondee igual, pero no 0,01. Un resultado entero de 5 s no acepta 5,004.
+Ejemplos: 42,06476 requiere dos decimales y acepta 42,065; 1188,81 µε requiere cero decimales y acepta 1188,8 y 1189; 0,025 mol/L se muestra como 0,02500 y rechaza 0,025125 (error de 0,5 %); 5 s exactos no acepta 5,004.
+
+### Metadatos y caché
+
+La página incluye canonical https://mathunal.com/aprender-interactivo/ y etiquetas Open Graph acordes a la biblioteca publicada. Los CSS y JS locales se solicitan actualmente con `?v=1`. Aumentar el número de versión de cada activo cuando se modifique en una entrega futura para que una copia del HTML nueva no solicite un activo antiguo en caché. No se cambia el service worker del sitio desde esta carpeta.
 
 ## Reproducción de las verificaciones
 
@@ -25,9 +29,9 @@ node aprender-interactivo/test.cjs
 node aprender-interactivo/test-dom.cjs
 ```
 
-- 23 grupos de pruebas de cálculo/estado. Incluyen 6.000 escenarios (400 semillas por cada una de las 15 familias), fórmulas contrastadas con expresiones independientes (con conversiones SI en materiales y química), redondeo español/inglés, rechazo de desviaciones del 20 %, casos cero y mitad, validación de datos e historial.
-- 8 grupos DOM (ES/EN × cuatro temas, 15 familias por grupo), sin red ni cuentas: 120 recorridos de generación, pistas, comprobación, resultado mostrado, persistencia y vínculos autorizados.
-- Los seis archivos de regresión de main pasan en la base exacta con jsdom@26.1.0 (ver descripción del PR; comprobación coordinada del equipo).
+- 26 grupos de pruebas de cálculo/estado y metadatos. Incluyen 6.000 escenarios (400 semillas por cada una de las 15 familias), contrastados con expresiones independientes (con conversiones SI en materiales y química): 4.130 no enteros y 1.870 enteros. 24.780 entradas de 5, 6 o 7 cifras se prueban con ambos separadores decimales; también se prueba redondeo independiente a 4 cifras y se rechazan desviaciones de ±0,5 % y ±20 % en todos los resultados no nulos. Regresiones 42,06476 y 1188,81, cero, mitades, unidades, historial y versionado.
+- 8 grupos DOM (ES/EN × cuatro temas, 15 familias y una dilución específica por grupo), sin red ni cuentas: 128 recorridos de generación, pistas, comprobación, resultado mostrado, persistencia y vínculos autorizados.
+- La revisión coordinada también ejecutó las seis regresiones del main actual (5eee6e5), con jsdom@26.1.0; todas pasan, sin rebasar esta rama.
 - Los enlaces solo apuntan a la propia carpeta y rutas existentes en main: inicio, fórmulas, simulacros, diagnóstico, biblioteca, materias, promedio y calendario. No depende de rutas de otros módulos aún no aprobados.
 
 ## Integración y reversa

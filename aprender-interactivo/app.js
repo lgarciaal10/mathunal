@@ -38,7 +38,11 @@ function renderControls(){
   precise.addEventListener('change',()=>{const n=precise.valueAsNumber;if(!precise.checkValidity()||!Number.isFinite(n)){precise.value=s.current.p[key];setFeedback(t('Usa un valor de ','Use a value from ')+f(min)+t(' a ',' to ')+f(max)+t(', en incrementos de ', ', in increments of ')+f(step)+t('. Se conservó el valor anterior.','. The previous value was kept.'),'invalid');return;}apply(n);});
  }
 }
-function renderProblem(){ $('story').textContent=e.story;$('question').textContent=e.title;$('unit').textContent=e.unit;$('assumptions').textContent=e.assume;const p=e.precision;$('rounding').textContent=p.exact?t('Escribe el resultado exacto. Usa coma o punto decimal, sin separador de miles.','Enter the exact result. Use a decimal point or comma, no thousands separator.'):t('Redondea a '+p.decimals+' decimales (mínimo 3 cifras significativas); se acepta mayor precisión. Usa coma o punto decimal.','Round to '+p.decimals+' decimal places (at least 3 significant digits); more precision is accepted. Use a decimal point or comma.');$('answer').readOnly=s.session.result!=='open';$('grade').disabled=s.session.result!=='open';}
+function roundingInstruction(p){
+ const scale=p.decimals>=0?t(p.decimals+' '+(p.decimals===1?'decimal':'decimales'),p.decimals+' decimal '+(p.decimals===1?'place':'places')):t('al múltiplo de '+f(10**(-p.decimals))+' más cercano','to the nearest multiple of '+f(10**(-p.decimals)));
+ return t('Redondea a 4 cifras significativas ('+scale+'); se acepta mayor precisión. Usa coma o punto decimal.','Round to 4 significant digits ('+scale+'); more precision is accepted. Use a decimal point or comma.');
+}
+function renderProblem(){ $('story').textContent=e.story;$('question').textContent=e.title;$('unit').textContent=e.unit;$('assumptions').textContent=e.assume;const p=e.precision;$('rounding').textContent=p.exact?t('Escribe el entero exacto (incluido cero). Usa coma o punto decimal, sin separador de miles.','Enter the exact integer (including zero). Use a decimal point or comma, no thousands separator.'):roundingInstruction(p);$('answer').readOnly=s.session.result!=='open';$('grade').disabled=s.session.result!=='open';}
 const stepNames=[t('Identifica el concepto',"Identify the concept"),t('Aplica la relación',"Apply the relationship"),t('Sustituye las condiciones',"Substitute the values")];
 function renderSteps(){
  const count=s.session.result==='open'?s.session.hints:3;
