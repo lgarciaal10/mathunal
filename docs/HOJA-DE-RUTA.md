@@ -3,13 +3,13 @@
 Última revisión: 27 de diciembre de 2026, sobre `main` en `b598a28`.
 Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditoría de V27](auditoria-v27-2026-12-26.md).
 
-**Estado: plan propuesto. Solo se ha aplicado la corrección de datos del paso 1, con el sí de Luis. Nada está fusionado en `main`. Cada paso siguiente espera su sí.**
+**Estado: plan propuesto. Solo se han aplicado las correcciones de datos del paso 1, con el sí de Luis. Nada está fusionado en `main`. Cada paso siguiente espera su sí.**
 
 ## Turnos
 
 | Zona | La tiene | Desde | PR |
 |---|---|---|---|
-| `index.html`, `exam-en.json`, `sw.js` | Libre (el PR 20 está listo y en espera) | | |
+| `index.html`, `exam-en.json`, `sw.js` | Claude (el PR 20 está listo y en espera; toca la misma línea) | 27 de diciembre | 21 |
 | Supabase (`sim_solutions`) | Libre | | |
 | `biblioteca/` | Libre | | |
 
@@ -30,7 +30,8 @@ El 24 y 25 de diciembre se corrigieron 14 preguntas en `index.html`, pero no en 
 - Entrega: SQL que actualiza las 14 filas en español e inglés, copia previa de esas filas y reversa.
 - [x] Aplicado en producción el 27 de diciembre, con el sí de Luis. Se comprobó después: los 28 textos (14 en español y 14 en inglés) son los aprobados, los demás campos quedaron igual y no cambió ninguna otra fila. La copia previa y la reversa las tiene Luis. No están aquí porque incluyen contenido Pro.
 - [ ] Prueba que falle si `main` y `sim_solutions` vuelven a separarse.
-- [ ] Segunda tanda, encontrada al comparar las 245 preguntas. En el servidor: `especiales_p2_6` cierra con otra convención de Fourier y no coincide con la opción correcta; `geovec_p1_7`, `geovec_p3_7` y `calcint_pa_7` no desarrollan completo el literal (d). En `main`: dos valores mal redondeados en `metnum_p1_7`, y pasos sin terminar o con borradores en `discretas_p3_4` y `discretas_p3_5`. Preparada el 27 de diciembre y ensayada en local: SQL, reversa y parche del sitio los tiene Luis. No está aplicada: necesita su propio sí.
+- [x] Segunda tanda en el servidor: `especiales_p2_6`, `geovec_p1_7`, `geovec_p3_7` y `calcint_pa_7`. Aplicada y comprobada el 27 de diciembre, con el sí de Luis, con copia previa y reversa.
+- [ ] Segunda tanda en el sitio: `metnum_p1_7`, `discretas_p3_4` y `discretas_p3_5`. Está en el commit `a633000` del PR 21, sin fusionar. **Choca con el PR 20**, porque los exámenes van en una sola línea de `index.html`: el que se fusione de segundo se rehace sobre el `main` nuevo.
 - Terminado cuando: las tres casillas están marcadas.
 
 ### 2. Acceso Pro ligado a la cuenta
@@ -91,7 +92,7 @@ De último. Son 228 fechas y 48 convocatorias que vencen. Entra solo si se defin
 
 ## Decisiones que son de Luis
 
-1. ~~Aplicar la corrección de las 14 soluciones en Supabase.~~ Hecho el 27 de diciembre. Queda la segunda tanda del paso 1.
+1. ~~Aplicar la corrección de las 14 soluciones en Supabase.~~ Hecho el 27 de diciembre. La segunda tanda del servidor también. Queda fusionar la del sitio.
 2. Un solo motor de mallas y cuál.
 3. Qué pasa con el PR 17.
 4. Si vida universitaria se mantiene, y quién la actualiza.
