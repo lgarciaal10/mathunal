@@ -30,7 +30,7 @@ El 24 y 25 de diciembre se corrigieron 14 preguntas en `index.html`, pero no en 
 - Entrega: SQL que actualiza las 14 filas en español e inglés, copia previa de esas filas y reversa.
 - [x] Aplicado en producción el 27 de diciembre, con el sí de Luis. Se comprobó después: los 28 textos (14 en español y 14 en inglés) son los aprobados, los demás campos quedaron igual y no cambió ninguna otra fila. La copia previa y la reversa las tiene Luis. No están aquí porque incluyen contenido Pro.
 - [ ] Prueba que falle si `main` y `sim_solutions` vuelven a separarse.
-- [ ] Segunda tanda, encontrada al comparar las 245 preguntas. En el servidor: `especiales_p2_6` cierra con otra convención de Fourier y no coincide con la opción correcta; `geovec_p1_7`, `geovec_p3_7` y `calcint_pa_7` no desarrollan completo el literal (d). En `main`: dos valores mal redondeados en `metnum_p1_7`, y pasos sin terminar o con borradores en `discretas_p3_4` y `discretas_p3_5`. Necesita su propio sí.
+- [ ] Segunda tanda, encontrada al comparar las 245 preguntas. En el servidor: `especiales_p2_6` cierra con otra convención de Fourier y no coincide con la opción correcta; `geovec_p1_7`, `geovec_p3_7` y `calcint_pa_7` no desarrollan completo el literal (d). En `main`: dos valores mal redondeados en `metnum_p1_7`, y pasos sin terminar o con borradores en `discretas_p3_4` y `discretas_p3_5`. Preparada el 27 de diciembre y ensayada en local: SQL, reversa y parche del sitio los tiene Luis. No está aplicada: necesita su propio sí.
 - Terminado cuando: las tres casillas están marcadas.
 
 ### 2. Acceso Pro ligado a la cuenta
