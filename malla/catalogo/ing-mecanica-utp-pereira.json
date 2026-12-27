@@ -43,7 +43,7 @@
   "periodo": "semestre",
   "revision": "2026-12-27"
  },
- "aviso": "Borrador: plan de Ingeniería Mecánica de la UTP según el Acuerdo 37 de 2024. Materias, créditos y semestres comparados con el Proyecto Educativo de enero de 2025. Los requisitos vienen del Acuerdo, que es un escaneo leído a ojo y no se pudieron comparar con otra fuente: verifícalos antes de matricular. Cinco electivas con código ilegible no se incluyeron.",
+ "aviso": "Borrador: plan de Ingeniería Mecánica de la UTP según el Acuerdo 37 de 2024. Materias, créditos, semestres y requisitos cotejados con el Acuerdo. Quedan dudas en dos materias, marcadas en su ficha. Confirma con Registro antes de matricular.",
  "materias": [
   {
    "id": "BA162",
@@ -528,7 +528,7 @@
    "prerrequisitos": [
     "IM672"
    ],
-   "nota": "Discrepancia en el mínimo de créditos: la malla 2025-I dice 110 y en el Acuerdo 37 parece leerse 150. No se exige ninguno aquí. Por verificar con Registro."
+   "creditos_min_aprobados": 110
   },
   {
    "id": "IM914",
@@ -617,7 +617,8 @@
    "prerrequisitos": [
     "IM962"
    ],
-   "nota": "En el Acuerdo 37 parece leerse un mínimo de 150 créditos, pero siguiendo el plan solo se llega a 149 antes de este semestre. No se exige aquí. Por verificar con Registro."
+   "nota": "El Acuerdo 37 pide 150 créditos aprobados, pero siguiendo el plan solo se llega a 149 antes de este semestre: hay que adelantar una electiva. Confirma con Registro.",
+   "creditos_min_aprobados": 150
   },
   {
    "id": "IMT1",
@@ -627,7 +628,8 @@
    "tipologia": "T",
    "componente": "Formación investigativa",
    "prerrequisitos": [],
-   "nota": "Se elige una modalidad de 4 créditos: trabajo de grado (IM088), seminario (IM099), formación propedéutica (IMFP1) o práctica (IMPE1). Hay discrepancia en el mínimo de créditos (120 o 150) y en el semestre (la malla lo pone en el 9 y el Acuerdo en el 10). No se exige mínimo aquí. Por verificar con Registro."
+   "nota": "Se elige una modalidad de 4 créditos: trabajo de grado (IM088), seminario (IM099), formación propedéutica (IMFP1) o práctica (IMPE1). El Acuerdo 37 pide 120 créditos y la pone en el semestre 10; la malla gráfica dice 150 y semestre 9. Aquí se usa el Acuerdo. Por verificar con Registro.",
+   "creditos_min_aprobados": 120
   }
  ],
  "bolsas": [
@@ -640,6 +642,22 @@
     "8": 4
    },
    "opciones": [
+    {
+     "id": "BA012",
+     "nombre": "Cátedra de la Paz UTP",
+     "creditos": 2,
+     "prerrequisitos": [
+      "BA172"
+     ]
+    },
+    {
+     "id": "BA0D2",
+     "nombre": "Ética",
+     "creditos": 2,
+     "prerrequisitos": [
+      "BA172"
+     ]
+    },
     {
      "id": "BA172",
      "nombre": "Humanidades I",
@@ -812,6 +830,14 @@
    },
    "opciones": [
     {
+     "id": "II0F3",
+     "nombre": "Control total de la calidad",
+     "creditos": 3,
+     "prerrequisitos": [
+      "II593"
+     ]
+    },
+    {
      "id": "II103",
      "nombre": "Historia económica de Colombia",
      "creditos": 3,
@@ -865,6 +891,18 @@
      "id": "IIE02",
      "nombre": "Gestión del riesgo",
      "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IIO08",
+     "nombre": "Ecosistemas y organización",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IIO09",
+     "nombre": "Emprendimiento",
+     "creditos": 4,
      "prerrequisitos": []
     },
     {

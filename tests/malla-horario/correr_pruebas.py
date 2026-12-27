@@ -336,7 +336,7 @@ with sync_playwright() as p:
         ok('opciones: UIS lista sus 13 electivas técnicas', m.locator('#bolsas .ops li').count() == 13)
         m.locator('.ops summary').click(); t = m.inner_text('.ops li:has-text("Dirección Empresarial II")'); ok('opciones: dicen qué falta', 'Te falta Dirección Empresarial I' in t, t)
         vio(m, ['22964']); ok('opciones: siguen abiertas y se actualizan al marcar', m.is_visible('.ops li') and 'Ya viste lo que pide' in m.inner_text('.ops li:has-text("Dirección Empresarial II")'))
-        m = malla_en('ing-mecanica-utp-pereira'); ok('opciones: UTP lista 54 electivas', m.locator('#bolsas .ops li').count() == 54, m.locator('#bolsas .ops li').count())
+        m = malla_en('ing-mecanica-utp-pereira'); ok('opciones: UTP lista 59 electivas', m.locator('#bolsas .ops li').count() == 59, m.locator('#bolsas .ops li').count())
         for it in catalogo:
             m = malla_en(it['slug']); r = m.evaluate('(()=>{const R=simular();return{err:R.err||"",n:R.n,ids:R.plan.flatMap(p=>p.m.map(x=>x.id)).length,M:M.length,sem:D.sem}})()')
             ok(f"simulación: {it['slug']} termina con todas las materias en {r['n']} semestres", not r['err'] and r['ids'] == r['M'] and r['n'] <= r['sem'] + 3, r)
