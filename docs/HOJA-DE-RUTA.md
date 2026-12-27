@@ -1,6 +1,6 @@
 # Hoja de ruta común
 
-Última revisión: 27 de diciembre de 2026, sobre `main` en `5eee6e5`.
+Última revisión: 27 de diciembre de 2026, sobre `main` en `deee3bb`.
 Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditoría de V27](auditoria-v27-2026-12-26.md).
 
 **Estado: el reparto y el motor de mallas se decidieron el 27 de diciembre, por encargo de Luis. Solo se han aplicado las correcciones de datos del paso 1, con el sí de Luis. Los PR 20 y 21 entraron a `main` ese día. Nada más se fusiona ni se publica sin su sí.**
