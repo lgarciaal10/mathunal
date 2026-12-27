@@ -1,0 +1,2 @@
+/* Read existing host preferences before painting. No user/account data touched. */
+(()=>{const html=document.documentElement,themes=['dark','gray','black','light'];let theme='dark',lang='es';try{const t=localStorage.getItem('mu-theme')||localStorage.getItem('vida-theme');if(themes.includes(t))theme=t;lang=localStorage.getItem('mu-lang')==='en'?'en':'es'}catch{}html.dataset.theme=theme;html.lang=lang;window.AcademicPreferences={themes,theme,lang}})();
