@@ -41,3 +41,67 @@ test('Independent numeric evaluation: 600 cases per template, 7200 total, both l
  }
 });
 test('canonical directory and index.html resolve to the same activity; cross paths denied',()=>{const d=m.generate(),base='https://test.example/docentes/',token=m.encode(d);assert.deepEqual(m.fromLink('https://test.example/docentes/index.html#g='+token,base),d);assert.throws(()=>m.fromLink('https://test.example/other/index.html#g='+token,base))});
+test('seeded shuffle varies the eligible topic sets across seeds 1–35 and remains reproducible',()=>{
+ const sets=new Set(),orders=new Set();
+ for(let seed=1;seed<=35;seed++){
+  const settings={area:'Todas',level:'Ambos',count:6,seed};
+  const d=m.generate(settings),ids=d.items.map(i=>i[0]);
+  assert.deepEqual(m.generate(settings),d);
+  assert.equal(new Set(ids).size,6);
+  sets.add(ids.slice().sort().join(','));orders.add(ids.join(','));
+ }
+ assert.ok(sets.size>=20,'same six templates repeatedly');assert.equal(orders.size,35);
+});
+test('filtered shuffle completes each eligible cycle before a template repeats',()=>{
+ for(const [area,level,count] of [['Todas','Ambos',16],['Matemáticas','Colegio',16],['Materiales','Universidad',16],['Química','Colegio',16]]){
+  const eligible=m.T.filter(t=>(area==='Todas'||t.area===area)&&(level==='Ambos'||t.level===level)).map(t=>t.id);
+  const ids=m.generate({area,level,count,seed:10}).items.map(x=>x[0]);
+  assert.equal(ids.length,count);assert.ok(ids.every(id=>eligible.includes(id)));
+  for(let i=0;i<count;i+=eligible.length){
+   const cycle=ids.slice(i,i+eligible.length);
+   assert.equal(new Set(cycle).size,cycle.length);
+  }
+ }
+});
+test('legacy full link generated with exact original PR head 8c2459a reopens unchanged',()=>{
+ const oldLink='https://mathunal.com/docentes/#g=eyJ2IjoxLCJpdGVtcyI6W1siZGVyIiw0LDcsNl0sWyJtZWFuIiwyLDgsMTYsMTJdLFsicHJvYiIsMiwxMV0sWyJ2YXIiLDQsNyw5XSxbIm1yIiwxNiw5XSxbIm9obSIsMjAsN11dfQ';
+ const expected={v:1,items:[['der',4,7,6],['mean',2,8,16,12],['prob',2,11],['var',4,7,9],['mr',16,9],['ohm',20,7]]};
+ const d=m.fromLink(oldLink,'https://mathunal.com/docentes/');
+ assert.deepEqual(d,expected);
+ assert.equal(m.share(d,'https://mathunal.com/docentes/'),oldLink);
+ assert.deepEqual(d.items.map(item=>m.question(item).answer),[55,9.5,200/13,38/9,144,140]);
+ assert.notDeepEqual(m.generate({area:'Todas',level:'Ambos',count:6,seed:1}),d,'new generation should not replace the legacy descriptor');
+});
+test('exact and inexact decimal answers use the correct relation in ES and EN for all rational families',()=>{
+ const cases=[
+  [['lin',2,3,17],false],[['lin',3,2,16],true],[['lin',8,19,15],false], // exact negative
+  [['prob',3,5],false],[['prob',2,4],true],
+  [['var',1,4,7],false],[['var',1,1,2],true],
+  [['dens',10,8],false],[['dens',10,6],true],
+  [['mol',3,3],false],[['mol',1,3],true],
+  [['stress',2,100],false],[['stress',1,21],true],
+  [['strain',20,5],false],[['strain',30,1],true],
+  [['pct',20,25],false],[['der',4,7,6],false],[['mean',1,2,3,5],false],
+  [['mr',5,6],false],[['ohm',4,3],false]
+ ];
+ for(const lang of ['es','en'])for(const [item,inexact] of cases){
+  const last=m.question(item,lang).steps.at(-1);
+  assert.ok(last.includes(inexact?' ≈ ':' = '),item.join(',')+' '+last);
+  assert.equal(last.includes('≈'),inexact,item.join(',')+' '+last);
+ }
+ for(const lang of ['es','en']){
+  assert.match(m.question(['mol',3,3],lang).steps.at(-1),/3\/3 = 1 mol\/L/);
+  assert.match(m.question(['mol',1,3],lang).steps.at(-1),/1\/3 ≈ 0[.,]333333 mol\/L/);
+  assert.match(m.question(['var',1,2,3],lang).steps[0],/\/3 = 2/);
+  assert.match(m.question(['var',1,1,2],lang).steps[0],/\/3 ≈ 1[.,]333333/);
+ }
+});
+test('public canonical and Open Graph metadata, all own CSS/JS versioned',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');
+ assert.match(html,/<link rel="canonical" href="https:\/\/mathunal\.com\/docentes\/">/);
+ for(const p of ['title','description','url','type','locale'])assert.ok(html.includes('property="og:'+p+'"'),p);
+ assert.match(html,/<meta property="og:url" content="https:\/\/mathunal\.com\/docentes\/">/);
+ const own=[...html.matchAll(/(?:src|href)="(\.\/[^"]+?\.(?:js|css)[^"]*)"/g)].map(x=>x[1]);
+ assert.equal(own.length,6);assert.ok(own.every(x=>/\?v=1$/.test(x)));
+ assert.ok(!html.includes('noindex')&&!html.includes('/v11.html'));
+});
