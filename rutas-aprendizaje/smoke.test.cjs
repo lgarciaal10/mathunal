@@ -3,7 +3,7 @@ const {JSDOM}=require('jsdom');
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
 const root=path.resolve(__dirname);
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const scripts=['bank.js','planner-core.js','hub.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8'));
+const scripts=['bank.js','bank-en.js','i18n.js','planner-core.js','hub.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8'));
 function open(url='https://mathunal.test/rutas-aprendizaje/#rutas',seed={}){
  const dom=new JSDOM(html,{url,runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window; w.HTMLElement.prototype.scrollIntoView=function(){};
@@ -21,13 +21,13 @@ const choose=(dom,index)=>{
 test('Módulo inicia, 12 rutas, cuatro referencias internas verificadas y cuatro temas',()=>{
  const dom=open();try{
  const d=dom.window.document;assert.equal(d.querySelectorAll('#routeList .route').length,12);
- assert.equal(d.querySelectorAll('.mu27-gear button').length,4);
+ assert.equal(d.querySelectorAll('.mu27-gear [data-theme]').length,4);
  for(const theme of ['black','gray','light','dark']){d.querySelector('.mu27-gear [data-theme="'+theme+'"]').click();assert.equal(d.documentElement.dataset.theme,theme);assert.equal(dom.window.localStorage.getItem('mu-theme'),theme);}
  assert.equal(d.querySelectorAll('a[href*="v11.html"]').length,0);assert.equal(d.querySelectorAll('script[src^="/experiencia/"]').length,0);
  }finally{dom.window.close()}
 });
 test('Tema original persistido y no modifica idioma global',()=>{
- const dom=open(undefined,{'mu-theme':'black','mu-lang':'en'});try{assert.equal(dom.window.document.documentElement.dataset.theme,'black');assert.equal(dom.window.localStorage.getItem('mu-lang'),'en');assert.equal(dom.window.document.querySelector('#langNote').hidden,false);}finally{dom.window.close()}
+ const dom=open(undefined,{'mu-theme':'black','mu-lang':'en'});try{assert.equal(dom.window.document.documentElement.dataset.theme,'black');assert.equal(dom.window.localStorage.getItem('mu-lang'),'en');assert.equal(dom.window.document.documentElement.lang,'en-US');assert.equal(dom.window.document.querySelector('#routeList h3').textContent,'Algebra foundations');}finally{dom.window.close()}
 });
 test('Filtro directo por tema y selección persistente',()=>{
  const dom=open('https://mathunal.test/rutas-aprendizaje/?tema=un-cal#rutas');try{
