@@ -19,8 +19,13 @@ test("ICS UTC Bogotá y recurrencia inclusiva",()=>{const x=C.createICS([a],"202
 test("ICS conversión hasta el siguiente día UTC",()=>{const x=C.createICS([{...a,start:"20:00",end:"23:59"}],"2027-01-25","2027-01-25");assert.ok(x.text.includes("DTSTART:20270126T010000Z"));assert.ok(x.text.includes("DTEND:20270126T045900Z"));});
 test("ICS pliegue UTF8 y CRLF",()=>{const x=C.createICS([{...a,name:"Físíca ".repeat(14)}],"2027-01-25","2027-02-01");assert.ok(x.text.endsWith("\r\n"));assert.ok(x.text.split("\r\n").every(l=>Buffer.byteLength(l)<=75));assert.ok(x.text.includes("\r\n "));});
 test("ICS rechaza fecha errónea, invertida o solape",()=>{assert.throws(()=>C.createICS([a],"2027-02-30","2027-03-30"));assert.throws(()=>C.createICS([a],"2027-02-01","2027-01-01"));assert.throws(()=>C.createICS([a,b],"2027-01-25","2027-02-01"));});
-test("estadística",()=>{const v=C.stats("12,14,15,18");near(v.mean,14.75);near(v.median,14.5);near(v.sd,Math.sqrt(4.6875));});
+test("estadística",()=>{const v=C.stats("12, 14, 15, 18");near(v.mean,14.75);near(v.median,14.5);near(v.sd,Math.sqrt(4.6875));});
+test("estadística con coma decimal: 3,5 4,2 2,8",()=>{const v=C.stats("3,5 4,2 2,8");assert.equal(v.n,3);near(v.mean,3.5);near(v.median,3.5);near(v.sd,Math.sqrt(.98/3));});
+test("estadística delimitadores claros, negativos y exponentes",()=>{const v=C.stats("-3,5; 4.2, 2,8\n+5e-1");assert.equal(v.n,4);near(v.mean,1);const mixed=C.stats("1,2, 3,4");assert.equal(mixed.n,2);near(mixed.mean,2.3);});
+test("estadística separador compacto ambiguo, números inválidos y campos vacíos",()=>{for(const text of ["1,2,3","12,14,15,18","3,5,4,2,2,8","3,,5","1;;2","1,","0x12","1e999","NaN","1.2.3"]){assert.throws(()=>C.stats(text),Error,"No debía calcular: "+text)}});
 test("cuadrática real y compleja",()=>{const v=C.quadratic(1,-5,6);assert.deepEqual([v.x1,v.x2].sort(),[2,3]);near(C.quadratic(1,0,1).im,1);assert.throws(()=>C.quadratic(0,1,1))});
 test("trigonometría y asíntota",()=>{near(C.trig(30,"deg").sin,.5);assert.equal(C.trig(90,"deg").tan,null)});
+test("trigonometría cuadrantal exacta y periódica",()=>{const cases=[[0,0,1,0],[90,1,0,null],[180,0,-1,0],[270,-1,0,null],[360,0,1,0],[-90,-1,0,null],[-180,0,-1,0],[810,1,0,null]];for(const [x,sin,cos,tan] of cases)assert.deepEqual(C.trig(x,"deg"),{sin,cos,tan});assert.deepEqual(C.trig(Math.PI,"rad"),{sin:0,cos:-1,tan:0});});
+test("trigonometría no anula valores legítimos cercanos al cuadrante",()=>{for(const [x,key] of [[1e-10,"sin"],[89.999999999,"cos"],[179.999999999,"sin"]]){const v=C.trig(x,"deg");assert.notEqual(v[key],0);assert.notEqual(v.tan,null);assert.ok(Number.isFinite(v.tan));}const rad=C.trig(Math.PI/2-1e-13,"rad");assert.notEqual(rad.cos,0);assert.notEqual(rad.tan,null);});
 test("ley de Ohm",()=>{near(C.ohm("v",2,5).v,10);near(C.ohm("i",10,5).v,2);near(C.ohm("r",10,2).v,5);assert.throws(()=>C.ohm("i",10,0))});
 console.log(count+" casos pasaron");
