@@ -28,6 +28,7 @@ Cada paso es un PR pequeño. No se empieza el siguiente sobre `index.html` hasta
 ### 1. Soluciones Pro desactualizadas (primero, afecta a quien ya pagó)
 El 24 y 25 de diciembre se corrigieron 14 preguntas en `index.html`, pero no en `sim_solutions`. Para quien tiene Pro, la copia del servidor reemplaza a la corregida.
 - Entrega: SQL que actualiza las 14 filas en español e inglés, copia previa de esas filas y reversa.
+- Estado (27 de diciembre): SQL y reversa listos y ensayados en una base local. Falta el sí de Luis. No están en este repositorio, porque incluyen contenido Pro.
 - Terminado cuando: las 14 coinciden con `main`, y una prueba falla si vuelven a separarse.
 
 ### 2. Acceso Pro ligado a la cuenta

@@ -6,7 +6,7 @@ Aplican igual para Claude y para ChatGPT (Dot). El estado y el orden de trabajo 
 
 1. **`main` es producción.** GitHub Pages lo publica al instante. Nadie empuja directo a `main`. Todo entra por PR y lo fusiona Luis, o alguien con su sí expreso para ese PR.
 2. **Nunca reemplazar `index.html` completo**, ni pegar encima el de un paquete. Se llevan cambios puntuales sobre el `main` del día.
-3. **Supabase y Wompi:** nada de SQL de escritura, migraciones ni despliegue de funciones sin el sí de Luis para ese cambio. El SQL va escrito en el PR, con su respaldo y su reversa.
+3. **Supabase y Wompi:** nada de SQL de escritura, migraciones ni despliegue de funciones sin el sí de Luis para ese cambio. El SQL va escrito en el PR, con su respaldo y su reversa. Si trae contenido Pro, se le entrega a Luis en privado y el PR solo lo menciona.
 4. **El diseño está congelado.** Se conserva el inicio actual y su orden. Cambiarlo es decisión de Luis, no un efecto secundario.
 5. **Este repositorio es público.** Nada de claves, ventas, datos de usuarios ni fallas explotables sin corregir. Eso se le dice a Luis en privado.
 
