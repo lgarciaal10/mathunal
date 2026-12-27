@@ -9,7 +9,7 @@ Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditor�
 
 | Zona | La tiene | Desde | PR |
 |---|---|---|---|
-| `index.html`, `exam-en.json`, `sw.js` | Claude | 27 de diciembre | 22 y 27 |
+| `index.html`, `exam-en.json`, `sw.js` | Claude | 27 de diciembre | 22 y 28 |
 | Supabase y pagos | Claude | 27 de diciembre | |
 | Mallas y horario | Claude | 27 de diciembre | |
 | Carpetas de los módulos del paso 6 | Libres | | |
@@ -88,7 +88,7 @@ Se hicieron fuera de este repositorio.
 | 20 Geometría | Fusionado |
 | 22 Acceso Pro | Paso 2. Es el siguiente en fusionarse |
 | 23, 24, 25 y 26 Módulos | Fusionados el 27 de diciembre, con el sí de Luis |
-| 27 Enlaces a los módulos | Paso 6. Agrega los enlaces en los menús y el mapa del sitio. No retira calculadoras |
+| 28 Enlaces a los módulos | Paso 6. Agrega los enlaces en los menús y el mapa del sitio. No retira calculadoras |
 | 19 Confianza | No fusionar. Rescatar el paso 2 y cerrar |
 | 18 Admisiones | En espera. Es otro producto |
 | 17 Rediseño del inicio | En pausa. Choca con conservar el diseño original |
