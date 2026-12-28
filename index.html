@@ -20709,6 +20709,9 @@ customElements.define('glass-element', GlassElement);
     return window.__muWompiP;
   };
   </script>
+  <!-- Menú de las cinco secciones: se edita en secciones/secciones.js -->
+  <link rel="stylesheet" href="/secciones/secciones.css?v=1">
+  <script src="/secciones/secciones.js?v=1" defer></script>
 </head>
 
 <body>
@@ -20760,61 +20763,12 @@ customElements.define('glass-element', GlassElement);
   </a>
 
   <!-- Primarios -->
-  <div class="nav-links">
-    <a href="#formulas">Fórmulas</a>
-    <a href="#simulacros">Simulacros</a>
-    <a href="#diagnostico">Diagnóstico</a>
-    <a href="/biblioteca/" id="mu-bib-nav">Biblioteca</a>
-  </div>
+  <div class="nav-links" data-mus="barra"><a href="#materias">Aprender</a><a href="/aprender-interactivo/">Laboratorios</a><a href="/malla/">Mi semestre</a><a href="/herramientas-academicas/">Herramientas</a><a href="/docentes/">Docentes</a></div>
 
   <!-- Más ▾ dropdown -->
   <div class="nav-more-wrap">
     <button class="nav-more-btn" onclick="toggleNavMore()" id="nav-more-btn" aria-expanded="false" aria-controls="nav-more-dd">Más <span class="nav-more-arr">▾</span></button>
     <div class="nav-more-dd" id="nav-more-dd">
-      <a href="#promedio" onclick="closeNavMore()">
-        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <line x1="18" y1="20" x2="18" y2="10"/>
-  <line x1="12" y1="20" x2="12" y2="4"/>
-  <line x1="6" y1="20" x2="6" y2="14"/>
-</svg></span>
-        <div><div class="nmd-title">Calcular Promedio</div><div class="nmd-sub">Simula tu nota final</div></div>
-      </a>
-      <a href="/malla/">
-        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M9 6h3v12H9M12 12h3"/>
-</svg></span>
-        <div><div class="nmd-title">Malla de prerrequisitos</div><div class="nmd-sub">Qué puedes matricular ya</div></div>
-      </a>
-      <a href="/horario/">
-        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4M12 13v5M9.5 15.5h5"/>
-</svg></span>
-        <div><div class="nmd-title">Horario al calendario</div><div class="nmd-sub">Pásalo a tu celular</div></div>
-      </a>
-      <a href="/rutas-aprendizaje/">
-        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h6"/>
-</svg></span>
-        <div><div class="nmd-title">Rutas de aprendizaje</div><div class="nmd-sub">Diagnósticos y plan de estudio</div></div>
-      </a>
-      <a href="/aprender-interactivo/">
-        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/>
-</svg></span>
-        <div><div class="nmd-title">Práctica interactiva</div><div class="nmd-sub">Cambia los datos y resuelve</div></div>
-      </a>
-      <a href="/herramientas-academicas/">
-        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 12h.01M12 12h.01M16 12h.01M8 17h.01M12 17h.01M16 17h.01"/>
-</svg></span>
-        <div><div class="nmd-title">Herramientas académicas</div><div class="nmd-sub">Notas, horario y agenda</div></div>
-      </a>
-      <a href="/docentes/">
-        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>
-</svg></span>
-        <div><div class="nmd-title">Taller para docentes</div><div class="nmd-sub">Genera guías de ejercicios</div></div>
-      </a>
       <a href="#aportar" onclick="closeNavMore()">
         <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -20822,18 +20776,6 @@ customElements.define('glass-element', GlassElement);
   <line x1="12" y1="3" x2="12" y2="15"/>
 </svg></span>
         <div><div class="nmd-title">Aportar</div><div class="nmd-sub">Sube material al repositorio</div></div>
-      </a>
-      <a href="#calendario" onclick="closeNavMore()">
-        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
-</svg></span>
-        <div><div class="nmd-title" id="nmd-cal-t">Calendario académico</div><div class="nmd-sub" id="nmd-cal-s">Cortes y fechas del semestre</div></div>
-      </a>
-      <a href="#juegos" onclick="closeNavMore()">
-        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><rect x="2" y="6" width="20" height="12" rx="2"/>
-</svg></span>
-        <div><div class="nmd-title">Juegos</div><div class="nmd-sub">Practica jugando</div></div>
       </a>
       <a href="#comunidad" onclick="closeNavMore()">
         <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -20855,6 +20797,8 @@ customElements.define('glass-element', GlassElement);
       </a>
     </div>
   </div>
+
+  <button type="button" class="settings-btn nav-search" onclick="openPalette()" aria-label="Buscar" title="Buscar (Ctrl K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
 
   <!-- Settings: tema + idioma (compacto) -->
   <div class="settings-wrap">
@@ -20899,26 +20843,6 @@ customElements.define('glass-element', GlassElement);
     <button type="button" class="sp-cta" onclick="document.getElementById('weekModal').classList.add('open')">Ver plan →</button>
   </div>
   <button class="sp-close" onclick="muCerrarBanner()" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-</div>
-
-<div id="mob-backdrop" onclick="tmob()"></div>
-<div id="mob">
-  <a href="#formulas" onclick="tmob()">Fórmulas</a>
-  <a href="#simulacros" onclick="tmob()">Simulacros</a>
-  <a href="#diagnostico" onclick="tmob()">Diagnóstico</a>
-  <a href="/biblioteca/" id="mu-bib-mob">Biblioteca nacional</a>
-  <a href="/malla/" id="mu-mod-malla">Malla de prerrequisitos</a>
-  <a href="/horario/" id="mu-mod-hor">Horario al calendario</a>
-  <a href="/rutas-aprendizaje/" id="mu-mod-rutas">Rutas de aprendizaje</a>
-  <a href="/aprender-interactivo/" id="mu-mod-practica">Práctica interactiva</a>
-  <a href="/herramientas-academicas/" id="mu-mod-herr">Herramientas académicas</a>
-  <a href="/docentes/" id="mu-mod-doc">Taller para docentes</a>
-  <a href="#juegos" onclick="tmob()">Juegos</a>
-  <a href="#hoy" onclick="tmob()" id="mob-hoy">Pregunta del día</a>
-  <a href="#calendario" onclick="tmob()" id="mob-cal">Calendario académico</a>
-  <a href="#comunidad" onclick="tmob()">Comunidad</a>
-  <a href="#apoyar" onclick="tmob()">Apoyar el proyecto</a>
-  <a href="#acerca" onclick="tmob()">Acerca de</a>
 </div>
 
 <!-- HERO -->
@@ -22092,14 +22016,6 @@ function showAuTab(n,btn){
    listener global en el router (nav.scrolled, ver _loadPage). El bloque
    que existía aquí (nav.on, solo en home) era una segunda implementación
    muerta — .scrolled tiene !important y siempre ganaba. Eliminado en v23. */
-function tmob(){
-  var open = document.getElementById('mob').classList.toggle('open');
-  var bd = document.getElementById('mob-backdrop');
-  if(bd) bd.classList.toggle('open', open);
-  document.documentElement.classList.toggle('mob-open', open);
-  var btn = document.querySelector('.burger');
-  if(btn){ btn.setAttribute('aria-expanded', open?'true':'false'); btn.setAttribute('aria-label', open?muT('Cerrar menú','Close menu'):muT('Abrir menú','Open menu')); }
-}
 var SUBS=[
   {code:'1000003',name:'Matematicas Basicas',dispName:'Matemáticas Básicas',sym:'π',sem:'NIVELATORIO',pop:true,pdfs:24,desc:'Precálculo, funciones, trigonometría y fundamentos del cálculo. Base de toda la carrera.',tags:['Programa','Libros Guía','Notas','Talleres','Quices','Parciales','Simulacros'],dispNameEn:'Pre-calculus',descEn:'Pre-calculus, functions, trigonometry and calculus foundations. The base of every engineering career.',semEn:'PRE-CALC',tagsEn:['Syllabus','Textbooks','Notes','Worksheets','Quizzes','Exams','Mock exams']},
   {code:'1000004',name:'Calculo Diferencial',dispName:'Cálculo Diferencial',sym:'∂',sem:'SEMESTRE 1',pop:true,pdfs:38,desc:'Límites, derivadas y aplicaciones de optimización. La materia con más material disponible.',tags:['Programa','Talleres','Quices','Parciales','Solucionario'],dispNameEn:'Differential Calculus',descEn:'Limits, continuity, derivatives and optimization applications. The subject with the most material available.',semEn:'SEMESTER 1',tagsEn:['Syllabus','Worksheets','Quizzes','Exams','Solutions']},
@@ -23600,12 +23516,7 @@ document.addEventListener('keydown',function(e){
     <span class="logo-txt"><span class="logo-m">MATH</span><span class="logo-u">UNAL</span></span>
   </a>
   <a href="#home" class="mat-nav-back" style="font-size:.82rem;padding:.36rem .7rem;border-radius:7px;background:var(--lay2);border:1px solid var(--br);color:var(--t2);text-decoration:none">← Inicio</a>
-  <div class="nav-links">
-    <a href="#materias" class="nav-sec-link">Materias</a>
-    <a href="#formulas" class="nav-sec-link">Fórmulas</a>
-    <a href="#juegos" class="nav-sec-link">Juegos</a>
-    <a href="#diagnostico" class="nav-sec-link">Diagnóstico</a>
-  </div>
+  <div class="nav-links" data-mus="barra"><a href="#materias">Aprender</a><a href="/aprender-interactivo/">Laboratorios</a><a href="/malla/">Mi semestre</a><a href="/herramientas-academicas/">Herramientas</a><a href="/docentes/">Docentes</a></div>
   <div class="nav-r">
     <div class="settings-wrap"><button class="settings-btn" aria-label="Ajustes" onclick="toggleSettings(this)" aria-expanded="false" aria-controls="sd"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <div class="settings-dropdown" id="sd"><div class="sd-section"><div class="sd-label">IDIOMA</div><div class="sd-row"><button class="sd-btn on" id="btn-es" onclick="setLang('es')">ES</button><button class="sd-btn" id="btn-en" onclick="setLang('en')">EN</button></div></div><div class="sd-section"><div class="sd-label">TEMA</div><div class="sd-row">
@@ -30951,6 +30862,7 @@ var MU_PAGE_TITLES = {
 function muNav(href) {
   if (!href) return;
   if (typeof _cancelPendingAnchorScroll==='function') _cancelPendingAnchorScroll();
+  if (href.charAt(0)==='/') { location.href = href; return; }
   if (href.startsWith('http')||href.startsWith('mailto')||href.startsWith('tel')) {
     window.open(href,'_blank'); return;
   }
@@ -31415,7 +31327,7 @@ window.__muToggleDesktopMode = function(){
   on = !on;
   try{ localStorage.setItem('mu-desktop-mode', on?'1':'0'); }catch(e){}
   __muApplyDesktopMode(on);
-  if(typeof tmob==='function') tmob();
+  if(typeof tmob==='function') tmob(false);
 };
 (function(){
   try{ if(localStorage.getItem('mu-desktop-mode')==='1') __muApplyDesktopMode(true); }catch(e){}
@@ -31443,10 +31355,15 @@ var CMD_INDEX = [
   {ico:'lim',label:'Regla de L\'Hôpital',sub:'Fórmula · Límites', labelEn:'L\'Hôpital\'s rule', subEn:'Formula · Limits', action:'#formulas'},
 ];
 
-var _cmdSel = 0;
+var _cmdSel = 0, _cmdVuelta = null;
 var _cmdFiltered = CMD_INDEX.slice();
 
 function openPalette(){
+  /* Suma las páginas del menú que el índice todavía no tiene */
+  if(window.MuSecciones) MuSecciones.paraBuscar().forEach(function(n){
+    if(!CMD_INDEX.some(function(i){ return i.action===n.action && i.sub.indexOf('Fórmula ·')!==0; })) CMD_INDEX.push(n);
+  });
+  _cmdVuelta = document.activeElement;
   var ov = document.getElementById('cmd-overlay');
   if(!ov) return;
   ov.classList.add('open');
@@ -31457,6 +31374,8 @@ function openPalette(){
 function closePalette(){
   var ov = document.getElementById('cmd-overlay');
   if(ov) ov.classList.remove('open');
+  if(_cmdVuelta && _cmdVuelta.isConnected) _cmdVuelta.focus({preventScroll:true});
+  _cmdVuelta = null;
 }
 function cmdSearch(q){
   q = q.toLowerCase().trim();
@@ -34921,20 +34840,6 @@ function setLang(lang){
   var backBtn=document.querySelector('.mat-nav-back'); if(backBtn) backBtn.textContent = en?'← Home':'← Inicio';
   var cta=document.getElementById('nav-cta-txt');
   if(cta) cta.textContent = L['nav-cta']+' →';
-  var navLinks = document.querySelectorAll('.nav-links a');
-  var navKeys = ['nav-materias','nav-simulacros','nav-formulas','nav-aportar','nav-promedio','nav-comunidad'];
-  // Asignar por href
-  navLinks.forEach(function(a){
-    var href = a.getAttribute('href')||'';
-    var map = {
-      '#materias':L['nav-materias']||L['mat-h'], '#simulacros':en?'Practice':'Simulacros',
-      '#formulas':L['nav-formulas'],
-      '#juegos':en?'Games':'Juegos', '#diagnostico':en?'Diagnostic':'Diagnóstico',
-      '#aportar':L['nav-aportar'], '#promedio':L['nav-promedio'], '#apoyar':en?'Support us':'Apoyar el proyecto',
-      '#comunidad':L['nav-comunidad']
-    };
-    if(map[href]) a.textContent = map[href];
-  });
   var navMoreBtn=document.getElementById('nav-more-btn');
   if(navMoreBtn&&navMoreBtn.firstChild&&navMoreBtn.firstChild.nodeType===3) navMoreBtn.firstChild.textContent=(en?'More ':'Más ');
   /* Etiquetas de tema — sin spanglish. ES: Azul/Negro/Gris/Claro · EN: Dark Blue/Black/Gray/Light */
@@ -34955,22 +34860,6 @@ function setLang(lang){
     if(t==='idioma'||t==='language') el.textContent = en?'Language':'Idioma';
     else if(t==='tema'||t==='theme') el.textContent = en?'Theme':'Tema';
     else if(t==='sitio'||t==='site') el.textContent = en?'Site':'Sitio';
-  });
-  /* Mobile menu */
-  document.querySelectorAll('#mob a').forEach(function(a){
-    var href = a.getAttribute('href')||'';
-    var map = {
-      '#home':lang==='en'?'Home':'Inicio','#materias':L['nav-materias']||L['mat-h'],'#simulacros':lang==='en'?'Practice':'Simulacros',
-      '#formulas':L['nav-formulas'],'#juegos':lang==='en'?'Games':'Juegos',
-      '#diagnostico':lang==='en'?'Diagnostic':'Diagnóstico',
-      '#hoy':lang==='en'?'Question of the day':'Pregunta del día',
-      '#calendario':lang==='en'?'Academic calendar':'Calendario académico',
-      '#aportar':lang==='en'?'Contribute material':'Aportar material',
-      '#promedio':L['nav-promedio'],'#comunidad':lang==='en'?'Community':'Comunidad',
-      '#apoyar':lang==='en'?'Support the project':'Apoyar el proyecto',
-      '#acerca':lang==='en'?'About':'Acerca de'
-    };
-    if(map[href]) a.textContent = map[href];
   });
   var mdl=document.getElementById('sd-desktop-lbl');
   if(mdl){
@@ -35066,17 +34955,7 @@ function setLang(lang){
 
   /* NAV-MORE dropdown — mapeo por href (no por posición: se añadieron Juegos y Apoyar) */
   var nmdMap = {
-    '#materias':[L['nmd-1-t']||'Banco PDF', L['nmd-1-s']||'Todos los parciales y talleres'],
-    '#promedio':[L['nmd-2-t']||'Calcular Promedio', L['nmd-2-s']||'Simula tu nota final'],
-    '/malla/':[en?'Prerequisite map (ES)':'Malla de prerrequisitos', en?'See what you can enroll in':'Qué puedes matricular ya'],
-    '/horario/':[en?'Schedule to calendar (ES)':'Horario al calendario', en?'Send it to your phone':'Pásalo a tu celular'],
-    '/rutas-aprendizaje/':[en?'Learning paths':'Rutas de aprendizaje', en?'Diagnostics and study plan':'Diagnósticos y plan de estudio'],
-    '/aprender-interactivo/':[en?'Interactive practice':'Práctica interactiva', en?'Change the data and solve':'Cambia los datos y resuelve'],
-    '/herramientas-academicas/':[en?'Academic tools':'Herramientas académicas', en?'Grades, schedule and planner':'Notas, horario y agenda'],
-    '/docentes/':[en?'Teacher workshop':'Taller para docentes', en?'Generate exercise worksheets':'Genera guías de ejercicios'],
     '#aportar':[L['nmd-3-t']||'Aportar', L['nmd-3-s']||'Sube material al repositorio'],
-    '#calendario':[L['nmd-cal-t']||'Calendario académico', L['nmd-cal-s']||'Cortes y fechas del semestre'],
-    '#juegos':[en?'Games':'Juegos', en?'Practice by playing':'Practica jugando'],
     '#comunidad':[L['nmd-4-t']||'Comunidad', L['nmd-4-s']||'Grupo de WhatsApp'],
     '#apoyar':[en?'Support us':'Apoyar el proyecto', 'Nequi · Bancolombia · Bre-B'],
     '#acerca':[L['nmd-5-t']||'Acerca de', L['nmd-5-s']||'Cómo empezó MathUNAL']
@@ -35232,7 +35111,7 @@ function setLang(lang){
   var proxH2=document.querySelector('#proximamente h2'); if(proxH2&&L['prox-h']) proxH2.textContent=L['prox-h'];
   var proxP=document.querySelector('#proximamente .prox-header p'); if(proxP&&L['prox-p']) proxP.textContent=L['prox-p'];
   var bibEN=(L['prox-h']==='More subjects to study');
-  [['mu-bib-hero','Nuevas materias →','New subjects (ES) →'],['mu-bib-nav','Biblioteca','Library (ES)'],['mu-bib-mob','Biblioteca nacional','National library (ES)'],['mu-mod-malla','Malla de prerrequisitos','Prerequisite map (ES)'],['mu-mod-hor','Horario al calendario','Schedule to calendar (ES)'],['mu-mod-rutas','Rutas de aprendizaje','Learning paths'],['mu-mod-practica','Práctica interactiva','Interactive practice'],['mu-mod-herr','Herramientas académicas','Academic tools'],['mu-mod-doc','Taller para docentes','Teacher workshop'],['mu-bib-home','Ver biblioteca nacional →','National library (ES) →'],['mu-bib-unis','Universidades de Colombia →','Colombian universities (ES) →']].forEach(function(b){var a=document.getElementById(b[0]);if(a)a.textContent=b[bibEN?2:1];});
+  [['mu-bib-hero','Nuevas materias →','New subjects (ES) →'],['mu-bib-home','Ver biblioteca nacional →','National library (ES) →'],['mu-bib-unis','Universidades de Colombia →','Colombian universities (ES) →']].forEach(function(b){var a=document.getElementById(b[0]);if(a)a.textContent=b[bibEN?2:1];});
   var proxCards=document.querySelectorAll('#proximamente .prox-card');
   var proxKeys=[['prox-1-cat','prox-1-n','prox-1-d'],['prox-2-cat','prox-2-n','prox-2-d'],['prox-3-cat','prox-3-n','prox-3-d'],['prox-4-cat','prox-4-n','prox-4-d']];
   proxCards.forEach(function(el,i){ if(!proxKeys[i])return;
@@ -35555,6 +35434,7 @@ function setLang(lang){
     A('#qr-breb-ov img','alt','QR Bre-B para transferir a MathUNAL, ampliado','Bre-B QR code to send money to MathUNAL, enlarged');
     A('.fab-wa','aria-label','Escríbenos por WhatsApp','Message us on WhatsApp'); A('.fab-wa','title','Escríbenos por WhatsApp','Message us on WhatsApp');
     A('.sp-close,.mu-sp-x','aria-label','Cerrar','Close');
+    A('.nav-search','aria-label','Buscar','Search'); A('.nav-search','title','Buscar (Ctrl K)','Search (Ctrl K)');
     A('#qtime-chip','title','Tiempo en esta pregunta','Time on this question');
     var ch=document.getElementById('cmd-shortcut-hint'); if(ch){ var k0=ch.querySelector('kbd'); ch.innerHTML=(k0?k0.outerHTML:'<kbd>ESC</kbd>')+' '+(en?'close':'cerrar'); }
     var cf=document.querySelectorAll('.cmd-footer span');

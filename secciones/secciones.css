@@ -1,0 +1,118 @@
+/* Menú de las cinco secciones. Toma los colores de la página donde vive: el inicio (--t1, --br2),
+   los módulos (--mu27-*), la malla y el horario (--ink, --line). La biblioteca usa los de respaldo. */
+[data-mus]{
+  --mus-card:var(--mu27-card,var(--card,#0E1D3C));
+  --mus-bg:var(--mu27-bg,var(--bg,#060B1E));
+  --mus-t1:var(--mu27-t1,var(--t1,var(--ink,#EDF1FA)));
+  --mus-t2:var(--mu27-t2,var(--t2,var(--mut,#C4D0E8)));
+  --mus-t3:var(--mu27-t3,var(--t3,var(--mut,#A6B9D4)));
+  --mus-br:var(--mu27-br2,var(--br2,var(--line,#25304C)));
+  --mus-hover:var(--mu27-lay2,var(--lay2,var(--alt,#142649)));
+  --mus-acc:var(--mu27-acc,var(--acc,#E8632A));
+}
+.mus-barra{display:flex;align-items:center;gap:.2rem}
+.mus-grupo{position:relative}
+
+/* Mismo aspecto que tenían los enlaces de la barra del inicio */
+[data-mus="barra"] .mus-top.mus-top{
+  position:relative;display:flex;align-items:center;gap:.3rem;width:auto;min-height:0;margin:0;
+  font:500 1.02rem/1.4 'Space Grotesk',system-ui,sans-serif;letter-spacing:normal;color:var(--mus-t2);
+  padding:.38rem .85rem;border:0;border-radius:11px;background:transparent;box-shadow:none;
+  white-space:nowrap;text-decoration:none;cursor:pointer;transform:none;transition:color .15s;
+}
+[data-mus="barra"] .mus-top.mus-top:hover,[data-mus="barra"] .mus-top[aria-expanded="true"],
+[data-mus="barra"] .mus-top[aria-current],[data-mus="barra"] .mus-aqui>.mus-top{color:var(--mus-t1)}
+[data-mus="barra"] .mus-top.mus-top::after{
+  content:'';display:block;position:absolute;left:.8rem;right:.8rem;bottom:.15rem;height:2px;border-radius:2px;
+  background:var(--mus-acc);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,1,.36,1);
+}
+[data-mus="barra"] .mus-top.mus-top:hover::after,[data-mus="barra"] .mus-top[aria-expanded="true"]::after,
+[data-mus="barra"] .mus-top[aria-current]::after,[data-mus="barra"] .mus-aqui>.mus-top::after{transform:scaleX(1)}
+.mus-flecha{font-size:.72rem;transition:transform .2s}
+.mus-top[aria-expanded="true"] .mus-flecha{transform:rotate(180deg)}
+.mus-top:focus-visible,.mus-i:focus-visible,.mus-l:focus-visible,.mus-burger:focus-visible,.mus-panel button:focus-visible{outline:2px solid var(--mus-acc,#E8632A);outline-offset:2px}
+
+.mus-dd{
+  position:absolute;top:calc(100% + .75rem);left:0;z-index:300;min-width:290px;padding:.5rem;
+  background:var(--mus-card);border:2px solid var(--mus-br);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5);
+  max-height:calc(100vh - 6rem);overflow-y:auto;overscroll-behavior:contain;animation:musEntra .18s ease;
+}
+.mus-dd[hidden]{display:none}
+@keyframes musEntra{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+[data-mus="barra"] .mus-dd a.mus-i.mus-i{
+  display:flex;align-items:center;gap:.75rem;padding:.55rem .75rem;border-radius:9px;
+  font:400 1rem/1.3 'Space Grotesk',system-ui,sans-serif;color:var(--mus-t1);background:transparent;box-shadow:none;
+  text-decoration:none;white-space:normal;transition:background .14s;
+}
+[data-mus="barra"] .mus-dd a.mus-i.mus-i::after{content:none}
+[data-mus="barra"] .mus-dd a.mus-i.mus-i:hover,[data-mus="barra"] .mus-dd a.mus-i.mus-i[aria-current]{background:var(--mus-hover)}
+.mus-ico{width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--mus-t2)}
+.mus-i[aria-current] .mus-ico{color:var(--mus-acc)}
+.mus-t,.mus-s{display:block}
+.mus-t{font-size:1.02rem;font-weight:600;margin-bottom:.08rem}
+.mus-s{font-size:.76rem;color:var(--mus-t2)}
+
+/* Listas con título: menú del celular y "Más" de los módulos */
+.mus-bloque{display:flex;flex-direction:column;padding:.35rem 0 .45rem}
+.mus-bloque+.mus-bloque{border-top:1px solid var(--mus-br)}
+.mus-h{font:700 1rem/1.4 'Literata',Georgia,serif;color:var(--mus-t1);padding:.35rem .9rem .2rem}
+.mus-l[aria-current]{color:var(--mus-t1);font-weight:700;box-shadow:inset 3px 0 0 var(--mus-acc)}
+
+.mus-panel{
+  visibility:hidden;display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;z-index:190;
+  width:70%;max-width:320px;height:100vh;height:100dvh;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--mus-bg);border-left:1.5px solid var(--mus-br);box-shadow:-10px 0 32px rgba(0,0,0,.4);
+  padding:4.4rem 1.3rem 1.2rem;text-align:left;
+  transform:translateX(100%);transition:transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s;
+}
+.mus-panel.open{visibility:visible;transform:none;transition-delay:0s}
+.mus-panel>*{flex-shrink:0}
+.mus-panel a.mus-l{display:flex;align-items:center;min-height:40px;box-sizing:border-box;padding:.3rem .9rem;border-radius:9px;
+  font:600 .94rem/1.3 'Space Grotesk',system-ui,sans-serif;color:var(--mus-t2);text-decoration:none}
+.mus-panel a.mus-l:hover,.mus-panel a.mus-l[aria-current]{background:var(--mus-hover);color:var(--mus-t1)}
+.mus-panel .mus-buscar{display:flex;align-items:center;gap:.6rem;min-height:44px;padding:0 .9rem;margin-bottom:.4rem;border:1px solid var(--mus-br);border-radius:11px;
+  background:var(--mus-hover);color:var(--mus-t1);font:600 .94rem 'Space Grotesk',system-ui,sans-serif;cursor:pointer}
+.mus-panel .mus-x{display:none}
+.mus-fondo{display:none;position:fixed;inset:0;z-index:189;background:rgba(0,0,0,.5)}
+.mus-fondo.open{display:block}
+html.mob-open{overflow:hidden}
+
+/* Inicio: en pantallas medianas se aprieta la barra, y por debajo de 1320 la cuenta queda solo con su icono */
+#mu-app .nav-search{flex-shrink:0}
+#mu-app .nav-search:hover svg{transform:none}
+@media(min-width:1181px) and (max-width:1400px){
+  #mu-app>nav{gap:.8rem;padding-left:1.6rem;padding-right:1.6rem}
+  #mu-app>nav .nav-links{gap:0}
+  #mu-app>nav .mus-top.mus-top{padding-left:.6rem;padding-right:.6rem}
+}
+@media(min-width:1181px) and (max-width:1320px){#mu-app>nav .mu-acct-lbl{display:none}}
+@media(max-width:1180px){#mu-app .nav-search{display:none}}
+@media(max-width:480px){
+  #mu-app>nav .nav-r{gap:.5rem !important}
+  #mu-app>nav .mat-nav-back{font-size:0 !important}
+  #mu-app>nav .mat-nav-back::before{content:'←';font-size:1rem}
+}
+/* En celulares angostos el logo ya lleva al inicio; la flecha le quitaba el espacio al menú */
+@media(max-width:400px){#mu-app>nav .nav-r:has(.burger){overflow:visible}#mu-app>nav:has(.mus-burger) .mat-nav-back{display:none}}
+@media(max-width:340px){#mu-app>nav .logo{gap:.2rem}#mu-app>nav .logo-ico{font-size:1.6rem;margin-right:0}#mu-app>nav .logo-m,#mu-app>nav .logo-u{font-size:1rem}}
+
+/* Módulos con cabecera mu27 */
+@media(max-width:1300px){.mu27-sitehead .mus-top.mus-top{padding-left:.6rem;padding-right:.6rem}}
+@media(min-width:1051px){.mu27-sitehead .mu27-menu-pop .mus-bloque{display:none}}
+
+/* Biblioteca, malla y horario: traen su propia cabecera, así que el botón y el cierre salen de aquí */
+.mus-ext .mus-panel{padding-top:1rem}
+.mus-ext .mus-panel .mus-x{display:flex;align-items:center;justify-content:center;align-self:flex-end;width:44px;height:44px;margin-bottom:.4rem;padding:0;
+  border:1px solid var(--mus-br);border-radius:11px;background:var(--mus-hover);color:var(--mus-t1);cursor:pointer}
+.mus-ext .mus-burger{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;min-height:0;margin:0;padding:0;border-radius:11px;cursor:pointer;
+  border:1px solid var(--line,#25304C);background:var(--alt,#142649);color:var(--ink,#EDF1FA)}
+.mus-ext .mus-barra .mus-top.mus-top{font-size:.95rem;padding-left:.6rem;padding-right:.6rem}
+/* Trazo: la barra va al centro y el tema queda a la derecha; en celular el menú va de último */
+.top>.mus-burger{order:9}
+@media(max-width:1100px){.mus-ext .top>.theme{margin-left:auto}.mus-ext nav.top{gap:8px}}
+@media(max-width:400px){.top>.brand>svg{display:none}}
+@media(max-width:340px){.top>.logo>svg{display:none}}
+@media(max-width:1100px){.mus-ext .mus-barra{display:none}.mus-ext .mus-burger{display:flex}}
+
+@media(prefers-reduced-motion:reduce){.mus-dd{animation:none}.mus-panel,.mus-top.mus-top::after,.mus-flecha{transition:none !important}}
+@media print{.mus-panel,.mus-fondo,.mus-barra,.mus-burger{display:none !important}}

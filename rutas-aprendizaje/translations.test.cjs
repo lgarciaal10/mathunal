@@ -14,7 +14,8 @@ function next(d){const b=[...d.querySelectorAll('#practiceContent .action-row bu
 function plan(dom){const d=dom.window.document,w=dom.window;click(d,'[data-screen="plan"]');d.querySelector('#examName').value='Mi parcial personal';const date=new Date();date.setUTCDate(date.getUTCDate()+12);d.querySelector('#examDate').value=date.toISOString().slice(0,10);click(d,'#weekdayPreset');d.querySelector('#topicChoices input[value="un-cal"]').checked=true;d.querySelector('#planForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert.ok(state(dom).plan);}
 test('Cobertura de textos estáticos y atributos accesibles, sin claves faltantes',()=>{
  const d=new JSDOM(html).window.document;const tr=I.make(bank,en,'en'),walker=d.createTreeWalker(d.body,4),missing=new Set(),neutral=/^(?:[\d\s]+|[?∫⚙]|MATH|UNAL)$/;let n;
- while((n=walker.nextNode())){const s=n.textContent.trim();if(s&&!neutral.test(s)&&!Object.hasOwn(I.ui,s))missing.add(s)}
+ // El menú compartido (data-mus) lo traduce secciones/secciones.js y lo revisa tests/secciones.cjs.
+ while((n=walker.nextNode())){const s=n.textContent.trim();if(s&&!n.parentElement.closest('[data-mus]')&&!neutral.test(s)&&!Object.hasOwn(I.ui,s))missing.add(s)}
  for(const el of d.querySelectorAll('[aria-label],[placeholder],[title]'))for(const a of ['aria-label','placeholder','title']){const s=el.getAttribute(a);if(s&&!Object.hasOwn(I.ui,s))missing.add(s)}
  assert.deepEqual([...missing],[]);
  const keys=[...script.matchAll(/tr\('([^'\\]*(?:\\.[^'\\]*)*)'\)/g)].map(m=>m[1]);for(const s of keys)assert.ok(Object.hasOwn(I.ui,s),s);
