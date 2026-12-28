@@ -10,6 +10,7 @@ Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditor�
 | Zona | La tiene | Desde | PR |
 |---|---|---|---|
 | `index.html`, `exam-en.json`, `sw.js` | Claude | 27 de diciembre | 22 |
+| `index.html` (solo la esfera del inicio) y `sw.js` | Claude | 28 de diciembre | PR_N |
 | Supabase y pagos | Claude | 27 de diciembre | |
 | Mallas y horario | Claude | 27 de diciembre | |
 | Resto de los módulos del paso 6 | Libre | | |
@@ -49,9 +50,9 @@ Quitar de `index.html` y `exam-en.json` los pasos que ya están en `sim_solution
 
 ### 5. Inicio: esfera y buscador
 Lo hace Claude, porque toca `index.html`.
-- Traer `hero-original.js`. En `main` la esfera no se dibuja. V27 lo arregla y conserva la geometría y los colores.
-- Traer el buscador con teclado, con sus textos en inglés.
-- La racha por cuenta solo entra si migra sola lo que cada persona ya tiene y mantiene la sincronización.
+- [ ] Esfera (PR PR_N, en borrador). No se dibujaba porque el código buscaba el canvas una sola vez, antes de que el inicio estuviera en la página. Se corrigió en `index.html`, sin traer `hero-original.js`: V27 acierta en el montaje, pero sube la intensidad de las líneas y gira casi cuatro veces más rápido que el original. Prueba: `tests/esfera.cjs`.
+- [ ] Traer el buscador con teclado, con sus textos en inglés.
+- [ ] La racha por cuenta solo entra si migra sola lo que cada persona ya tiene y mantiene la sincronización.
 
 ### 6. Módulos nuevos en carpetas propias
 Los hace ChatGPT. En este orden, un PR en borrador por módulo, sin `noindex` y sin los archivos de la vista privada:
