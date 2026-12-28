@@ -52,7 +52,7 @@ function applyStatic(){
  document.title='Experiment and solve · MathUNAL';
  document.querySelector('.intro h1').firstChild.nodeValue='Experiment and solve';
  for(const [selector,value] of staticPairs){const el=document.querySelector(selector);if(!el)continue;if(el.firstChild?.nodeType===3)el.firstChild.nodeValue=value;else if(selector==='.live-indicator')el.lastChild.nodeValue=value;else el.textContent=value;}
- const links={'/#formulas':'Formulas','/#simulacros':'Mock exams','/#diagnostico':'Diagnostic','/biblioteca/':'Library','/#materias':'Subjects','/#promedio':'Grade average','/#calendario':'Calendar','/aprender-interactivo/':'Interactive practice'};for(const nav of document.querySelectorAll('header nav a'))nav.textContent=links[nav.getAttribute('href')];
+ const links={'/#formulas':'Formulas','/#simulacros':'Mock exams','/#diagnostico':'Diagnostic','/biblioteca/':'Library','/#materias':'Subjects','/#promedio':'Grade average','/#calendario':'Calendar','/aprender-interactivo/':'Interactive practice'};for(const nav of document.querySelectorAll('header nav a')){const label=links[nav.getAttribute('href')];if(label)nav.textContent=label;}
  for(const [selector,label] of [['.mu27-logo','MathUNAL home'],['.mu27-menu summary','More sections'],['.mu27-gear summary','Theme and language settings'],['#language','Change language'],['#areas','Exercise area'],['#steps-list','Progressive hints'],['.intro-stats','Local practice progress']])document.querySelector(selector)?.setAttribute('aria-label',label);
  document.getElementById('answer').placeholder='E.g. 12.50';
 }
