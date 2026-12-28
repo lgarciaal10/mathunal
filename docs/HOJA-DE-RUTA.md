@@ -67,7 +67,10 @@ En todos se corrigen los enlaces rotos a `/v11.html`. Los enlaces desde el inici
 - [ ] Retiro de calculadoras repetidas. Quita bloques del inicio, así que lo decide Luis.
 
 ### 7. Mallas
-Las hace Claude. Motor único: Rumbo, conectado con el horario de Trazo. Se convierten a su formato los cuatro planes de V27 que no tiene (UIS, UTP, Univalle, Unillanos). Del visor de V27 se rescata la simulación de semestres. Antes de publicar, contrastar las dudas de cada plan con la universidad y probar Trazo con un horario real del SIA. Falta ese horario.
+Las hace Claude. Motor único: Rumbo, conectado con el horario de Trazo. Se convierten a su formato los cuatro planes de V27 que no tiene (UIS, UTP, Univalle, Unillanos). Del visor de V27 se rescata la simulación de semestres. 
+- [x] Malla en `/malla/` con siete planes y horario en `/horario/`, enlazados en los menús y el mapa del sitio (PR 27, 28 de diciembre, con el sí de Luis). Los planes salen como borrador y sus dudas van marcadas materia por materia.
+- [ ] Probar el lector con un horario real del SIA. Falta que Luis lo pase.
+- [ ] Resolver con cada universidad las dudas marcadas. La lista está en el PR 27.
 
 ### 8. Vida universitaria
 En espera, sin responsable. Son 228 fechas y 48 convocatorias que vencen. Entra solo si se define quién las revisa y cada cuánto. Cada dato muestra su fuente y la fecha de revisión, y lo vencido se oculta solo.
@@ -89,6 +92,7 @@ Se hicieron fuera de este repositorio.
 | 22 Acceso Pro | Paso 2. Es el siguiente en fusionarse |
 | 23, 24, 25 y 26 Módulos | Fusionados el 27 de diciembre, con el sí de Luis |
 | 28 Enlaces a los módulos | Fusionado el 27 de diciembre, con el sí de Luis. No retiró calculadoras |
+| 27 Malla y horario | Fusionado el 28 de diciembre, con el sí de Luis |
 | 19 Confianza | No fusionar. Rescatar el paso 2 y cerrar |
 | 18 Admisiones | En espera. Es otro producto |
 | 17 Rediseño del inicio | En pausa. Choca con conservar el diseño original |
