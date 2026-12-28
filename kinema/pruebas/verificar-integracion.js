@@ -32,7 +32,8 @@ const files=['index.html','kinema.css','kinema.js'],before=files.map(n=>fs.readF
 execFileSync('python3',[path.join(root,'fuentes/construir.py')]);
 files.forEach((n,i)=>{assert.deepEqual(fs.readFileSync(path.join(root,n)),before[i]);checks++});
 const h=before[0].toString(),css=before[1].toString();
-for(const x of ['href="https://mathunal.com/kinema/"','property="og:title"','property="og:url"','kinema.css?v=1','kinema.js?v=1'])ck(h.includes(x),x)
+const version=src('construir.py').match(/^VERSION = "(\d+)"/m);ck(!!version,'positive numeric asset version');
+for(const x of ['href="https://mathunal.com/kinema/"','property="og:title"','property="og:url"','kinema.css?v='+version[1],'kinema.js?v='+version[1]])ck(h.includes(x),x)
 for(const t of ['gray','black','light'])ck(css.includes('data-theme='+t),t);
 ck(!h.includes('/v11.html'),'no obsolete path');
 console.log('PASS',checks,'integration assertions');
