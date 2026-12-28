@@ -17,6 +17,8 @@
 .v26-grade-top strong{font:700 2.2rem/1.14 var(--title);display:block;margin:5px 0;color:var(--accent);font-variant-numeric:tabular-nums}
 #scenario-status{font-size:.9rem;font-weight:600;color:var(--bad);margin:0;overflow-wrap:anywhere}
 #scenario-status[data-reaches=true]{color:var(--good)}
+/* The success state sits on --card, darker than the light theme base; AA 5.11:1. */
+html[data-theme=light] #scenario-status[data-reaches=true]{color:#147637}
 .v26-grade-track{height:12px;position:relative;background:var(--bg);border-radius:8px;margin:18px 0 7px;border:1px solid var(--line)}
 #scenario-fill{height:100%;width:0;background:var(--mu27-acc);border-radius:8px;transition:width 160ms cubic-bezier(.2,.8,.2,1)}
 #scenario-goal{position:absolute;top:-5px;width:2px;height:20px;background:var(--text);transform:translateX(-1px);transition:left 160ms cubic-bezier(.2,.8,.2,1)}
