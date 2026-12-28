@@ -9,7 +9,7 @@ Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditor√
 
 | Zona | La tiene | Desde | PR |
 |---|---|---|---|
-| `index.html`, `exam-en.json`, `sw.js` | Claude | 27 de diciembre | 22 |
+| `index.html`, `exam-en.json`, `sw.js` | Claude | 27 de diciembre | 22 y 29 (filtros del Formulario) |
 | Supabase y pagos | Claude | 27 de diciembre | |
 | Mallas y horario | Claude | 27 de diciembre | |
 | Carpetas de los m√≥dulos del paso 6 | Libres | | |
