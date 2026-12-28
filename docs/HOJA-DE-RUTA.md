@@ -92,6 +92,7 @@ Se hicieron fuera de este repositorio.
 | 22 Acceso Pro | Paso 2. Es el siguiente en fusionarse |
 | 23, 24, 25 y 26 Módulos | Fusionados el 27 de diciembre, con el sí de Luis |
 | 28 Enlaces a los módulos | Fusionado el 27 de diciembre, con el sí de Luis. No retiró calculadoras |
+| 29 Filtros del Formulario | Fusionado el 28 de diciembre, con el sí de Luis |
 | 27 Malla y horario | Fusionado el 28 de diciembre, con el sí de Luis |
 | 19 Confianza | No fusionar. Rescatar el paso 2 y cerrar |
 | 18 Admisiones | En espera. Es otro producto |
