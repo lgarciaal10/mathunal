@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#060B1E"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><script src="config.js"></script>
+<title>Rumbo · Tu ruta por el pénsum</title>
+<meta name="description" content="Marca las materias que ya viste y mira qué puedes matricular, qué te frena y cuántos semestres te faltan. Planes de UNAL, UIS, UTP, Univalle y Unillanos."><link rel="canonical" href="https://mathunal.com/malla/"><meta property="og:title" content="Malla de prerrequisitos por carrera | MathUNAL"><meta property="og:description" content="Marca las materias que ya viste y mira qué puedes matricular, qué te frena y cuántos semestres te faltan. Planes de UNAL, UIS, UTP, Univalle y Unillanos."><meta property="og:url" content="https://mathunal.com/malla/"><meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:image" content="https://mathunal.com/og-image.png">
+<script>document.documentElement.dataset.theme=(function(){try{var t=localStorage.getItem("mu-theme");if(/^(light|gray|dark|black)$/.test(t))return t}catch(e){}})()||"dark"</script>
+<link rel="stylesheet" href="tema.css">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans)}
+h1,h2,.big{font-family:var(--disp);margin:0}
+header{padding:20px clamp(14px,3vw,32px) 8px}
+h1{font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mut);max-width:60ch;margin:4px 0 0}
+.demo{display:none;margin:10px 0 0;padding:8px 12px;border-radius:8px;background:var(--frb);color:var(--ink);border:1px solid var(--fr)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:8px clamp(14px,3vw,32px) 14px;align-items:center}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn,select,.tools input{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.tools input{cursor:text;min-width:170px}
+footer{overflow-wrap:anywhere}.more>summary.btn{margin-top:0}
+@media(max-width:700px){.tools{position:relative}.tools .more{position:static}.tools .morebox{left:14px;right:14px}}
+#hor{color:inherit;text-decoration:none;display:inline-flex;align-items:center}#hor[hidden]{display:none}#lgl{margin-top:8px}#lgl a{color:inherit;margin-right:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:0 clamp(14px,3vw,32px) 40px;align-items:start}
+@media(max-width:940px){.layout{grid-template-columns:1fr}}
+.malla{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;padding:14px}
+#edges{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
+.cols{display:flex;gap:34px;width:max-content;position:relative;z-index:1}
+.col{width:176px;display:flex;flex-direction:column;gap:10px}
+.col h2{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:4px;border-bottom:2px solid var(--line)}
+.card{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:background .25s,border-color .25s,opacity .25s,box-shadow .25s,transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .n{font-weight:500;line-height:1.25}
+.card .m{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:6px}
+.card.vista{background:var(--okb);border-color:var(--ok)}.card.vista .tag{color:var(--ok);font-weight:500}
+.card.disp{background:var(--avb);border-color:var(--av)}.card.disp .tag{color:var(--av);font-weight:500}
+.card.bloq{border-style:dashed}
+.card.frena .tag{color:var(--fr);font-weight:500}
+.card.rq{box-shadow:0 0 0 3px var(--ok)}.card.ou{box-shadow:0 0 0 3px var(--fr)}.card.sel{box-shadow:0 0 0 3px var(--ink)}
+.card.dim{opacity:.3}
+.card:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--av);outline-offset:2px}
+.pop{animation:pop .4s}@keyframes pop{40%{transform:scale(1.07)}}
+.boot .card{animation:plot .5s both;animation-delay:calc(var(--c)*110ms + var(--r)*45ms)}
+@keyframes plot{from{opacity:0;clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#edges path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw .55s ease-out forwards}
+.e-req{stroke:var(--ok)}.e-out{stroke:var(--fr)}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+aside{display:flex;flex-direction:column;gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.box h2{font-size:15px;margin-bottom:8px}
+.bar{height:12px;border-radius:6px;background:var(--grid);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.big{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.mut{color:var(--mut);font-size:13px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step{width:34px;height:34px;padding:0;text-align:center}
+.item{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:6px 0;cursor:pointer}
+.item:hover b{text-decoration:underline}
+.err{color:#B3261E;font-weight:500}
+ol{margin:6px 0 0;padding-left:20px}
+details summary{cursor:pointer;color:var(--av);margin-top:8px}
+.bol{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.bol input{width:64px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:20;max-width:92vw}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{background:none;border:1px solid currentColor;border-radius:6px;padding:3px 10px;cursor:pointer}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(640px,92vw)}
+dialog::backdrop{background:#0008}
+dialog textarea{width:100%;height:260px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px/1.4 ui-monospace,monospace}
+.card{position:relative}.card.crit{box-shadow:0 0 0 3px #E0B400;animation:pulse 1.6s infinite}.card.crit::before{content:attr(data-o);position:absolute;top:-10px;left:-10px;width:22px;height:22px;border-radius:50%;background:#E0B400;color:#14221B;font:700 12px/22px var(--sans);text-align:center}@keyframes pulse{50%{box-shadow:0 0 0 7px #E0B40055}}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lg{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 6px;font-size:13px;opacity:.35;filter:grayscale(1);transition:.4s}.lg.on{opacity:1;filter:none;border-color:var(--ok);background:var(--okb)}
+dialog canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+#mini{display:none}
+@media(max-width:940px){#mini{display:flex;position:fixed;left:0;right:0;bottom:0;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);z-index:15;cursor:pointer;border:0;font:inherit;text-align:left}body{padding-bottom:64px}#toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+footer{padding:0 clamp(14px,3vw,32px) 28px;color:var(--mut);font-size:13px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0 clamp(14px,3vw,32px) 8px;font-size:13px;color:var(--mut)}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.card.cur{background:var(--frb);border-color:var(--fr);border-style:dashed}.card.cur .tag{color:var(--fr);font-weight:500}.card.goal{box-shadow:0 0 0 3px var(--av)}
+.malla.compact .col{width:128px}.malla.compact .cols{gap:22px}.malla.compact .card{padding:6px 8px;font-size:13px;gap:2px}.malla.compact .card .m{font-size:11px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#edges path{stroke-dashoffset:0}}
+/* visual v2 */
+body{background:radial-gradient(900px 380px at 6% -6%,color-mix(in srgb,var(--ok) 14%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+.hero{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;padding:24px clamp(14px,3vw,32px) 10px}
+.hero h1{font-size:clamp(28px,4.6vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.hero .sub{max-width:52ch}.demo{border-radius:12px;font-size:13px;line-height:1.4}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:10px 18px 10px 12px;min-width:112px}
+.stat b{display:block;font:800 28px/1 var(--sans);letter-spacing:-.03em}.stat span{font-size:12px;color:var(--mut)}
+.tools{gap:8px;align-items:center;padding:6px clamp(14px,3vw,32px) 16px}
+.tools input{flex:1 1 220px;max-width:340px;border-radius:999px;padding:8px 16px}
+.btn,select{border-radius:999px;padding:8px 15px;font-weight:500}.btn:hover{transform:translateY(-1px);box-shadow:var(--sh)}
+#mo{border-color:var(--ink)}
+.more{position:relative}.more summary{list-style:none;cursor:pointer}.more summary::-webkit-details-marker{display:none}
+.morebox{position:absolute;right:0;top:calc(100% + 8px);z-index:25;display:flex;flex-direction:column;gap:6px;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:10px}
+.morebox .btn,.morebox select{border-radius:10px;text-align:left}
+.malla{border-radius:18px;box-shadow:var(--sh);padding:16px 16px 20px}.cols{gap:28px}.col{width:184px;gap:12px}
+.col h2{display:flex;justify-content:space-between;align-items:baseline;position:relative;padding-bottom:7px}.col h2 small{font-weight:500;font-size:11px}
+.col h2::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:calc(var(--p,0)*1%);background:var(--ok);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.card{border-radius:12px;padding:10px 12px;gap:7px;box-shadow:var(--sh)}.card:hover{transform:translateY(-3px)}.card .n{font-size:14px}
+.card .m{font-size:11.5px;align-items:center}.card .m b{background:var(--grid);border-radius:999px;padding:1px 8px;font-weight:500;color:var(--ink)}
+.card .tag{font-style:normal}.card.disp .tag::before{content:"● "}.card.cur .tag::before{content:"◔ "}.card.vista{box-shadow:none}
+.box{border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.box h2{font:500 11.5px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.big{font-size:64px}.bar{height:10px}.lg{box-shadow:none}#toast{border-radius:14px;box-shadow:var(--sh)}
+@media(max-width:940px){.stat{flex:1 1 30%;min-width:0;padding:8px 10px;gap:8px}.ring{width:40px;height:40px}.stat b{font-size:22px}.morebox{right:auto;left:0}}
+/* variantes de distribución y estilo */
+select{font-size:14px}.card .tag{display:inline-block}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 13px;cursor:pointer;font-weight:500;color:var(--mut);transition:background .25s,color .25s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tabs{display:none}
+.layout[data-l="tablero"],.layout[data-l="tabs"]{grid-template-columns:minmax(0,1fr)}
+.layout[data-l="tablero"] aside,.layout[data-l="tabs"] aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;align-items:start}
+.layout[data-l="tabs"] .tabs{display:flex;gap:4px;grid-column:1/-1;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--mut);font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .25s}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--ok)}
+aside[data-tab="r"] .box:not([data-g="r"]),aside[data-tab="m"] .box:not([data-g="m"]),aside[data-tab="g"] .box:not([data-g="g"]),aside[data-tab="p"] .box:not([data-g="p"]){display:none!important}
+@media(min-width:941px){.layout[data-l="panel"]{grid-template-columns:minmax(0,1fr) 360px}
+.layout[data-l="panel"] aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:2px;scrollbar-width:thin}}
+aside.sw .box{animation:rise .5s both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.card.vista .tag{animation:tick .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes tick{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+/* catálogo */
+[hidden]{display:none!important}
+.chiprow{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;cursor:pointer;box-shadow:var(--sh);transition:transform .2s,border-color .2s}.chip:hover{transform:translateY(-1px);border-color:var(--ok)}
+.badge{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--frb);color:var(--fr);border:1px solid var(--fr)}.badge.ok{background:var(--okb);color:var(--ok);border-color:var(--ok)}
+#cat{padding:0;width:min(780px,94vw);overflow:hidden}.cat{display:flex;flex-direction:column;max-height:86vh}.cath{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px}.cath h2{margin:0}
+#cs{margin:6px 18px 4px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:10px 16px;width:calc(100% - 36px)}
+#catb{overflow:auto;padding:0 18px 18px}#catb h3{font:500 11.5px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.citem{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;animation:rise .35s both}
+.citem:hover{transform:translateY(-2px);border-color:var(--ok);box-shadow:var(--sh)}.citem b{font-weight:600}.citem span{font-size:12.5px;color:var(--mut)}.citem.vacio{border-style:dashed}
+.citem .cx{position:absolute;right:10px;top:9px;font-size:12px;color:var(--fr);text-decoration:underline}
+#dflds{margin:8px 0}#dflds input{flex:1 1 200px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+/* pulido tras capturas */
+.ring .bg{stroke:var(--line)}.more summary{color:var(--ink)}
+.card .m b{white-space:nowrap;flex:none}.card .tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.card.vista .tag::before{content:""}
+.card .fz{font-size:11.5px;font-weight:600;color:var(--fr);display:flex;align-items:center;gap:4px}.card .fz::before{content:none;font-size:11px}
+.malla.compact .tag{font-size:0}.malla.compact .tag::before{font-size:14px}.malla.compact .fz{font-size:10.5px}
+.demo{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative;padding-right:84px}
+.demo::after{content:"ver más";position:absolute;right:12px;top:8px;font-size:12px;text-decoration:underline;color:var(--fr)}
+.demo.open{display:block;-webkit-line-clamp:unset}.demo.open::after{content:"ocultar"}
+.layout[data-l="tablero"] aside,.layout[data-l="tabs"] aside{display:block;column-width:340px;column-gap:14px}
+.layout[data-l="tablero"] aside .box,.layout[data-l="tabs"] aside .box{break-inside:avoid;margin-bottom:14px}
+.layout[data-l="tabs"] .tabs{column-span:all;margin-bottom:14px}
+.malla .col{width:var(--cw,184px)}.malla .cols{gap:var(--cg,28px)}
+.malla.compact .col{width:var(--cw,128px)}.malla.compact .cols{gap:var(--cg,22px)}.malla.compact .tw{display:none}
+.ghost{border:1.5px dashed var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--mut)}.malla.compact .ghost{font-size:10.5px;padding:6px 8px}
+/* v3 Rumbo */
+body{isolation:isolate;background:var(--bg)}
+body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:39}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,32px);background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.brand{display:flex;align-items:center;gap:9px}.brand b{font:800 21px var(--sans);letter-spacing:-.035em}.brand small{display:none;color:var(--mut);font-size:12px}@media(min-width:720px){.brand small{display:block}}
+.logo{width:30px;height:30px;color:var(--ink)}.logo circle{fill:var(--ink)}.logo .dest{fill:var(--ok)}.logo path{stroke-dasharray:60;stroke-dashoffset:60;animation:logo 1.3s .2s forwards cubic-bezier(.3,.7,.2,1)}@keyframes logo{to{stroke-dashoffset:0}}
+.hero h1,.chiprow{animation:rise .6s both}.stats .stat{animation:rise .6s both;animation-delay:calc(var(--k,0)*90ms + 120ms)}.stat:nth-child(2){--k:1}.stat:nth-child(3){--k:2}
+.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.18)}}
+.route{padding:2px clamp(14px,3vw,32px) 14px}.rwrap{position:relative}
+#rstops{list-style:none;display:flex;margin:0;padding:0}
+#rstops li{flex:1;position:relative;text-align:center;padding-top:26px;font-size:11.5px;color:var(--mut);cursor:pointer;transition:color .2s,transform .2s}
+#rstops li::before{content:"";position:absolute;left:50%;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--card);border:3px solid var(--line);z-index:1;transition:background .4s,border-color .4s,transform .3s}
+#rstops li:hover{color:var(--ink);transform:translateY(-2px)}#rstops li:hover::before{transform:scale(1.25)}
+#rstops li.done{color:var(--ok);font-weight:600}#rstops li.done::before{background:var(--ok);border-color:var(--ok)}#rstops li.now{color:var(--ink);font-weight:700}#rstops li.now::before{border-color:var(--ok)}
+.card.vista .tag::before{content:""}
+.card.vista::after{content:"";position:absolute;right:9px;top:9px;width:18px;height:18px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.2 2.2 4.8-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;animation:chk .55s cubic-bezier(.2,.9,.3,1.5)}@keyframes chk{from{transform:scale(0) rotate(-40deg)}}
+.card.vista .n{padding-right:22px}
+.card.disp{animation:breathe 3.2s ease-in-out infinite}@keyframes breathe{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--av) 22%,transparent),var(--sh)}}
+.card.bloq{background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:none}
+/* v4 */
+.lgb{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid transparent;border-radius:999px;padding:3px 10px;cursor:pointer;color:var(--mut);font:inherit;font-size:13px;transition:background .2s,border-color .2s,color .2s}.lgb:hover{border-color:var(--line)}.lgb.on{background:var(--card);border-color:var(--ink);color:var(--ink)}.leg{gap:4px 6px}
+.malla.lista{padding:10px}.malla.lista .cols{flex-direction:column;gap:14px;width:auto}.malla.lista .col{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.malla.lista .col h2{grid-column:1/-1;cursor:pointer}.malla.lista .col h2::before{content:"▾ "}.malla.lista .col.closed h2::before{content:"▸ "}.malla.lista .col.closed>:not(h2){display:none}.malla.lista #edges{display:none}.malla.lista .tw{display:inline}.malla.lista .tag{font-size:inherit}
+.card.unlock{animation:unlock 1.5s ease-out}@keyframes unlock{0%{box-shadow:0 0 0 0 var(--ok)}30%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ok) 50%,transparent);transform:scale(1.07)}100%{box-shadow:var(--sh)}}
+#edges path.luz{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--ok));stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw .8s ease-out forwards}
+.detx{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.detx input{width:78px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.rep{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--mut);font:inherit;font-size:12.5px}.rep:hover{border-color:var(--fr);color:var(--fr)}
+.vsel{border-radius:999px;padding:4px 12px;font-size:13px}#rev{font-size:12.5px;color:var(--mut)}
+.hero.swap h1,.hero.swap .chiprow{animation:rise2 .5s both}@keyframes rise2{from{opacity:0;transform:translateY(8px)}}
+#blg:not(.all) .lg:not(.on){display:none}#blg h2 small{font-weight:500}
+.pcol{border:1px dashed var(--line);border-radius:12px;padding:8px;margin-bottom:8px;transition:background .2s,border-color .2s}.pcol.dz{background:var(--avb);border-color:var(--av)}
+.ph{font-weight:600;font-size:13px;margin-bottom:6px}.ph.over{color:var(--fr)}
+.pch{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:6px;cursor:grab;font-size:13px}.pch.bad{border-color:var(--fr);background:var(--frb)}
+.pch span{flex:1 1 140px}.pch button{background:none;border:0;cursor:pointer;color:var(--mut);padding:0 4px}.pch small{flex-basis:100%;color:var(--fr)}.pcol select{width:100%;margin-top:2px}
+#tour{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+.tcard{pointer-events:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;max-width:460px;box-shadow:var(--sh);animation:rise .4s both}.tcard p{margin:0 0 10px}.tcard .btn{color:var(--bg);background:transparent;border-color:color-mix(in srgb,var(--bg) 50%,transparent)}
+.thl{outline:3px solid var(--av);outline-offset:4px;border-radius:12px;animation:thp 1.2s infinite}@keyframes thp{50%{outline-color:transparent}}
+@media print{body{background:#fff!important}.top,.tools,.chiprow button,#mini,.stats,.demo,#toast,dialog,.leg,.route,.tabs,#tour,#side>.box:not(#bpe),#bpe .row,#bpe select{display:none!important}.malla{box-shadow:none;overflow:visible;border:0}.cols{width:auto;flex-wrap:wrap}.card{break-inside:avoid;box-shadow:none}#bpe{display:block!important}}
+/* v5 amigable */
+@media(pointer:coarse){.btn,select,.seg button,.tabs button,.lgb,.rep,.chip{min-height:44px}.pch button{min-width:44px;min-height:44px}.step{width:44px;height:44px}.detx input{min-height:40px}.card{min-height:60px}.citem{min-height:56px}}
+/* a11y */
+.skip{position:absolute;left:8px;top:-80px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:100;text-decoration:none;transition:top .2s}.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--av);outline-offset:2px}
+/* panel inferior */
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;background:linear-gradient(transparent,#0006 40%);padding-top:40px}
+.shin{width:min(560px,100%);max-height:72vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:var(--sh);padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:rise .35s both}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.shin h3{font:500 11.5px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.shin .item{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;cursor:pointer;color:var(--ink);font:inherit}
+.pch.blq{border-style:dashed;background:transparent}
+.citem .cx2{right:74px}
+/* ===== Familia: línea sobria común con el horario y el inicio ===== */
+body{background:var(--bg);font-family:var(--sans)}body::before{content:none}
+h1,h2,.big{font-family:var(--disp)}
+.top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line);justify-content:space-between}
+.brand b{font:700 18px var(--sans);letter-spacing:-.02em}.logo path,.logo circle{animation:none;stroke-dashoffset:0}.logo .dest{fill:var(--acc)}
+.hero{padding-top:30px;gap:22px 40px;align-items:flex-end}.hero h1{font-weight:900;font-size:clamp(30px,4.4vw,50px);letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+.hero h1,.chiprow,.stats .stat,.bump{animation:none}
+.chip,.badge{box-shadow:none}.chip:hover{transform:none;border-color:var(--mut)}
+#chg::after,.more>summary::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 9px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.badge{background:var(--warnb);color:var(--warn);border-color:transparent;font-weight:500}
+.demo{background:none;border:0;border-left:2px solid var(--warn);border-radius:0;padding:0 84px 0 14px;color:var(--mut);max-width:86ch}.demo::after{color:var(--acctx);top:0}
+/* cifras: un solo bloque, sin anillos */
+.stats{gap:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 6px;flex-wrap:nowrap}
+.stat{background:none;border:0;border-radius:0;box-shadow:none;min-width:0;padding:0 20px;display:block}.stat+.stat{border-left:1px solid var(--line)}
+.stat b{font:500 27px/1.15 var(--mono);letter-spacing:-.04em;white-space:nowrap}.stat span{font-size:12.5px;line-height:1.3;display:block}
+/* ruta por semestres: barras que se llenan */
+.route{padding-top:8px;padding-bottom:20px}#rstops{gap:6px}
+#rstops li{padding-top:14px;font:400 12px var(--mono);text-align:left}
+#rstops li::before{left:0;right:0;top:0;width:auto;height:5px;margin:0;border:0;border-radius:99px;background:linear-gradient(90deg,var(--ok) calc(var(--p,0)*1%),var(--line) 0);transform:none!important}
+#rstops li:hover{transform:none}#rstops li.done::before{background:var(--ok)}#rstops li.done{font-weight:400}#rstops li.now{font-weight:500}
+/* barra de acciones */
+.btn:hover{transform:none;box-shadow:none;border-color:var(--mut)}.btn[aria-pressed="true"]{background:var(--alt);color:var(--ink);border-color:var(--mut)}
+.modo{display:inline-flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}.modo .seg button{min-height:0}
+#mo{border-color:transparent}.seg button[aria-pressed="true"]{background:var(--alt);color:var(--ink)}
+#mv[aria-pressed="true"]{background:var(--okb);color:var(--ok)}#mo[aria-pressed="true"]{background:var(--curb);color:var(--cur)}
+#hor{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700}#hor:hover{filter:brightness(1.08);border-color:var(--acc)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:0 clamp(14px,3vw,32px) 10px;font-size:13px;color:var(--mut)}
+.leyenda span{display:inline-flex;align-items:center;gap:7px}.leyenda i{width:14px;height:14px;border-radius:5px;border:1.5px solid var(--line);background:var(--card)}
+.leyenda .v i{background:var(--okb);border-color:var(--ok)}.leyenda .c i{background:var(--curb);border-color:var(--cur)}.leyenda .d i{border-color:var(--acc)}.leyenda .b i{border-style:dashed;background:none}
+.leg i{border-radius:50%;width:9px;height:9px}
+/* malla */
+.malla{background-image:none;background-color:transparent;border:0;border-radius:0;box-shadow:none;padding:4px 2px 20px}
+.col h2{font:500 13px var(--sans);color:var(--ink);border-bottom-color:var(--line)}.col h2 small{font-family:var(--mono);font-weight:400;color:var(--mut)}
+.card{border-radius:14px;box-shadow:none;font-family:var(--sans);animation:none!important}.card:hover{transform:none;border-color:var(--mut)}
+.boot .card{animation:aparece .35s both!important;animation-delay:calc(var(--c)*30ms)!important}@keyframes aparece{from{opacity:0}}
+.card .m b{background:none;padding:0;font:400 12px var(--mono);color:var(--mut);display:inline-flex;align-items:center;gap:6px}
+.card .ar{width:8px;height:8px;border-radius:50%;background:var(--a,var(--line));flex:none}
+.card.vista{background:var(--okb);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.card.disp{background:var(--card);border-color:var(--acc)}.card.disp .tag{color:var(--acctx)}
+.card.cur{background:var(--curb);border-color:var(--cur);border-style:solid}.card.cur .tag{color:var(--cur)}
+.card.bloq{background:transparent;color:var(--mut)}.card.dim{opacity:.42}
+.card .tag::before,.card.disp .tag::before,.card.cur .tag::before,.card.bloq .tag::before{content:"";display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-2px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.card.vista .tag::before{display:none}
+.card.disp .tag{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1.5v9M1.5 6h9' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+.card.cur .tag{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='4.6' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M6 3.4V6l1.8 1.2' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.card.bloq .tag{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='2' y='5.2' width='8' height='5.6' rx='1.4'/%3E%3Cpath d='M3.8 5V3.6a2.2 2.2 0 0 1 4.4 0V5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E")}
+.malla.compact .tag::before{font-size:0}
+.card.vista::after{background-color:var(--ok);animation:none}:root:not([data-theme="light"]) .card.vista::after{filter:none}
+.card .fz{color:var(--mut);font-weight:400}.card .fz::before{content:none}.card .cf2{font-size:11px;color:var(--warn)}
+.card.rq{box-shadow:0 0 0 2px var(--ok)}.card.ou{box-shadow:0 0 0 2px var(--cur)}.card.sel{box-shadow:0 0 0 2.5px var(--ink)}.card.goal{box-shadow:0 0 0 2.5px var(--acc)}
+.card.crit{box-shadow:0 0 0 2px var(--acc);animation:none}.card.crit::before{background:var(--acc);color:var(--accink);font-family:var(--mono)}
+.ghost{border-color:var(--line);border-radius:14px}
+#edges path{stroke-width:2}#edges path.luz{stroke-width:2.5;filter:none}#mko{fill:var(--cur)}#mkr{fill:var(--ok)}
+/* ficha de la materia: flota sobre el borde de abajo mientras miras la malla */
+.mw{position:relative;min-width:0}.dockw{position:sticky;bottom:16px;height:0;z-index:12}
+.dock{position:absolute;left:0;right:0;bottom:0;margin:auto;max-width:880px;background:var(--card);border:1px solid var(--mut);border-radius:18px;padding:14px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.dock h3{margin:0;font:700 17px/1.3 var(--sans)}.dock p{margin:4px 0 0;font-size:14px;color:var(--ink)}.dock .meta{color:var(--mut);font-size:13px}.dock .meta .mono{font-size:12.5px}
+.dock .rel{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 0;font-size:13.5px}.dock dt{color:var(--mut)}.dock dd{margin:0}.dock dd s{text-decoration:none;color:var(--ok)}
+.dock .av{border-left:2px solid var(--warn);padding-left:10px;color:var(--mut);font-size:13px;margin-top:8px}
+.dock .cerrar{position:absolute;right:10px;top:10px;background:none;border:0;color:var(--mut);cursor:pointer;font-size:13px;padding:6px 8px;border-radius:8px}
+.detx input{font-family:var(--mono)}.rep:hover{border-color:var(--mut);color:var(--ink)}
+@media(max-width:940px){.dockw{bottom:62px}.dock{padding:12px 14px;max-height:46vh;overflow:auto}}
+/* resumen */
+.box{border-radius:20px;box-shadow:none;padding:18px 20px}.box h2,#catb h3,.shin h3{font:700 16px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+#lgh small{font-weight:400;color:var(--mut)}
+.bar{height:6px;border-radius:99px}.big{font:500 52px/1 var(--mono);letter-spacing:-.05em}
+.item b,.shin .item b{font:400 13px var(--mono);color:var(--mut);white-space:nowrap}.item:last-child{border-bottom:0}.item{padding:8px 0}
+#cap,.bol input,.ph{font-family:var(--mono)}.ph{font-weight:500;font-size:12.5px}
+details summary{color:var(--acctx)}.err{color:var(--bad)}
+.lg{border:0;border-radius:0;padding:0;opacity:1;filter:none;color:var(--mut);display:flex;width:100%;justify-content:space-between}.lg.on{background:none;color:var(--ink)}.lg::after{content:"pendiente";font-size:12px;color:var(--mut)}.lg.on::after{content:"listo";color:var(--ok)}
+.tabs button[aria-selected="true"]{border-color:var(--acc)}
+.pch{border-radius:12px}.pcol{border-radius:14px;border-style:solid;background:var(--bg)}.pch.bad{background:var(--warnb);border-color:var(--warn)}.pch small,.ph.over{color:var(--warn)}
+.ops{margin:2px 0 10px;font-size:13.5px}.ops ul{list-style:none;margin:8px 0 0;padding:0}.ops li{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:7px 0;border-bottom:1px solid var(--line)}.ops li b{font:400 13px var(--mono);color:var(--mut)}.ops small{grid-column:1/-1;color:var(--mut);font-size:12.5px}.ops .si{color:var(--ok)}
+/* avisos arriba, para no tapar la ficha */
+#toast{bottom:auto;top:calc(66px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px)}#toast.on{transform:translate(-50%,0)}
+.tcard{background:var(--card);color:var(--ink);border:1px solid var(--mut)}.tcard .btn{color:var(--ink);border-color:var(--line)}.thl{outline-color:var(--acc);animation:none}
+/* catálogo */
+#cat{border-radius:22px}.cath h2{font-size:24px;font-weight:900}.cath{padding:20px 20px 8px}.citem{animation:none;border-radius:14px}.citem:hover{transform:none;border-color:var(--acc);box-shadow:none}.citem b{font-weight:700}
+#catb .vac{margin:14px 0 0}
+dialog{border-radius:20px}dialog h2{font-weight:900}dialog textarea{font-family:var(--mono)}
+#mini{background:var(--card);color:var(--ink);border-top:1px solid var(--line)}
+footer a{color:inherit}#lgl a{color:var(--mut)}
+@media(max-width:940px){.stats{width:100%}.stat{flex:1 1 auto;padding:0 12px}.stat b{font-size:20px}.stat span{font-size:11.5px}}
+@media(max-width:520px){.tabs button{flex:1 1 auto;padding:10px 6px;font-size:13px;line-height:1.25}.layout[data-l="tabs"] .tabs{gap:0}}
+@media(max-width:400px){.top{gap:8px;padding-left:12px;padding-right:12px}.logo{width:24px;height:24px}.brand{gap:7px}.stats{padding:14px 2px}.stat{padding:0 7px;min-width:min-content}.stat b{font-size:17px}.stat span{font-size:11px}}
+@media(max-width:520px){.brand small{display:none}.hero{padding-top:20px}.modo{width:100%;justify-content:space-between}#rstops li{font-size:0;padding-top:8px}#rstops li.now{font-size:11px}.tools input{max-width:none;flex-basis:100%}}
+@media print{.leyenda,.dockw{display:none!important}}
+.hero>div:first-child{flex:1 1 480px;min-width:0}.hero h1{margin-bottom:8px}.leg{padding-left:clamp(14px,3vw,32px);gap:4px 18px}.leg>*{padding-left:0}
+.card.ou{box-shadow:0 0 0 2px var(--mut)}#mko{fill:var(--mut)}.card .tag{color:var(--mut)}.card.bloq .tag{color:var(--mut)!important}.card.dim{opacity:.5}
+.dock.solo{pointer-events:none}.dock.solo .cerrar,.dock.solo .detx,.dock.solo .rep{display:none}
+.dock.arriba{position:fixed;top:calc(66px + env(safe-area-inset-top,0px));bottom:auto;left:16px;right:16px}
+.malla.lista .col h2{text-align:left}.malla.lista .col h2::before,.malla.lista .col.closed h2::before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border:solid var(--mut);border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}.malla.lista .col.closed h2::before{transform:rotate(-45deg)}
+.cols{position:relative;z-index:1}#edges{z-index:0!important}.card.bloq{background:var(--bg)}.e-out{stroke:var(--mut)}
+.detx{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:13.5px}.detx .rep,.dock .rep{background:none;border:0;padding:4px 0;min-height:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.malla.lista .col h2{justify-content:flex-start}.malla.lista .col h2 small{margin-left:auto}
+@media(max-width:940px){.leg{display:none}}
+#mko,#mko *{fill:var(--mut)!important}#mkr,#mkr *{fill:var(--ok)}.dock .rep{text-decoration:underline!important}.card .n{overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:9 4 3}
+</style></head>
+<body>
+<a class="skip" href="#malla">Saltar a la malla</a><div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+<nav class="top" id="top"><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25C11 25 9 8 16 8S21 24 27 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="5" cy="25" r="3"/><circle cx="16" cy="8" r="3"/><circle class="dest" cx="27" cy="24" r="3.6"/></svg><b id="brand">Rumbo</b><small>tu ruta por el pénsum</small></div><div class="theme" role="group" aria-label="Tema de color"><button type="button" data-t="light">Claro</button><button type="button" data-t="gray">Gris</button><button type="button" data-t="dark">Oscuro</button><button type="button" data-t="black">Negro</button></div></nav>
+<header class="hero"><div><div class="chiprow"><button class="chip" id="chg">Elegir carrera</button><span class="badge" id="est" hidden></span><select class="vsel" id="ver" hidden aria-label="Versión del plan"></select><span id="rev"></span></div><h1 id="tit">Malla de prerrequisitos</h1><p class="sub" id="sub">Marca lo que ya viste y la página te dice qué puedes matricular, qué te frena y cuántos semestres te faltan.</p><p class="demo" id="demo"></p></div>
+<div class="stats" role="group" aria-label="Resumen de avance"><div class="stat"><div><b id="hp">0 %</b><span>de avance</span></div></div><div class="stat"><div><b id="hcr">0</b><span>créditos</span></div></div><div class="stat"><div><b id="hs">–</b><span id="hsl">semestres faltan</span></div></div><div class="stat"><div><b id="hd">0</b><span>materias disponibles</span></div></div><div class="stat" id="hpapa" hidden><div><b id="hpa">–</b><span id="hpal">Promedio</span></div></div></div></header>
+<main id="principal" role="main">
+<section class="route" id="route" style="--n:10" aria-label="Tu ruta por los semestres"><div class="rwrap"><ol id="rstops"></ol></div></section>
+<div class="tools" role="toolbar" aria-label="Herramientas"><input id="q" type="search" placeholder="Buscar materia" aria-label="Buscar materia">
+<div class="modo" role="group" aria-label="Qué estás marcando"><span>Al tocar marco</span><div class="seg"><button type="button" id="mv" aria-pressed="true">Ya la vi</button><button type="button" id="mo" aria-pressed="false">La estoy cursando</button></div></div><button class="btn" id="und">Deshacer</button><button class="btn" id="sh">Compartir mi avance</button><a class="btn" id="hor" href="#" hidden>Pasar mi horario al calendario</a>
+<details class="more"><summary class="btn">Más</summary><div class="morebox"><div class="seg" role="group" aria-label="Distribución"><button data-l="tablero" aria-pressed="true">Tablero</button><button data-l="tabs" aria-pressed="false">Pestañas</button></div><button class="btn" id="rc" aria-pressed="false">Ruta crítica</button><select id="hasta" aria-label="Marcar hasta el semestre"></select><button class="btn" id="bh">Marcar hasta ahí</button><button class="btn" id="exp">Guardar / recuperar avance</button><button class="btn" id="ld">Cargar pénsum</button><button class="btn" id="rst">Cambiar carrera</button><button class="btn" id="cpt" aria-pressed="false">Compacto</button><button class="btn" id="lst" aria-pressed="false">Vista de lista</button><button class="btn" id="prt">Imprimir plan</button><button class="btn" id="tourb">Ver recorrido</button><button class="btn" id="clr">Limpiar</button></div></details></div>
+<div class="leyenda" role="group" aria-label="Estados"><span class="d"><i></i>La puedes matricular</span><span class="c"><i></i>La estás cursando</span><span class="v"><i></i>Ya la viste</span><span class="b"><i></i>Le falta un prerrequisito</span></div>
+<div class="leg" id="leg" role="group" aria-label="Filtrar por área"></div>
+<div class="layout" id="layout" data-l="tablero">
+<div class="mw"><div class="malla boot" id="malla" role="region" aria-label="Malla de prerrequisitos"><svg id="edges" aria-hidden="true"><defs><marker id="mkr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:var(--ok);stroke:none;animation:none;stroke-dasharray:none"/></marker><marker id="mko" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:var(--fr);stroke:none;animation:none;stroke-dasharray:none"/></marker></defs></svg><div class="cols" id="cols"></div></div><div class="dockw"><div class="dock" id="dock" hidden><button type="button" class="cerrar" id="dockx">Cerrar</button><div id="det"></div></div></div></div>
+<aside id="side" aria-label="Resumen y herramientas"><div class="tabs" id="tabs" role="tablist" aria-label="Secciones del resumen"></div>
+<div class="box"><h2>Tu avance</h2><div class="bar" id="barw" role="progressbar" aria-label="Avance del pénsum" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div><p class="mut" id="pct"></p></div>
+<div class="box" id="bcomp"><h2>Avance por componente</h2><div id="comp"></div></div>
+<div class="box"><h2>Cuánto te falta</h2>
+<div class="row"><span class="mut">Créditos por semestre</span><button class="btn step" id="cm" aria-label="Menos créditos">−</button><b id="cap"></b><button class="btn step" id="cp" aria-label="Más créditos">+</button></div>
+<div class="row" style="margin-top:10px;align-items:flex-end"><span class="big" id="n">0</span><span class="mut" id="lb"></span></div>
+<p class="mut" id="grad"></p><div id="plan"></div></div>
+<div class="box"><h2>¿Qué me falta para…?</h2><select id="meta" style="width:100%" aria-label="Materia meta"></select><p class="mut" id="metat"></p></div>
+<div class="box" id="blg"><h2 id="lgh" style="cursor:pointer" title="Ver todos los hitos">Hitos <small id="lgc"></small></h2><div id="logros" class="row"></div></div>
+<div class="box"><h2>Puedes matricular ya</h2><div id="disp"></div></div>
+<div class="box" id="bprox"><h2>Para el próximo semestre</h2><p class="mut" style="margin:0 0 6px">Si apruebas lo que estás cursando.</p><div id="prox"></div></div>
+<div class="box" id="bpe"><h2>Mi plan editable</h2><p class="mut" style="margin:0 0 8px">Arrastra las materias entre semestres o muévelas con las flechas. Si algo no cuadra, te aviso. Las optativas y la libre elección van como bloques de créditos.</p><div id="pe"></div><div class="row" style="margin-top:10px"><button class="btn" id="pauto">Llenar con la sugerencia</button><button class="btn" id="pclr">Vaciar</button></div></div>
+<div class="box"><h2>Las que más te frenan</h2><div id="frena"></div></div>
+<div class="box" id="bbox"><h2>Créditos de libre elección y electivas</h2><div id="bolsas"></div></div>
+</aside></div>
+</main>
+<footer><div id="ft"></div><nav id="lgl" aria-label="Enlaces del sitio" hidden></nav></footer><button id="mini" aria-label="Ir al resumen"></button>
+<div id="toast" role="status"></div>
+<div id="sheet" hidden role="dialog" aria-label="Resumen rápido"><div class="shin"><div class="shh"><b id="shp"></b><button class="btn" id="shx">Cerrar</button></div><div id="shb"></div></div></div>
+<div id="tour" hidden><div class="tcard"><p id="tt"></p><div class="row"><button class="btn" id="tn">Siguiente</button><button class="btn" id="ts">Saltar</button></div></div></div>
+<dialog id="cat" aria-labelledby="cath"><div class="cat"><div class="cath"><h2 id="cath">Elige tu universidad y carrera</h2><button class="btn" id="catx">Cerrar</button></div><input id="cs" type="search" placeholder="Busca tu universidad o carrera" aria-label="Buscar universidad o carrera"><div id="catb"></div></div></dialog>
+<dialog id="shd"><h2 style="margin-bottom:8px">Tu tarjeta para compartir</h2><canvas id="cv"></canvas><p class="mut">Guárdala con clic derecho, o mantén presionado en el celular.</p><textarea id="sht" style="height:80px"></textarea><div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn" id="shc">Cerrar</button><button class="btn" id="sct">Copiar texto</button><button class="btn" id="sci">Copiar imagen</button><button class="btn" id="ssh" style="background:var(--ink);color:var(--bg)">Compartir</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh" style="margin-bottom:8px"></h2><p class="mut" id="dp"></p><div id="dflds" class="row" hidden><input id="iu" list="ul" placeholder="Universidad" aria-label="Universidad"><input id="ic" placeholder="Carrera o programa" aria-label="Carrera"><datalist id="ul"></datalist></div><textarea id="dta" spellcheck="false"></textarea><div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn" id="dcp" hidden>Copiar</button><button class="btn" id="dc">Cerrar</button><button class="btn" id="da" style="background:var(--ink);color:var(--bg)"></button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DEMO={demo:true,carrera:{nombre:"Carrera de demostración",plan:"demo",version:"0",semestres_plan:4},
+materias:[
+{id:"A1",nombre:"Asignatura 1A",creditos:4,semestre_sugerido:1,prerrequisitos:[]},
+{id:"A2",nombre:"Asignatura 1B",creditos:3,semestre_sugerido:1,prerrequisitos:[]},
+{id:"A3",nombre:"Asignatura 1C",creditos:3,semestre_sugerido:1,prerrequisitos:[]},
+{id:"B1",nombre:"Asignatura 2A",creditos:4,semestre_sugerido:2,prerrequisitos:["A1"]},
+{id:"B2",nombre:"Asignatura 2B",creditos:3,semestre_sugerido:2,prerrequisitos:["A1"]},
+{id:"B3",nombre:"Asignatura 2C",creditos:3,semestre_sugerido:2,prerrequisitos:["A2"],correquisitos:["B2"]},
+{id:"C1",nombre:"Asignatura 3A",creditos:4,semestre_sugerido:3,prerrequisitos:["B1"]},
+{id:"C2",nombre:"Asignatura 3B",creditos:3,semestre_sugerido:3,prerrequisitos:[{o:["B2","B3"]}]},
+{id:"C3",nombre:"Asignatura 3C",creditos:3,semestre_sugerido:3,prerrequisitos:["B1","B3"]},
+{id:"D1",nombre:"Asignatura 4A",creditos:4,semestre_sugerido:4,prerrequisitos:["C1","C2"]},
+{id:"D2",nombre:"Asignatura 4B",creditos:3,semestre_sugerido:4,prerrequisitos:["C3"],creditos_min_aprobados:20}],
+bolsas:[{id:"libre",nombre:"Libre elección",creditos_requeridos:6}]};
+let D,M,byId,deps,vistas=new Set(),cur=new Set(),modo="vista",meta=null,PER="semestre",fcomp=null,pin=null,notas={},planE=[],bv={},C=16,focus=null,hist=[],key,tt,done=false,shown=0;
+const ids=m=>m.prerrequisitos.flatMap(p=>typeof p==="string"?[p]:p.o);
+function validar(d){try{if(!d.carrera||!Array.isArray(d.materias)||!d.materias.length)return"Falta carrera o materias.";const s=new Set();
+for(const m of d.materias){if(!m.id||!m.nombre||!(m.creditos>=0)||(m.semestre_sugerido!==undefined&&!(m.semestre_sugerido>0)))return`Materia incompleta: ${m.id||m.nombre||"?"} (id, nombre, creditos y semestre_sugerido son obligatorios).`;if(s.has(m.id))return"Id repetido: "+m.id;s.add(m.id)}
+for(const m of d.materias)for(const r of[...(m.prerrequisitos||[]).flatMap(p=>typeof p==="string"?[p]:p.o||[]),...(m.correquisitos||[])])if(!s.has(r))return`${m.nombre}: referencia a un id que no existe (${r}).`;
+const g={},ind={};d.materias.forEach(m=>{g[m.id]=[];ind[m.id]=0});d.materias.forEach(m=>(m.prerrequisitos||[]).flatMap(p=>typeof p==="string"?[p]:p.o).forEach(p=>{g[p].push(m.id);ind[m.id]++}));
+const q=Object.keys(ind).filter(k=>!ind[k]);let c=0;while(q.length){const x=q.pop();c++;g[x].forEach(y=>--ind[y]||q.push(y))}
+if(c<d.materias.length)return"Hay un ciclo de prerrequisitos; revisa el plan.";return null}catch(e){return"JSON con formato inválido."}}
+function limpiar(d){if(!d||typeof d!=="object")return;const sid=s=>String(s).replace(/[^\w.\-:]+/g,"-"),w=o=>Array.isArray(o)?o.map(w):(o&&typeof o==="object")?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,w(v)])):typeof o==="string"?o.replace(/[<>]/g,""):o;
+const x=w(d);Object.keys(d).forEach(k=>delete d[k]);Object.assign(d,x);const rf=p=>typeof p==="string"?sid(p):(p&&Array.isArray(p.o)?{o:p.o.map(sid)}:p);
+if(d.carrera&&d.carrera.slug)d.carrera.slug=sid(d.carrera.slug);(d.materias||[]).forEach(m=>{if(m&&m.id!==undefined)m.id=sid(m.id);if(Array.isArray(m.prerrequisitos))m.prerrequisitos=m.prerrequisitos.map(rf);if(Array.isArray(m.correquisitos))m.correquisitos=m.correquisitos.map(sid)});(d.bolsas||[]).forEach(b=>{if(b&&b.id!==undefined)b.id=sid(b.id)})}
+function cargar(d,guardar){limpiar(d);const e=validar(d);if(e){toast(e);return false}
+if(!d.carrera.slug)d.carrera.slug=slugify((d.carrera.universidad||"")+"-"+(d.carrera.sede||"")+"-"+(d.carrera.nombre||"carrera"));PER=d.carrera.periodo||"semestre";D={...d,bolsas:d.bolsas||[]};M=d.materias.map(m=>({prerrequisitos:[],correquisitos:[],creditos_min_aprobados:0,...m}));byId={};deps={};M.forEach(m=>{byId[m.id]=m;deps[m.id]=[]});M.forEach(m=>ids(m).forEach(p=>deps[p].push(m.id)));
+const L={},lv=m=>{if(L[m.id]!==undefined)return L[m.id];L[m.id]=0;return L[m.id]=Math.max(1+Math.max(0,...ids(m).map(p=>lv(byId[p]))),...m.correquisitos.map(c=>lv(byId[c])))};M.forEach(m=>{if(!m.semestre_sugerido){m.semestre_sugerido=lv(m);m.auto=true}});
+const tot=M.reduce((s,m)=>s+m.creditos,0)+D.bolsas.reduce((s,b)=>s+b.creditos_requeridos,0);D.total=d.carrera.creditos_totales||tot;D.sem=d.carrera.semestres_plan||Math.max(...M.map(m=>m.semestre_sugerido));
+C=Math.max(1,Math.round(D.total/D.sem));key="pensum:"+d.carrera.slug+":"+(d.carrera.version||"");vistas=new Set();cur=new Set();bv={};hist=[];focus=null;done=false;notas={};pin=null;planE=[];
+try{const p=JSON.parse(LS.get(key)||"null");if(p){vistas=new Set(p.v.filter(x=>byId[x]));bv=p.b||{};cur=new Set((p.c||[]).filter(x=>byId[x]));C=p.C||C;notas=p.n||{}}}catch(e){}
+try{planE=JSON.parse(LS.get(key+":plan")||"[]").map(s=>s.filter(x=>isB(x)||byId[x]))}catch(e){planE=[]}
+if(guardar)guardarMio(d);
+$("#tit").textContent=d.carrera.nombre||"Malla de prerrequisitos";{const c=d.carrera;$("#chg").textContent=((c.universidad_corta||c.universidad||"Elegir universidad")+(c.sede?" "+c.sede:"")).trim()+" · "+(c.nombre||"carrera");const e=$("#est");e.hidden=!c.estado;e.textContent=c.estado==="verificado"?"Verificado":c.estado==="comunitario"?"Comunitario · sin verificar":"Borrador";e.className="badge"+(c.estado==="verificado"?" ok":"");$("#rev").textContent=c.revision?"Datos extraídos el "+new Date(c.revision+"T12:00").toLocaleDateString("es-CO",{day:"numeric",month:"short",year:"numeric"}):"";renderVer(c);{const hh=document.querySelector(".hero");hh.classList.remove("swap");void hh.offsetWidth;hh.classList.add("swap")}}$("#demo").hidden=!(d.demo||d.aviso);$("#demo").classList.remove("open");if(d.aviso)$("#demo").textContent=d.aviso;else if(d.demo)$("#demo").textContent="Datos de demostración (ficticios).";const ca=d.carrera;$("#ft").textContent=d.demo?"Datos ficticios de demostración.":["Fuente: "+(ca.fuente||"no indicada"),ca.version&&"Versión "+ca.version,ca.actualizado&&"Actualizado "+ca.actualizado,"Orientativo: confirma tu situación con la facultad."].filter(Boolean).join(" · ");
+const mx=Math.max(...M.map(m=>m.semestre_sugerido));$("#hasta").innerHTML=Array.from({length:mx},(_,i)=>`<option value="${i+1}">Hasta ${PER} ${i+1}</option>`).join("");
+build();meta=null;fillMeta();update();return true}
+const porConf=m=>/verificar|discrepancia/i.test(m.nota||"");
+let comp=[];const PAL=["#7C93D6","#C98BA8","#6FB3BD","#C9A764","#8FB07A","#B08A78","#D08A7C","#6F9CC4","#A08FCB","#6BAF9F","#D9A27E","#94A0B4"],colC=n=>PAL[comp.indexOf(n)%PAL.length];
+function build(){fcomp=null;comp=[...new Set(M.map(m=>m.componente).filter(Boolean))];const lg=$("#leg");lg.textContent="";comp.forEach(n=>{const s=document.createElement("button"),i=document.createElement("i");s.type="button";s.className="lgb";s.title="Filtrar por esta área";i.style.background=colC(n);s.append(i,n);s.onclick=()=>{fcomp=fcomp===n?null:n;document.querySelectorAll(".lgb").forEach(x=>x.classList.toggle("on",x===s&&fcomp===n));paint()};lg.append(s)});const cols={};M.forEach(m=>(cols[m.semestre_sugerido]??=[]).push(m));const mal=$("#malla");mal.classList.add("boot");cptUser=null;requestAnimationFrame(autoCompact)
+$("#cols").innerHTML=Array.from({length:Math.max(M.some(m=>m.auto)?0:(D.sem||0),...Object.keys(cols).map(Number))},(_,i)=>i+1).map((s,ci)=>`<div class="col" data-s="${s}"><h2><span>${M.some(m=>m.auto)?"Nivel":PER[0].toUpperCase()+PER.slice(1)} ${s}</span><small class="cs"></small></h2>${(cols[s]||[]).map((m,r)=>`<button class="card" data-id="${m.id}" style="--c:${ci};--r:${r}${m.componente?`;--a:${colC(m.componente)}`:""}"><span class="n"></span><span class="m"><b><i class="ar"></i>${m.creditos} cr</b><i class="tag" style="font-style:normal"></i></span><span class="fz" hidden></span>${porConf(m)?`<span class="cf2">dato por confirmar</span>`:""}</button>`).join("")}${D.bolsas.filter(b=>b.semestres&&b.semestres[s]).map(b=>`<div class="ghost">+ ${sx(b.nombre)} · ${b.semestres[s]} cr</div>`).join("")}</div>`).join("");
+document.querySelectorAll(".card").forEach(c=>{c.querySelector(".n").textContent=byId[c.dataset.id].nombre;c.onmouseenter=()=>{if(Date.now()>quieta)setF(c.dataset.id)};c.onfocus=()=>{document.querySelectorAll(".card").forEach(x=>{if(x.tabIndex===0)x.tabIndex=-1});c.tabIndex=0;setF(c.dataset.id)};c.onclick=()=>{toggle(c.dataset.id);pin=c.dataset.id;setF(pin)}});
+{const cs0=document.querySelectorAll(".card");cs0.forEach(x=>x.tabIndex=-1);if(cs0[0])cs0[0].tabIndex=0}setTimeout(()=>mal.classList.remove("boot"),1800)}
+let BS=null;const bx=()=>BS||bv;
+const cc=(ap,c)=>c==="*"?cr(ap):M.reduce((s,m)=>s+(m.tipologia===c&&ap.has(m.id)?m.creditos:0),0)+D.bolsas.reduce((s,b)=>s+(b.tipologia===c?Math.min(+bx()[b.id]||0,b.creditos_requeridos):0),0),ct=c=>c==="*"?D.total:(D.carrera.componentes&&D.carrera.componentes[c])||M.reduce((s,m)=>s+(m.tipologia===c?m.creditos:0),0)+D.bolsas.reduce((s,b)=>s+(b.tipologia===c?b.creditos_requeridos:0),0),avOk=(m,ap)=>(m.avance||[]).every(a=>cc(ap,a.c)*100>=a.p*ct(a.c)-1e-9);
+const cr=ap=>M.reduce((s,m)=>s+(ap.has(m.id)?m.creditos:0),0)+D.bolsas.reduce((s,b)=>s+Math.min(+bx()[b.id]||0,b.creditos_requeridos),0);
+const cumple=(m,ap,sim=[])=>m.prerrequisitos.every(p=>typeof p==="string"?ap.has(p):p.o.some(x=>ap.has(x)))&&m.correquisitos.every(c=>ap.has(c)||sim.includes(c))&&cr(ap)>=m.creditos_min_aprobados&&avOk(m,ap);
+// Una materia y los correquisitos que todavía le faltan forman un grupo. Se puede matricular si todo el grupo cumple.
+function juntas(m,ap){const g=new Set([m.id]);for(const i of g)byId[i].correquisitos.forEach(c=>{if(!ap.has(c))g.add(c)});return[...g]}
+function dispo(m,ap=vistas){const g=juntas(m,new Set([...ap,...cur])),sim=[...g,...cur];return g.every(i=>cumple(byId[i],ap,sim))}
+const conCo=m=>juntas(m,vistas).filter(i=>i!==m.id).map(i=>byId[i].nombre);
+function falta(m){const f=[];m.prerrequisitos.forEach(p=>{if(typeof p==="string"){if(!vistas.has(p))f.push(byId[p].nombre)}else if(!p.o.some(x=>vistas.has(x)))f.push("una de: "+p.o.map(x=>byId[x].nombre).join(" / "))});if(!dispo(m))m.correquisitos.forEach(c=>{if(!vistas.has(c)&&!cur.has(c))f.push(byId[c].nombre+" (se cursa al mismo tiempo)")});(m.avance||[]).forEach(a=>{if(cc(vistas,a.c)*100<a.p*ct(a.c)-1e-9)f.push(a.p+" % de "+((D.carrera.tipologias||{})[a.c]||a.c)+" (llevas "+Math.round(100*cc(vistas,a.c)/ct(a.c))+" %)")});if(cr(vistas)<m.creditos_min_aprobados)f.push(m.creditos_min_aprobados+" créditos aprobados (llevas "+cr(vistas)+")");return f}
+function metrics(vs){const alt={},ds={},up=i=>deps[i].filter(x=>!vs.has(x)),A=i=>alt[i]??=up(i).reduce((a,x)=>Math.max(a,1+A(x)),0);
+M.forEach(m=>{if(!vs.has(m.id)){A(m.id);const s=new Set();(function w(i){up(i).forEach(x=>{if(!s.has(x)){s.add(x);w(x)}})})(m.id);ds[m.id]=s}});return{alt,ds}}
+function simular(){BS={...bv};try{return simular0()}finally{BS=null}}
+function simular0(){const ap=new Set([...vistas,...cur]),{alt,ds}=metrics(ap);let pend=M.filter(m=>!ap.has(m.id)),bol=D.bolsas.reduce((s,b)=>s+Math.max(0,b.creditos_requeridos-(+bv[b.id]||0)),0);const plan=[];
+const lb=Math.max(Math.ceil((pend.reduce((s,m)=>s+m.creditos,0)+bol)/C),pend.length?Math.max(...pend.map(m=>alt[m.id]))+1:0);
+while((pend.length||bol>0)&&plan.length<60){let cupo=C;const tom=[];
+[...pend].sort((a,b)=>alt[b.id]-alt[a.id]||ds[b.id].size-ds[a.id].size).forEach(m=>{if(tom.includes(m))return;const g=juntas(m,ap).map(x=>byId[x]).filter(c=>!tom.includes(c)),sim=[...tom,...g].map(x=>x.id),s=g.reduce((a,x)=>a+x.creditos,0);
+if(s<=cupo&&g.every(x=>cumple(x,ap,sim))){tom.push(...g);cupo-=s}});
+const r=Math.min(cupo,bol);{let q=r;D.bolsas.forEach(b=>{const t=Math.min(Math.max(b.creditos_requeridos-(+BS[b.id]||0),0),q);BS[b.id]=(+BS[b.id]||0)+t;q-=t})}if(!tom.length&&!r)return{err:"Con "+C+" créditos por semestre no cabe: "+pend.map(m=>m.nombre).slice(0,3).join(", ")+". Sube el tope.",plan,lb};
+tom.forEach(m=>ap.add(m.id));pend=pend.filter(m=>!tom.includes(m));bol-=r;plan.push({m:tom,r,c:C-cupo+r})}
+return{n:plan.length,plan,lb,alt,ds}}
+function update(){const R=simular(),mt=metrics(vistas),av=cr(vistas);
+document.querySelectorAll(".card").forEach(c=>{const m=byId[c.dataset.id],v=vistas.has(m.id),cu=cur.has(m.id),d=!v&&!cu&&dispo(m),fr=!v&&mt.ds[m.id]&&mt.ds[m.id].size,t=c.querySelector(".tag");
+c.classList.toggle("vista",v);c.classList.toggle("disp",d);c.classList.toggle("cur",cu);c.classList.toggle("bloq",!v&&!d&&!cu);c.classList.toggle("frena",!!fr&&mt.alt[m.id]>=2);
+{const w=document.createElement("span");w.className="tw";w.textContent=v?"Vista":cu?"Cursando":d?"Disponible":"Bloqueada";t.replaceChildren(w)}{const z=c.querySelector(".fz"),fz=!!fr&&mt.alt[m.id]>=2;z.hidden=!fz;if(fz)z.textContent="frena "+fr+(fr>1?" materias":" materia")}c.setAttribute("aria-pressed",v);c.setAttribute("aria-label",m.nombre+", "+m.creditos+" créditos, "+(v?"vista":cu?"cursando":d?"disponible para matricular":"bloqueada")+((!!fr&&mt.alt[m.id]>=2)?", frena "+fr+(fr>1?" materias":" materia"):""));c.title=v?"Vista":d?"Puedes matricularla"+(conCo(m).length?" junto con "+conCo(m).join(", "):""):"Necesitas ver antes: "+falta(m).join("; ")});
+const pc=Math.round(100*av/D.total);$("#bar").style.width=pc+"%";$("#barw").setAttribute("aria-valuenow",pc);$("#mini").textContent=pc+" % · "+(R.err?"revisa los créditos":R.n?"~"+R.n+" semestres":"¡completo!")+" · ver resumen";$("#pct").textContent=`${av} de ${D.total} créditos (${pc}%)`;$("#cap").textContent=C;
+count($("#n"),R.err?"–":R.n);$("#lb").textContent=R.err?"":PER+"s"+(R.lb<R.n?` · mínimo posible: ${R.lb}`:"");
+$("#plan").innerHTML=R.err?`<p class="err">${R.err}</p>`:R.n?`<details><summary>Ver plan por semestre</summary><ol>${R.plan.map(p=>`<li>${p.c} cr: ${p.m.map(m=>m.nombre).join(", ")||""}${p.r?(p.m.length?" + ":"")+p.r+" cr de optativas y libre elección":""}</li>`).join("")}</ol><button class="btn" id="cpp" style="margin-top:8px">Copiar plan</button></details>`:`<p class="mut">¡Ya completaste el pénsum!</p>`;
+const dl=M.filter(m=>!vistas.has(m.id)&&!cur.has(m.id)&&dispo(m));$("#disp").innerHTML=dl.length?dl.map(m=>`<button class="item" data-g="${m.id}"><span></span><b>${m.creditos} cr</b></button>`).join(""):'<p class="mut">Por ahora no hay materias nuevas. Marca lo que ya viste o lo que cursas y esto se actualiza solo.</p>';
+document.querySelectorAll("#disp .item").forEach((b,i)=>b.firstChild.textContent=dl[i].nombre);
+const fl=M.filter(m=>!vistas.has(m.id)&&mt.ds[m.id].size>0).sort((a,b)=>mt.ds[b.id].size-mt.ds[a.id].size||mt.alt[b.id]-mt.alt[a.id]).slice(0,5);
+$("#frena").innerHTML=fl.length?fl.map(m=>`<button class="item" data-g="${m.id}"><span></span><b>frena ${mt.ds[m.id].size}</b></button>`).join(""):'<p class="mut">Ninguna materia pendiente frena a otras.</p>';
+document.querySelectorAll("#frena .item").forEach((b,i)=>b.firstChild.textContent=fl[i].nombre);
+document.querySelectorAll(".item[data-g]").forEach(b=>b.onclick=()=>{const c=document.querySelector(`.card[data-id="${b.dataset.g}"]`);c.scrollIntoView({behavior:"smooth",block:"center",inline:"center"});c.focus({preventScroll:true})});
+$("#bbox").style.display=D.bolsas.length?"block":"none";$("#bolsas").innerHTML=D.bolsas.map(b=>`<div class="bol"><span class="mut">${b.nombre} (de ${b.creditos_requeridos} cr)</span><input type="number" min="0" max="${b.creditos_requeridos}" value="${+bv[b.id]||0}" data-b="${b.id}" aria-label="Créditos vistos de ${b.nombre}"></div>`).join("");
+opciones();document.querySelectorAll("[data-b]").forEach(i=>i.onchange=()=>{snap();bv[i.dataset.b]=Math.max(0,+i.value||0);update()});
+LS.set(key,JSON.stringify({v:[...vistas],b:bv,C,c:[...cur],n:notas}));publicar();paint();extras(R,pc);
+}
+// Datos compartidos con el horario: pénsum activo y avance. Solo si la persona ya eligió este plan (nunca el que se carga por defecto ni el de demostración).
+// Lista de materias entre las que se elige para llenar una bolsa. Informa qué pide cada una, no suma créditos sola.
+let opAb=new Set();
+function opciones(){document.querySelectorAll("#bolsas .bol").forEach((fila,k)=>{const b=D.bolsas[k],ops=Array.isArray(b.opciones)?b.opciones:[];if(!ops.length)return;
+const nom=i=>(byId[i]||ops.find(o=>o.id===i)||{nombre:i}).nombre,dt=document.createElement("details"),sm=document.createElement("summary"),ul=document.createElement("ul");dt.className="ops";dt.open=opAb.has(b.id);dt.ontoggle=()=>opAb[dt.open?"add":"delete"](b.id);sm.textContent="Ver "+ops.length+" opciones y lo que piden";
+ops.forEach(o=>{const li=document.createElement("li"),n=document.createElement("span"),c=document.createElement("b"),e=document.createElement("small"),rq=(o.prerrequisitos||[]).filter(x=>typeof x==="string"),fl=rq.filter(x=>!vistas.has(x));n.textContent=o.nombre;c.textContent=o.creditos+" cr";e.textContent=!rq.length?"La fuente no indica requisitos":fl.length?"Te falta "+fl.map(nom).join(", "):"Ya viste lo que pide";if(rq.length&&!fl.length)e.className="si";li.append(n,c,e);ul.append(li)});
+dt.append(sm,ul);fila.after(dt)})}
+const elegir=()=>{if(D&&!D.demo)LS.set("pensum:last",D.carrera.slug)};
+function publicar(){if(!D||D.demo||LS.get("pensum:last")!==D.carrera.slug)return;LS.set("malla:pensum",JSON.stringify(D));LS.set("malla:progreso",JSON.stringify({v:1,plan:D.carrera.slug,vistas:[...vistas],cursando:[...cur]}))}
+function count(el,v){const to=+v;if(isNaN(to)||matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=v;shown=to||0;return}const f=shown,t0=performance.now();shown=to;(function s(t){const k=Math.min(1,(t-t0)/500);el.textContent=Math.round(f+(to-f)*k);if(k<1)requestAnimationFrame(s)})(t0)}
+function rel(id){const a=new Set(),d=new Set();(function w(i){ids(byId[i]).forEach(x=>{if(!a.has(x)){a.add(x);w(x)}})})(id);(function w(i){deps[i].forEach(x=>{if(!d.has(x)){d.add(x);w(x)}})})(id);return{a,d}}
+function setF(id){focus=id;paint()}
+function paint(){const q=$("#q").value.trim().toLowerCase();let a=new Set(),d=new Set();if(focus)({a,d}=rel(focus));const mset=metaSet();const rc=$("#rc").getAttribute("aria-pressed")==="true";let rt=[];if(rc){const mt=metrics(vistas);let cur=M.filter(m=>!vistas.has(m.id)).sort((x,y)=>mt.alt[y.id]-mt.alt[x.id])[0];while(cur){rt.push(cur.id);const al=mt.alt[cur.id];cur=deps[cur.id].map(x=>byId[x]).filter(x=>!vistas.has(x.id)&&mt.alt[x.id]===al-1).sort((x,y)=>mt.ds[y.id].size-mt.ds[x.id].size)[0]}}
+document.querySelectorAll(".card").forEach(c=>{const i=c.dataset.id;c.classList.toggle("rq",a.has(i));c.classList.toggle("ou",d.has(i));c.classList.toggle("sel",i===focus);c.classList.toggle("goal",!!mset&&i===meta);c.classList.toggle("crit",rt.includes(i));c.dataset.o=rt.includes(i)?rt.indexOf(i)+1:"";
+c.classList.toggle("dim",(focus&&i!==focus&&!a.has(i)&&!d.has(i))||(rc&&!focus&&!rt.includes(i))||(mset&&!focus&&!mset.has(i))||(fcomp&&byId[i].componente!==fcomp)||(q&&!byId[i].nombre.toLowerCase().includes(q)))});
+const dt=$("#det");$("#dock").hidden=!focus&&!(rc&&rt.length);if(!focus){dt.textContent=rc&&rt.length?"La ruta crítica son "+rt.length+" materias en cadena. Esa cadena define el mínimo de semestres que te faltan.":"";edges(a,d);return}
+const m=byId[focus],v=vistas.has(focus),f=falta(m),mt=metrics(vistas),n=mt.ds[focus]?mt.ds[focus].size:0;
+ficha(dt,m,v,f,n);detExtra(m,v);ubica();edges(a,d)}
+// la ficha se pone en la mitad contraria a la materia para no taparla
+function ubica(){const k=$("#dock"),c=document.querySelector(`.card[data-id="${focus}"]`);if(!c)return;const r=c.getBoundingClientRect();k.classList.toggle("solo",!pin);k.classList.remove("arriba");const h=k.offsetHeight+80;k.classList.toggle("arriba",innerHeight-r.bottom<h&&r.top>innerHeight-r.bottom)}
+document.addEventListener("click",e=>{if(pin&&e.target.isConnected&&!e.target.closest(".mw,dialog,#tour")){pin=null;setF(null)}});
+addEventListener("scroll",()=>{if(!pin)return;const r=$("#malla").getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-40){pin=null;setF(null)}},{passive:true});
+function ficha(dt,m,v,f,n){const el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};dt.textContent="";
+const me=el("p","","meta"),co=el("span",m.creditos+" cr"+(/^\d{5,}/.test(m.id)?" · "+m.id:""),"mono");me.append(co," · "+(m.auto?"Nivel":PER[0].toUpperCase()+PER.slice(1))+" "+m.semestre_sugerido+(m.componente?" · "+m.componente:""));dt.append(el("h3",m.nombre),me);
+dt.append(el("p",v?"Ya la viste.":cur.has(m.id)?"La estás cursando.":f.length?"Todavía no la puedes matricular. Te falta "+f.join(", ")+".":"La puedes matricular"+(conCo(m).length?" si la cursas junto con "+conCo(m).join(", "):"")+"."+(n?" Si la aplazas, frenas "+n+(n>1?" materias.":" materia."):"")));
+const dl=el("dl",undefined,"rel"),fila=(t,l)=>{if(!l.length)return;const dd=el("dd");l.forEach((x,i)=>{if(i)dd.append(", ");dd.append(x)});dl.append(el("dt",t),dd)},nm=i=>el(vistas.has(i)?"s":"span",byId[i].nombre);
+fila("Pide",m.prerrequisitos.map(p=>{if(typeof p==="string")return nm(p);const w=el("span");p.o.forEach((x,i)=>{if(i)w.append(" o ");w.append(nm(x))});return w}));fila("Va junto con",m.correquisitos.map(nm));fila("Abre",[...new Set(deps[m.id])].map(nm));if(dl.children.length)dt.append(dl);
+if(m.nota)dt.append(el("p",(porConf(m)?"Dato por confirmar. ":"")+m.nota,"av"))}
+let quieta=0;$("#dockx").onclick=()=>{quieta=Date.now()+350;pin=null;setF(null);const r=$("#rc");if(r.getAttribute("aria-pressed")==="true")r.click()};
+function edges(a,d){const sv=$("#edges");sv.querySelectorAll("path.e").forEach(p=>p.remove());const mal=$("#malla");if(mal.classList.contains("lista"))return;sv.setAttribute("width",mal.scrollWidth);sv.setAttribute("height",mal.scrollHeight);if(!focus)return;
+const R=new Set([...a,focus]),O=new Set([...d,focus]),b=mal.getBoundingClientRect(),P=i=>document.querySelector(`.card[data-id="${i}"]`).getBoundingClientRect();
+M.forEach(m=>ids(m).forEach(p=>{const rq=R.has(p)&&R.has(m.id),ou=O.has(p)&&O.has(m.id);if(!rq&&!ou)return;const s=P(p),t=P(m.id),x1=s.right-b.left+mal.scrollLeft,y1=s.top+s.height/2-b.top,x2=t.left-b.left+mal.scrollLeft-2,y2=t.top+t.height/2-b.top,k=Math.max(30,Math.abs(x2-x1)/2);
+const e=document.createElementNS("http://www.w3.org/2000/svg","path");e.setAttribute("d",`M${x1} ${y1}C${x1+k} ${y1} ${x2-k} ${y2} ${x2} ${y2}`);e.setAttribute("class","e "+(rq?"e-req":"e-out"));e.setAttribute("marker-end",`url(#${rq?"mkr":"mko"})`);sv.appendChild(e);e.style.setProperty("--l",Math.ceil(e.getTotalLength())+"px")}))}
+function snap(){elegir();track("cambio");hist.push([new Set(vistas),{...bv},new Set(cur)]);if(hist.length>40)hist.shift()}
+function toggle(id){if(modo==="cur"){snap();if(cur.has(id))cur.delete(id);else{cur.add(id);vistas.delete(id)}update();return}snap();const c=document.querySelector(`.card[data-id="${id}"]`);c.classList.add("pop");setTimeout(()=>c.classList.remove("pop"),450);
+if(vistas.has(id)){vistas.delete(id);say("Desmarcaste "+byId[id].nombre+".");const dd=[...rel(id).d].filter(x=>vistas.has(x));update();if(dd.length)toast(`¿Desmarcar también ${dd.length} que dependen de esta?`,[["Desmarcar",()=>{snap();dd.forEach(x=>vistas.delete(x));update()}]])}
+else{const prev=dispSet();vistas.add(id);cur.delete(id);const an=new Set();(function w(i){byId[i].prerrequisitos.forEach(p=>{if(typeof p==="string"&&!an.has(p)){an.add(p);w(p)}})})(id);const mi=[...an].filter(x=>!vistas.has(x));update();desbloqueo(id,prev);if(mi.length)toast(`¿Marcar también ${mi.length} prerrequisito${mi.length>1?"s":""}?`,[["Marcar",()=>{snap();mi.forEach(x=>vistas.add(x));update()}]])}}
+function toast(msg,acts=[]){if($("#dlg").open){$("#dp").textContent=msg;$("#dp").className="err";return}const t=$("#toast");t.innerHTML="<span></span>";t.firstChild.textContent=msg;acts.forEach(([l,f])=>{const b=document.createElement("button");b.textContent=l;b.onclick=()=>{f();t.classList.remove("on")};t.appendChild(b)});t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),7000)}
+const EJEMPLO="Código\tNombre\tCréditos\tSemestre\tPrerrequisitos\nMAT101\tCálculo 1\t4\t1\t\nMAT102\tCálculo 2\t4\t2\tMAT101\nFIS101\tFísica 1\t3\t2\tMAT101\n\n(Ejemplo: borra esto y pega tu tabla)";
+function dlg(h,p,txt,lab,fn){$("#dflds").hidden=true;$("#dta").placeholder="";$("#dcp").hidden=true;$("#dh").textContent=h;$("#dp").textContent=p;$("#dp").className="mut";$("#dta").value=txt;$("#da").textContent=lab;$("#da").onclick=()=>{if(fn($("#dta").value)!==false)$("#dlg").close()};$("#dlg").showModal()}
+$("#dc").onclick=()=>$("#dlg").close();
+$("#cm").onclick=()=>{C=Math.max(1,C-1);update()};$("#cp").onclick=()=>{C++;update()};
+$("#und").onclick=()=>{const h=hist.pop();if(h){vistas=h[0];bv=h[1];cur=h[2]||new Set();update()}};
+$("#clr").onclick=()=>{if(vistas.size||cur.size){snap();vistas=new Set();cur=new Set();bv={};update();toast("Progreso borrado.",[["Deshacer",()=>$("#und").click()]])}};
+$("#bh").onclick=()=>{snap();const n=+$("#hasta").value;M.filter(m=>m.semestre_sugerido<=n).forEach(m=>vistas.add(m.id));update()};
+$("#q").oninput=paint;const REPORT_URL=(c=>("MALLA_REPORT_URL" in c?c.MALLA_REPORT_URL:c.REPORT_URL)||"")(window.APP_CONFIG||{}); // junto a Trazo, REPORT_URL es del horario
+const dispSet=()=>new Set(M.filter(m=>!vistas.has(m.id)&&!cur.has(m.id)&&dispo(m)).map(m=>m.id));
+function luz(a,b){const mal=$("#malla");if(mal.classList.contains("lista"))return;const sv=$("#edges"),bx=mal.getBoundingClientRect(),P=i=>document.querySelector(`.card[data-id="${i}"]`).getBoundingClientRect(),s=P(a),t=P(b),x1=s.right-bx.left+mal.scrollLeft,y1=s.top+s.height/2-bx.top,x2=t.left-bx.left+mal.scrollLeft-2,y2=t.top+t.height/2-bx.top,k=Math.max(30,Math.abs(x2-x1)/2),e=document.createElementNS("http://www.w3.org/2000/svg","path");
+e.setAttribute("d",`M${x1} ${y1}C${x1+k} ${y1} ${x2-k} ${y2} ${x2} ${y2}`);e.setAttribute("class","luz");sv.appendChild(e);e.style.setProperty("--l",Math.ceil(e.getTotalLength())+"px");setTimeout(()=>e.remove(),1300)}
+const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,40)};
+const track=(ev,o)=>{const u=(window.APP_CONFIG||{}).ANALYTICS_URL;if(!u||!navigator.sendBeacon)return;try{navigator.sendBeacon(u,JSON.stringify(Object.assign({ev,plan:D&&D.carrera.slug,t:Date.now()},o)))}catch(e){}};
+function desbloqueo(id,prev){const now=dispSet(),nu=[...now].filter(x=>!prev.has(x));say("Marcaste "+byId[id].nombre+" como vista."+(nu.length?" Se desbloquearon: "+nu.map(x=>byId[x].nombre).join(", ")+".":""));nu.forEach((x,i)=>setTimeout(()=>{const c=document.querySelector(`.card[data-id="${x}"]`);if(!c)return;c.classList.add("unlock");luz(id,x);setTimeout(()=>c.classList.remove("unlock"),1700)},120*i))}
+function papa(){let s=0,c=0;M.forEach(m=>{const n=notas[m.id];if(vistas.has(m.id)&&typeof n==="number"){s+=n*m.creditos;c+=m.creditos}});$("#hpapa").hidden=!c;$("#hpa").textContent=c?(s/c).toFixed(2):"–"}
+function reportar(m){const c=D.carrera,t=`Reporte de dato incorrecto\nPlan: ${c.universidad||""} · ${c.nombre} (${c.slug}, versión ${c.version||"-"})\nMateria: ${m.id} · ${m.nombre} · ${m.creditos} cr · ${PER} ${m.semestre_sugerido}\nPrerrequisitos cargados: ${JSON.stringify(m.prerrequisitos)}\nCorrequisitos: ${JSON.stringify(m.correquisitos||[])}\nFuente: ${c.fuente||""}\nQué está mal (escríbelo aquí): `;
+if(REPORT_URL.startsWith("mailto:"))location.href=REPORT_URL+"?subject="+encodeURIComponent("Error en "+c.nombre+" · "+m.nombre)+"&body="+encodeURIComponent(t);
+else if(REPORT_URL)window.open(REPORT_URL+(REPORT_URL.includes("?")?"&":"?")+"plan="+encodeURIComponent(c.slug)+"&materia="+encodeURIComponent(m.id),"_blank");
+else(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Reporte copiado. Pégalo donde recibas correcciones, por ejemplo en un correo.")).catch(()=>toast("No pude copiar el reporte desde aquí."))}
+function detExtra(m,v){const dt=$("#det"),w=document.createElement("div");w.className="detx";
+if(v){const esc=D.carrera.escala_nota||{min:0,max:5},l=document.createElement("label"),i=document.createElement("input");l.textContent="Mi nota ";i.type="number";i.min=esc.min;i.max=esc.max;i.step="0.1";i.value=notas[m.id]??"";i.placeholder="—";i.onchange=()=>{const x=parseFloat(i.value);if(isNaN(x))delete notas[m.id];else notas[m.id]=Math.min(esc.max,Math.max(esc.min,x));update()};l.append(i);w.append(l)}
+const b=document.createElement("button");b.className="rep";b.type="button";b.textContent="Reportar un dato malo";b.onclick=()=>reportar(m);w.append(b);if(/^https?:/.test(D.carrera.fuente||"")){const a=document.createElement("a");a.href=D.carrera.fuente;a.target="_blank";a.rel="noopener noreferrer";a.className="rep";a.style.textDecoration="none";a.textContent="Ver la fuente del plan";w.append(a)}dt.append(w)}
+function renderVer(c){const s=$("#ver"),sib=CAT.filter(p=>p.u===c.universidad&&p.n===c.nombre&&(p.sede||"")===(c.sede||""));s.hidden=sib.length<2;if(sib.length<2)return;s.textContent="";sib.forEach(p=>{const o=document.createElement("option"),sl=p.datos?p.datos.carrera.slug:p.slug;o.value=sl;o.textContent=p.v||"Plan";o.selected=sl===c.slug;s.append(o)});s.onchange=()=>{const p=sib.find(x=>(x.datos?x.datos.carrera.slug:x.slug)===s.value);if(p)abrirProg(p)}}
+async function abrirProg(p){try{abrir(p.datos||await(await fetch(p.archivo)).json())}catch(e){toast("No pude cargar ese plan.")}}
+const savePE=()=>LS.set(key+":plan",JSON.stringify(planE));
+const isB=id=>typeof id==="string"&&id[0]==="@",bpar=id=>{const x=id.slice(1).split("|");return[x[0],+x[1]]},cred=id=>isB(id)?bpar(id)[1]:byId[id].creditos,uid=()=>Math.random().toString(36).slice(2,7);
+function verPlan(){const ap=new Set([...vistas,...cur]),W={},cs=[];BS={...bv};try{planE.forEach(sem=>{let t=0;sem.forEach(id=>{t+=cred(id);if(isB(id))return;const m=byId[id],bad=[];
+if(!m.prerrequisitos.every(p=>typeof p==="string"?ap.has(p):p.o.some(x=>ap.has(x))))bad.push("necesita materias que aún no están en un semestre anterior");
+if(!m.correquisitos.every(c=>ap.has(c)||sem.includes(c)))bad.push("debe cursarse junto con otra materia que no está en este semestre");
+if(cr(ap)<m.creditos_min_aprobados)bad.push("pide "+m.creditos_min_aprobados+" créditos aprobados y antes de ese semestre llevarías "+cr(ap));
+if(!avOk(m,ap))bad.push("todavía no llevas el avance que exige (suma optativas o libre elección antes, si te faltan)");
+if(bad.length)W[id]=bad.join("; ")});cs.push(t);sem.forEach(id=>{if(isB(id)){const[bb,c]=bpar(id);BS[bb]=(+BS[bb]||0)+c}else ap.add(id)})})}finally{BS=null}return{W,cs}}
+function mover(id,k){planE=planE.map(s=>s.filter(x=>x!==id));if(k>=0){while(planE.length<=k)planE.push([]);planE[k].push(id)}savePE();renderPE()}
+function sugerir(){const R=simular();if(R.err){planE=[];savePE();renderPE();return}const rem={};D.bolsas.forEach(b=>rem[b.id]=Math.max(0,b.creditos_requeridos-(+bv[b.id]||0)));
+planE=R.plan.map(p=>{const s=p.m.map(m=>m.id);let q=p.r||0;D.bolsas.forEach(b=>{const t=Math.min(rem[b.id],q);if(t>0){s.push("@"+b.id+"|"+t+"|"+uid());rem[b.id]-=t;q-=t}});return s});savePE();renderPE()}
+function renderPE(){const w=$("#pe");if(!w||!M)return;planE=planE.map(s=>s.filter(id=>isB(id)?D.bolsas.some(b=>b.id===bpar(id)[0]):(byId[id]&&!vistas.has(id)&&!cur.has(id))));while(planE.length&&!planE[planE.length-1].length)planE.pop();
+const V=verPlan(),inPlan=new Set(planE.flat()),pend=M.filter(m=>!vistas.has(m.id)&&!cur.has(m.id)&&!inPlan.has(m.id)),planned={};planE.flat().filter(isB).forEach(id=>{const[bb,c]=bpar(id);planned[bb]=(planned[bb]||0)+c});w.textContent="";
+if(!planE.length){const hp=document.createElement("p");hp.className="mut";hp.textContent="Aún no has armado tu plan. Toca «Llenar con la sugerencia» o agrega materias en el primer semestre.";w.append(hp)}
+for(let k=0;k<=planE.length;k++){const sem=planE[k]||[],col=document.createElement("div"),hd=document.createElement("div"),t=sem.reduce((a,id)=>a+cred(id),0);col.className="pcol";hd.className="ph"+(t>C?" over":"");hd.textContent=PER[0].toUpperCase()+PER.slice(1)+" +"+(k+1)+" · "+t+"/"+C+" cr"+(t>C?" · te pasas del tope":"");col.append(hd);col.setAttribute("role","group");col.setAttribute("aria-label",hd.textContent);
+col.ondragover=e=>{e.preventDefault();col.classList.add("dz")};col.ondragleave=()=>col.classList.remove("dz");col.ondrop=e=>{e.preventDefault();col.classList.remove("dz");const id=e.dataTransfer.getData("text/plain");if(id)mover(id,k)};
+sem.forEach(id=>{const ch=document.createElement("div"),sp=document.createElement("span"),bl=isB(id),m=bl?null:byId[id];ch.className="pch"+(!bl&&V.W[id]?" bad":"")+(bl?" blq":"");ch.draggable=true;ch.ondragstart=e=>e.dataTransfer.setData("text/plain",id);
+sp.textContent=bl?(D.bolsas.find(b=>b.id===bpar(id)[0]).nombre+" · "+bpar(id)[1]+" cr"):(m.nombre+" · "+m.creditos+" cr");ch.title=bl?"Créditos sin materia fija":(V.W[id]||"Todo en orden");ch.append(sp);
+const mk=(txt,fn,ar)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;b.setAttribute("aria-label",ar);b.onclick=fn;ch.append(b)};
+if(k>0)mk("←",()=>mover(id,k-1),"Mover al semestre anterior");mk("→",()=>mover(id,k+1),"Mover al semestre siguiente");mk("✕",()=>mover(id,-1),"Quitar del plan");
+if(!bl&&V.W[id]){const wi=document.createElement("small");wi.textContent="Ojo, "+V.W[id];ch.append(wi)}col.append(ch)});
+const sel=document.createElement("select");sel.setAttribute("aria-label","Agregar al plan");const o0=document.createElement("option");o0.value="";o0.textContent="+ Agregar materia…";sel.append(o0);
+D.bolsas.forEach(b=>{const rest=b.creditos_requeridos-(+bv[b.id]||0)-(planned[b.id]||0);if(rest>0){const o=document.createElement("option");o.value="@"+b.id+"|"+Math.min(3,rest)+"|"+uid();o.textContent="+ "+b.nombre+" · "+Math.min(3,rest)+" cr";sel.append(o)}});
+pend.forEach(m=>{const o=document.createElement("option");o.value=m.id;o.textContent=m.nombre;sel.append(o)});sel.onchange=()=>{if(sel.value)mover(sel.value,k)};col.append(sel);w.append(col)}}
+const TS=[{s:".card",t:"Toca cada materia que ya viste. Aparece una ficha con lo que pide y lo que abre."},{s:"#mo",t:"Cambia aquí para marcar lo que llevas este semestre y ver qué podrás matricular después."},{s:".stats",t:"Aquí ves cuánto llevas, cuántos semestres te faltan y cuántas materias puedes matricular ya."}];let ti=0;
+function tourShow(){document.querySelectorAll(".thl").forEach(x=>x.classList.remove("thl"));const s=TS[ti];if(!s){$("#tour").hidden=true;LS.set("pensum:tour","1");return}const e=document.querySelector(s.s);if(e){e.classList.add("thl");if(e.scrollIntoView)e.scrollIntoView({behavior:"smooth",block:"center"})}$("#tt").textContent=(ti+1)+"/"+TS.length+" · "+s.t;$("#tn").textContent=ti===TS.length-1?"Listo":"Siguiente";$("#tour").hidden=false}
+const tourStart=()=>{ti=0;tourShow()};
+$("#cols").addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;
+if(e.key==="Escape"){pin=null;setF(null);return}
+const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!k)return;e.preventDefault();
+const col=c.parentElement,cols=[...document.querySelectorAll(".col")],ci=cols.indexOf(col),cards=[...col.querySelectorAll(".card")],ri=cards.indexOf(c);let t=null;
+if(k[1])t=cards[ri+k[1]];else{let cj=ci+k[0];while(cols[cj]&&!cols[cj].querySelector(".card"))cj+=k[0];const tc=cols[cj];if(tc){const tcs=tc.querySelectorAll(".card");t=tcs[Math.min(ri,tcs.length-1)]}}
+if(t){t.focus();if(t.scrollIntoView)t.scrollIntoView({block:"nearest",inline:"nearest"})}});
+$("#tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const bs=[...document.querySelectorAll("#tabs button")],i=bs.findIndex(b=>b.dataset.g===tab),n=bs[(i+(e.key==="ArrowRight"?1:bs.length-1))%bs.length];tab=n.dataset.g;applyUI(true);n.focus();e.preventDefault()});
+$("#lst").onclick=()=>{listaUser=!$("#malla").classList.contains("lista");autoCompact()};
+$("#prt").onclick=()=>{try{window.print()}catch(e){toast("Tu navegador no deja imprimir desde aquí.")}};
+$("#tourb").onclick=tourStart;$("#tn").onclick=()=>{ti++;tourShow()};$("#ts").onclick=()=>{ti=TS.length;tourShow()};
+$("#pauto").onclick=sugerir;$("#pclr").onclick=()=>{planE=[];savePE();renderPE()};
+$("#lgh").onclick=()=>$("#blg").classList.toggle("all");
+$("#malla").onmouseleave=()=>setF(pin);addEventListener("resize",()=>edges(...(focus?Object.values(rel(focus)):[])));
+$("#exp").onclick=()=>{dlg("Guardar o recuperar mi avance","Para guardar: toca «Copiar» y pega el texto en tus notas o en un mensaje a ti mismo. Para recuperar tu avance en otro aparato: pega aquí el texto guardado y toca «Recuperar mi avance».",JSON.stringify({v:[...vistas],b:bv,C,c:[...cur],n:notas}),"Recuperar mi avance",t=>{try{const p=JSON.parse(t);snap();vistas=new Set(p.v.filter(x=>byId[x]));bv=p.b||{};cur=new Set((p.c||[]).filter(x=>byId[x]));C=p.C||C;notas=p.n||{};update()}catch(e){toast("Ese texto no es un avance guardado válido. Pega el texto completo que copiaste.");return false}});$("#dcp").hidden=false;$("#dcp").onclick=()=>(navigator.clipboard?navigator.clipboard.writeText($("#dta").value):Promise.reject()).then(()=>fb($("#dcp"),"¡Copiado!")).catch(()=>fb($("#dcp"),"Selecciona y copia a mano"))};
+$("#ld").onclick=()=>{dlg("Cargar pénsum","Pega aquí tu plan de estudios. Lo más fácil es copiar una tabla desde Excel con las columnas: código, nombre, créditos, semestre y prerrequisitos (lo que se debe ver antes). Si hay alternativas escribe «A o B». También acepta JSON. Revisamos todo antes de cargarlo.","","Cargar mi pénsum",t=>cargarTexto(t));$("#dflds").hidden=false;$("#dta").placeholder=EJEMPLO};
+function logros(R,pc){const sc=Object.values(M.reduce((o,m)=>((o[m.semestre_sugerido]??=[]).push(m),o),{})).some(l=>l.every(m=>vistas.has(m.id)));
+return[["Primera materia vista",vistas.size>0],["25 % del pénsum",pc>=25],["50 % del pénsum",pc>=50],["75 % del pénsum",pc>=75],["Un semestre completo",sc],["Una materia que frenaba a tres o más",M.some(m=>vistas.has(m.id)&&rel(m.id).d.size>=3)],["Pénsum completo",!R.err&&!R.n&&vistas.size===M.length]]}
+
+function cargarTexto(t){t=t.trim();if(t[0]==="{"){try{const j=JSON.parse(t);j.carrera=j.carrera||{};if($("#iu").value&&!j.carrera.universidad)j.carrera.universidad=$("#iu").value.trim();if($("#ic").value&&!j.carrera.nombre)j.carrera.nombre=$("#ic").value.trim();if(!j.carrera.estado)j.carrera.estado="comunitario";return cargar(j,true)}catch(e){toast("JSON inválido: revisa comas y comillas.");return false}}
+const nm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(),L=t.split(/\r?\n/).filter(l=>l.trim());
+if(L.length<2){toast("Pega el encabezado y al menos una fila.");return false}
+const dl=["\t",";",","].map(c=>[c,L[0].split(c).length]).sort((a,b)=>b[1]-a[1])[0][0],R=L.map(l=>l.split(dl).map(x=>x.trim().replace(/^"|"$/g,""))),H=R[0].map(nm),f=r=>H.findIndex(h=>r.test(h));
+const I={id:f(/^(codigo|cod|id)/),n:f(/nombre|asignatura|materia/),c:f(/credito|^cr$/),s:f(/semestre|nivel|periodo/),p:f(/^(prerrequisito|requisito|prerreq|prereq)/),k:f(/correq/),a:f(/componente|area|agrupacion/),t:f(/tipologia|tipo/)};
+if(I.n<0||I.c<0){toast("No encontré las columnas de nombre y créditos en el encabezado.");return false}
+const g=(r,i)=>i<0?"":(r[i]||""),slug=s=>nm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),mats=[],bols=[],pre=[];
+R.slice(1).forEach(r=>{const n=g(r,I.n),c=+String(g(r,I.c)).replace(",","."),id=g(r,I.id);if(!n||!(c>0))return;
+if(!id&&/libre|optativ|electiv/i.test(n)){const b=bols.find(x=>x.nombre===n);if(b)b.creditos_requeridos+=c;else bols.push({id:slug(n),nombre:n,tipologia:g(r,I.t)||undefined,creditos_requeridos:c});return}
+const m={id:id||slug(n),nombre:n,creditos:c,prerrequisitos:[]};if(g(r,I.s))m.semestre_sugerido=+g(r,I.s);if(g(r,I.a))m.componente=g(r,I.a);if(g(r,I.t))m.tipologia=g(r,I.t);mats.push(m);pre.push([m,g(r,I.p),g(r,I.k)])});
+const ix={},bad=[];mats.forEach(m=>{ix[nm(m.id)]=m.id;ix[nm(m.nombre)]=m.id});
+const tok=s=>{const k=ix[nm(s)];if(!k)bad.push(s);return k},parse=s=>s.split(/\s*[,;+]\s*/).flatMap(p=>ix[nm(p)]||!/\sy\s/.test(p)?[p]:p.split(/\s+y\s+/)).filter(Boolean).map(p=>/\so\s|[\/|]/.test(p)&&!ix[nm(p)]?{o:p.split(/\s+o\s+|\s*[\/|]\s*/).map(tok).filter(Boolean)}:tok(p)).filter(x=>x&&(typeof x==="string"||x.o.length));
+pre.forEach(([m,p,k])=>{m.prerrequisitos=parse(p);const c=parse(k).filter(x=>typeof x==="string");if(c.length)m.correquisitos=c});
+if(bad.length){toast("No encuentro estas materias en tu tabla: "+[...new Set(bad)].slice(0,6).join(", ")+". Escribe el código o el nombre exacto, tal como está en la columna de nombre.");return false}
+if(!mats.length){toast("No encontré materias con créditos.");return false}
+return cargar({carrera:{nombre:($("#ic").value||"Mi carrera").trim(),universidad:($("#iu").value||"").trim(),plan:"importado",version:"importado",estado:"comunitario",periodo:"semestre",fuente:"Tabla pegada por el usuario"},materias:mats,bolsas:bols},true)}
+function fillMeta(){const s=$("#meta");s.textContent="";const o0=document.createElement("option");o0.value="";o0.textContent="Elige una materia";s.append(o0);[...M].sort((a,b)=>a.semestre_sugerido-b.semestre_sugerido).forEach(m=>{const o=document.createElement("option");o.value=m.id;o.textContent=m.nombre;s.append(o)})}
+function metaSet(){if(!meta||!byId[meta])return null;return new Set([meta,...rel(meta).a])}
+function metaInfo(){const t=$("#metat"),s=metaSet();if(!s){t.textContent="";return}const P=[...s].filter(x=>!vistas.has(x));if(!P.length){t.textContent="¡Ya la viste!";return}const ps=new Set(P),Lm={},lv2=x=>{if(Lm[x]!==undefined)return Lm[x];Lm[x]=0;const m=byId[x];return Lm[x]=Math.max(1+Math.max(0,...ids(m).filter(p=>ps.has(p)).map(lv2)),...m.correquisitos.filter(c=>ps.has(c)).map(lv2))};t.textContent=(P.length===1?"Te falta 1 materia":"Te faltan "+P.length+" materias")+" ("+P.reduce((a,x)=>a+byId[x].creditos,0)+" cr) en el camino, en una cadena de "+lv2(meta)+" semestre"+(lv2(meta)>1?"s":"")+" como mínimo."+(()=>{const mx={};s.forEach(x=>(byId[x].avance||[]).forEach(a=>mx[a.c]=Math.max(mx[a.c]||0,a.p)));return Object.keys(mx).map(k=>{const n=Math.ceil(mx[k]*ct(k)/100-1e-9)-cc(vistas,k);return n>0?" Además necesitas "+n+" cr más de "+((D.carrera.tipologias||{})[k]||k)+" ("+mx[k]+" % de avance).":""}).join("")})()}
+function compBox(){const b=$("#bcomp"),cs=D.carrera.componentes;b.style.display=cs?"block":"none";if(!cs)return;const w=$("#comp");w.textContent="";Object.keys(cs).forEach(k=>{const h=cc(vistas,k),t=ct(k),p=Math.min(100,Math.round(100*h/t)),r=document.createElement("div"),l=document.createElement("div"),bar=document.createElement("div"),i=document.createElement("i");l.className="mut";l.textContent=((D.carrera.tipologias||{})[k]||k)+" · "+h+" / "+t+" cr";bar.className="bar";bar.style.margin="3px 0 10px";i.style.width=p+"%";bar.append(i);r.append(l,bar);w.append(r)})}
+function proxBox(){const bx=$("#bprox");bx.style.display=cur.size?"block":"none";if(!cur.size)return;const ap=new Set([...vistas,...cur]),l=M.filter(m=>!ap.has(m.id)&&dispo(m,ap)&&!dispo(m)),w=$("#prox");w.textContent="";if(!l.length){w.textContent="Nada nuevo por ahora.";return}l.forEach(m=>{const b=document.createElement("button"),s=document.createElement("span"),c=document.createElement("b");b.className="item";s.textContent=m.nombre;c.textContent=m.creditos+" cr";b.append(s,c);b.onclick=()=>{const k=document.querySelector(`.card[data-id="${m.id}"]`);k.scrollIntoView({behavior:"smooth",block:"center",inline:"center"});k.focus({preventScroll:true})};w.append(b)})}
+function planTexto(R){return"Mi plan"+(D.carrera.nombre?" de "+D.carrera.nombre:"")+" ("+C+" cr por semestre):\n"+R.plan.map((p,i)=>`${PER[0].toUpperCase()+PER.slice(1)} ${i+1} (${p.c} cr): `+[...p.m.map(m=>m.nombre),...(p.r?[p.r+" cr de optativas y libre elección"]:[])].join(", ")).join("\n")}
+function hero(R,pc){papa();$("#hsl").textContent=PER+"s faltan";tw($("#hp"),pc," %");$("#hcr").textContent=cr(vistas)+"/"+D.total;$("#hpal").textContent=D.carrera.universidad_corta==="UNAL"?"PAPA":"promedio";route();if(R.err)$("#hs").textContent="–";else tw($("#hs"),R.n,"");tw($("#hd"),document.querySelectorAll(".card.disp").length,"");
+document.querySelectorAll(".col").forEach(c=>{const s=+c.dataset.s,l=M.filter(m=>m.semestre_sugerido===s),t=l.reduce((a,m)=>a+m.creditos,0),d=l.reduce((a,m)=>a+(vistas.has(m.id)?m.creditos:0),0),tb=t+D.bolsas.reduce((a,b)=>a+((b.semestres&&b.semestres[s])||0),0);c.querySelector(".cs").textContent=tb?tb+" cr":"";c.querySelector("h2").style.setProperty("--p",t?100*d/t:0)})}
+function extras(R,pc){hero(R,pc);renderPE();compBox();proxBox();metaInfo();const cpb=$("#cpp");if(cpb)cpb.onclick=()=>navigator.clipboard.writeText(planTexto(R)).then(()=>fb(cpb,"¡Copiado!")).catch(()=>fb(cpb,"Cópialo a mano"));const L=logros(R,pc);$("#logros").innerHTML=L.map(([t,o])=>`<span class="lg${o?" on":""}">${t}</span>`).join("");$("#lgc").textContent="· "+L.filter(l=>l[1]).length+" de "+L.length;
+const k=key+":lg",on=L.filter(l=>l[1]).map(l=>l[0]),old=LS.get(k);try{if(old!==null){const nu=on.filter(x=>!JSON.parse(old).includes(x));}}catch(e){}LS.set(k,JSON.stringify(on));
+const g=$("#grad");if(R.err||!R.n)g.textContent="";else{const d=new Date(),y=d.getFullYear(),nx=d.getMonth()<6?y*2+1:(y+1)*2,ix=nx+R.n-1;g.textContent=`Si arrancas el próximo semestre, terminarías hacia ${Math.floor(ix/2)}-${ix%2+1} (aprox.).`}}
+
+function shareCard(){const R=simular(),av=cr(vistas),pc=Math.round(100*av/D.total),cs=getComputedStyle(document.documentElement),c=n=>cs.getPropertyValue(n).trim(),cv=$("#cv"),x=cv.getContext("2d");cv.width=1080;cv.height=1350;
+const rr=(a,b,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)},F=(w,s)=>x.font=w>=800?`900 ${s}px Literata,Georgia,serif`:`500 ${s}px "Space Grotesk",sans-serif`;
+x.fillStyle=c("--bg");x.fillRect(0,0,1080,1350);x.fillStyle=c("--ink");F(800,56);x.fillText((D.carrera.nombre||"Mi pénsum").slice(0,32),70,130);x.fillStyle=c("--mut");F(500,32);x.fillText("Mi avance en la malla de prerrequisitos",70,180);
+x.fillStyle=c("--ok");F(800,260);x.fillText(pc+" %",70,470);x.fillStyle=c("--line");rr(70,520,940,30,15);x.fill();x.fillStyle=c("--ok");rr(70,520,Math.max(30,940*pc/100),30,15);x.fill();
+x.fillStyle=c("--ink");F(500,40);x.fillText(`${av} de ${D.total} créditos`,70,610);F(800,64);const fr=R.err?"":R.n?`Me faltan ~${R.n} semestres`:"Pénsum completo";x.fillText(fr,70,710);
+const cols={};M.forEach(m=>(cols[m.semestre_sugerido]??=[]).push(m));const ks=Object.keys(cols).sort((a,b)=>a-b),mr=Math.max(...ks.map(k=>cols[k].length)),sq=Math.max(8,Math.min(64,Math.floor(940/ks.length)-12,Math.floor(380/mr)-12));
+ks.forEach((k,ci)=>cols[k].forEach((m,ri)=>{x.fillStyle=vistas.has(m.id)?c("--ok"):dispo(m)?c("--av"):c("--line");rr(70+ci*(sq+12),780+ri*(sq+12),sq,sq,10);x.fill()}));
+x.fillStyle=c("--mut");F(500,26);x.fillText("Verde, vista. Naranja, disponible. Azul oscuro, pendiente.",70,1190);
+F(500,30);x.fillText(APP_NAME+" · Tu ruta por el pénsum",70,1318);
+$("#sht").value=`Voy ${pc} % de mi pénsum (${D.carrera.nombre||"mi carrera"}). ${fr?fr+". ":""}¿Y tú cuánto llevas? Míralo aquí: ${location.href.split("#")[0]}`}
+
+const fb=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1600)},cp=(t,b)=>navigator.clipboard.writeText(t).then(()=>fb(b,"¡Copiado!")).catch(()=>fb(b,"Cópialo a mano"));
+$("#rc").onclick=e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");paint()};
+$("#sh").onclick=()=>{shareCard();$("#shd").showModal()};$("#shc").onclick=()=>$("#shd").close();
+$("#sct").onclick=e=>cp($("#sht").value,e.currentTarget);
+$("#sci").onclick=e=>{const b=e.currentTarget;try{$("#cv").toBlob(bl=>navigator.clipboard.write([new ClipboardItem({"image/png":bl})]).then(()=>fb(b,"¡Copiada!")).catch(()=>fb(b,"Usa clic derecho")))}catch(err){fb(b,"Usa clic derecho")}};
+$("#ssh").onclick=e=>{const t=$("#sht").value;navigator.share?navigator.share({text:t}).catch(()=>{}):cp(t,e.currentTarget)};
+$("#rst").onclick=abrirCat;$("#chg").onclick=abrirCat;$("#catx").onclick=()=>{$("#cat").close();elegir();publicar()};$("#cat").addEventListener("cancel",()=>{elegir();publicar()});$("#cs").oninput=renderCat;$("#demo").onclick=e=>e.currentTarget.classList.toggle("open");
+function tw(el,to,suf){const from=parseFloat(el.textContent)||0;if(from===to||matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=to+suf;return}el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump");const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+function route(){const cols=[...document.querySelectorAll(".col")],n=cols.length,ol=$("#rstops");if(!n)return;$("#route").style.setProperty("--n",n);
+const st=cols.map(c=>{const s=+c.dataset.s,l=M.filter(m=>m.semestre_sugerido===s);return{s,t:l.reduce((a,m)=>a+m.creditos,0),d:l.reduce((a,m)=>a+(vistas.has(m.id)?m.creditos:0),0),n:l.length,v:l.filter(m=>vistas.has(m.id)).length}});
+let idx=st.findIndex(x=>x.t>0&&x.d<x.t);const fin=idx<0;if(fin)idx=n-1;
+if(ol.children.length!==n||ol.dataset.k!==key){ol.textContent="";ol.dataset.k=key;st.forEach(x=>{const li=document.createElement("li");li.textContent=PER[0].toUpperCase()+" "+x.s;li.onclick=()=>{const c=document.querySelector(`.col[data-s="${x.s}"]`);if(c)c.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"})};ol.append(li)})}
+[...ol.children].forEach((li,i)=>{const x=st[i];li.className=x.t===0?"":x.d>=x.t?"done":(!fin&&i===idx?"now":"");li.style.setProperty("--p",x.t?100*x.d/x.t:0);li.title=PER[0].toUpperCase()+PER.slice(1)+" "+x.s+(x.n?" · "+x.v+"/"+x.n+" materias":" · optativas y libre elección")});
+}
+const sx=t=>String(t).replace(/[<>&"']/g,"");let cptUser=null;let listaUser=null;function autoCompact(){if(!M)return;const mal=$("#malla"),li=listaUser===null?innerWidth<700:listaUser;mal.classList.toggle("lista",li);$("#lst").setAttribute("aria-pressed",li);if(li){mal.classList.remove("compact");paint();return}const n=document.querySelectorAll(".col").length||1,gap=n>8?22:28,cw=Math.max(120,Math.min(184,Math.floor((mal.clientWidth-34-(n-1)*gap)/n))),on=cptUser===null?cw<150:cptUser,w=cptUser===null?cw:(on?128:184);mal.style.setProperty("--cw",w+"px");mal.style.setProperty("--cg",gap+"px");mal.classList.toggle("compact",on);$("#cpt").setAttribute("aria-pressed",on);paint()}
+addEventListener("resize",()=>autoCompact());
+$("#cpt").onclick=e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);cptUser=on;autoCompact()};
+document.addEventListener("click",e=>{const m=document.querySelector(".more");if(m&&m.open&&!m.contains(e.target))m.open=false});
+const APP_NAME="Rumbo",HORARIO_URL="";
+const TEMAS=["light","gray","dark","black"],temaDe=()=>{const t=LS.get("mu-theme");return TEMAS.includes(t)?t:"dark"};
+function ponTema(t,guardar){document.documentElement.dataset.theme=t;if(guardar)LS.set("mu-theme",t);document.querySelectorAll(".theme button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t))}
+const UI={l:null};try{UI.l=JSON.parse(LS.get("pensum:ui")||"{}").l||null}catch(e){}
+if(!["tablero","tabs"].includes(UI.l))UI.l=null;
+const GR={r:["#det","#pct","#bcomp","#plan"],m:["#disp","#bprox","#frena"],p:["#bpe"],g:["#meta","#logros","#bbox"]};let tab="r";
+function applyUI(anim){const sd=$("#side");ponTema(temaDe(),false);const LL=UI.l||(innerWidth<700?"tabs":"tablero");$("#layout").dataset.l=LL;
+document.querySelectorAll(".seg button[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===LL));
+sd.dataset.tab=LL==="tabs"?tab:"";document.querySelectorAll("#tabs button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.g===tab);b.tabIndex=b.dataset.g===tab?0:-1});
+LS.set("pensum:ui",JSON.stringify(UI));if(anim){sd.classList.remove("sw");void sd.offsetWidth;sd.classList.add("sw")}if(M)paint()}
+Object.entries(GR).forEach(([g,l])=>l.forEach(s=>{const e=document.querySelector(s),b=e&&e.closest(".box");if(b)b.dataset.g=g}));
+[...$("#side").querySelectorAll(".box")].forEach((b,i)=>b.style.setProperty("--i",i));
+$("#tabs").innerHTML=[["r","Resumen"],["m","Qué matricular"],["p","Mi plan"],["g","Metas e hitos"]].map(([g,t])=>`<button role="tab" data-g="${g}">${t}</button>`).join("");
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.g;applyUI(true)}};
+document.querySelectorAll(".seg button[data-l]").forEach(b=>b.onclick=()=>{UI.l=b.dataset.l;applyUI(true)});
+document.querySelectorAll(".theme button").forEach(b=>b.onclick=()=>ponTema(b.dataset.t,true));
+const nz=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function slugify(s){return nz(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+const UNIS=["Universidad Nacional de Colombia", "Universidad de Antioquia", "Universidad del Valle", "Universidad Industrial de Santander", "Universidad de los Andes", "Pontificia Universidad Javeriana", "Universidad del Rosario", "Universidad Externado de Colombia", "Universidad EAFIT", "Universidad Pontificia Bolivariana", "Universidad de Medellín", "Universidad del Norte", "Universidad Distrital Francisco José de Caldas", "Universidad Pedagógica Nacional", "Universidad Tecnológica de Pereira", "Universidad de Caldas", "Universidad del Cauca", "Universidad de Nariño", "Universidad de Cartagena", "Universidad del Atlántico", "Universidad Pedagógica y Tecnológica de Colombia (UPTC)", "Universidad Santo Tomás", "Universidad de La Sabana", "Universidad del Tolima", "Universidad EIA", "Politécnico Colombiano Jaime Isaza Cadavid", "Instituto Tecnológico Metropolitano (ITM)", "Institución Universitaria Colegio Mayor de Antioquia", "Universidad CES", "Universidad Católica de Colombia", "Universidad Libre", "Escuela Colombiana de Ingeniería Julio Garavito", "Universidad Militar Nueva Granada", "Universidad de San Buenaventura", "Universidad Autónoma de Bucaramanga", "Universidad de Ibagué", "Universidad Santiago de Cali", "Universidad Icesi", "Universidad Autónoma de Occidente", "Universidad de Córdoba", "Universidad Surcolombiana", "Universidad de la Amazonia", "Universidad Francisco de Paula Santander", "Universidad del Magdalena", "Universidad de Sucre", "Universidad de Pamplona", "Universidad de Manizales", "Universidad Cooperativa de Colombia", "Corporación Universitaria Minuto de Dios (UNIMINUTO)", "Fundación Universitaria del Área Andina", "Universidad Nacional Abierta y a Distancia (UNAD)", "Universidad Central", "Universidad Jorge Tadeo Lozano", "Universidad EAN", "Universidad de la Costa (CUC)", "Universidad Autónoma Latinoamericana (UNAULA)", "Universidad Antonio Nariño", "Universidad Sergio Arboleda", "Universidad de Boyacá", "Universidad de La Guajira", "Universidad de los Llanos", "Universidad Popular del Cesar", "Universidad Tecnológica de Bolívar"];
+const getMios=()=>{try{return JSON.parse(LS.get("pensum:mios")||"{}")}catch(e){return{}}};
+function guardarMio(d){track("importar");const m=getMios();m[d.carrera.slug]=d;LS.set("pensum:mios",JSON.stringify(m));LS.set("pensum:last",d.carrera.slug)}
+function abrir(d){if(cargar(d,false)){elegir();publicar();$("#cat").close();if(!LS.get("pensum:tour"))setTimeout(tourStart,900)}}
+function abrirCat(first){$("#cat h2").textContent=first===true?"¿Qué estudias?":"Elige tu universidad y carrera";$("#cs").value="";renderCat();$("#cat").showModal();$("#cs").focus()}
+function abrirImport(u){$("#cat").close();$("#ld").click();$("#iu").value=u||"";$("#ic").value=""}
+function citem(t,s,fn,cls){const e=document.createElement("button"),a=document.createElement("b"),c=document.createElement("span");e.className="citem "+(cls||"");a.textContent=t;c.textContent=s;e.append(a,c);e.onclick=fn;return e}
+function renderCat(){const q=nz($("#cs").value.trim()),b=$("#catb");b.textContent="";
+const H=t=>{const h=document.createElement("h3");h.textContent=t;b.append(h)},G=()=>{const g=document.createElement("div");g.className="cgrid";b.append(g);return g};
+const mios=Object.values(getMios()).filter(d=>!q||nz([d.carrera.universidad,d.carrera.nombre].join(" ")).includes(q));
+if(mios.length){H("Mis pénsums");const g=G();mios.forEach(d=>{const c=d.carrera,it=citem(c.nombre||"Mi carrera",(c.universidad||"Sin universidad")+" · comunitario",()=>abrir(d)),x=document.createElement("span");x.className="cx";x.textContent="Quitar";x.onclick=e=>{e.stopPropagation();const m=getMios();delete m[c.slug];LS.set("pensum:mios",JSON.stringify(m));renderCat()};const y=document.createElement("span");y.className="cx cx2";y.textContent="Copiar JSON";y.onclick=e=>{e.stopPropagation();(navigator.clipboard?navigator.clipboard.writeText(JSON.stringify(d)):Promise.reject()).then(()=>{y.textContent="¡Copiado!"}).catch(()=>{y.textContent="No se pudo"})};it.append(y,x);g.append(it)})}
+const ps=CAT.filter(p=>!q||nz([p.u,p.sede,p.f,p.n].join(" ")).includes(q));H("Carreras disponibles");
+if(ps.length){const g=G();ps.forEach(p=>g.append(citem(p.n,p.u+(p.sede?" · "+p.sede:"")+(/\d{4}/.test(p.v)?" · plan "+p.v.match(/\d{4}/)[0]:"")+" · "+p.e.toLowerCase(),()=>abrirProg(p))))}else{const t=document.createElement("p");t.className="mut";t.textContent="Ninguna coincide todavía. Busca tu universidad abajo o carga tu pénsum.";b.append(t)}
+if(!q){const t=document.createElement("p");t.className="mut vac";t.textContent="Por ahora son estas. Si la tuya no está, pega tu pénsum desde una tabla de Excel y la malla funciona igual.";b.append(t)}else{H("Universidades");const g=G();UNIS.filter(u=>!q||nz(u).includes(q)).forEach(u=>{const n=CAT.filter(p=>p.u===u).length;g.append(citem(u,n?n+" carrera"+(n>1?"s":"")+" con datos":"Aún sin carreras · ayúdanos a cargarla",()=>{if(n){$("#cs").value=u;renderCat()}else abrirImport(u)},n?"":"vacio"))})}
+const o=document.createElement("button");o.className="btn";o.style.marginTop="16px";o.textContent="Mi carrera no está, cargar mi pénsum";o.onclick=()=>abrirImport($("#cs").value.trim());b.append(o)}
+const ponModo=x=>{modo=x;$("#mv").setAttribute("aria-pressed",x==="vista");$("#mo").setAttribute("aria-pressed",x==="cur")};$("#mv").onclick=()=>ponModo("vista");$("#mo").onclick=()=>ponModo("cur");
+$("#meta").onchange=e=>{meta=e.target.value||null;paint();metaInfo()};
+$("#malla").onclick=e=>{const h2=e.target.closest(".col h2");if(h2&&$("#malla").classList.contains("lista")){h2.parentElement.classList.toggle("closed");return}if(!e.target.closest(".card")){pin=null;setF(null)}};
+$("#mini").onclick=()=>{renderSheet();$("#sheet").hidden=false;$("#shx").focus()};
+$("#shx").onclick=()=>{$("#sheet").hidden=true;$("#mini").focus()};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sheet").hidden){$("#sheet").hidden=true}});
+function renderSheet(){const b=$("#shb");b.textContent="";$("#shp").textContent=$("#hp").textContent+" · "+$("#hs").textContent+" "+PER+"s faltan";
+const mk=(t,items,fn)=>{const h3=document.createElement("h3");h3.textContent=t;b.append(h3);if(!items.length){const p=document.createElement("p");p.className="mut";p.textContent="Nada por ahora.";b.append(p);return}items.forEach(m=>{const x=document.createElement("button"),s=document.createElement("span"),c=document.createElement("b");x.className="item";s.textContent=m.nombre;c.textContent=fn(m);x.append(s,c);x.onclick=()=>{$("#sheet").hidden=true;const k=document.querySelector(`.card[data-id="${m.id}"]`);if(k){k.scrollIntoView({behavior:"smooth",block:"center",inline:"center"});k.focus({preventScroll:true})}};b.append(x)})};
+const mt=metrics(vistas);mk("Puedes matricular ya",M.filter(m=>dispSet().has(m.id)).slice(0,6),m=>m.creditos+" cr");
+mk("Las que más te frenan",M.filter(m=>!vistas.has(m.id)&&mt.ds[m.id]&&mt.ds[m.id].size>0).sort((a,c)=>mt.ds[c.id].size-mt.ds[a.id].size||mt.alt[c.id]-mt.alt[a.id]).slice(0,4),m=>"frena "+mt.ds[m.id].size);
+const all=document.createElement("button");all.className="btn";all.style.marginTop="14px";all.textContent="Ver todo el resumen";all.onclick=()=>{$("#sheet").hidden=true;document.querySelector("aside").scrollIntoView({behavior:"smooth"})};b.append(all)}
+let CAT=[];
+async function boot(){
+try{const r=await fetch("catalogo/index.json");CAT=(await r.json()).map(p=>({...p,v:p.version,archivo:"catalogo/"+p.archivo}))}catch(e){CAT=[]}
+$("#ul").innerHTML=UNIS.map(u=>`<option value="${u}">`).join("");
+const last=LS.get("pensum:last");let st=getMios()[last]||null;
+if(!st){const p=CAT.find(x=>x.slug===last)||CAT[0];if(p){try{st=await(await fetch(p.archivo)).json()}catch(e){}}}
+cargar(st&&!validar(st)?st:DEMO,false);
+{const nm=(window.APP_CONFIG||{}).APP_NAME||APP_NAME;$("#brand").textContent=nm;document.title=nm+" · Tu ruta por el pénsum"}
+{const u=(window.APP_CONFIG||{}).HORARIO_URL||HORARIO_URL;if(u){const a=$("#hor");a.href=u+(u.includes("?")?"&":"?")+"desde=malla";a.hidden=false}}
+{const c=window.APP_CONFIG||{},n=$("#lgl");[["HOME_URL","Inicio"],["TERMINOS_URL","Términos de uso"],["PRIVACIDAD_URL","Política de privacidad"]].forEach(([k,t])=>{if(!c[k])return;const a=document.createElement("a");a.href=c[k];a.textContent=t;n.append(a);n.hidden=false})}
+applyUI(true);
+if(!CAT.length)toast("No pude cargar el catálogo de carreras. Abre la página desde un servidor, no desde el archivo.");
+if(!LS.get("pensum:last"))setTimeout(()=>abrirCat(true),500);else if(!LS.get("pensum:tour"))setTimeout(tourStart,1800);
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
+}
+boot();
+</script></body></html>

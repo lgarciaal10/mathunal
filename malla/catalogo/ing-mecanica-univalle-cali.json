@@ -1,0 +1,605 @@
+{
+ "carrera": {
+  "nombre": "Ingeniería Mecánica",
+  "universidad": "Universidad del Valle",
+  "universidad_corta": "Univalle",
+  "sede": "Cali",
+  "facultad": "Facultad de Ingeniería",
+  "plan": "Resoluciones 081 y 099 de 2021",
+  "version": "2021-borrador",
+  "fuente": "https://eime.univalle.edu.co/images/posgrado/nuevos_semaforos.pdf",
+  "creditos_totales": 145,
+  "semestres_plan": 9,
+  "componentes": {
+   "T": 127,
+   "EC": 6,
+   "EP": 12
+  },
+  "tipologias": {
+   "T": "Asignaturas fijas",
+   "EC": "Electivas complementarias",
+   "EP": "Electivas profesionales",
+   "*": "Plan de estudios"
+  },
+  "creditos_por_semestre_pdf": [
+   17,
+   15,
+   19,
+   17,
+   17,
+   17,
+   17,
+   16,
+   10
+  ],
+  "pais": "Colombia",
+  "slug": "ing-mecanica-univalle-cali",
+  "estado": "borrador",
+  "periodo": "semestre",
+  "revision": "2026-12-27"
+ },
+ "aviso": "Borrador: plan de Ingeniería Mecánica de Univalle (resoluciones 081 y 099 de 2021). Los requisitos salen de los microcurrículos publicados, que en varias materias no coinciden con las flechas de la malla. Esas materias salen marcadas. El inglés B1 es requisito de grado y no suma créditos. Confirma en SIRA antes de matricular.",
+ "materias": [
+  {
+   "id": "111023C",
+   "nombre": "Matemáticas Básicas",
+   "creditos": 3,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": []
+  },
+  {
+   "id": "780031C",
+   "nombre": "Fundamentos y Aplicaciones de la Mecánica",
+   "creditos": 4,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "780033C",
+    "780001C",
+    "780025C"
+   ],
+   "nota": "Discrepancia. El microcurrículo y la malla muestran correquisitos distintos. Verificar en SIRA."
+  },
+  {
+   "id": "780001C",
+   "nombre": "Taller de Ingeniería Mecánica I",
+   "creditos": 2,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "780031C"
+   ],
+   "nota": "Discrepancia. El microcurrículo y la malla muestran correquisitos distintos. Verificar en SIRA."
+  },
+  {
+   "id": "780033C",
+   "nombre": "Vida y Contexto Universitario",
+   "creditos": 1,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": []
+  },
+  {
+   "id": "780025C",
+   "nombre": "Representación Gráfica de Productos Mecánicos",
+   "creditos": 3,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "780031C"
+   ],
+   "nota": "Discrepancia. El microcurrículo pide como correquisito Fundamentos y Aplicaciones de la Mecánica. La malla dibuja más relaciones. Verificar en SIRA."
+  },
+  {
+   "id": "780042C",
+   "nombre": "Fundamentos y Aplicaciones de la Programación Computacional",
+   "creditos": 4,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [],
+   "nota": "Discrepancia. El microcurrículo dice que no tiene requisitos, pero la malla dibuja correquisitos. Verificar en SIRA."
+  },
+  {
+   "id": "111021C",
+   "nombre": "Cálculo Monovariable",
+   "creditos": 3,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [
+    "111023C"
+   ]
+  },
+  {
+   "id": "111038C",
+   "nombre": "Álgebra Lineal",
+   "creditos": 3,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "111021C"
+   ]
+  },
+  {
+   "id": "710016C",
+   "nombre": "Electrotecnia",
+   "creditos": 2,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": []
+  },
+  {
+   "id": "780002C",
+   "nombre": "Dibujo de Máquinas",
+   "creditos": 2,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [
+    "780025C",
+    "780031C"
+   ],
+   "nota": "Discrepancia. El microcurrículo pide también Fundamentos y Aplicaciones de la Mecánica y la malla solo dibuja Representación Gráfica. Aquí se usa el microcurrículo. Verificar en SIRA."
+  },
+  {
+   "id": "780032C",
+   "nombre": "Experimentación Técnica y Mediciones",
+   "creditos": 3,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [
+    "780031C",
+    "111023C",
+    "780042C",
+    "780025C"
+   ],
+   "correquisitos": [
+    "111021C"
+   ]
+  },
+  {
+   "id": "404002C",
+   "nombre": "Deporte y Salud",
+   "creditos": 2,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [],
+   "nota": "El programa no publica su microcurrículo. La malla no le dibuja requisitos. Verificar en SIRA."
+  },
+  {
+   "id": "111022C",
+   "nombre": "Cálculo Multivariable",
+   "creditos": 3,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [
+    "111021C"
+   ],
+   "nota": "Discrepancia. También pide Álgebra Lineal cursada, aunque no esté aprobada. Aquí no se exige. Verificar en SIRA."
+  },
+  {
+   "id": "111026C",
+   "nombre": "Ecuaciones Diferenciales",
+   "creditos": 3,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [
+    "111021C"
+   ],
+   "nota": "Discrepancia. El microcurrículo también pide Álgebra Lineal cursada, aunque no esté aprobada. Aquí no se exige. La malla dibuja otra relación. Verificar en SIRA."
+  },
+  {
+   "id": "780034C",
+   "nombre": "Electrónica",
+   "creditos": 3,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [
+    "710016C"
+   ]
+  },
+  {
+   "id": "780003C",
+   "nombre": "Mecánica I",
+   "creditos": 4,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [
+    "111021C",
+    "111038C",
+    "780031C"
+   ]
+  },
+  {
+   "id": "770001C",
+   "nombre": "Ciencias de los Materiales",
+   "creditos": 3,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [
+    "780031C"
+   ]
+  },
+  {
+   "id": "780027C",
+   "nombre": "Matemáticas Avanzadas",
+   "creditos": 3,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [
+    "111022C",
+    "111026C"
+   ]
+  },
+  {
+   "id": "780035C",
+   "nombre": "Fundamentos de Termodinámica",
+   "creditos": 3,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [
+    "111026C"
+   ],
+   "correquisitos": [
+    "780036C"
+   ],
+   "nota": "Discrepancia. El correquisito del microcurrículo no se ve claro en la malla. Verificar en SIRA."
+  },
+  {
+   "id": "780005C",
+   "nombre": "Mecánica de Materiales I",
+   "creditos": 3,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "111021C",
+    "780031C",
+    "780003C"
+   ]
+  },
+  {
+   "id": "780004C",
+   "nombre": "Mecánica II",
+   "creditos": 4,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780003C"
+   ],
+   "correquisitos": [
+    "111026C"
+   ],
+   "nota": "Discrepancia. El microcurrículo pone Ecuaciones Diferenciales como correquisito y la malla como aprobada antes. Verificar en SIRA."
+  },
+  {
+   "id": "780036C",
+   "nombre": "Introducción a la Mecánica de Fluidos",
+   "creditos": 4,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "111022C",
+    "780003C"
+   ],
+   "correquisitos": [
+    "111026C"
+   ],
+   "nota": "Discrepancia. El microcurrículo pone Ecuaciones Diferenciales como correquisito y la malla parece pedirla aprobada. Verificar en SIRA."
+  },
+  {
+   "id": "780010C",
+   "nombre": "Laboratorio de Mecánica Aplicada",
+   "creditos": 2,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "780006C"
+   ]
+  },
+  {
+   "id": "780007C",
+   "nombre": "Diseño de Máquinas I",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780002C"
+   ],
+   "correquisitos": [
+    "780009C",
+    "780006C"
+   ],
+   "nota": "Discrepancia. La malla dibuja requisitos adicionales a los del microcurrículo. Verificar en SIRA."
+  },
+  {
+   "id": "780006C",
+   "nombre": "Mecánica de Materiales II",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780005C"
+   ],
+   "correquisitos": [
+    "780010C"
+   ]
+  },
+  {
+   "id": "780009C",
+   "nombre": "Mecanismos",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780002C",
+    "780004C"
+   ],
+   "correquisitos": [
+    "780007C"
+   ]
+  },
+  {
+   "id": "780012C",
+   "nombre": "Fundamentos de Mecatrónica",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ciclo Básico",
+   "prerrequisitos": [
+    "780042C",
+    "780034C",
+    "111026C"
+   ]
+  },
+  {
+   "id": "780028C",
+   "nombre": "Desarrollo Integral de Proyectos I",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780012C",
+    "780036C",
+    "780004C"
+   ],
+   "correquisitos": [
+    "780035C",
+    "780007C"
+   ],
+   "nota": "Discrepancia. El microcurrículo y la malla muestran requisitos distintos. Verificar en SIRA."
+  },
+  {
+   "id": "780026C",
+   "nombre": "Diseño de Máquinas II",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780007C"
+   ],
+   "correquisitos": [
+    "780028C"
+   ],
+   "nota": "Discrepancia. El correquisito del microcurrículo no aparece en la malla. Verificar en SIRA."
+  },
+  {
+   "id": "780008C",
+   "nombre": "Procesos de Manufactura",
+   "creditos": 4,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "770001C"
+   ],
+   "nota": "Discrepancia. La malla dibuja requisitos adicionales a los del microcurrículo. Verificar en SIRA."
+  },
+  {
+   "id": "780040C",
+   "nombre": "Termodinámica Aplicada",
+   "creditos": 4,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780035C"
+   ]
+  },
+  {
+   "id": "780011C",
+   "nombre": "Mecatrónica Aplicada",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780012C"
+   ],
+   "correquisitos": [
+    "780009C"
+   ],
+   "nota": "Discrepancia. El microcurrículo pone Mecanismos como correquisito y la malla como aprobada antes. Verificar en SIRA."
+  },
+  {
+   "id": "780029C",
+   "nombre": "Desarrollo Integral de Proyectos II",
+   "creditos": 4,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780028C"
+   ],
+   "nota": "Discrepancia. La malla dibuja requisitos adicionales a los del microcurrículo. Verificar en SIRA."
+  },
+  {
+   "id": "780022C",
+   "nombre": "Seminario de Trabajo de Grado",
+   "creditos": 2,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780028C",
+    "780011C",
+    "780035C",
+    "780007C"
+   ],
+   "correquisitos": [
+    "780029C"
+   ],
+   "nota": "Discrepancia. La malla dibuja requisitos adicionales. El microcurrículo modificado no se pudo leer. Verificar en SIRA."
+  },
+  {
+   "id": "780041C",
+   "nombre": "Transferencia de Calor",
+   "creditos": 4,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "111026C",
+    "780042C",
+    "780036C",
+    "780035C"
+   ],
+   "nota": "Discrepancia. La malla muestra requisitos distintos a los del microcurrículo. Verificar en SIRA."
+  },
+  {
+   "id": "780038C",
+   "nombre": "Máquinas de Fluidos",
+   "creditos": 4,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780036C",
+    "780035C"
+   ],
+   "correquisitos": [
+    "780040C"
+   ],
+   "nota": "Discrepancia. El microcurrículo pone Termodinámica Aplicada como correquisito y la malla muestra otra relación. Verificar en SIRA."
+  },
+  {
+   "id": "780030C",
+   "nombre": "Desarrollo Integral de Proyectos III",
+   "creditos": 4,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780029C"
+   ]
+  },
+  {
+   "id": "780023C",
+   "nombre": "Trabajo de Grado I",
+   "creditos": 4,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780022C",
+    "780041C"
+   ],
+   "correquisitos": [
+    "780030C"
+   ]
+  },
+  {
+   "id": "780039C",
+   "nombre": "Sistemas Térmicos y de Fluidos",
+   "creditos": 3,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780041C",
+    "780040C",
+    "780038C"
+   ],
+   "correquisitos": [
+    "780030C"
+   ]
+  },
+  {
+   "id": "780037C",
+   "nombre": "Laboratorio de Termofluidos",
+   "creditos": 2,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780041C",
+    "780038C"
+   ]
+  },
+  {
+   "id": "780024C",
+   "nombre": "Trabajo de Grado II",
+   "creditos": 4,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Ciclo Profesional",
+   "prerrequisitos": [
+    "780023C"
+   ]
+  }
+ ],
+ "bolsas": [
+  {
+   "id": "complementarias",
+   "nombre": "Electivas complementarias",
+   "tipologia": "EC",
+   "creditos_requeridos": 6,
+   "semestres": {
+    "3": 3,
+    "5": 3
+   }
+  },
+  {
+   "id": "profesionales",
+   "nombre": "Electivas profesionales",
+   "tipologia": "EP",
+   "creditos_requeridos": 12,
+   "semestres": {
+    "7": 3,
+    "8": 3,
+    "9": 6
+   }
+  }
+ ]
+}

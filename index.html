@@ -20782,6 +20782,18 @@ customElements.define('glass-element', GlassElement);
 </svg></span>
         <div><div class="nmd-title">Calcular Promedio</div><div class="nmd-sub">Simula tu nota final</div></div>
       </a>
+      <a href="/malla/">
+        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M9 6h3v12H9M12 12h3"/>
+</svg></span>
+        <div><div class="nmd-title">Malla de prerrequisitos</div><div class="nmd-sub">Qué puedes matricular ya</div></div>
+      </a>
+      <a href="/horario/">
+        <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4M12 13v5M9.5 15.5h5"/>
+</svg></span>
+        <div><div class="nmd-title">Horario al calendario</div><div class="nmd-sub">Pásalo a tu celular</div></div>
+      </a>
       <a href="/rutas-aprendizaje/">
         <span class="nmd-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h6"/>
@@ -20898,6 +20910,8 @@ customElements.define('glass-element', GlassElement);
   <a href="#simulacros" onclick="tmob()">Simulacros</a>
   <a href="#diagnostico" onclick="tmob()">Diagnóstico</a>
   <a href="/biblioteca/" id="mu-bib-mob">Biblioteca nacional</a>
+  <a href="/malla/" id="mu-mod-malla">Malla de prerrequisitos</a>
+  <a href="/horario/" id="mu-mod-hor">Horario al calendario</a>
   <a href="/rutas-aprendizaje/" id="mu-mod-rutas">Rutas de aprendizaje</a>
   <a href="/aprender-interactivo/" id="mu-mod-practica">Práctica interactiva</a>
   <a href="/herramientas-academicas/" id="mu-mod-herr">Herramientas académicas</a>
@@ -35127,6 +35141,8 @@ function setLang(lang){
   var nmdMap = {
     '#materias':[L['nmd-1-t']||'Banco PDF', L['nmd-1-s']||'Todos los parciales y talleres'],
     '#promedio':[L['nmd-2-t']||'Calcular Promedio', L['nmd-2-s']||'Simula tu nota final'],
+    '/malla/':[en?'Prerequisite map (ES)':'Malla de prerrequisitos', en?'See what you can enroll in':'Qué puedes matricular ya'],
+    '/horario/':[en?'Schedule to calendar (ES)':'Horario al calendario', en?'Send it to your phone':'Pásalo a tu celular'],
     '/rutas-aprendizaje/':[en?'Learning paths':'Rutas de aprendizaje', en?'Diagnostics and study plan':'Diagnósticos y plan de estudio'],
     '/aprender-interactivo/':[en?'Interactive practice':'Práctica interactiva', en?'Change the data and solve':'Cambia los datos y resuelve'],
     '/herramientas-academicas/':[en?'Academic tools':'Herramientas académicas', en?'Grades, schedule and planner':'Notas, horario y agenda'],
@@ -35289,7 +35305,7 @@ function setLang(lang){
   var proxH2=document.querySelector('#proximamente h2'); if(proxH2&&L['prox-h']) proxH2.textContent=L['prox-h'];
   var proxP=document.querySelector('#proximamente .prox-header p'); if(proxP&&L['prox-p']) proxP.textContent=L['prox-p'];
   var bibEN=(L['prox-h']==='More subjects to study');
-  [['mu-bib-hero','Nuevas materias →','New subjects (ES) →'],['mu-bib-nav','Biblioteca','Library (ES)'],['mu-bib-mob','Biblioteca nacional','National library (ES)'],['mu-mod-rutas','Rutas de aprendizaje','Learning paths'],['mu-mod-practica','Práctica interactiva','Interactive practice'],['mu-mod-herr','Herramientas académicas','Academic tools'],['mu-mod-doc','Taller para docentes','Teacher workshop'],['mu-bib-home','Ver biblioteca nacional →','National library (ES) →'],['mu-bib-unis','Universidades de Colombia →','Colombian universities (ES) →']].forEach(function(b){var a=document.getElementById(b[0]);if(a)a.textContent=b[bibEN?2:1];});
+  [['mu-bib-hero','Nuevas materias →','New subjects (ES) →'],['mu-bib-nav','Biblioteca','Library (ES)'],['mu-bib-mob','Biblioteca nacional','National library (ES)'],['mu-mod-malla','Malla de prerrequisitos','Prerequisite map (ES)'],['mu-mod-hor','Horario al calendario','Schedule to calendar (ES)'],['mu-mod-rutas','Rutas de aprendizaje','Learning paths'],['mu-mod-practica','Práctica interactiva','Interactive practice'],['mu-mod-herr','Herramientas académicas','Academic tools'],['mu-mod-doc','Taller para docentes','Teacher workshop'],['mu-bib-home','Ver biblioteca nacional →','National library (ES) →'],['mu-bib-unis','Universidades de Colombia →','Colombian universities (ES) →']].forEach(function(b){var a=document.getElementById(b[0]);if(a)a.textContent=b[bibEN?2:1];});
   var proxCards=document.querySelectorAll('#proximamente .prox-card');
   var proxKeys=[['prox-1-cat','prox-1-n','prox-1-d'],['prox-2-cat','prox-2-n','prox-2-d'],['prox-3-cat','prox-3-n','prox-3-d'],['prox-4-cat','prox-4-n','prox-4-d']];
   proxCards.forEach(function(el,i){ if(!proxKeys[i])return;
@@ -35755,6 +35771,8 @@ function _renderSitemapTree(en){
       ['#calculadora', en?'≡ Grade calculator':'≡ Calculadora de notas'],
       ['#promedio', en?'π Weighted average':'π Promedio por créditos'],
       ['#juegos', en?'♦ Games':'♦ Juegos'],
+      ['/malla/', en?'→ Prerequisite map (ES)':'→ Malla de prerrequisitos'],
+      ['/horario/', en?'→ Schedule to calendar (ES)':'→ Horario al calendario'],
       ['/rutas-aprendizaje/', en?'→ Learning paths':'→ Rutas de aprendizaje'],
       ['/aprender-interactivo/', en?'→ Interactive practice':'→ Práctica interactiva'],
       ['/herramientas-academicas/', en?'→ Academic tools':'→ Herramientas académicas'],

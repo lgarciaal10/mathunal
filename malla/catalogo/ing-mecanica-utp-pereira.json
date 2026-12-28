@@ -1,0 +1,1107 @@
+{
+ "carrera": {
+  "nombre": "Ingeniería Mecánica",
+  "universidad": "Universidad Tecnológica de Pereira",
+  "universidad_corta": "UTP",
+  "sede": "Pereira",
+  "facultad": "Facultad de Ingeniería Mecánica",
+  "plan": "Acuerdo 37 de 2024, malla desde 2025-I",
+  "version": "2025-borrador",
+  "fuente": "https://media2.utp.edu.co/oficinas/10/Acuerdo-No.-37-CA-2024_0001.pdf",
+  "creditos_totales": 174,
+  "semestres_plan": 10,
+  "componentes": {
+   "T": 144,
+   "FI": 4,
+   "AE": 6,
+   "ME": 9,
+   "O": 11
+  },
+  "tipologias": {
+   "T": "Obligatorias",
+   "FI": "Electivas de formación integral",
+   "AE": "Electivas de administración y economía",
+   "ME": "Electivas de ingeniería mecánica",
+   "O": "Otras electivas",
+   "*": "Plan de estudios"
+  },
+  "creditos_por_semestre_pdf": [
+   15,
+   15,
+   18,
+   17,
+   17,
+   16,
+   14,
+   19,
+   18,
+   25
+  ],
+  "pais": "Colombia",
+  "slug": "ing-mecanica-utp-pereira",
+  "estado": "borrador",
+  "periodo": "semestre",
+  "revision": "2026-12-27"
+ },
+ "aviso": "Borrador: plan de Ingeniería Mecánica de la UTP según el Acuerdo 37 de 2024. Materias, créditos, semestres y requisitos cotejados con el Acuerdo. Quedan dudas en dos materias, marcadas en su ficha. Confirma con Registro antes de matricular.",
+ "materias": [
+  {
+   "id": "BA162",
+   "nombre": "Comunicación Oral y Escrita",
+   "creditos": 2,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Socio-humanística",
+   "prerrequisitos": []
+  },
+  {
+   "id": "CB111",
+   "nombre": "Cálculo Diferencial",
+   "creditos": 6,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": []
+  },
+  {
+   "id": "CB152",
+   "nombre": "Dibujo I",
+   "creditos": 2,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": []
+  },
+  {
+   "id": "IM122",
+   "nombre": "Introducción a la Ingeniería Mecánica",
+   "creditos": 2,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Transversal",
+   "prerrequisitos": []
+  },
+  {
+   "id": "TQ113",
+   "nombre": "Fundamentos de Química y Biología",
+   "creditos": 3,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": []
+  },
+  {
+   "id": "CB3A4",
+   "nombre": "Cálculo Integral",
+   "creditos": 4,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB111"
+   ]
+  },
+  {
+   "id": "CB223",
+   "nombre": "Álgebra Lineal",
+   "creditos": 3,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB111"
+   ]
+  },
+  {
+   "id": "CB234",
+   "nombre": "Física I",
+   "creditos": 4,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB111"
+   ]
+  },
+  {
+   "id": "CB242",
+   "nombre": "Laboratorio de Física I",
+   "creditos": 2,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB111"
+   ]
+  },
+  {
+   "id": "CB262",
+   "nombre": "Dibujo II",
+   "creditos": 2,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB152"
+   ]
+  },
+  {
+   "id": "CB4A4",
+   "nombre": "Cálculo Multivariado",
+   "creditos": 4,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB3A4"
+   ]
+  },
+  {
+   "id": "CB334",
+   "nombre": "Física II",
+   "creditos": 4,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB3A4",
+    "CB234"
+   ]
+  },
+  {
+   "id": "CB342",
+   "nombre": "Laboratorio de Física II",
+   "creditos": 2,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB242",
+    "CB234"
+   ]
+  },
+  {
+   "id": "IM313",
+   "nombre": "Algoritmia y Programación",
+   "creditos": 3,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Transversal",
+   "prerrequisitos": [
+    "CB223"
+   ]
+  },
+  {
+   "id": "IM323",
+   "nombre": "Introducción a la Manufactura",
+   "creditos": 2,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Materiales y Manufactura",
+   "prerrequisitos": [
+    "CB152"
+   ]
+  },
+  {
+   "id": "IM343",
+   "nombre": "Estática",
+   "creditos": 3,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Diseño y construcción de máquinas",
+   "prerrequisitos": [
+    "CB3A4",
+    "CB234"
+   ]
+  },
+  {
+   "id": "CB4A3",
+   "nombre": "Ecuaciones Diferenciales",
+   "creditos": 3,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB4A4"
+   ]
+  },
+  {
+   "id": "CB434",
+   "nombre": "Física III",
+   "creditos": 4,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB334",
+    "CB4A4"
+   ]
+  },
+  {
+   "id": "II593",
+   "nombre": "Estadística General",
+   "creditos": 3,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB4A4"
+   ]
+  },
+  {
+   "id": "IM413",
+   "nombre": "Dinámica",
+   "creditos": 3,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Diseño y construcción de máquinas",
+   "prerrequisitos": [
+    "IM343"
+   ]
+  },
+  {
+   "id": "IM432",
+   "nombre": "Manufactura I",
+   "creditos": 2,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Materiales y Manufactura",
+   "prerrequisitos": [
+    "IM323"
+   ]
+  },
+  {
+   "id": "IM433",
+   "nombre": "Materiales de Ingeniería I",
+   "creditos": 2,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Materiales y Manufactura",
+   "prerrequisitos": [
+    "TQ113",
+    "CB3A4"
+   ]
+  },
+  {
+   "id": "IM514",
+   "nombre": "Teoría de Máquinas y Mecanismos",
+   "creditos": 4,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Diseño y construcción de máquinas",
+   "prerrequisitos": [
+    "IM413"
+   ]
+  },
+  {
+   "id": "IM533",
+   "nombre": "Termodinámica I",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Energía y fluidos",
+   "prerrequisitos": [
+    "TQ113",
+    "CB234"
+   ]
+  },
+  {
+   "id": "IM562",
+   "nombre": "Materiales de Ingeniería II",
+   "creditos": 2,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Materiales y Manufactura",
+   "prerrequisitos": [
+    "IM433"
+   ]
+  },
+  {
+   "id": "IM572",
+   "nombre": "Manufactura II",
+   "creditos": 2,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Materiales y Manufactura",
+   "prerrequisitos": [
+    "IM432"
+   ]
+  },
+  {
+   "id": "IM583",
+   "nombre": "Resistencia de Materiales I",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Diseño y construcción de máquinas",
+   "prerrequisitos": [
+    "IM343"
+   ]
+  },
+  {
+   "id": "IM623",
+   "nombre": "Dibujo de Máquinas",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "CB262"
+   ]
+  },
+  {
+   "id": "IE662",
+   "nombre": "Electricidad y Electrónica",
+   "creditos": 2,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Sistemas dinámicos y control",
+   "prerrequisitos": [
+    "CB334"
+   ]
+  },
+  {
+   "id": "IM612",
+   "nombre": "Resistencia de Materiales II",
+   "creditos": 2,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Diseño y construcción de máquinas",
+   "prerrequisitos": [
+    "IM583"
+   ]
+  },
+  {
+   "id": "IM634",
+   "nombre": "Termodinámica II",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Energía y fluidos",
+   "prerrequisitos": [
+    "IM533"
+   ]
+  },
+  {
+   "id": "IM642",
+   "nombre": "Mecánica de Fluidos",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Energía y fluidos",
+   "prerrequisitos": [
+    "IM413",
+    "IM533"
+   ]
+  },
+  {
+   "id": "IM651",
+   "nombre": "Laboratorio de Materiales",
+   "creditos": 1,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Materiales y Manufactura",
+   "prerrequisitos": [
+    "IM562"
+   ]
+  },
+  {
+   "id": "IM672",
+   "nombre": "Proyecto Integrador I",
+   "creditos": 2,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Transversal",
+   "prerrequisitos": [],
+   "creditos_min_aprobados": 80
+  },
+  {
+   "id": "IM673",
+   "nombre": "Mecánica Computacional",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Transversal",
+   "prerrequisitos": [
+    "CB4A4",
+    "IM313"
+   ]
+  },
+  {
+   "id": "IE721",
+   "nombre": "Laboratorio de Electricidad y Electrónica",
+   "creditos": 1,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Sistemas dinámicos y control",
+   "prerrequisitos": [
+    "IE662"
+   ]
+  },
+  {
+   "id": "II763",
+   "nombre": "Administración de Empresas",
+   "creditos": 3,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Administrativas",
+   "prerrequisitos": [
+    "II593"
+   ]
+  },
+  {
+   "id": "IM721",
+   "nombre": "Laboratorio Resistencia de Materiales",
+   "creditos": 1,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Diseño y construcción de máquinas",
+   "prerrequisitos": [
+    "IM583"
+   ]
+  },
+  {
+   "id": "IM723",
+   "nombre": "Fundamentos de Diseño Mecánico",
+   "creditos": 3,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Diseño y construcción de máquinas",
+   "prerrequisitos": [
+    "IM612",
+    "IM623",
+    "IM514"
+   ]
+  },
+  {
+   "id": "IM734",
+   "nombre": "Transferencia de Calor",
+   "creditos": 3,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Energía y fluidos",
+   "prerrequisitos": [
+    "IM533",
+    "IM642"
+   ]
+  },
+  {
+   "id": "IM753",
+   "nombre": "Actuadores Electromecánicos",
+   "creditos": 3,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Sistemas dinámicos y control",
+   "prerrequisitos": [
+    "IE662"
+   ]
+  },
+  {
+   "id": "II833",
+   "nombre": "Formulación y Gerencia de Proyectos",
+   "creditos": 3,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Administrativas",
+   "prerrequisitos": [
+    "II763"
+   ]
+  },
+  {
+   "id": "IM823",
+   "nombre": "Diseño de Transmisiones Mecánicas",
+   "creditos": 3,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Diseño y construcción de máquinas",
+   "prerrequisitos": [
+    "IM723"
+   ]
+  },
+  {
+   "id": "IM852",
+   "nombre": "Proyecto Integrador II",
+   "creditos": 2,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Transversal",
+   "prerrequisitos": [
+    "IM672"
+   ],
+   "creditos_min_aprobados": 110
+  },
+  {
+   "id": "IM914",
+   "nombre": "Instrumentación y Control",
+   "creditos": 4,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Sistemas dinámicos y control",
+   "prerrequisitos": [
+    "CB4A3",
+    "IM753"
+   ]
+  },
+  {
+   "id": "IM943",
+   "nombre": "Máquinas Hidráulicas",
+   "creditos": 3,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Energía y fluidos",
+   "prerrequisitos": [
+    "IM642"
+   ]
+  },
+  {
+   "id": "BA7D2",
+   "nombre": "Constitución Política y Cívica",
+   "creditos": 2,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Socio-humanística",
+   "prerrequisitos": []
+  },
+  {
+   "id": "IM921",
+   "nombre": "Laboratorio de Fluidos y Máquinas Hidráulicas",
+   "creditos": 1,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Energía y fluidos",
+   "prerrequisitos": [
+    "IM943"
+   ]
+  },
+  {
+   "id": "IM923",
+   "nombre": "Mantenimiento",
+   "creditos": 3,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Transversal",
+   "prerrequisitos": [
+    "II833"
+   ]
+  },
+  {
+   "id": "IM924",
+   "nombre": "Automatización",
+   "creditos": 4,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Sistemas dinámicos y control",
+   "prerrequisitos": [
+    "IM914"
+   ]
+  },
+  {
+   "id": "IM962",
+   "nombre": "Máquinas Térmicas",
+   "creditos": 2,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Energía y fluidos",
+   "prerrequisitos": [
+    "IM943",
+    "IM734"
+   ]
+  },
+  {
+   "id": "IM961",
+   "nombre": "Laboratorio de Térmicas",
+   "creditos": 1,
+   "semestre_sugerido": 10,
+   "tipologia": "T",
+   "componente": "Energía y fluidos",
+   "prerrequisitos": [
+    "IM962"
+   ],
+   "nota": "El Acuerdo 37 pide 150 créditos aprobados, pero siguiendo el plan solo se llega a 149 antes de este semestre: hay que adelantar una electiva. Confirma con Registro.",
+   "creditos_min_aprobados": 150
+  },
+  {
+   "id": "IMT1",
+   "nombre": "Electiva Trabajo de Grado",
+   "creditos": 4,
+   "semestre_sugerido": 10,
+   "tipologia": "T",
+   "componente": "Formación investigativa",
+   "prerrequisitos": [],
+   "nota": "Se elige una modalidad de 4 créditos: trabajo de grado (IM088), seminario (IM099), formación propedéutica (IMFP1) o práctica (IMPE1). El Acuerdo 37 pide 120 créditos y la pone en el semestre 10; la malla gráfica dice 150 y semestre 9. Aquí se usa el Acuerdo. Por verificar con Registro.",
+   "creditos_min_aprobados": 120
+  }
+ ],
+ "bolsas": [
+  {
+   "id": "fi",
+   "nombre": "Electivas de formación integral",
+   "tipologia": "FI",
+   "creditos_requeridos": 4,
+   "semestres": {
+    "8": 4
+   },
+   "opciones": [
+    {
+     "id": "BA012",
+     "nombre": "Cátedra de la Paz UTP",
+     "creditos": 2,
+     "prerrequisitos": [
+      "BA172"
+     ]
+    },
+    {
+     "id": "BA0D2",
+     "nombre": "Ética",
+     "creditos": 2,
+     "prerrequisitos": [
+      "BA172"
+     ]
+    },
+    {
+     "id": "BA172",
+     "nombre": "Humanidades I",
+     "creditos": 2,
+     "prerrequisitos": []
+    },
+    {
+     "id": "BA372",
+     "nombre": "Humanidades II",
+     "creditos": 2,
+     "prerrequisitos": [
+      "BA172"
+     ]
+    },
+    {
+     "id": "BU101",
+     "nombre": "Deportes I",
+     "creditos": 1,
+     "prerrequisitos": []
+    },
+    {
+     "id": "BU201",
+     "nombre": "Deportes II",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUA1",
+     "nombre": "Voleibol",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUA2",
+     "nombre": "Baloncesto",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUA3",
+     "nombre": "Fútbol",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUA4",
+     "nombre": "Natación",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUA5",
+     "nombre": "Taekwondo",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUA6",
+     "nombre": "Tenis de mesa",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUA7",
+     "nombre": "Tenis de campo",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUA8",
+     "nombre": "Gimnasio",
+     "creditos": 1,
+     "prerrequisitos": []
+    },
+    {
+     "id": "BUA9",
+     "nombre": "Karate",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUB1",
+     "nombre": "Ajedrez",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUB2",
+     "nombre": "Fútbol de salón",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUB3",
+     "nombre": "Racquetball",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "BUB4",
+     "nombre": "Atletismo",
+     "creditos": 1,
+     "prerrequisitos": [
+      "BU101"
+     ]
+    },
+    {
+     "id": "FIL15",
+     "nombre": "Lógica",
+     "creditos": 4,
+     "prerrequisitos": [
+      "BA172"
+     ]
+    },
+    {
+     "id": "FIL95",
+     "nombre": "Economía y sociedad",
+     "creditos": 4,
+     "prerrequisitos": [
+      "BA172"
+     ]
+    },
+    {
+     "id": "FILB2",
+     "nombre": "Filosofía política",
+     "creditos": 4,
+     "prerrequisitos": [
+      "BA172"
+     ]
+    },
+    {
+     "id": "IM006",
+     "nombre": "Ambiente y sostenibilidad",
+     "creditos": 3,
+     "prerrequisitos": []
+    }
+   ]
+  },
+  {
+   "id": "ae",
+   "nombre": "Electivas de administración y economía",
+   "tipologia": "AE",
+   "creditos_requeridos": 6,
+   "semestres": {
+    "9": 6
+   },
+   "opciones": [
+    {
+     "id": "II0F3",
+     "nombre": "Control total de la calidad",
+     "creditos": 3,
+     "prerrequisitos": [
+      "II593"
+     ]
+    },
+    {
+     "id": "II103",
+     "nombre": "Historia económica de Colombia",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "II534",
+     "nombre": "Contabilidad industrial",
+     "creditos": 4,
+     "prerrequisitos": []
+    },
+    {
+     "id": "II742",
+     "nombre": "Ingeniería de métodos",
+     "creditos": 3,
+     "prerrequisitos": [
+      "II593"
+     ]
+    },
+    {
+     "id": "II883",
+     "nombre": "Salud ocupacional",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IIA01",
+     "nombre": "Gestión administrativa y desarrollo organizacional",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IIA03",
+     "nombre": "Comercio internacional",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IIA06",
+     "nombre": "Legislación laboral y comercial",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IIA07",
+     "nombre": "Creatividad, innovación y emprendimiento",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IIE02",
+     "nombre": "Gestión del riesgo",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IIO08",
+     "nombre": "Ecosistemas y organización",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IIO09",
+     "nombre": "Emprendimiento",
+     "creditos": 4,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IIP02",
+     "nombre": "Six Sigma",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IIP13",
+     "nombre": "Product Design",
+     "creditos": 3,
+     "prerrequisitos": []
+    }
+   ]
+  },
+  {
+   "id": "me",
+   "nombre": "Electivas de ingeniería mecánica",
+   "tipologia": "ME",
+   "creditos_requeridos": 9,
+   "semestres": {
+    "10": 9
+   },
+   "opciones": [
+    {
+     "id": "IM003",
+     "nombre": "Estructuras metálicas (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM612"
+     ]
+    },
+    {
+     "id": "IM013",
+     "nombre": "Regulación y automatismo (E)",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IM073",
+     "nombre": "Tópicos especiales de Ingeniería (E)",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IM663",
+     "nombre": "Síntesis de mecanismos (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM514"
+     ]
+    },
+    {
+     "id": "IM713",
+     "nombre": "Vibraciones mecánicas (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "CB4A3",
+      "IM413"
+     ]
+    },
+    {
+     "id": "IM813",
+     "nombre": "Medición de procesos industriales",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IM833",
+     "nombre": "Plantas térmicas",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IM843",
+     "nombre": "Máquinas de combustión interna (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM634"
+     ]
+    },
+    {
+     "id": "IM851",
+     "nombre": "Laboratorio de máquinas de combustión interna (E)",
+     "creditos": 1,
+     "prerrequisitos": [
+      "IM634"
+     ]
+    },
+    {
+     "id": "IM903",
+     "nombre": "Diseño III (E)",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IM953",
+     "nombre": "Materiales (E)",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IM973",
+     "nombre": "Dinámica de gases (E)",
+     "creditos": 3,
+     "prerrequisitos": []
+    },
+    {
+     "id": "IME01",
+     "nombre": "Inspección de soldadura (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM651"
+     ]
+    },
+    {
+     "id": "IME03",
+     "nombre": "Procesamiento de señales (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM914"
+     ]
+    },
+    {
+     "id": "IME04",
+     "nombre": "Electrónica aplicada (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IE662"
+     ]
+    },
+    {
+     "id": "IME13",
+     "nombre": "Diseño de sistemas mecánicos (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM823"
+     ]
+    },
+    {
+     "id": "IME23",
+     "nombre": "Mecanismos espaciales y robótica (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM514"
+     ]
+    },
+    {
+     "id": "IME33",
+     "nombre": "Conversión de energía (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM962"
+     ]
+    },
+    {
+     "id": "IME53",
+     "nombre": "Refrigeración y acondicionamiento de aire (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM634",
+      "IM734"
+     ]
+    },
+    {
+     "id": "IME63",
+     "nombre": "CNC (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM432"
+     ]
+    },
+    {
+     "id": "IME83",
+     "nombre": "Troquelado y estampado (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM562"
+     ]
+    },
+    {
+     "id": "IME93",
+     "nombre": "Corrosión (E)",
+     "creditos": 3,
+     "prerrequisitos": [
+      "IM562"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "otras",
+   "nombre": "Otras electivas",
+   "tipologia": "O",
+   "creditos_requeridos": 11,
+   "semestres": {
+    "10": 11
+   }
+  }
+ ]
+}
