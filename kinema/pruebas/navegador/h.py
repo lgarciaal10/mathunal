@@ -16,6 +16,7 @@ def local_url(src=KINEMA):
         raise ValueError(f"Expected an HTML file: {source}")
     root = source.parent
     favicon = T.parents[2]/'favicon.png'
+    shared = T.parents[2]/'secciones'
     if not favicon.is_file():
         raise FileNotFoundError(f"Repository favicon missing: {favicon}")
     if source not in _SERVERS:
@@ -24,6 +25,8 @@ def local_url(src=KINEMA):
                 route = unquote(urlsplit(path).path)
                 if route == '/favicon.png':
                     return str(favicon)
+                if route in ('/secciones/secciones.css','/secciones/secciones.js'):
+                    return str(shared / route.split('/')[-1])
                 if route.startswith('/kinema/'):
                     target = (root / route[len('/kinema/'):]).resolve()
                     if target.is_relative_to(root):
@@ -39,16 +42,29 @@ def local_url(src=KINEMA):
         _SERVERS[source] = f'http://127.0.0.1:{server.server_port}/kinema/{quote(source.name)}'
     return _SERVERS[source]
 def contrast(page):
-    """WCAG 2.x relative luminance, actual computed foreground and solid header background."""
-    colors=page.locator('.mainlink b').evaluate("e => [getComputedStyle(e).color, getComputedStyle(e.closest('.top')).backgroundColor]")
-    import re
-    def luminance(color):
-        values=[int(x)/255 for x in re.findall(r'\d+',color)]
-        assert len(values)==3, color
+    """Conservative actual glass background contrast: hide only the logo text,
+    sample background pixels at the letters, restore the text in all cases."""
+    import io,re
+    from PIL import Image
+    logo=page.locator('.mainlink b')
+    fg=logo.evaluate("e => getComputedStyle(e).color")
+    style=logo.get_attribute('style')
+    try:
+        logo.evaluate("e=>e.style.setProperty('color','transparent','important')")
+        # Disable logo animation independently in QA contexts.
+        data=logo.screenshot(animations='disabled')
+    finally:
+        logo.evaluate("(e,s)=>s===null?e.removeAttribute('style'):e.setAttribute('style',s)",style)
+    def lumin(rgb):
+        values=[x/255 for x in rgb]
         linear=[x/12.92 if x<=0.04045 else ((x+0.055)/1.055)**2.4 for x in values]
         return sum(a*b for a,b in zip(linear,(0.2126,0.7152,0.0722)))
-    light,dark=sorted(map(luminance,colors), reverse=True)
-    return (light+0.05)/(dark+0.05)
+    lf=lumin(tuple(map(int,re.findall(r'\d+',fg)[:3])))
+    bg=Image.open(io.BytesIO(data)).convert('RGB')
+    def ratio(px):
+        lb=lumin(px)
+        return (max(lf,lb)+0.05)/(min(lf,lb)+0.05)
+    return min(ratio(px) for px in bg.getdata())
 def page(b,dev,theme,src,errs):
     w,h,d,t=DEV[dev]
     c=b.new_context(viewport={'width':w,'height':h},device_scale_factor=d,has_touch=t,is_mobile=t)
