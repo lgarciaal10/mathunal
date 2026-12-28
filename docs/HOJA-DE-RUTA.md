@@ -9,11 +9,11 @@ Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditor�
 
 | Zona | La tiene | Desde | PR |
 |---|---|---|---|
-| `index.html`, `exam-en.json`, `sw.js` | Claude | 27 de diciembre | 22 |
+| `index.html`, `exam-en.json`, `sw.js` | Claude | 27 de diciembre | 22, 29 y 32 |
 | Supabase y pagos | Claude | 27 de diciembre | |
 | Mallas y horario | Claude | 27 de diciembre | |
-| Carpetas de los módulos del paso 6 | Libres | | |
-| `biblioteca/` | Libre | | |
+| Cabeceras de los módulos, `biblioteca/`, `malla/` y `horario/`, y carpeta `secciones/` | Claude, paso 10 | 28 de diciembre | 32 |
+| Resto de los módulos del paso 6 | Libre | | |
 
 Para tomar un turno se cambia esta tabla en el primer commit del PR. Se libera al fusionar o cerrar.
 
@@ -84,6 +84,34 @@ Se hicieron fuera de este repositorio.
 | Videos de Manim | Esperan el nombre definitivo, porque llevan la marca adentro |
 | Atalaya (becas) | Espera fuentes de becas para estudiantes |
 
+### 10. Cinco secciones
+Lo hace Claude en el PR 32, por pedido de Luis. El menú de todo el sitio sale de `secciones/secciones.js`, con el mismo orden en computador y celular. La portada no cambia.
+
+| Sección | Enlaces |
+|---|---|
+| Aprender | Materias, Simulacros, Diagnóstico, `/rutas-aprendizaje/`, `/biblioteca/`, Pregunta del día, Juegos |
+| Laboratorios | `/aprender-interactivo/`. Kinema cuando se fusione el PR 30 |
+| Mi semestre | `/malla/`, `/horario/`, Calendario académico |
+| Herramientas | `/herramientas-academicas/`, Fórmulas |
+| Docentes | `/docentes/` |
+| Más (grupo secundario) | Aportar, Comunidad, Apoyar, Acerca de |
+
+- [ ] Al fusionar el PR 30: quitar `pendiente:true` de Kinema en `secciones/secciones.js`, subir el `?v=` y poner `/kinema/` en `sitemap.xml`. `tests/secciones.cjs` falla mientras no se haga.
+- Atalaya y vida universitaria no salen en el menú hasta tener fuentes validadas y quién las mantenga (paso 8).
+
+**Equivalencias.** Ningún enlace antiguo se rompe: todas las rutas y anclas siguen abriendo. Las redirecciones son una propuesta y ninguna está puesta, porque quitan bloques del inicio.
+
+| Repetido | Equivale a | Propuesta |
+|---|---|---|
+| `/#promedio` | `/herramientas-academicas/#average` | Redirigir cuando Luis apruebe quitar el bloque del inicio. Ya no sale en el menú |
+| `/#calculadora` | `/herramientas-academicas/#required` | Igual que el anterior |
+| `/herramientas-academicas/#schedule` | `/horario/` | No redirigir todavía. El primero arma el horario a mano y detecta cruces, el segundo lo lee de un texto o una captura. Unirlos primero |
+| Estadística en `/biblioteca/herramientas/#datos` | `/herramientas-academicas/#science` | Dejar una sola. Las otras tres de la biblioteca (movimiento, molaridad, esfuerzo) no se repiten |
+| `/#diagnostico` | `/rutas-aprendizaje/#rutas` | Conservar los dos. Tienen preguntas distintas |
+| "Resolver reto" de `/docentes/` | `/aprender-interactivo/` | Conservar los dos. El reto abre las guías que comparte un docente |
+
+GitHub Pages no hace redirecciones de servidor. Las anclas se redirigen en el enrutador de `index.html`, y las carpetas con una página corta que manda a la nueva y su `canonical`.
+
 ## Qué hacer con cada PR abierto
 
 | PR | Propuesta |
@@ -93,6 +121,7 @@ Se hicieron fuera de este repositorio.
 | 23, 24, 25 y 26 Módulos | Fusionados el 27 de diciembre, con el sí de Luis |
 | 28 Enlaces a los módulos | Fusionado el 27 de diciembre, con el sí de Luis. No retiró calculadoras |
 | 27 Malla y horario | Fusionado el 28 de diciembre, con el sí de Luis |
+| 32 Cinco secciones | Paso 10. Espera el sí de Luis |
 | 19 Confianza | No fusionar. Rescatar el paso 2 y cerrar |
 | 18 Admisiones | En espera. Es otro producto |
 | 17 Rediseño del inicio | En pausa. Choca con conservar el diseño original |
