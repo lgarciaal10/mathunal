@@ -1,0 +1,715 @@
+{
+ "carrera": {
+  "nombre": "Ingeniería Mecánica",
+  "universidad": "Universidad Industrial de Santander",
+  "universidad_corta": "UIS",
+  "sede": "Bucaramanga",
+  "facultad": "Facultad de Ingenierías Fisicomecánicas",
+  "plan": "PR2",
+  "version": "PR2-borrador",
+  "fuente": "https://mecanicaxserver.uis.edu.co/eisi/InfoGeneral/ProgramaPlanEst.jsp?IdServicio=S701&UriAnterior=%2Feisi%2FInfoGeneral%2FProgramasEISI.jsp&plan=PR2",
+  "creditos_totales": 190,
+  "semestres_plan": 10,
+  "componentes": {
+   "T": 172,
+   "CTX": 6,
+   "EL": 12
+  },
+  "tipologias": {
+   "T": "Obligatorias",
+   "CTX": "Contexto",
+   "EL": "Electivas técnicas profesionales",
+   "*": "Plan de estudios"
+  },
+  "creditos_por_semestre_pdf": [
+   20,
+   21,
+   22,
+   21,
+   20,
+   20,
+   21,
+   20,
+   12,
+   13
+  ],
+  "pais": "Colombia",
+  "slug": "ing-mecanica-uis-bucaramanga",
+  "estado": "borrador",
+  "periodo": "semestre",
+  "revision": "2026-12-27"
+ },
+ "aviso": "Borrador: plan PR2 de Ingeniería Mecánica de la UIS. Materias, créditos y requisitos comparados con la tabla publicada por la Escuela. No está confirmado qué plan aplica a quienes entren en 2027. Donde la tabla no trae requisito, aquí tampoco se pone. Confirma tu situación con la Escuela.",
+ "materias": [
+  {
+   "id": "20252",
+   "nombre": "Cálculo I",
+   "creditos": 4,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": []
+  },
+  {
+   "id": "22949",
+   "nombre": "Química Básica",
+   "creditos": 4,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": []
+  },
+  {
+   "id": "22979",
+   "nombre": "Álgebra Lineal I",
+   "creditos": 4,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": []
+  },
+  {
+   "id": "23015",
+   "nombre": "Geometría Descriptiva",
+   "creditos": 4,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": []
+  },
+  {
+   "id": "23423",
+   "nombre": "Cultura Física y Deporte",
+   "creditos": 1,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Formación complementaria",
+   "prerrequisitos": []
+  },
+  {
+   "id": "23427",
+   "nombre": "Taller de Lenguaje",
+   "creditos": 3,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Formación complementaria",
+   "prerrequisitos": []
+  },
+  {
+   "id": "24948",
+   "nombre": "Vida y Cultura Universitaria",
+   "creditos": 0,
+   "semestre_sugerido": 1,
+   "tipologia": "T",
+   "componente": "Formación complementaria",
+   "prerrequisitos": [],
+   "nota": "Obligatoria de 0 créditos. No suma al avance, pero hay que verla para terminar."
+  },
+  {
+   "id": "20253",
+   "nombre": "Cálculo II",
+   "creditos": 4,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "20252"
+   ]
+  },
+  {
+   "id": "22950",
+   "nombre": "Física I",
+   "creditos": 4,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": []
+  },
+  {
+   "id": "22952",
+   "nombre": "Biología para Ingenieros",
+   "creditos": 2,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "22949"
+   ]
+  },
+  {
+   "id": "23016",
+   "nombre": "Estructuras Computacionales",
+   "creditos": 4,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": []
+  },
+  {
+   "id": "23017",
+   "nombre": "Dibujo de Máquinas",
+   "creditos": 3,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "23015"
+   ]
+  },
+  {
+   "id": "23424",
+   "nombre": "Inglés I",
+   "creditos": 4,
+   "semestre_sugerido": 2,
+   "tipologia": "T",
+   "componente": "Formación complementaria",
+   "prerrequisitos": []
+  },
+  {
+   "id": "20254",
+   "nombre": "Cálculo III",
+   "creditos": 4,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "20253"
+   ]
+  },
+  {
+   "id": "22953",
+   "nombre": "Física II",
+   "creditos": 4,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "20252",
+    "22950"
+   ]
+  },
+  {
+   "id": "23018",
+   "nombre": "Estática",
+   "creditos": 4,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "20253",
+    "22950"
+   ]
+  },
+  {
+   "id": "23019",
+   "nombre": "Diseño Gráfico",
+   "creditos": 3,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "23017"
+   ]
+  },
+  {
+   "id": "23020",
+   "nombre": "Materiales I",
+   "creditos": 3,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "22949"
+   ]
+  },
+  {
+   "id": "23425",
+   "nombre": "Inglés II",
+   "creditos": 4,
+   "semestre_sugerido": 3,
+   "tipologia": "T",
+   "componente": "Formación complementaria",
+   "prerrequisitos": [
+    "23424"
+   ]
+  },
+  {
+   "id": "20255",
+   "nombre": "Ecuaciones Diferenciales",
+   "creditos": 4,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "20254"
+   ]
+  },
+  {
+   "id": "22109",
+   "nombre": "Ética Ciudadana",
+   "creditos": 3,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Formación complementaria",
+   "prerrequisitos": []
+  },
+  {
+   "id": "22956",
+   "nombre": "Física III",
+   "creditos": 4,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciencias básicas",
+   "prerrequisitos": [
+    "20253",
+    "22953"
+   ]
+  },
+  {
+   "id": "23021",
+   "nombre": "Dinámica",
+   "creditos": 3,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "23018"
+   ]
+  },
+  {
+   "id": "23022",
+   "nombre": "Resistencia de Materiales",
+   "creditos": 4,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "23018"
+   ]
+  },
+  {
+   "id": "23023",
+   "nombre": "Materiales II",
+   "creditos": 3,
+   "semestre_sugerido": 4,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "23020"
+   ]
+  },
+  {
+   "id": "21802",
+   "nombre": "Termodinámica I",
+   "creditos": 4,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "23021"
+   ]
+  },
+  {
+   "id": "23024",
+   "nombre": "Mecánica de Fluidos",
+   "creditos": 4,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "20255",
+    "23021"
+   ]
+  },
+  {
+   "id": "23025",
+   "nombre": "Mecánica de Máquinas",
+   "creditos": 4,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "23021"
+   ]
+  },
+  {
+   "id": "23026",
+   "nombre": "Diseño Básico",
+   "creditos": 4,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23019"
+   ]
+  },
+  {
+   "id": "23027",
+   "nombre": "Laboratorio de Materiales",
+   "creditos": 1,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "23023"
+   ]
+  },
+  {
+   "id": "23028",
+   "nombre": "Procesos de Manufactura",
+   "creditos": 3,
+   "semestre_sugerido": 5,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23023"
+   ]
+  },
+  {
+   "id": "23029",
+   "nombre": "Transferencia de Calor",
+   "creditos": 4,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "21802",
+    "23024"
+   ]
+  },
+  {
+   "id": "23030",
+   "nombre": "Electricidad y Electrónica Básica",
+   "creditos": 4,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "22953"
+   ]
+  },
+  {
+   "id": "23031",
+   "nombre": "Diseño de Máquinas I",
+   "creditos": 5,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23022",
+    "23026"
+   ]
+  },
+  {
+   "id": "23032",
+   "nombre": "Ingeniería de Manufactura",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23028"
+   ]
+  },
+  {
+   "id": "23033",
+   "nombre": "Taller de Manufactura",
+   "creditos": 1,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23027"
+   ]
+  },
+  {
+   "id": "23059",
+   "nombre": "Termodinámica II",
+   "creditos": 3,
+   "semestre_sugerido": 6,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": [
+    "21802"
+   ]
+  },
+  {
+   "id": "22976",
+   "nombre": "Ingeniería Económica",
+   "creditos": 3,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "20254"
+   ]
+  },
+  {
+   "id": "23034",
+   "nombre": "Sistemas Térmicos I",
+   "creditos": 4,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23029",
+    "23059"
+   ]
+  },
+  {
+   "id": "23035",
+   "nombre": "Sistemas de Transporte y Aprovechamiento de Fluidos",
+   "creditos": 4,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23024"
+   ]
+  },
+  {
+   "id": "23036",
+   "nombre": "Sistemas Mecatrónicos I",
+   "creditos": 4,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Formación complementaria",
+   "prerrequisitos": [
+    "23030"
+   ]
+  },
+  {
+   "id": "23037",
+   "nombre": "Diseño de Máquinas II",
+   "creditos": 5,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23025",
+    "23031"
+   ]
+  },
+  {
+   "id": "23038",
+   "nombre": "Laboratorio de Sistemas de Transporte y Aprovechamiento de Fluidos",
+   "creditos": 1,
+   "semestre_sugerido": 7,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23024"
+   ]
+  },
+  {
+   "id": "22964",
+   "nombre": "Dirección Empresarial I",
+   "creditos": 3,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Formación complementaria",
+   "prerrequisitos": [],
+   "nota": "La tabla oficial dice «CA: 80» sin explicar la sigla. Aquí se toma como 80 créditos aprobados. Por verificar con la Escuela.",
+   "creditos_min_aprobados": 80
+  },
+  {
+   "id": "23039",
+   "nombre": "Potencia Fluida",
+   "creditos": 4,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23029",
+    "23035"
+   ]
+  },
+  {
+   "id": "23040",
+   "nombre": "Ingeniería de Control",
+   "creditos": 3,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23036"
+   ]
+  },
+  {
+   "id": "23041",
+   "nombre": "Ingeniería de Mantenimiento",
+   "creditos": 4,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23032"
+   ]
+  },
+  {
+   "id": "23054",
+   "nombre": "Metodología de la Investigación",
+   "creditos": 3,
+   "semestre_sugerido": 8,
+   "tipologia": "T",
+   "componente": "Ciencias básicas de ingeniería",
+   "prerrequisitos": []
+  },
+  {
+   "id": "22975",
+   "nombre": "Trabajo de Grado I",
+   "creditos": 3,
+   "semestre_sugerido": 9,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "23054"
+   ]
+  },
+  {
+   "id": "22977",
+   "nombre": "Trabajo de Grado II",
+   "creditos": 7,
+   "semestre_sugerido": 10,
+   "tipologia": "T",
+   "componente": "Ingeniería aplicada",
+   "prerrequisitos": [
+    "22975"
+   ],
+   "nota": "Discrepancia de créditos: la tabla PR2 y la malla en PDF dicen 7, y la página del pregrado dice 3. Se usa 7, que es lo que cuadra con los 190 del plan. Por verificar."
+  }
+ ],
+ "bolsas": [
+  {
+   "id": "contexto",
+   "nombre": "Asignaturas de contexto",
+   "tipologia": "CTX",
+   "creditos_requeridos": 6,
+   "semestres": {
+    "8": 3,
+    "9": 3
+   }
+  },
+  {
+   "id": "electivas",
+   "nombre": "Electivas técnicas profesionales",
+   "tipologia": "EL",
+   "creditos_requeridos": 12,
+   "semestres": {
+    "9": 6,
+    "10": 6
+   },
+   "opciones": [
+    {
+     "id": "21799",
+     "nombre": "Diseño de Herramientas",
+     "creditos": 3,
+     "prerrequisitos": [
+      "23032",
+      "23033",
+      "23031"
+     ]
+    },
+    {
+     "id": "21806",
+     "nombre": "Máquinas Térmicas Alternativas (Motores de Combustión Interna)",
+     "creditos": 4,
+     "prerrequisitos": [
+      "23059",
+      "23029"
+     ]
+    },
+    {
+     "id": "21809",
+     "nombre": "Refrigeración y Aire Acondicionado",
+     "creditos": 5,
+     "prerrequisitos": [
+      "23059",
+      "23029"
+     ]
+    },
+    {
+     "id": "21811",
+     "nombre": "Control Numérico Computarizado",
+     "creditos": 3,
+     "prerrequisitos": [
+      "23037"
+     ]
+    },
+    {
+     "id": "21813",
+     "nombre": "Método de Elementos Finitos",
+     "creditos": 3,
+     "prerrequisitos": [
+      "23037",
+      "23029"
+     ]
+    },
+    {
+     "id": "21815",
+     "nombre": "Vibraciones Mecánicas",
+     "creditos": 4,
+     "prerrequisitos": [
+      "23041"
+     ]
+    },
+    {
+     "id": "21823",
+     "nombre": "Sistemas Dinámicos",
+     "creditos": 3,
+     "prerrequisitos": [
+      "23059"
+     ]
+    },
+    {
+     "id": "23529",
+     "nombre": "Dirección Empresarial II",
+     "creditos": 3,
+     "prerrequisitos": [
+      "22964"
+     ]
+    },
+    {
+     "id": "23537",
+     "nombre": "Sistemas Flexibles de Manufactura",
+     "creditos": 3,
+     "prerrequisitos": [
+      "23032"
+     ]
+    },
+    {
+     "id": "25533",
+     "nombre": "Servosistemas de Potencia Fluida",
+     "creditos": 3,
+     "prerrequisitos": [
+      "23039"
+     ]
+    },
+    {
+     "id": "25537",
+     "nombre": "Sistemas Mecatrónicos II",
+     "creditos": 4,
+     "prerrequisitos": [
+      "23036"
+     ]
+    },
+    {
+     "id": "26582",
+     "nombre": "Máquinas de Elevación y Transporte",
+     "creditos": 3,
+     "prerrequisitos": [
+      "23037"
+     ]
+    },
+    {
+     "id": "26734",
+     "nombre": "Computación de Alto Rendimiento y Científica",
+     "creditos": 3,
+     "prerrequisitos": [
+      "23016"
+     ]
+    }
+   ]
+  }
+ ]
+}
