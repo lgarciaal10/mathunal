@@ -1,0 +1,206 @@
+/* MathUNAL original palette at b598a28, localized module identity from V27. */
+/* ── TEMA DARK BLUE (default) ── */
+:root{
+  --mu27-bg:    #060B1E;
+  --mu27-bg2:   #0A1330;
+  --mu27-card:  #0E1D3C;
+  --mu27-card2: #132648;
+  --mu27-acc:   #E8632A;
+  --mu27-acc2:  #FF8F5C;
+  --mu27-adim:  rgba(232,99,42,.10);
+  --mu27-aglow: rgba(232,99,42,.25);
+  --mu27-grn:   #2DD4BF;
+  --mu27-yel:   #FBBF24;
+  --mu27-red:   #FB7185;
+  /* Paleta "Pro" -- dorado, deliberadamente distinta del --acc naranja de
+     marca, para que todo lo que es exclusivo de pago se lea como una cosa
+     aparte a simple vista (candados, badges PRO, el banner de upsell) en
+     vez de compartir el mismo color que cualquier botón normal del sitio. */
+  --mu27-gold:      #F0B429;
+  --mu27-gold2:     #FFDD8A;
+  --mu27-gold-dim:  rgba(240,180,41,.12);
+  --mu27-gold-glow: rgba(240,180,41,.32);
+  --mu27-gold-ink:  #3D2E00;
+  /* --ok/--bad/--mu27-warn: verde/rojo/ambar "de estado" (correcto/incorrecto/
+     advertencia en exámenes y badges), un tono distinto al --grn/--red de marca
+     (teal) a propósito -- verde/rojo puro se lee mejor como estado. Existían
+     hardcodeados en ~29 sitios sin variable, así que en tema claro fallaban
+     WCAG feo (contraste real medido: 2.13/2.58/1.56, el mínimo AA es 4.5). */
+  --mu27-ok:    #22C55E;
+  --mu27-bad:   #F87171;
+  --mu27-warn:  #FBBF24;
+  --mu27-t1:    #F0F4FF;
+  --mu27-t2:    #94ADDA;
+  --mu27-t3:    #8CA0C4;
+  --mu27-br:    rgba(255,255,255,.06);
+  /* Capas elevadas (fondos sutiles de botones/pills/hovers). En oscuro se
+     ILUMINAN con blanco translucido; en claro deben OSCURECER con negro
+     translucido, si no quedan blanco-sobre-blanco = invisibles. */
+  --mu27-lay1:  rgba(255,255,255,.03);
+  --mu27-lay2:  rgba(255,255,255,.05);
+  --mu27-lay3:  rgba(255,255,255,.09);
+  --mu27-lay4:  rgba(255,255,255,.14);
+  --mu27-br2:   rgba(255,255,255,.10);
+  --mu27-bra:   rgba(232,99,42,.35);
+  --mu27-radius: 14px;
+  --mu27-radius-sm: 8px;
+  --mu27-radius-lg: 22px;
+  --mu27-shadow-card: 0 2px 8px rgba(0,0,0,.25), 0 0 0 1px rgba(255,255,255,.04);
+  --mu27-shadow-hover: 0 12px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(232,99,42,.15);
+  --mu27-transition: .28s cubic-bezier(.22,.61,.36,1);
+}
+
+html[data-theme="gray"]{
+  /* Superficies oscurecidas (auditoria a11y 2026-10): con las anteriores (#3C3C46..#585864) t2/t3/acentos
+     quedaban < 4.5:1 sobre --card/--card2. Con estas, t1 10.5 · t2 5.3 · t3 4.55 · acc2 4.9 · grn 5.9 · yel 6.6. */
+  --mu27-bg:#292930;--mu27-bg2:#2F2F36;--mu27-card:#35353D;--mu27-card2:#3C3C44;
+  --mu27-t1:#FAFAFC;--mu27-t2:#B4B4C2;--mu27-t3:#A6A6B5;
+  --mu27-br:rgba(255,255,255,.15);
+  --mu27-lay1:rgba(255,255,255,.07);--mu27-lay2:rgba(255,255,255,.10);--mu27-lay3:rgba(255,255,255,.14);--mu27-lay4:rgba(255,255,255,.19);
+  --mu27-br2:rgba(255,255,255,.22);
+  --mu27-bra:rgba(232,99,42,.38);--mu27-adim:rgba(232,99,42,.10);--mu27-aglow:rgba(232,99,42,.22);
+  --mu27-grn:#2DD4BF;--mu27-red:#FB8192;--mu27-yel:#FBBF24;
+  --mu27-ok:#22C55E;--mu27-bad:#F98585;--mu27-warn:#FBBF24;
+  --mu27-shadow-card: 0 2px 8px rgba(0,0,0,.2), 0 0 0 1px rgba(255,255,255,.05);
+  --mu27-shadow-hover: 0 12px 40px rgba(0,0,0,.3), 0 0 0 1px rgba(232,99,42,.12);
+}
+
+/* ── TEMA BLACK (OLED) ── variante casi-negro del Dark Blue: mismo acento
+   naranja y misma jerarquía de texto, pero fondos oscurecidos al máximo para
+   ahorrar batería en pantallas OLED. No es #000 puro -- eso aplana las sombras
+   y el efecto "liquid glass" del nav; se usa un negro casi-puro con un poquito
+   de aire entre capas para conservar la profundidad. */
+html[data-theme="black"]{
+  --mu27-bg:    #000000;
+  --mu27-bg2:   #060606;
+  --mu27-card:  #0D0D0D;
+  --mu27-card2: #141414;
+  --mu27-t1:    #F5F5F5;
+  --mu27-t2:    #9A9A9A;
+  --mu27-t3:    #8A8A8A; /* antes #6E6E6E = 4.1:1 sobre #000; 4.9:1 sobre las capas mas claras */
+  --mu27-br:    rgba(255,255,255,.07);
+  --mu27-lay1:  rgba(255,255,255,.035);
+  --mu27-lay2:  rgba(255,255,255,.06);
+  --mu27-lay3:  rgba(255,255,255,.1);
+  --mu27-lay4:  rgba(255,255,255,.15);
+  --mu27-br2:   rgba(255,255,255,.12);
+  --mu27-bra:   rgba(232,99,42,.4);
+  --mu27-adim:  rgba(232,99,42,.12);
+  --mu27-aglow: rgba(232,99,42,.3);
+  --mu27-grn:   #2DD4BF;--mu27-red:#FB7185;--mu27-yel:#FBBF24;
+  --mu27-ok:    #22C55E;--mu27-bad:#F87171;--mu27-warn:#FBBF24;
+  --mu27-shadow-card: 0 2px 10px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.05);
+  --mu27-shadow-hover: 0 14px 44px rgba(0,0,0,.6), 0 0 0 1px rgba(232,99,42,.18);
+}
+
+html[data-theme="light"]{
+  --mu27-bg:#F5F7FC;--mu27-bg2:#ECEEF8;--mu27-card:#FFFFFF;--mu27-card2:#F0F2FA;
+  /* Contraste WCAG AA verificado contra --bg #F5F7FC y contra fondos con tinte
+     de acento (--adim/--mu27-aglow). 2026-08-30: t3 y acc se oscurecieron un poco
+     mas porque sobre esos tintes quedaban ~4.0-4.3 (texto de acento en pills y
+     tabs activos). Ahora: acc #A63A08 (~6:1 en blanco, ~5:1 sobre tinte),
+     t3 #505E75 (~5.2:1). t1/t2 ya cumplian de sobra. */
+  --mu27-t1:#0A0F1C;--mu27-t2:#3A4A65;--mu27-t3:#505E75;
+  --mu27-br:rgba(0,0,0,.08);--mu27-br2:rgba(0,0,0,.14);
+  --mu27-lay1:rgba(10,15,28,.035);--mu27-lay2:rgba(10,15,28,.055);--mu27-lay3:rgba(10,15,28,.09);--mu27-lay4:rgba(10,15,28,.13);
+  --mu27-bra:rgba(200,70,10,.35);
+  --mu27-acc:#A63A08;
+  --mu27-acc2:#FF7A3D;
+  --mu27-adim:rgba(200,70,10,.08);
+  --mu27-grn:#0B7C72;--mu27-red:#DC2626;--mu27-yel:#B45309;
+  /* --ok/--bad/--warn en tema claro: mismo verde/rojo/ambar "puro" que en oscuro
+     pero oscurecidos lo suficiente para pasar WCAG AA (>=4.5:1) contra --bg
+     #F5F7FC. Verificado: ok 4.68 · bad 5.54 · warn 4.69. */
+  --mu27-ok:#15803D;--mu27-bad:#C0261F;--mu27-warn:#B45309;
+  --mu27-aglow:rgba(200,70,10,.12);
+  --mu27-shadow-card: 0 1px 3px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.04);
+  --mu27-shadow-hover: 0 8px 30px rgba(0,0,0,.1), 0 0 0 1px rgba(200,70,10,.1);
+}
+
+
+:root{--mu27-acc-btn:#C2410C;--mu27-acc-text:#FF9A6B}html[data-theme="light"]{--mu27-acc-btn:var(--mu27-acc);--mu27-acc-text:var(--mu27-acc)}
+/* One design system for the auxiliary pages, including all four original themes. */
+html.mu27-subpage{color-scheme:dark;background:var(--mu27-bg);scroll-padding-top:85px}
+html.mu27-subpage[data-theme=light]{color-scheme:light}
+body.mu27-unified{
+ --bg:var(--mu27-bg);--bg2:var(--mu27-bg2);--panel:var(--mu27-card);--card:var(--mu27-card2);--surface:var(--mu27-card);
+ --text:var(--mu27-t1);--muted:var(--mu27-t2);--sub:var(--mu27-t2);--line:var(--mu27-br2);
+ --brand:var(--mu27-acc);--accent:var(--mu27-acc-text);--button:var(--mu27-acc-btn);--focus:var(--mu27-acc-text);
+ --good:var(--mu27-ok);--green:var(--mu27-ok);--bad:var(--mu27-bad);--yellow:var(--mu27-warn);--radius:14px;--r:14px;
+ --title:'Literata',Georgia,serif;--body:'Space Grotesk',system-ui,-apple-system,sans-serif;--mono:'IBM Plex Mono',monospace;
+ --ease:cubic-bezier(.22,.61,.36,1);
+ --mu26-bg:var(--mu27-card);--mu26-text:var(--mu27-t1);--mu26-muted:var(--mu27-t2);--mu26-border:var(--mu27-br2);--mu26-tint:var(--mu27-acc-text);--mu26-focus:var(--mu27-acc-text);--mu26-active:var(--mu27-card2);
+ font:400 16px/1.6 var(--body);background:var(--mu27-bg);color:var(--mu27-t1);-webkit-font-smoothing:antialiased;
+}
+body.mu27-unified a{color:var(--mu27-acc-text)}
+body.mu27-unified main{max-width:1200px;padding-top:4rem}
+body.mu27-unified .intro{display:block;width:100%;max-width:none;text-align:center;margin:0 0 2rem;padding:0;background:none;border:0}
+body.mu27-unified .intro .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font:700 .72rem/1.5 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mu27-acc-text);margin:0 0 .8rem}
+body.mu27-unified .intro .eyebrow::before{content:'';width:18px;height:2px;border-radius:99px;background:linear-gradient(90deg,var(--mu27-acc),var(--mu27-acc2));flex-shrink:0}
+body.mu27-unified .intro h1{font:900 clamp(1.9rem,4vw,2.8rem)/1.1 'Literata',Georgia,serif;letter-spacing:-.6px;color:var(--mu27-t1);margin:.5rem auto 1.1rem;max-width:850px;text-wrap:balance}
+body.mu27-unified .intro h1 .accent{color:var(--mu27-acc);font:inherit}
+body.mu27-unified .intro>p:not(.eyebrow),body.mu27-unified .intro>div:first-child>p:not(.eyebrow){max-width:640px;margin:0 auto 1.2rem;color:var(--mu27-t2);font:400 1.02rem/1.75 'Space Grotesk',sans-serif;text-wrap:pretty}
+body.mu27-unified .intro .stats,body.mu27-unified .intro .intro-meta,body.mu27-unified .intro .intro-stats,body.mu27-unified .intro .national-stats{justify-content:center;margin:1rem auto 0;border-left:0;padding:0;flex-wrap:wrap}
+body.mu27-unified .intro .intro-stats{display:flex;gap:18px 32px;min-width:0}
+body.mu27-unified .intro .intro-stats strong,body.mu27-unified .intro .stats strong,body.mu27-unified .intro .national-stats strong{font-family:'Literata',Georgia,serif;color:var(--mu27-acc);font-weight:900}
+body.mu27-unified .intro .program{text-align:left;margin:1.3rem auto 0;max-width:100%}
+body.mu27-unified .intro .program h2{font-size:1.4rem}
+body.mu27-unified main h2{font-family:'Literata',Georgia,serif;color:var(--mu27-t1);font-weight:900;letter-spacing:-.4px}
+body.mu27-unified main h3{font-family:'Literata',Georgia,serif;color:var(--mu27-t1)}
+body.mu27-unified .panel:not(#teacher):not(#practice):not(#contribution),body.mu27-unified .today-card,body.mu27-unified .catalog-shell,body.mu27-unified .compare,body.mu27-unified .lab,body.mu27-unified .scenario-card{border-color:var(--mu27-br2);border-radius:var(--mu27-radius);box-shadow:var(--mu27-shadow-card)}
+body.mu27-unified main :is(button.primary,a.primary,button.btn-primary,a.btn-primary){position:relative;overflow:hidden;background:var(--mu27-acc-btn);color:#fff;border:1px solid var(--mu27-bra);border-radius:var(--mu27-radius);box-shadow:0 4px 24px rgba(232,99,42,.20),0 0 0 1px var(--mu27-br) inset;font-family:'Space Grotesk',sans-serif;font-weight:700;transition:transform var(--mu27-transition),box-shadow var(--mu27-transition),background var(--mu27-transition)}
+body.mu27-unified main :is(button.primary,a.primary,button.btn-primary,a.btn-primary)::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-22deg);transition:left .55s ease}
+body.mu27-unified main :is(button.primary,a.primary,button.btn-primary,a.btn-primary):hover:not(:disabled){background:var(--mu27-acc-btn);filter:brightness(1.08);transform:translateY(-3px);box-shadow:0 8px 32px rgba(232,99,42,.28)}
+body.mu27-unified main :is(button.primary,a.primary,button.btn-primary,a.btn-primary):hover:not(:disabled)::after{left:130%}
+body.mu27-unified main :is(button.primary,a.primary,button.btn-primary,a.btn-primary):active:not(:disabled){transform:translateY(-1px) scale(.97)}
+body.mu27-unified main :is(button.secondary,button.quiet,button.ghost,a.secondary){border-radius:var(--mu27-radius-sm);border-color:var(--mu27-br2);color:var(--mu27-t1);transition:background var(--mu27-transition),border-color var(--mu27-transition),transform var(--mu27-transition)}
+body.mu27-unified main :is(button,input,select,textarea):focus-visible,body.mu27-unified a:focus-visible{outline:2px solid var(--mu27-acc-text);outline-offset:3px}
+body.mu27-unified :is(.tabs,.section-nav,.area-tabs,.module-tabs,.workspace-nav) button[aria-pressed=true]{color:var(--mu27-acc-text);border-color:var(--mu27-bra);background:var(--mu27-adim)}
+/* Original glass navigation is now common to all new tools; selectors isolated from internal tabs. */
+body.mu27-unified .mu27-sitehead{position:sticky;top:0;z-index:50;width:100%;min-height:59px;padding:.75rem 2.5rem;display:flex;align-items:center;gap:1.4rem;box-sizing:border-box;
+ background:linear-gradient(100deg,rgba(232,99,42,.07) 0%,transparent 34%,transparent 66%,rgba(78,128,220,.06) 100%),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.015) 42%,rgba(0,0,0,.07)),rgba(6,11,30,.10);
+ backdrop-filter:blur(26px) saturate(1.5) brightness(1.07);-webkit-backdrop-filter:blur(26px) saturate(1.5) brightness(1.07);border-bottom:1px solid rgba(255,255,255,.1);border-radius:0 0 22px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),0 10px 30px -8px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.04)}
+body.mu27-unified .mu27-sitehead::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(130% 200% at 12% -50%,rgba(255,255,255,.13),transparent 55%)}
+body.mu27-unified .mu27-sitehead::after{content:'';position:absolute;top:0;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35) 35%,rgba(255,255,255,.22) 65%,transparent);pointer-events:none}
+html[data-theme=light] body.mu27-unified .mu27-sitehead{background:linear-gradient(100deg,rgba(232,99,42,.055),transparent 40%),linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.3) 42%,rgba(0,0,0,.03)),rgba(245,247,252,.5);border-color:rgba(0,0,0,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 30px -10px rgba(0,0,0,.12)}
+html[data-theme=gray] body.mu27-unified .mu27-sitehead{background:linear-gradient(100deg,rgba(232,99,42,.05),transparent 40%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.012) 42%,rgba(0,0,0,.09)),rgba(24,24,27,.4)}
+html[data-theme=black] body.mu27-unified .mu27-sitehead{background:linear-gradient(100deg,rgba(232,99,42,.05),transparent 38%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.012) 42%,rgba(0,0,0,.12)),rgba(0,0,0,.34)}
+.mu27-sitehead .mu27-logo{display:flex;align-items:center;gap:.65rem;flex-shrink:0;text-decoration:none;color:var(--mu27-t1)}
+.mu27-sitehead .mu27-logo-ico{font:italic 900 2.1rem/1 'Literata',Georgia,serif;color:var(--mu27-acc);margin-right:.3rem}
+.mu27-sitehead .mu27-logo-text{font:900 1.25rem/1 'Literata',Georgia,serif;letter-spacing:.08em;color:var(--mu27-t1)}
+.mu27-sitehead .mu27-logo-text b{color:var(--mu27-acc);font-weight:900}
+body.mu27-unified .mu27-sitehead .mu27-navlinks{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.2rem;flex-wrap:nowrap}
+.mu27-sitehead .mu27-navlinks a{position:relative;color:var(--mu27-t2);font:500 1.02rem/1.4 'Space Grotesk',sans-serif;text-decoration:none;padding:.38rem .85rem;border-radius:11px;white-space:nowrap}
+.mu27-sitehead .mu27-navlinks a::after{content:'';position:absolute;left:.8rem;right:.8rem;bottom:.15rem;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--mu27-acc),var(--mu27-acc2));transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.mu27-sitehead .mu27-navlinks a:hover::after,.mu27-sitehead .mu27-navlinks a[aria-current=page]::after{transform:scaleX(1)}
+.mu27-sitehead .mu27-navright{display:flex;align-items:center;gap:.9rem;margin-left:auto;position:relative;flex-shrink:0}
+.mu27-sitehead details{position:relative;margin:0;padding:0;box-shadow:none;border:0;background:none}
+.mu27-sitehead summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;color:var(--mu27-t2);font:600 .95rem 'Space Grotesk',sans-serif;min-height:38px;padding:6px 9px;border-radius:10px}
+.mu27-sitehead summary::-webkit-details-marker{display:none}.mu27-sitehead summary:hover{background:var(--mu27-lay2);color:var(--mu27-t1)}
+.mu27-sitehead .mu27-gear summary{border:1px solid var(--mu27-br2);background:var(--mu27-lay2);width:38px;padding:0}
+.mu27-sitehead .mu27-pop{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 22px));max-height:70vh;overflow:auto;z-index:80;padding:.5rem;background:var(--mu27-card);border:1px solid var(--mu27-br2);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.36);animation:mu27-menu .18s ease}
+.mu27-sitehead .mu27-pop a,.mu27-sitehead .mu27-pop button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:44px;border:0;border-radius:9px;padding:.6rem .75rem;color:var(--mu27-t1);background:none;text-decoration:none;font:500 .93rem 'Space Grotesk',sans-serif;box-shadow:none}
+.mu27-sitehead .mu27-pop a:hover,.mu27-sitehead .mu27-pop button:hover,.mu27-sitehead .mu27-pop [aria-pressed=true]{background:var(--mu27-lay2);color:var(--mu27-acc-text)}
+.mu27-sitehead .mu27-pop .mu27-menu-kicker{display:block;color:var(--mu27-t3);font:500 .7rem 'IBM Plex Mono',monospace;padding:.5rem .75rem;text-transform:uppercase;letter-spacing:.07em}
+.mu27-sitehead .mu27-menu-icon{font:900 1rem 'Literata',Georgia,serif;color:var(--mu27-acc);width:20px;text-align:center}
+.mu27-sitehead .mu27-menu-primary{display:none}
+body.mu27-unified .mu27-context{margin:0 auto 1.1rem;text-align:left;max-width:1200px;color:var(--mu27-t3);font:.75rem/1.5 'IBM Plex Mono',monospace}
+body.mu27-unified .mu27-context a{color:var(--mu27-t2)}
+@keyframes mu27-menu{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes mu27-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes mu27-panel{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:none}}
+.mu27-reveal{animation:mu27-rise .8s cubic-bezier(.16,1,.3,1) both}
+.mu27-panel-in{animation:mu27-panel .28s cubic-bezier(.22,.61,.36,1) both}
+@media(max-width:1050px){body.mu27-unified .mu27-sitehead .mu27-navlinks{display:none}.mu27-sitehead .mu27-menu-primary{display:block}}
+@media(max-width:640px){body.mu27-unified .mu27-sitehead{padding:.65rem 1rem;gap:.4rem}.mu27-sitehead .mu27-logo{gap:.25rem}.mu27-sitehead .mu27-logo-ico{font-size:1.65rem;margin:0}.mu27-sitehead .mu27-logo-text{font-size:1rem;letter-spacing:.045em}.mu27-sitehead .mu27-navright{gap:.4rem}.mu27-sitehead .mu27-pop{right:0}.mu27-sitehead .mu27-menu-pop{right:-50px}.mu27-sitehead summary,.mu27-sitehead .mu27-gear summary{min-width:40px;min-height:44px}.mu27-sitehead .mu27-menu-label{font-size:.85rem}body.mu27-unified main{padding:2.4rem 1rem 3rem}body.mu27-unified .intro h1{font-size:clamp(1.85rem,6vw,2.25rem)}body.mu27-unified .intro{margin-bottom:1.7rem}}
+@media(max-width:350px){body.mu27-unified .mu27-sitehead{padding-inline:.65rem}.mu27-sitehead .mu27-logo-text{font-size:.9rem}.mu27-sitehead .mu27-navright{gap:2px}.mu27-sitehead .mu27-menu-label{font-size:.78rem}.mu27-sitehead .mu27-logo-ico{font-size:1.45rem}}
+@media(prefers-reduced-motion:reduce){.mu27-reveal,.mu27-panel-in,.mu27-sitehead .mu27-pop{animation:none!important}body.mu27-unified main :is(button.primary,a.primary,button.btn-primary,a.btn-primary)::after{display:none!important}body.mu27-unified main :is(button.primary,a.primary,button.btn-primary,a.btn-primary){transition:none!important;transform:none!important}}
+
+/* The module stands on its own: no shared preview files or future menu destinations. */
+.mu27-gear summary{font-size:1.25rem}
+.mu27-sitehead summary:focus-visible{outline:2px solid var(--mu27-acc-text);outline-offset:3px}
+body.mu27-unified main .intro .stats{color:var(--mu27-t2)}
+body.mu27-unified main .intro .stats div{font-family:var(--body)}
+body.mu27-unified .view:not([hidden]){animation:mu27-panel .28s cubic-bezier(.22,.61,.36,1) both}
+@media(prefers-reduced-motion:reduce){body.mu27-unified .view:not([hidden]){animation:none}}
+@media print{body.mu27-unified .mu27-sitehead,body.mu27-unified .mu27-context{display:none!important}}
