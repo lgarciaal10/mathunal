@@ -46,7 +46,7 @@ for (const lang of ['es','en']) for(const theme of ['dark','gray','black','light
 
  assert.equal(saved.history.length,15);
  d.querySelector('.mu27-gear [data-theme=light]').click();assert.equal(d.documentElement.dataset.theme,'light');assert.equal(w.localStorage.getItem('mu-theme'),'light');
- for(const a of d.querySelectorAll('a[href]')) assert.ok(['/','#main','/#home','/#formulas','/#simulacros','/#diagnostico','/biblioteca/','/#materias','/#promedio','/#calendario','/aprender-interactivo/'].includes(a.getAttribute('href')),a.href);
+ for(const a of d.querySelectorAll('a[href]')) assert.ok(['/','#main','/#home','/#formulas','/#simulacros','/#diagnostico','/biblioteca/','/#materias','/#promedio','/#calendario','/aprender-interactivo/','/malla/','/herramientas-academicas/','/docentes/','/#aportar','/#comunidad','/#apoyar','/#acerca'].includes(a.getAttribute('href')),a.href);
  dom.window.close();
  console.log('PASS DOM: '+lang+'/'+theme+' (15 familias + dilución específica, estado, pistas, corrección y precisión)');
 }

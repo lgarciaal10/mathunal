@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es-CO" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060B1E">
+<title>{{NOMBRE}} · mecanismos en movimiento</title>
+<meta name="description" content="Explora 20 mecanismos, cambia sus dimensiones y comprueba su movimiento en un taller interactivo.">
+<link rel="canonical" href="https://mathunal.com/kinema/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MathUNAL">
+<meta property="og:title" content="{{NOMBRE}} · mecanismos en movimiento"><meta property="og:description" content="Explora 20 mecanismos y un taller de cinemática interactivo."><meta property="og:url" content="https://mathunal.com/kinema/">
+<meta property="og:image" content="https://mathunal.com/og-image.png">
+<link rel="icon" href="/favicon.png">
+<script>try{const t=localStorage.getItem('mu-theme')||localStorage.getItem('kinema-tema');if(['dark','gray','black','light'].includes(t))document.documentElement.dataset.theme=t;if(localStorage.getItem('mu-lang')==='en')document.documentElement.lang='en'}catch(e){}</script>
+<style>
+/*FUENTES*/
+:root{--bg:#060B1E;--card:#0E1D3C;--in:#0A1630;--ink:#EEF2FF;--mut:#97A8D4;--line:#1D3159;--acc:#E8632A;--onacc:#060B1E;--b:#7DB0FF;--g:#5BD08A;--w:#EEF2FF;--bad:#E5484D;
+ --t:'Literata',Georgia,serif;--s:'Space Grotesk',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=gray]{--bg:#292930;--card:#35353D;--in:#2F2F36;--ink:#FAFAFC;--mut:#B4B4C2;--line:#60606A;--b:#8FC1FF;--g:#73DF9B;--w:#FAFAFC;--bad:#F98585}
+:root[data-theme=black]{--bg:#000000;--card:#0D0D0D;--in:#060606;--ink:#F5F5F5;--mut:#A6A6A6;--line:#454545;--b:#7DB0FF;--g:#5BD08A;--w:#F5F5F5;--bad:#F87171}
+:root[data-theme=light]{--bg:#F4F6FB;--card:#FFFFFF;--in:#EDF1F9;--ink:#0B1230;--mut:#4D5C86;--line:#D5DDEE;--acc:#C04309;--onacc:#FFFFFF;--b:#2A5FD8;--g:#0F7A37;--w:#0B1230;--bad:#C62F35;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--s);min-height:100vh;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--t);font-weight:900;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h4{margin:0 0 12px;font:600 15px var(--s)}
+.sp{flex:1}
+/* barra */
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;height:60px}
+.brand{display:flex;align-items:center;gap:11px;min-height:44px;text-decoration:none;font:900 21px var(--t);letter-spacing:-.01em}
+.brand svg{width:28px;height:28px}
+.ib{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .15s;padding:0}
+.ib svg,.btn svg,.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib:hover,.btn:hover,.chip:hover,.back:hover{border-color:var(--mut)}
+/* portada */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding:40px 0 34px}
+.hero h1{font-size:clamp(33px,4.6vw,54px);line-height:1.08}
+.hero p{margin:18px 0 0;color:var(--mut);font-size:17.5px;max-width:48ch}
+#feat{display:block;text-decoration:none;border-radius:18px}
+#hcv{display:block;width:100%;height:300px}
+#feat span{display:block;text-align:center;color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{font-weight:500;font-size:15px;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:transparent;cursor:pointer;transition:border-color .15s}
+.chip i{font:500 13px var(--m);color:var(--mut);margin-left:7px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}.chip[aria-pressed=true] i{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding-bottom:44px}
+.card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;text-decoration:none;background:var(--card);border:1px solid var(--line);transition:border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--acc)}
+.th{display:block;width:100%;aspect-ratio:16/10}
+.meta{padding:4px 20px 20px}
+.meta h3{font-size:19.5px;line-height:1.25;margin-bottom:5px}
+.meta p{margin:0;color:var(--mut);font-size:15px;line-height:1.45}
+footer{padding:22px 0 48px;border-top:1px solid var(--line);color:var(--mut);font-size:14.5px}
+footer p{margin:0;max-width:75ch}
+/* detalle */
+.dnav{display:flex;align-items:center;gap:10px;padding:18px 0}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;min-height:42px;padding:0 16px 0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+#cnt{font:500 14px var(--m);color:var(--mut);min-width:62px;text-align:center}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);gap:20px;padding-bottom:50px;align-items:start}
+.left,.right{display:grid;gap:18px;min-width:0}
+.c2,.stage{border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.c2{padding:20px 22px}
+.stage{position:relative;overflow:hidden}
+#big{display:block;width:100%;height:clamp(300px,54vh,520px)}
+.ro{display:flex;flex-wrap:wrap;gap:12px 30px;padding:14px 22px 16px;border-top:1px solid var(--line)}
+.pill span{display:block;color:var(--mut);font-size:13.5px;line-height:1.3}
+.pill b{display:block;font:500 17px/1.35 var(--m);font-variant-numeric:tabular-nums}
+.pill.tx b{font:600 16px/1.45 var(--s)}.pill.lg b{white-space:nowrap}
+.fsb{position:absolute;top:12px;right:12px}
+.trans{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:7px 15px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:500;font-size:15px;line-height:1.25;cursor:pointer;transition:border-color .15s}
+.trans .btn{background:var(--card)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600;min-width:128px}.btn.pri svg{fill:currentColor;stroke:none}
+.btn[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.spd{display:flex;margin-left:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:3px}
+.spd .btn{min-height:34px;min-width:46px;padding:0 9px;border:0;border-radius:9px;background:none;font:500 14px var(--m);color:var(--mut)}
+.spd .btn[aria-pressed=true]{background:var(--in);color:var(--ink);box-shadow:none}
+#head h2{font-size:clamp(28px,3vw,38px);line-height:1.1}
+#head p{margin:8px 0 0;color:var(--mut);font-size:17px;line-height:1.45}
+.row{display:grid;grid-template-columns:1fr auto;gap:0 10px;margin-bottom:10px}
+.row label{font-size:15px}.row output{font:500 15px var(--m);font-variant-numeric:tabular-nums}
+.row input{grid-column:1/3;width:100%;margin:0;-webkit-appearance:none;appearance:none;height:26px;background:transparent;cursor:pointer}
+.row input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(var(--acc),var(--acc)) 0/var(--f,50%) 100% no-repeat var(--line)}
+.row input::-moz-range-track{height:4px;border-radius:4px;background:var(--line)}.row input::-moz-range-progress{height:4px;border-radius:4px;background:var(--acc)}
+.row input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--acc);border:3px solid var(--card);box-shadow:0 0 0 1px var(--acc)}
+.row input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--acc);border:3px solid var(--card);box-shadow:0 0 0 1px var(--acc)}
+.pb{display:flex;flex-wrap:wrap;gap:8px}
+.lbl{display:block;margin:16px 0 8px;color:var(--mut);font-size:14.5px}
+.hint{margin:14px 0 0;color:var(--mut);font-size:15px;line-height:1.5}
+.labt{margin:14px 0 0;font-size:15.5px;line-height:1.5}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.pchips .btn{min-height:38px;padding:5px 13px;font-size:14.5px}
+.phd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-bottom:8px}.phd h4{margin:0;flex:1 1 auto}
+.leg{display:flex;gap:16px;color:var(--mut);font-size:14px}.leg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle;background:var(--b)}.leg span+span i{background:var(--mut)}
+#plot{display:block;width:100%;height:220px;cursor:ew-resize;touch-action:pan-y}
+.tbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px 22px}.tb span{display:block;color:var(--mut);font-size:13.5px}.tb b{font:500 16px var(--m);font-variant-numeric:tabular-nums}
+.info p{margin:0 0 14px}
+.eq{margin:4px 0 10px;padding:18px;border-radius:14px;background:var(--in);text-align:center;font-size:17px}.eq svg{display:inline-block;max-width:100%;height:auto;vertical-align:middle}
+.info .sm{color:var(--mut);font-size:14.5px;line-height:1.5}
+.info .sm b{font:500 14px var(--m);color:var(--ink)}
+.use{margin:0;padding:0;list-style:none}.use li{padding:12px 0;border-top:1px solid var(--line)}.use li:first-child{padding-top:0;border-top:0}.use li:last-child{padding-bottom:0}
+.use b{display:block;font-weight:600}.use span{color:var(--mut);font-size:15px;line-height:1.45;display:block}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;gap:9px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}details[open] summary::before{transform:rotate(45deg)}
+details p,details ul{margin:0 0 8px;color:var(--mut);font-size:15px;line-height:1.5}details ul{padding-left:18px}details li{margin-bottom:5px}details a{text-underline-offset:3px}
+.kbd{margin:0;color:var(--mut);font-size:14px}.kbd b{color:var(--ink);font-weight:600}
+/* pantalla completa (la propia usa .fs) */
+.stage:fullscreen{border:0;border-radius:0;background:var(--bg);display:flex;flex-direction:column}
+.stage.fs{position:fixed;inset:0;margin:0!important;z-index:60;border:0;border-radius:0;background:var(--bg);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);display:flex;flex-direction:column}
+.stage:fullscreen #big,.stage.fs #big{flex:1 1 0;min-height:0;height:0}
+.stage.fs .fsb{top:calc(env(safe-area-inset-top,0px) + 12px)}
+body.lock{overflow:hidden}body.lock .top{display:none}
+/* celular, tableta vertical y pantallas bajas: el mecanismo queda fijo arriba y todas las lecturas a la vista */
+@media(max-width:940px),(max-height:500px){
+ .hero{grid-template-columns:1fr;padding:28px 0 24px}#feat{display:none}
+ body.indet .top{position:static}
+ .dnav{padding:12px 0}
+ .dgrid{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+ .left,.right{display:contents}
+ #head{order:0}.stage{order:1}.trans{order:2}#ctl{order:3}#lab{order:4}#plc{order:5}#tbc{order:6}.info{order:7}#usc{order:8}.kbd{order:9}
+ .stage{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;margin:0 -24px;border-width:1px 0;border-radius:0 0 18px 18px;box-shadow:0 10px 18px -14px rgba(0,0,0,.5)}
+ #big{height:clamp(190px,34vh,430px);height:clamp(190px,34svh,430px)}
+ .ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px;padding:9px 24px 11px}
+ .pill span{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill b,.pill.tx b{font-size:15px;line-height:1.3}.pill.lg b{font-size:14px;letter-spacing:-.04em}
+}
+@media(max-width:600px){
+ .wrap{padding:0 16px}.stage{margin:0 -16px}.ro{padding-left:16px;padding-right:16px}.c2{padding:18px}
+ .hero p{font-size:16.5px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 18px;padding:3px 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto}
+ .trans{gap:6px}.btn.pri{min-width:44px;width:44px;padding:0}.btn.pri span,#tr span{display:none}#rs,#tr{padding:0;width:44px}
+ .spd .btn{min-width:42px;padding:0 4px}
+ #plot{height:200px}
+}
+/* celular acostado: mecanismo a la izquierda, controles a la derecha */
+@media(max-height:500px) and (orientation:landscape){
+ .wrap{max-width:none;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}
+ body.indet .top{display:none}
+ .dnav{padding:8px 0}
+ .dgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:14px;align-items:start}
+ .stage{grid-column:1;grid-row:1/span 9;top:calc(env(safe-area-inset-top,0px) + 6px);margin:0;border-width:1px;border-radius:16px}
+ #head,.trans,#ctl,#lab,#plc,#tbc,.info,#usc{grid-column:2;min-width:0}
+ .trans{flex-wrap:wrap}.spd{margin-left:0}
+ #big{height:calc(100vh - 176px);height:calc(100svh - 176px)}.ro{padding:8px 14px 9px;gap:4px 14px}
+}
+@media(pointer:coarse){
+ .btn,.chip,.back,.pchips .btn{min-height:44px}.pchips .btn{min-width:48px}.ib{width:44px;height:44px}.spd .btn{min-height:40px}
+ .row input{height:44px;touch-action:pan-y}
+ .row input::-webkit-slider-thumb{width:26px;height:26px;margin-top:-11px}
+ .row input::-moz-range-thumb{width:20px;height:20px}
+ .kbd{display:none}
+ details li{list-style:none}details ul{padding:0}details a{display:flex;align-items:center;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Keep original visual identity; permit long English labels and narrow touch targets. */
+.bar{gap:8px}.mainlink{font:700 13px var(--s);text-decoration:none;white-space:nowrap}.mainlink b{color:var(--acc)}#lang{font:600 13px var(--s)}.bar .sp{min-width:0}
+.ro .pill{min-width:0}.pill.lg b{white-space:normal;overflow-wrap:anywhere}.pill.tx b{overflow-wrap:anywhere}
+@media(max-width:600px){
+ .ro{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}.pill span{white-space:normal;overflow:visible}.pill b{overflow-wrap:anywhere}
+ .trans{flex-wrap:wrap}.spd{margin-left:auto}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}.meta{overflow-wrap:anywhere}
+ .dnav{gap:6px}#cnt{min-width:48px}.back{padding:0 10px}.bar{gap:6px}.brand{gap:6px;font-size:18px}.brand svg{width:25px;height:25px}
+}
+@media(pointer:coarse){.spd .btn{min-height:44px}}
+@media(max-width:340px){.mainlink{font-size:11px}.trans{gap:5px}.spd .btn{min-width:44px}.spd{padding:2px}.c2{padding:16px}.pill span{font-size:12px}.pill b,.pill.tx b{font-size:14px}.stage:not(.fs){position:relative;top:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>/*TRAZOS*/</defs></svg>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#galeria" aria-label="{{NOMBRE}}, inicio"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 23 13 9l13 5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 28h10" stroke="var(--mut)" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="23" r="3.2" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="13" cy="9" r="3.2" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="26" cy="14" r="3.6" fill="var(--acc)"/></svg>{{NOMBRE}}</a>
+  <div class="sp"></div>
+  <a class="mainlink" href="/#home" aria-label="Inicio de MathUNAL" title="Inicio de MathUNAL">MATH<b>UNAL</b></a>
+  <button id="lang" class="ib" aria-label="Cambiar idioma" title="Cambiar idioma">EN</button>
+  <button id="thm" class="ib" aria-label="Cambiar tema" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div></header>
+
+<main id="gal" class="wrap">
+  <section class="hero">
+    <div><h1>Mira cómo se mueve cada mecanismo</h1>
+    <p>Abre uno, cambia sus medidas y sigue la trayectoria, la velocidad y la aceleración mientras se mueve. Los números en pantalla se comprueban contra soluciones cerradas y derivadas numéricas.</p></div>
+    <a id="feat" href="#jansen"><canvas id="hcv" role="img" aria-label="Pata de Jansen caminando"></canvas><span>Pata de Jansen, un solo motor y ocho eslabones</span></a>
+  </section>
+  <div class="chips" id="flt" role="group" aria-label="Filtrar por familia"></div>
+  <div class="grid" id="grid"></div>
+  <footer><p>Material original (MathUNAL). Modelo didáctico, no certificación de diseño.</p><p>Se calculan posiciones, velocidades y aceleraciones de mecanismos ideales, sin masas ni fricción. El cuatro barras también calcula pares y fuerzas estáticas. Las longitudes no tienen unidad, salvo en ese cálculo, donde van en milímetros.</p></footer>
+</main>
+
+<main id="det" class="wrap" hidden>
+  <div class="dnav">
+    <a class="back" href="#galeria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Galería</a><div class="sp"></div>
+    <button id="prv" class="ib" aria-label="Mecanismo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><span id="cnt"></span><button id="nxt" class="ib" aria-label="Mecanismo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+  </div>
+  <div class="dgrid">
+    <div class="left">
+      <div class="stage"><canvas id="big" role="img" aria-label="Animación del mecanismo"></canvas><div class="ro" id="ro" aria-live="off"></div><button id="fsb" class="ib fsb" aria-label="Pantalla completa" title="Pantalla completa (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="trans"><button id="pp" class="btn pri"></button>
+        <button id="rs" class="btn" aria-label="Reiniciar" title="Reiniciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"/></svg></button>
+        <button id="tr" class="btn" aria-pressed="true" aria-label="Estela" title="Estela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c3-9 8-9 9-4s4 3 6-4"/><circle cx="19" cy="8" r="1.6" fill="currentColor"/></svg><span>Estela</span></button>
+        <div class="spd" id="spd" role="group" aria-label="Velocidad"></div></div>
+      <div class="c2" id="plc"><div class="pchips" id="pch"></div><div class="phd"><h4 id="plh"></h4><div class="leg" id="leg"></div></div><canvas id="plot" role="img" aria-label="Gráfica del movimiento. Arrastra para mover el mecanismo"></canvas></div>
+      <div class="c2" id="tbc"><h4>Velocidades y aceleraciones con ω₂ = 1 rad/s</h4><div class="tbl" id="tbl"></div></div>
+      <div class="c2" id="usc"><h4>Dónde se usa</h4><ul class="use" id="duse"></ul><details><summary>Fuentes</summary><ul id="dsrc"></ul></details></div>
+      <p class="kbd"><b>Espacio</b> pausa, <b>← →</b> cambia de mecanismo, <b>+ −</b> velocidad, <b>F</b> pantalla completa, <b>Esc</b> galería. Arrastra sobre la gráfica para mover el mecanismo a mano.</p>
+    </div>
+    <div class="right">
+      <div id="head"><h2 id="dnm"></h2><p id="dsub"></p></div>
+      <div class="c2" id="ctl"><div id="sld"></div></div>
+      <div class="c2" id="lab"><h4>Prueba esto</h4><div class="pb" id="labb"></div><p class="labt" id="labt" aria-live="polite"></p></div>
+      <div class="c2 info"><h4>Cómo funciona</h4><p id="dtxt"></p><div class="eq" id="deq"></div><p class="sm" id="dleg"></p><p class="sm" id="dmob"></p><p class="sm" id="dcol">En el dibujo, naranja es la entrada y el punto que se sigue, azul lo que se mueve y verde la referencia.</p>
+        <details><summary>Cómo se comprobó</summary><p id="dver"></p></details></div>
+    </div>
+  </div>
+</main>
+
+<script>
+/*MATEMATICA*/
+/*CONTENIDO*/
+/*ECUACIONES*/
+/*INTERFAZ*/
+</script>
+</body>
+</html>
