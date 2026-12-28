@@ -1,0 +1,58 @@
+/* Sólo la cabecera de Biblioteca. Vidrio y marca originales de main 08ec015
+   (index.html, NAV). El submenú, preferencias y flujo del documento se conservan. */
+.bib-header{
+  position:relative;z-index:100;
+  --bib-nav-ink:#F0F4FF;--bib-nav-muted:#94ADDA;--bib-nav-acc:#E8632A;
+  --bib-nav-accent-contrast:var(--bib-nav-acc);
+  background:linear-gradient(100deg,rgba(232,99,42,.07) 0%,transparent 34%,transparent 66%,rgba(78,128,220,.06) 100%),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.015) 42%,rgba(0,0,0,.07)),rgba(6,11,30,.10);
+  backdrop-filter:blur(26px) saturate(1.5) brightness(1.07);
+  -webkit-backdrop-filter:blur(26px) saturate(1.5) brightness(1.07);
+  border-bottom:1px solid rgba(255,255,255,.10);border-radius:0 0 22px 22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),0 10px 30px -8px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.04);
+  transition:background .35s,box-shadow .35s,backdrop-filter .35s,padding .3s;
+}
+.bib-header::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(130% 200% at 12% -50%,rgba(255,255,255,.13),transparent 55%)}
+.bib-header::after{content:'';position:absolute;top:0;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.35) 35%,rgba(255,255,255,.22) 65%,transparent 100%);pointer-events:none;border-radius:999px}
+html[data-theme="gray"] .bib-header{
+  --bib-nav-ink:#FAFAFC;--bib-nav-muted:#B4B4C2;--bib-nav-acc:#E8632A;--bib-nav-accent-contrast:#FF9B70;
+  background:linear-gradient(100deg,rgba(232,99,42,.05) 0%,transparent 40%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 42%,rgba(0,0,0,.09)),rgba(24,24,27,.40);
+  backdrop-filter:blur(24px) saturate(1.15) brightness(1.04);-webkit-backdrop-filter:blur(24px) saturate(1.15) brightness(1.04)
+}
+html[data-theme="black"] .bib-header{
+  --bib-nav-ink:#F5F5F5;--bib-nav-muted:#9A9A9A;
+  background:linear-gradient(100deg,rgba(232,99,42,.05) 0%,transparent 38%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.012) 42%,rgba(0,0,0,.12)),rgba(0,0,0,.34);
+  backdrop-filter:blur(24px) saturate(1.1) brightness(1.04);-webkit-backdrop-filter:blur(24px) saturate(1.1) brightness(1.04)
+}
+html[data-theme="light"] .bib-header{
+  --bib-nav-ink:#0A0F1C;--bib-nav-muted:#3A4A65;--bib-nav-acc:#A63A08;
+  background:linear-gradient(100deg,rgba(232,99,42,.055) 0%,transparent 40%),linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.30) 42%,rgba(0,0,0,.03)),rgba(245,247,252,.5);
+  border-bottom:1px solid rgba(0,0,0,.06);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.04),0 12px 30px -10px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.03)
+}
+html[data-theme="light"] .bib-header::before{background:radial-gradient(130% 200% at 12% -50%,rgba(255,255,255,.5),transparent 55%)}
+html[data-theme="light"] .bib-header::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),rgba(255,255,255,.6),transparent)}
+.bib-header .header-inner{max-width:none;padding:.75rem 2.5rem;gap:1.4rem;position:relative;flex-wrap:nowrap;align-items:center}
+.bib-header .logo{display:flex;align-items:center;gap:.65rem;flex-shrink:0;text-decoration:none;letter-spacing:normal}
+.bib-header .logo-ico{background:transparent;box-shadow:none;border-radius:0;flex-shrink:0;display:flex;align-items:center;font-family:Literata,Georgia,serif;font-style:italic;font-weight:900;font-size:2.1rem;color:var(--bib-nav-accent-contrast);line-height:1;padding:0;margin-right:.3rem;transition:transform .35s cubic-bezier(.22,1,.36,1);animation:bibLogoFloat 5s ease-in-out infinite}
+.bib-header .logo:hover .logo-ico{transform:translateY(-2px) rotate(-6deg);animation:none}
+@keyframes bibLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.bib-header .logo-txt{display:flex;align-items:baseline;gap:0;line-height:1;margin:0}
+.bib-header .logo-m,.bib-header .logo-u{font-family:Literata,Georgia,serif;font-weight:900;font-size:1.25rem;letter-spacing:.08em;line-height:1;margin:0}
+.bib-header .logo-m{color:var(--bib-nav-ink)}
+.bib-header .logo-u{color:var(--bib-nav-accent-contrast)}
+.bib-header .mus-barra{flex:1;justify-content:center;position:relative;min-width:0;--mus-t1:var(--bib-nav-ink);--mus-t2:var(--bib-nav-muted);--mus-acc:var(--bib-nav-accent-contrast)}
+.bib-header .mus-burger{
+  width:44px;height:44px;min-width:44px;min-height:44px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);
+  color:var(--bib-nav-muted);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:all .18s;padding:0
+}
+.bib-header .mus-burger:hover{background:rgba(255,255,255,.13);color:var(--bib-nav-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 10px rgba(0,0,0,.18)}
+html[data-theme="light"] .bib-header .mus-burger{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.bib-header .subnav{position:relative;padding-bottom:12px}
+.bib-header .subnav a{color:var(--bib-nav-muted)}
+.bib-header .subnav a:hover{color:var(--bib-nav-ink)}
+/* El modal del menú queda por encima del vidrio, lo mismo que el enlace de salto. */
+.skip{z-index:220}
+@media(max-width:1420px){.bib-header .header-inner{gap:.75rem;padding:.75rem 1.25rem}.bib-header .mus-barra{gap:0}}
+@media(max-width:1180px){.bib-header .header-inner{padding:.65rem 1.25rem;gap:.5rem}.mus-ext .bib-header .mus-barra{display:none}.mus-ext .bib-header .mus-burger{display:flex}.bib-header .logo-m,.bib-header .logo-u{font-size:1.15rem}.bib-header .logo-ico{font-size:1.9rem}}
+@media(max-width:480px){.bib-header .header-inner{padding:.6rem .8rem;gap:.35rem}.bib-header .logo{gap:.35rem}.bib-header .logo-ico{font-size:1.65rem;margin-right:.15rem}.bib-header .logo-m,.bib-header .logo-u{font-size:1rem;letter-spacing:.05em}}
+@media(prefers-reduced-motion:reduce){.bib-header,.bib-header *,.bib-header *::before,.bib-header *::after{transition:none!important;animation:none!important}.bib-header .logo:hover .logo-ico{transform:none}}
