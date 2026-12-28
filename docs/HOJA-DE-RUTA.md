@@ -1,6 +1,6 @@
 # Hoja de ruta común
 
-Última revisión: 27 de diciembre de 2026, sobre `main` en `0728423`.
+Última revisión: 27 de diciembre de 2026, sobre `main` en `3a7b722`.
 Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditoría de V27](auditoria-v27-2026-12-26.md).
 
 **Estado: el reparto y el motor de mallas se decidieron el 27 de diciembre, por encargo de Luis. Solo se han aplicado las correcciones de datos del paso 1, con el sí de Luis. Los PR 20 y 21 entraron a `main` ese día. Nada más se fusiona ni se publica sin su sí.**
@@ -93,6 +93,7 @@ Se hicieron fuera de este repositorio.
 | 22 Acceso Pro | Paso 2. Es el siguiente en fusionarse |
 | 23, 24, 25 y 26 Módulos | Fusionados el 27 de diciembre, con el sí de Luis |
 | 28 Enlaces a los módulos | Fusionado el 27 de diciembre, con el sí de Luis. No retiró calculadoras |
+| 29 Filtros del Formulario | Fusionado el 28 de diciembre, con el sí de Luis |
 | 27 Malla y horario | Fusionado el 28 de diciembre, con el sí de Luis |
 | 19 Confianza | No fusionar. Rescatar el paso 2 y cerrar |
 | 18 Admisiones | En espera. Es otro producto |
