@@ -1,0 +1,470 @@
+{
+ "carrera": {
+  "nombre": "Ingeniería Geológica",
+  "universidad": "Universidad Nacional de Colombia",
+  "universidad_corta": "UNAL",
+  "pais": "Colombia",
+  "sede": "Medellín",
+  "facultad": "Facultad de Minas",
+  "slug": "ing-geologica-medellin",
+  "plan": "programa curricular 2026",
+  "version": "2026-borrador",
+  "estado": "borrador",
+  "periodo": "semestre",
+  "fuente": "https://old-minas.medellin.unal.edu.co/images/2026/mallas_pregrado/Actualizadas/Programa_Curricular_Ingeniera_Geologica_2026.pdf",
+  "creditos_totales": 180,
+  "semestres_plan": 10,
+  "componentes": {
+   "F": 44,
+   "P": 100,
+   "L": 36
+  },
+  "tipologias": {
+   "F": "Fundamentación",
+   "P": "Formación disciplinar o profesional",
+   "L": "Libre elección",
+   "*": "Plan de estudios"
+  },
+  "creditos_por_semestre_pdf": [
+   17,
+   19,
+   17,
+   20,
+   18,
+   18,
+   18,
+   19,
+   19,
+   15
+  ],
+  "revision": "2026-11-19"
+ },
+ "aviso": "Borrador: plan 2026 de Ingeniería Geológica según la malla publicada por la Facultad de Minas. Las columnas son niveles calculados por prerrequisitos, no los semestres oficiales. Las materias con nota tienen datos por confirmar. Confirma tu situación con la facultad.",
+ "materias": [
+  {
+   "id": "1000008-M",
+   "nombre": "Geometría Vectorial y Analítica",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": []
+  },
+  {
+   "id": "1000004-M",
+   "nombre": "Cálculo Diferencial",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": []
+  },
+  {
+   "id": "1000003-M",
+   "nombre": "Álgebra Lineal",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [
+    "1000008-M"
+   ]
+  },
+  {
+   "id": "1000005-M",
+   "nombre": "Cálculo Integral",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [
+    "1000004-M"
+   ]
+  },
+  {
+   "id": "3010651",
+   "nombre": "Estadística I",
+   "creditos": 3,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [
+    "1000005-M"
+   ]
+  },
+  {
+   "id": "1000019-M",
+   "nombre": "Física Mecánica",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Física",
+   "prerrequisitos": [
+    "1000004-M",
+    "1000008-M"
+   ]
+  },
+  {
+   "id": "3006829",
+   "nombre": "Química General",
+   "creditos": 3,
+   "tipologia": "F",
+   "componente": "Química",
+   "prerrequisitos": []
+  },
+  {
+   "id": "3010478",
+   "nombre": "Termodinámica General",
+   "creditos": 3,
+   "tipologia": "F",
+   "componente": "Química",
+   "prerrequisitos": [
+    "1000019-M"
+   ]
+  },
+  {
+   "id": "3010435",
+   "nombre": "Fundamentos de Programación",
+   "creditos": 3,
+   "tipologia": "F",
+   "componente": "Herramientas de informática",
+   "prerrequisitos": [
+    "1000003-M"
+   ]
+  },
+  {
+   "id": "3007000",
+   "nombre": "Geología Física",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": []
+  },
+  {
+   "id": "3007714",
+   "nombre": "Mineralogía",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": [
+    "3007000"
+   ]
+  },
+  {
+   "id": "3007767",
+   "nombre": "Elementos de Geología Estructural",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": [
+    "3007000"
+   ]
+  },
+  {
+   "id": "3007473",
+   "nombre": "Mineralogía Óptica",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": [
+    "3007714"
+   ]
+  },
+  {
+   "id": "3007431",
+   "nombre": "Petrología Sedimentaria",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": [
+    "3007473"
+   ]
+  },
+  {
+   "id": "3007773",
+   "nombre": "Petrología Ígnea",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": [
+    "3007473"
+   ]
+  },
+  {
+   "id": "3007772",
+   "nombre": "Petrología Metamórfica",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": [
+    "3007473"
+   ]
+  },
+  {
+   "id": "3007709",
+   "nombre": "Geomorfología",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": [
+    "3007000"
+   ]
+  },
+  {
+   "id": "3007781",
+   "nombre": "Geología de Campo I",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": [
+    "3007714",
+    "3007767"
+   ]
+  },
+  {
+   "id": "3007769",
+   "nombre": "Geología de Campo II",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": [
+    "3007781",
+    "3007773",
+    "3007772",
+    "3007431",
+    "3007471"
+   ]
+  },
+  {
+   "id": "3007768",
+   "nombre": "Estratigrafía",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": [
+    "3007431"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007707",
+   "nombre": "Geofísica",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología básica",
+   "prerrequisitos": [
+    "1000019-M"
+   ],
+   "avance": [
+    {
+     "c": "*",
+     "p": 60
+    }
+   ],
+   "nota": "El PDF lista Física Mecánica y un 60 % de avance del plan para las dos últimas materias de este grupo; se asignó a Geofísica por el orden de la tabla. Verificar."
+  },
+  {
+   "id": "3010437",
+   "nombre": "Introducción a la Ingeniería Geológica",
+   "creditos": 2,
+   "tipologia": "P",
+   "componente": "Geología aplicada",
+   "prerrequisitos": []
+  },
+  {
+   "id": "3007779",
+   "nombre": "Depósitos Minerales y Metalogenia",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología aplicada",
+   "prerrequisitos": [
+    "3007772",
+    "3007773",
+    "3007431"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007718",
+   "nombre": "Rocas y Minerales en la Industria",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología aplicada",
+   "prerrequisitos": [
+    "3007772",
+    "3007773",
+    "3007431"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3010447",
+   "nombre": "Mecánica de Suelos",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Geología aplicada",
+   "prerrequisitos": [
+    "3007000",
+    "1000019-M"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007456",
+   "nombre": "Geomecánica",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología aplicada",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "3010447"
+   ],
+   "nota": "La malla la marca como correquisito de Mecánica de Suelos."
+  },
+  {
+   "id": "3007711",
+   "nombre": "Geotecnia",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología aplicada",
+   "prerrequisitos": [
+    "3007456"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007461",
+   "nombre": "Geología de Campo III",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología aplicada",
+   "prerrequisitos": [
+    "3007769"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007448",
+   "nombre": "Recursos Energéticos",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología aplicada",
+   "prerrequisitos": [
+    "3007431",
+    "3007767"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3006988",
+   "nombre": "Fundamentos de Sistemas de Información Geográfica",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Herramientas de apoyo a la geología",
+   "prerrequisitos": [
+    "3007709"
+   ],
+   "nota": "El PDF lista Geomorfología y un 40 % de avance del plan para las dos materias de este grupo; se asignó por el orden de la tabla. Verificar."
+  },
+  {
+   "id": "3007471",
+   "nombre": "Sensores Remotos",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Herramientas de apoyo a la geología",
+   "prerrequisitos": [],
+   "avance": [
+    {
+     "c": "*",
+     "p": 40
+    }
+   ],
+   "nota": "El PDF lista Geomorfología y un 40 % de avance del plan para las dos materias de este grupo; se asignó por el orden de la tabla. Verificar."
+  },
+  {
+   "id": "3010408",
+   "nombre": "Fundamentos de Proyectos en Ingeniería",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Proyectos en ingeniería",
+   "prerrequisitos": [
+    "3010437"
+   ],
+   "avance": [
+    {
+     "c": "F",
+     "p": 40
+    }
+   ]
+  },
+  {
+   "id": "3010407",
+   "nombre": "Estructuración y Evaluación de Proyectos de Ingeniería",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Proyectos en ingeniería",
+   "prerrequisitos": [
+    "3010408"
+   ],
+   "avance": [
+    {
+     "c": "P",
+     "p": 20
+    }
+   ]
+  },
+  {
+   "id": "3010439",
+   "nombre": "Proyecto Integrado de Ingeniería",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Proyectos en ingeniería",
+   "prerrequisitos": [
+    "3010407"
+   ],
+   "avance": [
+    {
+     "c": "F",
+     "p": 100
+    },
+    {
+     "c": "P",
+     "p": 70
+    }
+   ]
+  },
+  {
+   "id": "3007442",
+   "nombre": "Trabajo de Grado",
+   "creditos": 6,
+   "tipologia": "P",
+   "componente": "Trabajo de grado",
+   "prerrequisitos": [],
+   "avance": [
+    {
+     "c": "P",
+     "p": 80
+    },
+    {
+     "c": "F",
+     "p": 100
+    }
+   ],
+   "nota": "Alternativas de 6 créditos según la malla: Práctica de Extensión (3010678) o Cursos de Posgrado (3007443)."
+  }
+ ],
+ "bolsas": [
+  {
+   "id": "opt_fund",
+   "nombre": "Optativas de fundamentación",
+   "tipologia": "F",
+   "creditos_requeridos": 12
+  },
+  {
+   "id": "opt_disc",
+   "nombre": "Optativas disciplinares",
+   "tipologia": "P",
+   "creditos_requeridos": 16
+  },
+  {
+   "id": "libre",
+   "nombre": "Libre elección",
+   "tipologia": "L",
+   "creditos_requeridos": 36
+  }
+ ]
+}

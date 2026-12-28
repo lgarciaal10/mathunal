@@ -1,0 +1,452 @@
+{
+ "carrera": {
+  "nombre": "Ingeniería de Minas y Metalurgia",
+  "universidad": "Universidad Nacional de Colombia",
+  "universidad_corta": "UNAL",
+  "pais": "Colombia",
+  "sede": "Medellín",
+  "facultad": "Facultad de Minas",
+  "slug": "ing-minas-metalurgia-medellin",
+  "revision": "2026-11-19",
+  "plan": "programa curricular 2026",
+  "version": "2026-borrador",
+  "estado": "borrador",
+  "periodo": "semestre",
+  "fuente": "https://scda.medellin.unal.edu.co/images/2026/mallas_pregrado/Actualizadas/Programa_Curricular_Ingeniera_Minas_y_Metalurgia_2026.pdf",
+  "creditos_totales": 180,
+  "semestres_plan": 10,
+  "componentes": {
+   "F": 45,
+   "P": 99,
+   "L": 36
+  },
+  "tipologias": {
+   "F": "Fundamentación",
+   "P": "Formación disciplinar o profesional",
+   "L": "Libre elección",
+   "*": "Plan de estudios"
+  },
+  "creditos_por_semestre_pdf": [
+   19,
+   19,
+   17,
+   19,
+   17,
+   18,
+   18,
+   18,
+   17,
+   18
+  ]
+ },
+ "aviso": "Borrador: plan 2026 de Ingeniería de Minas y Metalurgia según la malla publicada por la Facultad de Minas. Las columnas son niveles calculados por prerrequisitos, no los semestres oficiales. Las materias con nota tienen datos por confirmar. Confirma tu situación con la facultad.",
+ "materias": [
+  {
+   "id": "1000008-M",
+   "nombre": "Geometría Vectorial y Analítica",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": []
+  },
+  {
+   "id": "1000004-M",
+   "nombre": "Cálculo Diferencial",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": []
+  },
+  {
+   "id": "1000003-M",
+   "nombre": "Álgebra Lineal",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [
+    "1000008-M"
+   ]
+  },
+  {
+   "id": "1000005-M",
+   "nombre": "Cálculo Integral",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [
+    "1000004-M"
+   ]
+  },
+  {
+   "id": "3010651",
+   "nombre": "Estadística I",
+   "creditos": 3,
+   "tipologia": "F",
+   "componente": "Matemáticas, probabilidad y estadística",
+   "prerrequisitos": [
+    "1000005-M"
+   ]
+  },
+  {
+   "id": "3006829",
+   "nombre": "Química General",
+   "creditos": 3,
+   "tipologia": "F",
+   "componente": "Química",
+   "prerrequisitos": []
+  },
+  {
+   "id": "1000019-M",
+   "nombre": "Física Mecánica",
+   "creditos": 4,
+   "tipologia": "F",
+   "componente": "Física",
+   "prerrequisitos": [
+    "1000004-M",
+    "1000008-M"
+   ]
+  },
+  {
+   "id": "3010435",
+   "nombre": "Fundamentos de Programación",
+   "creditos": 3,
+   "tipologia": "F",
+   "componente": "Herramientas de informática",
+   "prerrequisitos": [
+    "1000003-M"
+   ]
+  },
+  {
+   "id": "3007476",
+   "nombre": "Introducción a la Ingeniería de Minas y Metalurgia",
+   "creditos": 1,
+   "tipologia": "P",
+   "componente": "Área integradora",
+   "prerrequisitos": []
+  },
+  {
+   "id": "3007000",
+   "nombre": "Geología Física",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Geología de minas",
+   "prerrequisitos": []
+  },
+  {
+   "id": "3007401",
+   "nombre": "Topografía",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología de minas",
+   "prerrequisitos": [
+    "3007476"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007767",
+   "nombre": "Elementos de Geología Estructural",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología de minas",
+   "prerrequisitos": [
+    "3007000",
+    "3007401"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007714",
+   "nombre": "Mineralogía",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Geología de minas",
+   "prerrequisitos": [
+    "3007000"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3010431",
+   "nombre": "Yacimientos Minerales",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología de minas",
+   "prerrequisitos": [
+    "3007714"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007722",
+   "nombre": "Práctica de Campo I",
+   "creditos": 1,
+   "tipologia": "P",
+   "componente": "Geología de minas",
+   "prerrequisitos": [
+    "3010431"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3009301",
+   "nombre": "Geología de Minas",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geología de minas",
+   "prerrequisitos": [
+    "3010431",
+    "3010651",
+    "3007712",
+    "3007722"
+   ],
+   "nota": "El PDF lista cuatro prerrequisitos juntos para esta materia; se asignaron por el orden de la tabla. Verificar."
+  },
+  {
+   "id": "3007455",
+   "nombre": "Mecánica Aplicada",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geomecánica",
+   "prerrequisitos": [
+    "1000019-M"
+   ]
+  },
+  {
+   "id": "3006960",
+   "nombre": "Mecánica de Fluidos",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Geomecánica",
+   "prerrequisitos": [
+    "3007455"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007456",
+   "nombre": "Geomecánica",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Geomecánica",
+   "prerrequisitos": [
+    "3007455"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3010478",
+   "nombre": "Termodinámica General",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Beneficio de minerales y metalurgia",
+   "prerrequisitos": [
+    "1000019-M"
+   ]
+  },
+  {
+   "id": "3009302",
+   "nombre": "Mineralurgia",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Beneficio de minerales y metalurgia",
+   "prerrequisitos": [
+    "3010478"
+   ]
+  },
+  {
+   "id": "3010690",
+   "nombre": "Metalurgia Extractiva",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Beneficio de minerales y metalurgia",
+   "prerrequisitos": [
+    "3009302"
+   ]
+  },
+  {
+   "id": "3007716",
+   "nombre": "Perforación y Fragmentación de Rocas",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Tecnología minera",
+   "prerrequisitos": [
+    "3007456"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007720",
+   "nombre": "Sostenimiento de Minas",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Tecnología minera",
+   "prerrequisitos": [
+    "3007456"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3008748",
+   "nombre": "Planeamiento Minero",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Tecnología minera",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "3009301"
+   ],
+   "nota": "La malla marca Geología de Minas como correquisito. Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3010428",
+   "nombre": "Transporte Minero",
+   "creditos": 2,
+   "tipologia": "P",
+   "componente": "Tecnología minera",
+   "prerrequisitos": [
+    "3007716"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007700",
+   "nombre": "Ambientes Mineros",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Tecnología minera",
+   "prerrequisitos": [
+    "3006960"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007712",
+   "nombre": "Minería de Superficie",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Tecnología minera",
+   "prerrequisitos": [
+    "3007456",
+    "3010428"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007713",
+   "nombre": "Minería Subterránea",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Tecnología minera",
+   "prerrequisitos": [],
+   "correquisitos": [
+    "3007720",
+    "3007712"
+   ],
+   "nota": "La malla marca Sostenimiento de Minas y Minería de Superficie como correquisitos. Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3007717",
+   "nombre": "Práctica de Campo II",
+   "creditos": 1,
+   "tipologia": "P",
+   "componente": "Tecnología minera",
+   "prerrequisitos": [
+    "3007712",
+    "3007722"
+   ],
+   "nota": "Prerrequisito leído de una tabla ambigua del PDF; verificar."
+  },
+  {
+   "id": "3010408",
+   "nombre": "Fundamentos de Proyectos en Ingeniería",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Proyectos en ingeniería",
+   "prerrequisitos": [
+    "3007476"
+   ],
+   "avance": [
+    {
+     "c": "F",
+     "p": 40
+    }
+   ]
+  },
+  {
+   "id": "3010407",
+   "nombre": "Estructuración y Evaluación de Proyectos de Ingeniería",
+   "creditos": 3,
+   "tipologia": "P",
+   "componente": "Proyectos en ingeniería",
+   "prerrequisitos": [
+    "3010408"
+   ],
+   "avance": [
+    {
+     "c": "P",
+     "p": 20
+    }
+   ]
+  },
+  {
+   "id": "3010439",
+   "nombre": "Proyecto Integrado de Ingeniería",
+   "creditos": 4,
+   "tipologia": "P",
+   "componente": "Proyectos en ingeniería",
+   "prerrequisitos": [
+    "3010407"
+   ],
+   "avance": [
+    {
+     "c": "F",
+     "p": 100
+    },
+    {
+     "c": "P",
+     "p": 70
+    }
+   ]
+  },
+  {
+   "id": "3007480",
+   "nombre": "Trabajo de Grado",
+   "creditos": 6,
+   "tipologia": "P",
+   "componente": "Trabajo de grado",
+   "prerrequisitos": [],
+   "avance": [
+    {
+     "c": "P",
+     "p": 80
+    },
+    {
+     "c": "F",
+     "p": 100
+    }
+   ],
+   "nota": "Alternativas de 6 créditos según la malla: Práctica de Extensión (3010681) o Cursos de Posgrado (3007481)."
+  }
+ ],
+ "bolsas": [
+  {
+   "id": "opt_fund",
+   "nombre": "Optativas de fundamentación",
+   "tipologia": "F",
+   "creditos_requeridos": 16
+  },
+  {
+   "id": "opt_disc",
+   "nombre": "Optativas disciplinares",
+   "tipologia": "P",
+   "creditos_requeridos": 21
+  },
+  {
+   "id": "libre",
+   "nombre": "Libre elección",
+   "tipologia": "L",
+   "creditos_requeridos": 36
+  }
+ ]
+}
