@@ -18,7 +18,7 @@ var SECCIONES = [
   ]},
   {id:'laboratorios', t:['Laboratorios','Labs'], items:[
     {url:'/aprender-interactivo/', t:['Práctica interactiva','Interactive practice'], s:['Cambia los datos y resuelve','Change the data and solve'], ico:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/>'},
-    {url:'/kinema/', pendiente:true, t:['Kinema','Kinema'], s:['Mecanismos en movimiento','Mechanisms in motion'], ico:'<circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6 16l3-9 9 2 1 7"/>'}
+    {url:'/kinema/', t:['Kinema','Kinema'], s:['Mecanismos en movimiento','Mechanisms in motion'], ico:'<circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6 16l3-9 9 2 1 7"/>'}
   ]},
   {id:'semestre', t:['Mi semestre','My semester'], items:[
     {url:'/malla/', t:['Malla de prerrequisitos','Prerequisite map (ES)'], s:['Qué puedes matricular ya','See what you can enroll in'], ico:'<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M9 6h3v12H9M12 12h3"/>'},
