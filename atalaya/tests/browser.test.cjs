@@ -1,0 +1,24 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const base=process.env.ATALAYA_URL||'http://127.0.0.1:8768/atalaya/',shots=path.join(__dirname,'../capturas');let checks=0,errs=[];
+const check=(a,b,msg)=>{assert.equal(a,b,msg);checks++};
+(async()=>{
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+try{
+for(const width of [320,390,1366])for(const theme of ['dark','black','gray','light'])for(const lang of ['es','en']){
+const context=await browser.newContext({viewport:{width,height:width>800?900:844},timezoneId:'Asia/Tokyo',acceptDownloads:true,locale:lang==='es'?'es-CO':'en-US',reducedMotion:'reduce'});
+await context.route('**/*',r=>r.request().url().startsWith(base.replace(/\/atalaya\/$/,'/'))?r.continue():r.abort());const p=await context.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!m.text().includes('ERR_BLOCKED_BY_CLIENT')&&!m.text().includes('ERR_FAILED'))errs.push(m.text())});
+await p.clock.install({time:new Date('2026-12-28T16:30:00Z')});await p.addInitScript(({theme,lang})=>{localStorage.setItem('mu-theme',theme);localStorage.setItem('mu-lang',lang)},{theme,lang});
+await p.goto(base);await p.locator('.card').first().waitFor();check(await p.locator('.card').count(),8,'initial records');check(await p.locator('html').getAttribute('lang'),lang);check(await p.locator('html').getAttribute('data-theme'),theme);
+const dims=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);check(dims[0],dims[1],'horizontal overflow');check(await p.locator('#n-open').textContent(),'8');
+if(width<=820){check(await p.locator('#advanced').isVisible(),false);await p.click('#filter-toggle');check(await p.locator('#advanced').isVisible(),true);}await p.selectOption('#city','bogota');await p.selectOption('#career','industrial');check(await p.locator('.card').count(),1);check(await p.locator('.card').getAttribute('data-id'),'dascd-parche-2027-1');await p.click('#reset');check(await p.locator('.card').count(),8);
+await p.fill('#query','ingeniería');if(lang==='es')assert.ok(await p.locator('.card').count()>0);await p.fill('#query','');await p.click('[data-view=upcoming]');check(await p.locator('.card').count(),1);await p.click('[data-view=review]');check(await p.locator('.card').count(),1);check(await p.locator('.card button[data-action=calendar]').count(),0);await p.click('[data-view=closed]');check(await p.locator('.card').count(),2);check(await p.locator('.card button[data-action=calendar]').count(),0);
+await p.click('[data-view=open]');await p.locator('[data-id=dascd-parche-2027-1] [data-action=save]').click();check(await p.locator('#n-saved').textContent(),'1');await p.click('[data-view=saved]');check(await p.locator('.card').count(),1);const current=lang==='es'?'en':'es';await p.selectOption('#language',current);check(await p.locator('html').getAttribute('lang'),current);check(await p.locator('.card').count(),1);check(await p.locator('#n-saved').textContent(),'1');await p.selectOption('#language',lang);await p.locator('.card details summary').click();check(await p.locator('.card details').getAttribute('open'),'');
+const downloadPromise=p.waitForEvent('download');await p.locator('.card [data-action=calendar]').click();const download=await downloadPromise;check(download.suggestedFilename(),'atalaya-dascd-parche-2027-1.ics');const ics=fs.readFileSync(await download.path(),'utf8');assert.match(ics,/DTSTART;VALUE=DATE:20270109/);
+await p.reload();await p.locator('.card').first().waitFor();check(await p.locator('#n-saved').textContent(),'1');await p.click('[data-view=saved]');await p.locator('.card [data-action=save]').click();check(await p.locator('#n-saved').textContent(),'0');check(await p.locator('.card').count(),0);await p.click('[data-view=open]');
+if((width===390||width===1366)&&lang==='es'){if(width<=820&&await p.locator('#advanced').isVisible())await p.click('#filter-toggle');await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:path.join(shots,`${width}-${theme}.jpg`),type:'jpeg',quality:84,fullPage:false});}
+if(width===1366&&theme==='dark'&&lang==='es'){await p.clock.setSystemTime(new Date('2027-01-12T15:00:00Z'));await p.locator('#reset').click();check(await p.locator('.card').count(),0,'stale no open');await p.click('[data-view=review]');assert.ok(await p.locator('.card').count()>0);check(await p.locator('.card button[data-action=calendar]').count(),0);}
+await context.close();
+}
+check(errs.length,0,errs.join('\n'));console.log('Chromium '+browser.version()+': '+checks+' assertions, 24 paths, three widths, four themes, two languages. External requests blocked.');
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

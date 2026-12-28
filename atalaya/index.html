@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atalaya · Becas y oportunidades para estudiantes | MathUNAL</title>
+<meta name="description" content="Encuentra convocatorias oficiales de becas, prácticas y movilidad para estudiantes en Colombia. Filtra, guarda y consulta sus plazos.">
+<link rel="canonical" href="https://mathunal.com/atalaya/">
+<meta property="og:title" content="Atalaya · MathUNAL">
+<meta property="og:description" content="Explora becas, prácticas y movilidad estudiantil con fechas y fuentes oficiales.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mathunal.com/atalaya/">
+<meta property="og:image" content="https://mathunal.com/og-image.png">
+<meta property="og:locale" content="es_CO">
+<meta name="theme-color" content="#060b1e">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="preferences.js?v=1"></script>
+<link rel="stylesheet" href="atalaya.css?v=1">
+<script src="core.js?v=1" defer></script>
+<script src="i18n.js?v=1" defer></script>
+<script src="opportunities.js?v=1" defer></script>
+<script src="app.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Saltar al contenido</a>
+<header class="top">
+<div class="top-inner">
+<a href="/" class="logo" aria-label="MathUNAL"><span class="mark" aria-hidden="true">∫</span><span>MATH<b>UNAL</b></span></a>
+<nav aria-label="MathUNAL" class="top-links">
+<a href="/biblioteca/" data-i="library">Biblioteca</a><a href="/malla/" data-i="degree">Rumbo</a><a href="/horario/" data-i="schedule">Trazo</a>
+</nav>
+<div class="prefs">
+<label><span class="sr" data-i="theme">Tema</span><select id="theme"><option value="dark" data-i="dark">Azul</option><option value="black" data-i="black">Negro</option><option value="gray" data-i="gray">Gris</option><option value="light" data-i="light">Claro</option></select></label>
+<label><span class="sr" data-i="language">Idioma</span><select id="language"><option value="es">ES</option><option value="en">EN</option></select></label>
+</div>
+</div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="Ubicación" data-a="breadcrumb"><a href="/" data-i="home">Inicio</a><span aria-hidden="true">/</span><span data-i="semester">Mi semestre</span><span aria-hidden="true">/</span><strong>Atalaya</strong></nav>
+<section class="hero">
+<div>
+<p class="eyebrow"><span class="dot"></span> <span data-i="eyebrow">OPORTUNIDADES ESTUDIANTILES · COLOMBIA</span></p>
+<h1>Atalaya<span>.</span></h1>
+<p class="lead" data-i="lead">El próximo paso de tu carrera, en un solo lugar.</p>
+<p class="sublead" data-i="intro">Becas, prácticas y movilidad: consulta convocatorias oficiales, guarda las que te interesen y no pierdas de vista sus fechas.</p>
+</div>
+<aside class="snapshot" aria-label="Resumen" data-a="summary">
+<div class="snapshot-title" data-i="overview">Panorama del catálogo</div>
+<div class="stats"><div><b id="n-open">–</b><span data-i="openStat">Vigentes</span></div><div><b id="n-soon">–</b><span data-i="soonStat">Cierran en 7 días</span></div><div><b id="n-saved">–</b><span data-i="savedStat">Guardadas</span></div></div>
+<p class="mini"><span class="dot"></span> <span data-i="manual">Selección editorial · sin rastreo automático</span></p>
+</aside>
+</section>
+<noscript><p class="notice">Activa JavaScript para consultar el catálogo. You need JavaScript to use the catalogue.</p></noscript>
+<div class="layout">
+<aside class="filters" aria-labelledby="filter-heading">
+<div class="filter-head"><h2 id="filter-heading" data-i="filters">Filtrar</h2><button class="text-btn" id="reset" type="button" data-i="clear">Limpiar</button></div>
+<label class="field"><span data-i="search">Buscar</span><input id="query" type="search" autocomplete="off" data-p="searchP" placeholder="Ej. ingeniería, matrícula"></label>
+<button type="button" id="filter-toggle" class="mobile-filter" aria-controls="advanced" aria-expanded="false" data-i="advancedFilters">Más filtros</button>
+<div id="advanced" class="advanced">
+<label class="field"><span data-i="type">Tipo</span><select id="type"></select></label>
+<label class="field"><span data-i="city">Ciudad del programa</span><select id="city"></select></label>
+<label class="field"><span data-i="provider">Entidad convocante</span><select id="provider"></select></label>
+<label class="field"><span data-i="career">Programa / área</span><select id="career"></select></label>
+<label class="field"><span data-i="stage">Etapa académica</span><select id="stage"></select></label>
+<p class="filter-note" data-i="filterNote">Las áreas generales requieren consultar los requisitos. El filtro no certifica elegibilidad.</p></div>
+</aside>
+<section class="results" aria-labelledby="list-heading">
+<div class="list-head"><div><h2 id="list-heading" data-i="calls">Convocatorias</h2><p class="mini" id="updated"></p></div><label class="sort"><span class="sr" data-i="sort">Ordenar</span><select id="sort"><option value="date" data-i="sortDate">Cierre más próximo</option><option value="recent" data-i="sortRecent">Última revisión</option><option value="name" data-i="sortName">Entidad A–Z</option></select></label></div>
+<div class="views" role="group" data-a="views" aria-label="Vistas">
+<button type="button" data-view="open" aria-pressed="true"><span data-i="active">Vigentes</span> <span class="count" id="badge-open"></span></button>
+<button type="button" data-view="saved" aria-pressed="false"><span data-i="saved">Guardadas</span> <span class="count" id="badge-saved"></span></button>
+<button type="button" data-view="upcoming" aria-pressed="false"><span data-i="upcoming">Próximas</span></button>
+<button type="button" data-view="review" aria-pressed="false"><span data-i="review">Por confirmar</span></button>
+<button type="button" data-view="closed" aria-pressed="false"><span data-i="closed">Cerradas</span></button>
+</div>
+<p class="notice" id="view-note" hidden></p>
+<p class="mini" id="result-count" role="status" aria-live="polite"></p>
+<div id="list"></div>
+<div id="empty" class="empty" hidden><h3 data-i="empty">No encontramos convocatorias</h3><p id="empty-copy"></p><button class="button" id="empty-reset" type="button" data-i="clear">Limpiar filtros</button></div>
+</section>
+</div>
+<section class="method" aria-labelledby="method-title">
+<h2 id="method-title" data-i="method">Cómo funciona Atalaya</h2>
+<p data-i="methodCopy">Cada ficha enlaza la publicación oficial y muestra cuándo la revisamos. Los plazos vencidos salen de Vigentes; si pasan más de 14 días sin revisión, la ficha pasa a Por confirmar. Verifica el portal antes de preparar documentos. Las convocatorias no se tramitan en MathUNAL.</p>
+<p data-i="local">Tus guardados quedan en este navegador. El archivo de calendario es un recordatorio local, no una inscripción ni una notificación del servidor.</p>
+<details><summary data-i="sources">Fuentes oficiales para consultar por tu cuenta</summary><ul id="source-list"></ul><p class="mini" data-i="sourceNote">Enlaces de referencia; no se descargan ni sincronizan listados de estas entidades. Los criterios y términos del portal original prevalecen.</p></details>
+</section>
+</main>
+<footer><a href="/">MathUNAL</a> <span data-i="footer">· Atalaya · Información editorial, no afiliada a las entidades.</span></footer>
+</body></html>

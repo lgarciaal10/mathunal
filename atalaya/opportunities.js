@@ -1,0 +1,67 @@
+// Curation from official public notices, not a scraped feed. Original short descriptions.
+((root,factory)=>{const x=factory();if(typeof module==='object')module.exports=x;else root.AtalayaData=x})(typeof window!=='undefined'?window:globalThis,()=>{
+const b=(es,en)=>({es,en}), checked='2026-12-28';
+const call=(id,provider,title,type,city,areas,stages,start,end,url,summary,requirements,support,extra={})=>({id,provider,title,type,city,areas,stages,start,end,url,summary,requirements,support,reviewed:checked,precision:'date',...extra});
+const items=[
+call('pgn-2027-1','Procuraduría General de la Nación',b('Prácticas y pasantías 2027-I','Internships 2027-I'),'internship','unknown',['industrial','systems','statistics','other'],['practice'],'2026-09-24','2027-01-06','https://www.procuraduria.gov.co/practicas-judicaturas-pasantias/Paginas/convocatorias.aspx',
+b('Hay perfiles de ingeniería industrial, sistemas y datos, entre otros.','Includes industrial engineering, systems and data profiles, among others.'),
+b('Último semestre, promedio acumulado 3,8 y avance mínimo del 80%. La ubicación específica de cada plaza no está comprobada. El encabezado del portal dice 2026-I, pero el cuerpo y las fechas corresponden a 2027-I.','Final semester, cumulative GPA 3.8/5 and at least 80% of the degree completed. Individual placement locations are unconfirmed. The heading says 2026-I, but the body and dates refer to 2027-I.'),
+b('Ad honorem (sin remuneración).','Unpaid.'),{published:'2026-12-14',related:'https://www.procuraduria.gov.co/Pages/inscribanse-para-realizar-practicas-pasantias-y-judicaturas-en-la-procuraduria-general-nacion.aspx'}),
+call('dascd-parche-2027-1','Servicio Civil Distrital (DASCD)',b('Parche Distrito · prácticas laborales','Parche Distrito · work placements'),'internship','bogota',['industrial','mechatronics','other'],['practice'],null,'2027-01-09','https://www.serviciocivil.gov.co/noticias/te-estamos-buscando-abrimos-plazas-de-practica-laboral',
+b('Tres plazas presenciales de práctica en el sector público de Bogotá.','Three on-site public-sector placements in Bogotá.'),
+b('Estudiantes activos de las carreras indicadas en el aviso, incluido industrial y mecatrónica. Promedio mínimo 3,5 y aval de la universidad. Cuatro meses, jornada completa. Fecha inicial sin comprobar.','Active students in the listed degree programmes, including industrial and mechatronics engineering. GPA 3.5/5 or above and university endorsement. Four months, full-time. Opening date unconfirmed.'),
+b('Auxilio mensual; valor sin comprobar.','Monthly allowance; amount unconfirmed.'),{published:'2026-12-11',announcedOpen:true}),
+call('atenea-alianza-2027-1','Agencia Atenea / ICETEX',b('Fondo Alianza Ciudad Educadora','Ciudad Educadora education fund'),'funding','bogota',['general'],['entry','student'],'2026-12-17','2027-01-21','https://www.agenciaatenea.gov.co/convocatorias/fondo-alianza-ciudad-educadora',
+b('Financiación de matrícula y sostenimiento para egresados de colegios de Bogotá de estratos 1 a 3.','Tuition and living-cost financing for Bogotá school graduates from socioeconomic strata 1–3.'),
+b('Consulta elegibilidad y condiciones de condonación. El cargue de documentos va hasta el 28 de enero, pero la inscripción cierra antes. No es una beca totalmente gratuita para toda la carrera.','Check eligibility and forgiveness conditions. Document uploads run until January 28, but applications close earlier. This is not a full free scholarship for the entire degree.'),
+b('Crédito condonable inicial; semestres posteriores reembolsables según reglamento.','Initially forgivable loan; later semesters repayable under the rules.'),{published:'2026-12-17'}),
+call('javeriana-futuro-2027-1','Javeriana Cali',b('Beca Magis Futuro','Magis Futuro scholarship'),'scholarship','cali',['general'],['entry'],'2026-09-25','2027-01-22','https://www.javerianacali.edu.co/becas/magis-futuro',
+b('Descuento de matrícula para estudiantes nuevos de pregrado, sujeto al puntaje Saber 11.','Tuition discount for new undergraduates, subject to Saber 11 scores.'),
+b('Admisión previa y resultado Saber 11 reciente. Para programas distintos de medicina, la tabla oficial indica 390–409 puntos; consulta renovación y excepciones.','Prior admission and a recent Saber 11 result. For degrees other than medicine, the official table specifies 390–409 points; check renewal rules and exceptions.'),
+b('80% de matrícula del primer semestre fuera de medicina; renovación distinta.','80% of first-semester tuition outside medicine; different renewal rates.')),
+call('javeriana-creemos-2027-1','Javeriana Cali',b('Beca Creemos','Creemos scholarship'),'scholarship','cali',['general'],['entry'],'2026-09-25','2027-01-22','https://www.javerianacali.edu.co/becas/beca-creemos',
+b('Apoyo de matrícula para bachilleres de determinados colegios o con clasificación Sisbén elegible.','Tuition support for school graduates from eligible schools or with qualifying Sisbén classification.'),
+b('Admisión a primer semestre, Saber 11 de al menos 260 y acreditar colegio elegible o Sisbén A1–C18. No todos los programas aplican.','First-semester admission, at least 260 in Saber 11, and documentary proof of an eligible school or Sisbén A1–C18. Not all degrees qualify.'),
+b('30% inicial; 25% desde segundo semestre si se mantiene la beca.','30% initially; 25% from semester two if renewed.')),
+call('uao-pilos-2027-1','Universidad Autónoma de Occidente',b('Pilos Cecilia Montalvo · plazo extraordinario','Pilos Cecilia Montalvo · extended intake'),'funding','cali',['general'],['entry'],null,'2027-01-24','https://www.uao.edu.co/bienestar-universitario-1/programa-cecilia-montalvo-de-moreno-20271s/',
+b('Alternativa de financiación con monitoría para nuevos estudiantes de primer semestre.','Financing with work as a student assistant for new first-semester students.'),
+b('La fecha ordinaria para antiguos y transferencias ya cerró. El plazo extraordinario solo es para nuevos de primer semestre; el comienzo exacto de este plazo no está confirmado.','Regular dates for returning and transfer students have passed. The extension applies only to new first-semester students; its exact starting date is unconfirmed.'),
+b('Crédito de hasta 50% de matrícula, condonable mediante monitoría según condiciones.','Loan up to 50% of tuition, forgivable through assistantship subject to conditions.'),{announcedOpen:true}),
+call('tdea-mivi-2027','Tecnológico de Antioquia',b('MIVI · movilidad internacional 2027','MIVI · international mobility 2027'),'mobility','medellin',['general'],['student'],'2026-11-26','2027-01-31','https://tdea.edu.co/convocatoria/convocatoria-mivi-2027/',
+b('Voluntariado internacional y formación intercultural mediante instituciones afiliadas al Programa DELFÍN.','International volunteering and intercultural experience through institutions associated with DELFÍN.'),
+b('Confirma afiliación de tu institución; edad 18–40, pasaporte, inglés B1 como referencia (hay excepción según destino), promedio 4,0 y 30% de créditos para estudiantes. Medellín es la ciudad de la entidad que publica, no el destino.','Confirm that your institution is affiliated; age 18–40, passport, B1 English as a benchmark (destination-based exceptions), GPA 4.0/5 and 30% of credits for students. Medellín is the publisher’s city, not the destination.'),
+b('No es gratuito: inscripción desde COP 550.000; hay gastos adicionales según programa.','Not free: registration from COP 550,000; further costs depend on programme.')),
+call('externado-imparable-23','Universidad Externado de Colombia',b('Soy Imparable · corte 23','Soy Imparable · round 23'),'scholarship','bogota',['general'],['entry'],'2026-12-10','2027-01-06','https://www.uexternado.edu.co/landingpage/becas-soy-imparable/',
+b('Apoyo para personas admitidas que todavía no se han matriculado por falta de recursos.','Support for admitted applicants who have not enrolled because of financial need.'),
+b('Consulta las condiciones y programas disponibles; el aviso cubre pregrado y posgrado. Esta ficha corresponde al corte 23, no a las siguientes rondas.','Check terms and available programmes; the notice covers undergraduate and graduate degrees. This record is round 23, not later rounds.'),
+b('Beca y opciones de financiación según evaluación.','Scholarship and financing options subject to assessment.')),
+call('externado-imparable-1','Universidad Externado de Colombia',b('Soy Imparable · primer corte 2027','Soy Imparable · first round 2027'),'scholarship','bogota',['general'],['entry'],'2027-01-07','2027-01-20','https://www.uexternado.edu.co/landingpage/becas-soy-imparable/',
+b('Siguiente ronda del apoyo para personas admitidas aún no matriculadas.','Next round of support for admitted applicants who have not enrolled.'),
+b('Verifica las condiciones del primer corte 2027 y la disponibilidad del programa antes de postularte.','Check the first 2027 round terms and degree availability before applying.'),
+b('Beca y opciones de financiación según evaluación.','Scholarship and financing options subject to assessment.')),
+call('utp-crie-monitor-2027','Universidad Tecnológica de Pereira',b('Monitorías de salas especiales CRIE','CRIE special-room assistantships'),'assistantship','pereira',['unknown'],['student'],'2026-12-20','2027-01-20','https://crie.utp.edu.co/inscripciones-monitores-de-salas-especiales-2027-1/',
+b('El centro informático publicó el periodo de inscripción para monitorías.','The IT centre published the assistantship application period.'),
+b('El formulario con requisitos no fue accesible al revisar. Carreras, remuneración y condiciones sin comprobar; no se clasifica como vigente verificada.','The application form with requirements was inaccessible when reviewed. Degree eligibility, pay and conditions are unconfirmed; not classified as verified open.'),
+b('Sin comprobar.','Unconfirmed.'),{published:'2026-12-17',needsReview:true}),
+call('banrep-practicas-2027-1','Banco de la República',b('Prácticas profesionales 2027-I','Professional internships 2027-I'),'internship','unknown',['mechanical','industrial','systems','mechatronics','statistics','other'],['practice'],'2026-09-07','2026-09-14','https://www.banrep.gov.co/es/noticias/abre-convocatoria-practicas-profesionales-primer-semestre-2027',
+b('Proceso anterior de prácticas para últimos semestres.','Previous internship intake for final-semester students.'),
+b('Referencia histórica, ya no admite postulaciones. Ubicación específica y remuneración sin comprobar.','Historical reference; applications have closed. Individual placement locations and pay unconfirmed.'),
+b('Sin comprobar.','Unconfirmed.'),{published:'2026-09-07'}),
+call('univalle-pila-2027-1','Universidad del Valle',b('PILA · intercambio 2027-I','PILA · academic exchange 2027-I'),'mobility','cali',['general'],['student'],null,'2026-10-23','https://dri.univalle.edu.co/es/movilidad-internacional/movilidad-internacional-estudiantil/convocatorias/754-programa-de-intercambio-latinoamericano-pila-2027',
+b('Referencia de movilidad académica de una edición anterior.','Academic mobility reference from an earlier round.'),
+b('Cierre ya pasado. Consulta la dirección de relaciones internacionales para futuras ediciones.','Deadline has passed. Check the international relations office for future rounds.'),
+b('Sin comprobar.','Unconfirmed.'),{published:'2026-09-30',precision:'minute',time:'23:59'})
+];
+const sources=[
+['UTP · ORI','https://ori.utp.edu.co/category/movilidad-academica/convocatorias/'],
+['Agencia Atenea','https://agenciaatenea.gov.co/convocatorias'],
+['UNAB','https://unab.edu.co/becas/pregrado'],
+['IDU','https://www.idu.gov.co/page/practicas-profesionales-idu'],
+['Banco de la República','https://www.banrep.gov.co/es/contenidos/trabaje-con-nosotros'],
+['Universidad del Valle · DRI','https://dri.univalle.edu.co/es/movilidad-internacional/movilidad-internacional-estudiantil/convocatorias'],
+['Procuraduría General de la Nación','https://www.procuraduria.gov.co/practicas-judicaturas-pasantias/Paginas/convocatorias.aspx'],
+['Sapiencia','https://sapiencia.gov.co/convocatorias/'],
+['Universidad de los Llanos','https://internacionalizacion.unillanos.edu.co/convocatorias']
+];
+return {items,sources,checked,reviewDays:14};
+});
