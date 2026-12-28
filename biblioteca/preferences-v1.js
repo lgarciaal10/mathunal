@@ -1,0 +1,2 @@
+/* Shared settings, read before the first paint. Storage denial falls back to ES / dark. */
+(()=>{'use strict';let theme='dark',lang='es';const themes=['dark','gray','black','light'];try{const t=localStorage.getItem('mu-theme')||localStorage.getItem('vida-theme');if(themes.includes(t))theme=t;if(localStorage.getItem('mu-lang')==='en')lang='en'}catch{}document.documentElement.dataset.theme=theme;document.documentElement.lang=lang;window.BibliotecaPreferences={themes,theme,lang}})();
