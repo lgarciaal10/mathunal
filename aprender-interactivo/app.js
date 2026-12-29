@@ -1,11 +1,11 @@
 (function(){
-'use strict';const C=globalThis.MUInteractive,$=id=>document.getElementById(id),KEY='mu-interactive-v26',L=globalThis.MUPracticeLocale,f=L.num,t=L.t;
+'use strict';const C=globalThis.MUInteractive,B=globalThis.MULabConnections,$=id=>document.getElementById(id),KEY='mu-interactive-v26',L=globalThis.MUPracticeLocale,f=L.num,t=L.t;
 L.applyStatic();
 let s=C.fresh(),storage=true;
 try{s=C.normalizeState(JSON.parse(localStorage.getItem(KEY)||'null'));}catch{storage=false}
 if(!s.current){C.start(s,C.create('math',0));}
 else if(!s.session)C.start(s,s.current);
-let e=L.exercise(s.current);
+let e=L.exercise(s.current),suggested=B.invitation(location.search);
 function make(tag,txt,cls){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s));storage=true;}catch{storage=false;}
  $('storage-info').textContent=storage?t('Progreso guardado en este navegador, sin cuenta. Se conservan hasta 300 ejercicios distintos.',"Progress is saved in this browser, without an account. Up to 300 distinct exercises."):t('El almacenamiento local no está disponible; el avance se conserva únicamente mientras esta página siga abierta.',"Local storage is unavailable; progress lasts only while this page is open.");}
@@ -36,7 +36,7 @@ function renderControls(){
   const item=make('div',undefined,'control'),head=make('div',undefined,'control-head'),id='range-'+key,tag=make('label',label),precise=make('input');tag.htmlFor=id;precise.type='number';precise.className='parameter-value';precise.inputMode='decimal';precise.min=min;precise.max=max;precise.step=step;precise.value=s.current.p[key];precise.setAttribute('aria-label',label+t(' · valor exacto'," · exact value"));head.append(tag,precise);
   const input=make('input');input.type='range';input.id=id;input.min=min;input.max=max;input.step=step;input.value=s.current.p[key];input.setAttribute('aria-valuetext',f(s.current.p[key]));
   const ends=make('div',undefined,'range-ends');ends.setAttribute('aria-hidden','true');ends.append(make('span',f(min)),make('span',f(max)));item.append(head,input,ends);controls.append(item);
-  function apply(n){if(n===s.current.p[key])return;const p={...s.current.p,[key]:n},c={...s.current,p};stopTrace();C.start(s,c);e=L.exercise(c);input.value=s.current.p[key];precise.value=s.current.p[key];input.setAttribute('aria-valuetext',f(s.current.p[key]));$('answer').value='';setFeedback(t('Datos modificados; prueba de nuevo.',"Data updated; try again."));renderProblem();renderSteps();renderVisual();save();}
+  function apply(n){if(n===s.current.p[key])return;const p={...s.current.p,[key]:n},c={...s.current,p};stopTrace();C.start(s,c);e=L.exercise(c);input.value=s.current.p[key];precise.value=s.current.p[key];input.setAttribute('aria-valuetext',f(s.current.p[key]));$('answer').value='';setFeedback(t('Datos modificados; prueba de nuevo.',"Data updated; try again."));renderProblem();renderSteps();renderVisual();renderInvitation();save();}
   input.addEventListener('input',()=>apply(Number(input.value)));
   precise.addEventListener('change',()=>{const n=precise.valueAsNumber;if(!precise.checkValidity()||!Number.isFinite(n)){precise.value=s.current.p[key];setFeedback(t('Usa un valor de ','Use a value from ')+f(min)+t(' a ',' to ')+f(max)+t(', en incrementos de ', ', in increments of ')+f(step)+t('. Se conservó el valor anterior.','. The previous value was kept.'),'invalid');return;}apply(n);});
  }
@@ -58,7 +58,31 @@ function renderSteps(){
 $('hint').onclick=()=>{if(s.session.result==='open'&&s.session.hints<3){s.session.hints++;renderSteps();save();if($('hint').disabled)$('reveal').focus();}};
 $('reveal').onclick=()=>{if(C.complete(s,e,'revealed')){s.session.hints=3;setFeedback(t('Solución consultada. Este intento no cuenta como resuelto.',"Solution viewed. This attempt does not count as solved."));renderSteps();renderProblem();renderVisual();renderProgress();save();$('final-result').tabIndex=-1;$('final-result').focus();}};
 $('answer-form').addEventListener('submit',event=>{event.preventDefault();if(s.session.result!=='open')return;const g=C.grade(e,$('answer').value);if(!g.valid){setFeedback(t('Escribe solo un número finito, sin unidades; la unidad ya está indicada.',"Enter a finite number only; the unit is already shown."),'invalid');$('answer').focus();return;}s.session.tries=Math.min(9999,s.session.tries+1);if(g.correct){C.complete(s,e,'correct');setFeedback(t('¡Correcto! Compara el procedimiento para consolidar el concepto.',"Correct! Compare the steps to consolidate the concept."),'correct');renderProblem();renderSteps();renderVisual();renderProgress();$('final-result').tabIndex=-1;$('final-result').focus();}else{setFeedback(t('Aún no coincide. ',"Not quite. ")+e.error,'wrong');$('answer').focus();}save();});
+function renderInvitation(){
+ const card=$('invitation');card.hidden=!suggested;if(!suggested)return;
+ const match=B.same(suggested,s.current),m=C.conceptOptions(suggested.area,L.en()?'en':'es').find(o=>o.id===suggested.concept);
+ const level=L.en()?['Beginner','Intermediate','Advanced'][suggested.level]:C.levels[suggested.level];
+ $('invitation-kicker').textContent=t('DESDE OTRO MÓDULO','FROM ANOTHER MODULE');
+ $('invitation-heading').textContent=m.name+' · '+level;
+ $('invitation-detail').textContent=match?t('Este modelo y nivel ya están abiertos. Continúa tu intento existente, sin reiniciarlo.','This model and level are already open. Continue your existing attempt without resetting it.'):s.session.result==='open'?t('Tu reto actual sigue intacto. Solo al iniciar el sugerido se sustituye el intento abierto; el historial completado no cambia.','Your current challenge is unchanged. Starting the suggested challenge replaces the open attempt only; completed history stays intact.'):t('Abre este reto cuando estés listo. Tu historial completado se conserva.','Open this challenge when ready. Your completed history stays intact.');
+ $('invitation-start').textContent=match?t('Continuar este reto','Continue this challenge'):t('Iniciar reto sugerido','Start suggested challenge');
+ $('invitation-dismiss').textContent=t('Ahora no','Not now');
+}
+function clearInvitation(){suggested=null;renderInvitation();}
+$('invitation-start').onclick=()=>{
+ if(!suggested)return;
+ const target=suggested,match=B.same(target,s.current);clearInvitation();
+ if(!match)change(C.create(target.area,target.level,Date.now()>>>0,target.concept),t('Reto sugerido abierto. Tu historial se conserva.','Suggested challenge opened. Your history is preserved.'));
+ $('module-heading').focus();
+};
+$('invitation-dismiss').onclick=()=>{clearInvitation();$('concept').focus();};
+function renderRelated(){
+ const links=B.related(s.current.concept,s.current.level,L.en()?'en':'es'),card=$('related');
+ card.hidden=!links.length;$('related-heading').textContent=t('Sigue con este concepto','Keep exploring this concept');
+ $('related-links').replaceChildren(...links.map(link=>{const a=make('a',link.label);a.href=link.href;return a;}));
+}
 function renderProgress(){
+ renderInvitation();
  const history=s.history,correct=history.filter(x=>x.result==='correct');$('totalSolved').textContent=correct.length;$('totalFirst').textContent=correct.filter(x=>x.first).length;
  const box=$('area-progress');box.replaceChildren();
  for(const area of Object.keys(C.areas)){const obj=L.area(area),rows=history.filter(x=>x.area===area),solved=rows.filter(x=>x.result==='correct').length,card=make('div',undefined,'progress-card');const head=make('span',obj.name),count=make('strong',solved+' / '+rows.length),m=make('meter');m.min=0;m.max=Math.max(rows.length,1);m.value=solved;m.setAttribute('aria-label',obj.name+': '+solved+t(' de '," of ")+rows.length+t(' completados correctamente'," completed correctly"));card.append(head,count,m,make('span',rows.length?t('resueltos de cerrados',"solved of completed"):t('Sin intentos cerrados',"No completed attempts")));box.append(card);}
@@ -151,7 +175,7 @@ function renderVisual(){
 }
 function render(){const area=L.area(s.current.area),opts=[{id:'base',name:area.label},...C.conceptOptions(s.current.area,L.en()?'en':'es')];
  if(model.dataset.area!==s.current.area){model.replaceChildren(...opts.map(o=>{const option=make('option',o.name);option.value=o.id;return option;}));model.dataset.area=s.current.area;}
- model.value=conceptId();$('module-area').textContent=area.name.toUpperCase();$('module-heading').textContent=e.conceptName||area.label;$('module-description').textContent=e.conceptDesc||area.desc;$('difficulty').value=s.current.level;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.area===s.current.area)));renderProblem();renderSteps();renderControls();renderVisual();renderProgress();}
+ model.value=conceptId();$('module-area').textContent=area.name.toUpperCase();$('module-heading').textContent=e.conceptName||area.label;$('module-description').textContent=e.conceptDesc||area.desc;$('difficulty').value=s.current.level;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.area===s.current.area)));renderProblem();renderSteps();renderControls();renderVisual();renderRelated();renderProgress();}
 if(s.session.result==='correct')setFeedback(t('Último ejercicio resuelto. Puedes generar uno nuevo.',"Last exercise solved. You can generate a new one."),'correct');if(s.session.result==='revealed')setFeedback(t('Solución consultada. Genera otro ejercicio para comprobar lo aprendido.',"Solution viewed. Generate another exercise to check your understanding."));
 render();save();
 })();

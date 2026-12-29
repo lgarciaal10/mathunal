@@ -79,3 +79,18 @@ CHROMIUM=/ruta/chromium NODE_PATH=/ruta/temporal/node_modules node aprender-inte
 - No se prueba Safari/Firefox, dispositivos físicos, lectores de pantalla reales, fuentes externas en red, caché/SW ni producción; no se manejan cuentas ni sincronización. El sitio base y el menú son ajenos a este PR.
 
 Versiones locales: `style.css?v=2`, `expansion.js?v=1`, `core.js?v=2`, `locale.js?v=3`, `app.js?v=2`; `identity.css?v=1` intacto. Canonical y Open Graph intactos. Si Luis autoriza fusionar, Claude revisa actualización de caché/SW; no se añade navegación común ni datos externos. Reversa: revertir por PR exclusivamente el commit de esta ampliación y coordinar la caché; no reset ni push forzado a main.
+
+### Conexión entre módulos (ampliación del mismo PR)
+
+Contrato de entrada: `/aprender-interactivo/?modelo=<id>&nivel=<0|1|2>`. Los IDs admitidos son exactamente `linear`, `growth`, `acceleration`, `ohm`, `normal`, `binomial`, `gas`, `heat`, `expansion` y `pores`. Un parámetro faltante, duplicado o fuera de ese conjunto se ignora. No se introduce un parámetro en el contenido HTML ni en una URL externa. Abrir el enlace no cambia el reto actual ni su historial: aparece una invitación que exige que el usuario elija iniciar. Si ya tiene el mismo modelo y nivel abiertos, continuar conserva el intento exacto (semilla, parámetros, pistas, intentos y resultado). Si elige iniciar otro reto, se advierte qué se sustituye y se conserva todo el historial completado. «Ahora no» descarta la invitación sin modificar el progreso. La invitación está localizada, es operable por teclado y no depende de animaciones.
+
+Los enlaces de salida se limitan a coincidencias pedagógicas reales aprobadas junto con Rutas y Docentes: rutas `es-mat`, `un-edo`, `un-mec`, `un-ele`, `un-normal`, `un-est` (solo esperanza del binomial, nivel 0), `un-termo`, `un-res`, `un-mat` (densidad aparente del modelo de porosidad, nivel 0); plantillas `lin`, `mrua`, `ohm`, `zscore` (estandarización, concepto previo a probabilidad normal), `idealgas`, `sensibleheat` y `thermalexp`. No se inventan plantillas o equivalencias. Los destinos son rutas existentes, así que una versión de la página que aún no reconoce el filtro conserva su navegación normal. La definición de los enlaces permanece en `connections.js`; ninguna URL proviene del texto de la solicitud externa.
+
+Pruebas nuevas:
+
+```sh
+node aprender-interactivo/test-connections.cjs
+CHROMIUM=/ruta/chromium NODE_PATH=/ruta/temporal/node_modules node aprender-interactivo/test-connections-browser.cjs
+```
+
+La primera comprueba las 30 combinaciones válidas de URL, casos de entradas malformadas o duplicadas, coincidencia de reto y enlaces de salida permitidos por nivel. La segunda usa Chromium local con estado ficticio de un reto incompleto e historial previo, recarga, rechazo, aceptación, mismo reto, foco, etiquetas ES/EN, todos los temas, 320 y 1366 px, y apertura real de las 30 URLs. La cabecera, persistencia, motor e identidad se conservan; `connections.js?v=1`, `app.js?v=3`, `style.css?v=3`. Los enlaces de navegación global siguen siendo de Claude; no se cambia SW ni se publica este PR. Para revertir solo esta ampliación, revertir su commit y coordinar caché si se publicó posteriormente.

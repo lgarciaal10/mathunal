@@ -43,3 +43,12 @@ svg .trace-point{stroke:var(--bg);stroke-width:2;fill:var(--good)}
 @media(prefers-reduced-motion:no-preference){#final-result:not([hidden]){animation:mu-trace-result .2s var(--ease) both}
 @keyframes mu-trace-result{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}}
 @media(max-width:710px){.module-actions>label:first-child{grid-column:1/-1}.module-actions #concept{max-width:none}}
+
+/* Contextual invitations: keep the open exercise until the learner chooses. */
+.lab-invitation{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;margin:0 0 16px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--mu27-radius,14px);background:var(--surface)}
+.lab-invitation>div:first-child{min-width:0;max-width:720px}.lab-invitation h2{font-size:1.16rem;margin:6px 0}.lab-invitation p{font-size:.9rem;margin:0;color:var(--sub)}
+.invitation-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:0 1 auto}.invitation-actions button{max-width:100%;white-space:normal}
+#module-heading:focus{outline:2px solid var(--focus);outline-offset:4px;border-radius:3px}
+.lab-related{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.lab-related h3{font-size:.9rem;color:var(--sub);font-weight:600;margin:0 0 4px}
+#related-links{display:flex;flex-wrap:wrap;gap:6px 16px}#related-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;overflow-wrap:anywhere}
+@media(max-width:710px){.lab-invitation{display:block;padding:14px 16px}.invitation-actions{margin-top:12px}.invitation-actions button{flex:1 1 128px}}

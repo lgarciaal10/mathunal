@@ -87,13 +87,13 @@ check('Alargamiento pequeño: cuatro cifras y rechazo de vecinos fuera de tolera
  assert.ok(!C.grade(e,'0,01').correct);assert.ok(!C.grade(e,'0').correct);
 });
 check('Enteros exactos: no acepta desviación de 0,004',()=>{const e=item('physics',0,ph);assert.ok(C.grade(e,'5').correct);assert.ok(!C.grade(e,'5.004').correct);});
-check('Canonical, Open Graph y versiones de los seis activos propios',()=>{
+check('Canonical, Open Graph y versiones de los siete activos propios',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');
  assert.match(html,/<link rel="canonical" href="https:\/\/mathunal\.com\/aprender-interactivo\/">/);
  for(const key of ['title','description','url','type','locale'])assert.ok(html.includes('property="og:'+key+'"'));
  assert.match(html,/property="og:url" content="https:\/\/mathunal\.com\/aprender-interactivo\/"/);
  const own=[...html.matchAll(/(?:href|src)="\.\/([^"]+\.(?:css|js))(\?v=\d+)?"/g)];
- assert.deepEqual(Object.fromEntries(own.map(x=>[x[1],x[2]])),{'style.css':'?v=2','identity.css':'?v=1','expansion.js':'?v=1','core.js':'?v=2','locale.js':'?v=3','app.js':'?v=2'});
+ assert.deepEqual(Object.fromEntries(own.map(x=>[x[1],x[2]])),{'style.css':'?v=3','identity.css':'?v=1','expansion.js':'?v=1','core.js':'?v=2','locale.js':'?v=3','connections.js':'?v=1','app.js':'?v=3'});
  assert.ok(!html.includes('/v11.html'));assert.ok(!html.includes('noindex'));
 });
 check('Valores fuera de rango y paso no entero rechazados',()=>{assert.equal(C.normalizeChallenge({...C.create('math'),p:{...m,a:0}}),null);assert.equal(C.normalizeChallenge({...C.create('math'),p:{...m,a:1.1}}),null);assert.equal(C.normalizeChallenge({...C.create('math'),area:'__proto__'}),null);assert.throws(()=>C.exercise(null));});
