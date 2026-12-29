@@ -1,28 +1,14 @@
 """Chromium integration test; serves module locally at /kinema/. No account or production.
 CHROME=/path/to/chrome python3 pruebas/navegador/integracion.py
 """
-from h import launch,IDS
+from h import launch,IDS,local_url,contrast
 from playwright.sync_api import sync_playwright
-from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from pathlib import Path
-import threading,os
+import os
 ROOT=Path(__file__).resolve().parents[2]
 CAP=ROOT/'capturas'
 CAP.mkdir(exist_ok=True)
-class Handler(SimpleHTTPRequestHandler):
-    def translate_path(self,path):
-        from urllib.parse import urlsplit
-        p=urlsplit(path).path
-        if p.startswith('/kinema/'): return str(ROOT/p[len('/kinema/'):])
-        return str(ROOT/'__not_found__')
-    def do_GET(self):
-        if self.path=='/favicon.png':
-            self.send_response(204);self.end_headers();return
-        super().do_GET()
-    def log_message(self,*args): pass
-srv=ThreadingHTTPServer(('127.0.0.1',0),Handler)
-threading.Thread(target=srv.serve_forever,daemon=True).start()
-URL=f'http://127.0.0.1:{srv.server_port}/kinema/'
+URL=local_url()
 passed=0
 def ck(cond,msg):
     global passed
@@ -47,6 +33,7 @@ with sync_playwright() as pw:
             p.goto(URL);p.wait_for_function("document.querySelectorAll('.card').length===20");p.evaluate('document.fonts.ready')
             ck(p.locator('.card').count()==20,'20 gallery cards');ck(p.evaluate('document.documentElement.clientWidth===320'), 'viewport 320')
             ck(p.evaluate('getComputedStyle(document.body).backgroundColor')==bg,theme)
+            if theme=='gray': ck(contrast(p)>=4.5, f'UNAL contrast mobile {lang}: {contrast(p):.2f}:1')
             ck(p.locator('html').get_attribute('lang')==('en' if lang=='en' else 'es-CO'),lang)
             ck(p.locator('h1').inner_text()==('See how each mechanism moves' if lang=='en' else 'Mira cómo se mueve cada mecanismo'),lang+' gallery')
             size(p,theme+lang+' gallery')
@@ -95,6 +82,7 @@ with sync_playwright() as pw:
             c.add_init_script(f"localStorage.setItem('mu-theme','{theme}');localStorage.setItem('mu-lang','{lang}')")
             p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)));p.on('console',lambda e:errs.append(e.text) if e.type=='error' else None)
             p.goto(URL+'#cuatro-barras');p.wait_for_function("document.querySelector('#ro .pill')");p.evaluate('document.fonts.ready')
+            if theme=='gray': ck(contrast(p)>=4.5, f'UNAL contrast desktop {lang}: {contrast(p):.2f}:1')
             ck(p.evaluate("innerWidth===1366 && !matchMedia('(pointer:coarse)').matches"),'actual desktop mode')
             size(p,theme+lang+' desktop')
             if lang=='en': screenshot(p,'1366-'+theme+'-fourbar-en')
@@ -111,5 +99,4 @@ with sync_playwright() as pw:
     for t in ('gray','black','light','dark'):
         p.locator('#thm').click();ck(p.locator('html').get_attribute('data-theme')==t,'theme cycle');ck(p.evaluate('localStorage.getItem("mu-theme")')==t,'theme storage')
     browser.close()
-srv.shutdown()
 print('TOTAL',passed,'checks')

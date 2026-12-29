@@ -135,11 +135,21 @@ const pcv=$('plot'),scrub=e=>{const pd=cur&&plotData(cur.m,cur.P);if(!pd)return;
 pcv.addEventListener('pointerdown',e=>{if(!cur)return;scr=true;try{pcv.setPointerCapture(e.pointerId)}catch(x){}scrub(e)});pcv.addEventListener('pointermove',e=>{if(scr)scrub(e)});['pointerup','pointercancel'].forEach(k=>pcv.addEventListener(k,()=>scr=false));
 // ---- teclado, tema, ruta
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;const k=e.key;
+  // Navigation owns its shortcuts first: Escape closes its panel/dropdown, never the mechanism.
+  if(e.defaultPrevented||document.querySelector('.mus-panel.open,.mus-grupo > button[aria-expanded=true],#more-menu[open]')||e.target.closest?.('.top,.mus-panel'))return;
   if(!cur){return}
   if(k===' '&&!(e.target.closest&&e.target.closest('button,a'))){e.preventDefault();$('pp').click()}
   else if(k==='ArrowRight')go(1);else if(k==='ArrowLeft')go(-1);
   else if(k==='+'||k==='='||k==='-'||k==='_'){const L=[.25,.5,1,2],i=Math.max(0,Math.min(3,L.indexOf(cur.speed)+((k==='-'||k==='_')?-1:1)));setSpeed(L[i])}
   else if(k==='f'||k==='F')fs();else if(k==='Escape'&&!document.fullscreenElement){if(stg.classList.contains('fs'))fsOff();else location.hash='galeria'}});
+// More is native details; shared menu remains the single source of routes.
+const more=$('more-menu'),top=document.querySelector('.top');
+const closeMore=restore=>{if(!more.open)return;more.open=false;if(restore)more.querySelector('summary').focus()};
+window.closeNavMore=()=>closeMore(false);
+document.addEventListener('click',e=>{if(!more.contains(e.target))closeMore(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&more.open){closeMore(true);e.preventDefault()}});
+window.addEventListener('resize',()=>{if(innerWidth<=1180)closeMore(false)});
+const navScroll=()=>top.classList.toggle('scrolled',scrollY>20);window.addEventListener('scroll',navScroll,{passive:true});navScroll();
 const themes=['dark','gray','black','light'],themeNames=['Oscuro','Gris','Negro','Claro'];
 const setTheme=t=>{if(!themes.includes(t))return;document.documentElement.dataset.theme=t;readCols();updateThemeLabel();document.querySelector('meta[name=theme-color]').content=COL.bg};
 function updateThemeLabel(){const n=themeNames[themes.indexOf(document.documentElement.dataset.theme)]||themeNames[0],t=tr('Tema')+': '+tr(n)+'. '+tr('Cambiar tema');$('thm').title=t;$('thm').setAttribute('aria-label',t)}

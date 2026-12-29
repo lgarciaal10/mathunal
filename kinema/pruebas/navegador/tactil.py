@@ -5,7 +5,11 @@ fails=0
 def ck(n,c,i=''):
     global fails; print(('OK     ' if c else 'FALLA  ')+n.ljust(55)+str(i)); fails+= not c
 with sync_playwright() as P:
-    b=launch(P);src=sys.argv[1] if len(sys.argv)>1 else KINEMA
+    b=launch(P);src=local_url(sys.argv[1] if len(sys.argv)>1 else KINEMA)
+    # Explicitly verify the actual repository file (no 204 mock / no ignored 404).
+    from urllib.request import urlopen
+    with urlopen(src.split('/kinema/',1)[0]+'/favicon.png') as response:
+        ck('favicon real servido por HTTP',response.status==200 and response.headers.get_content_type()=='image/png' and response.read(8)==b'\x89PNG\r\n\x1a\n')
     os.chdir(tempfile.mkdtemp())
     for th in ('light','dark'):
         errs=[];c,p=page(b,'s360',th,src,errs);cdp=c.new_cdp_session(p)
