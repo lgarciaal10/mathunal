@@ -12,7 +12,7 @@ node pruebas/verificar.js
 node pruebas/verificar-integracion.js
 ```
 
-La construcción determinista genera `index.html`, `kinema.css` y `kinema.js` (recursos locales versionados con `?v=3`). El nombre visible y versión de recursos se controlan en `fuentes/construir.py`. Mantener las ecuaciones SVG y fuentes tipográficas incrustadas evita depender de una CDN. La cabecera consume `/secciones/secciones.css?v=1` y `/secciones/secciones.js?v=1` del sitio; no mantiene una lista paralela de enlaces. `ecuaciones.js` se conserva como fuente de las ecuaciones; regenerar su JSON únicamente si se cambian fórmulas, con MathJax instalado como en el proyecto original.
+La construcción determinista genera `index.html`, `kinema.css` y `kinema.js` (recursos locales versionados con `?v=3`). El nombre visible y versión de recursos se controlan en `fuentes/construir.py`. Mantener las ecuaciones SVG y fuentes tipográficas incrustadas evita depender de una CDN. La cabecera consume `/secciones/secciones.css?v=1` y `/secciones/secciones.js?v=2` del sitio; no mantiene una lista paralela de enlaces. `ecuaciones.js` se conserva como fuente de las ecuaciones; regenerar su JSON únicamente si se cambian fórmulas, con MathJax instalado como en el proyecto original.
 
 La app lee y escribe únicamente las preferencias compartidas `mu-theme` y `mu-lang`; acepta la antigua preferencia local `kinema-tema` como respaldo de lectura. El cambio de idioma conserva el mecanismo, sus medidas, experimento, gráfica, velocidad, pausa y estado del taller en memoria. No sincroniza el taller con cuentas, ni envía datos a un servidor.
 
