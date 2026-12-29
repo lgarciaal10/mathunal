@@ -1,0 +1,546 @@
+{
+ "slug": "admi_unal_mat",
+ "titulo": "Admisión UNAL · Matemáticas",
+ "examen": "UNAL",
+ "desc": "30 preguntas originales del componente de matemáticas, con los cuatro tipos de pensamiento que evalúa la prueba de la UNAL.",
+ "tiempo": 55,
+ "tiempoDiag": 18,
+ "nota": "El examen real tiene 120 preguntas en 3 horas y 30 minutos, de las cuales 25 son de matemáticas. Este simulacro practica solo ese componente, al mismo ritmo de la prueba.",
+ "preguntas": [
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento numérico",
+   "texto": "Un celular cuesta 800.000 pesos. En diciembre su precio sube un 10 % y en enero baja un 10 % sobre el precio de diciembre. ¿Cuánto cuesta en enero?",
+   "opciones": [
+    "792.000 pesos",
+    "800.000 pesos",
+    "808.000 pesos",
+    "720.000 pesos"
+   ],
+   "correcta": 0,
+   "resumen": "Un aumento y una rebaja del mismo porcentaje no se cancelan, porque la rebaja se calcula sobre un valor mayor.",
+   "pasos": [
+    "Diciembre $800.000\\times1{,}10=880.000$",
+    "Enero $880.000\\times0{,}90=\\boxed{792.000}$",
+    "Atajo $1{,}10\\times0{,}90=0{,}99$, así que el precio final es el 99 % del inicial"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento numérico",
+   "texto": "Un tanque está lleno hasta $\\tfrac{1}{3}$ de su capacidad. Después de agregar 150 litros queda lleno hasta $\\tfrac{3}{4}$. ¿Cuál es la capacidad del tanque?",
+   "opciones": [
+    "360 litros",
+    "300 litros",
+    "450 litros",
+    "200 litros"
+   ],
+   "correcta": 0,
+   "resumen": "Los 150 litros equivalen a la diferencia entre las dos fracciones de la capacidad.",
+   "pasos": [
+    "$\\tfrac34-\\tfrac13=\\tfrac{9-4}{12}=\\tfrac{5}{12}$ de la capacidad",
+    "$\\tfrac{5}{12}C=150\\Rightarrow C=150\\cdot\\tfrac{12}{5}=\\boxed{360}$ litros"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento numérico",
+   "texto": "¿Cuál es el valor de $\\dfrac{(3\\times10^{-4})(4\\times10^{7})}{6\\times10^{2}}$?",
+   "opciones": [
+    "$20$",
+    "$2$",
+    "$200$",
+    "$0{,}2$"
+   ],
+   "correcta": 0,
+   "resumen": "Se multiplican los coeficientes por un lado y las potencias de 10 por otro.",
+   "pasos": [
+    "Numerador $12\\times10^{3}$",
+    "$\\dfrac{12\\times10^{3}}{6\\times10^{2}}=2\\times10^{1}=\\boxed{20}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento numérico",
+   "texto": "Tres rutas de bus salen juntas de la terminal a las 6:00 a. m. La primera sale cada 12 minutos, la segunda cada 18 y la tercera cada 30. ¿A qué hora vuelven a salir las tres al mismo tiempo?",
+   "opciones": [
+    "9:00 a. m.",
+    "7:30 a. m.",
+    "8:00 a. m.",
+    "10:30 a. m."
+   ],
+   "correcta": 0,
+   "resumen": "Las salidas coinciden en el mínimo común múltiplo de los tres intervalos.",
+   "pasos": [
+    "$12=2^2\\cdot3$, $18=2\\cdot3^2$, $30=2\\cdot3\\cdot5$",
+    "$\\text{mcm}=2^2\\cdot3^2\\cdot5=180$ minutos $=3$ horas",
+    "$6{:}00+3\\text{ h}=\\boxed{9{:}00\\text{ a. m.}}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento numérico",
+   "texto": "Seis obreros terminan una obra en 15 días. Si todos trabajan al mismo ritmo, ¿en cuántos días la terminan nueve obreros?",
+   "opciones": [
+    "10 días",
+    "22,5 días",
+    "12 días",
+    "9 días"
+   ],
+   "correcta": 0,
+   "resumen": "Más obreros tardan menos, así que la proporción es inversa y el producto obreros por días se conserva.",
+   "pasos": [
+    "Trabajo total $6\\times15=90$ obrero-días",
+    "$90\\div9=\\boxed{10}$ días"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento numérico",
+   "texto": "¿Cuál de los siguientes números es el mayor?",
+   "opciones": [
+    "$\\tfrac{9}{4}$",
+    "$\\sqrt{5}$",
+    "$\\pi-0{,}9$",
+    "$2{,}2$"
+   ],
+   "correcta": 0,
+   "resumen": "Conviene llevar todos a decimal con tres cifras para compararlos.",
+   "pasos": [
+    "$\\tfrac94=2{,}250$, $\\sqrt5\\approx2{,}236$, $\\pi-0{,}9\\approx2{,}242$, $2{,}2=2{,}200$",
+    "El mayor es $\\boxed{\\tfrac94}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento numérico",
+   "texto": "Si $n$ es un número entero impar, ¿cuál de las siguientes expresiones es siempre par?",
+   "opciones": [
+    "$n^2+3$",
+    "$2n+1$",
+    "$n^3$",
+    "$n^2+2n$"
+   ],
+   "correcta": 0,
+   "resumen": "Un impar al cuadrado o al cubo sigue siendo impar, y impar más impar da par.",
+   "pasos": [
+    "$n^2$ es impar y $3$ es impar, así que $n^2+3$ es par",
+    "$2n+1$ es impar, $n^3$ es impar y $n^2+2n$ es impar más par, que es impar",
+    "Respuesta $\\boxed{n^2+3}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento numérico",
+   "texto": "Una deuda de 1.200.000 pesos se paga así: una cuota inicial del 25 % y el resto en 6 cuotas iguales sin intereses. ¿Cuál es el valor de cada una de esas 6 cuotas?",
+   "opciones": [
+    "150.000 pesos",
+    "200.000 pesos",
+    "175.000 pesos",
+    "125.000 pesos"
+   ],
+   "correcta": 0,
+   "resumen": "Primero se resta la cuota inicial y lo que queda se reparte en 6.",
+   "pasos": [
+    "Cuota inicial $0{,}25\\times1.200.000=300.000$",
+    "Saldo $900.000$",
+    "$900.000\\div6=\\boxed{150.000}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento variacional",
+   "texto": "Una plataforma de transporte cobra 5.000 pesos fijos por servicio más 900 pesos por cada kilómetro recorrido. Si un viaje costó 14.900 pesos, ¿cuántos kilómetros se recorrieron?",
+   "opciones": [
+    "11 km",
+    "9,9 km",
+    "16,6 km",
+    "12 km"
+   ],
+   "correcta": 0,
+   "resumen": "El costo es una función lineal $C(d)=5000+900d$, así que se despeja $d$.",
+   "pasos": [
+    "$5000+900d=14900$",
+    "$900d=9900\\Rightarrow d=\\boxed{11}$ km"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento variacional",
+   "texto": "Un lote rectangular tiene un área de $96\\ \\text{m}^2$ y su largo mide 4 m más que su ancho. ¿Cuánto mide el ancho?",
+   "opciones": [
+    "8 m",
+    "12 m",
+    "6 m",
+    "10 m"
+   ],
+   "correcta": 0,
+   "resumen": "Se plantea $x(x+4)=96$ y se descarta la raíz negativa.",
+   "pasos": [
+    "$x^2+4x-96=0$",
+    "$(x+12)(x-8)=0$",
+    "El ancho es positivo, así que $x=\\boxed{8}$ m y el largo es 12 m"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento variacional",
+   "texto": "En una función de cine se vendieron 120 boletas entre generales, a 15.000 pesos, y de estudiante, a 9.000 pesos. Si se recaudaron 1.440.000 pesos, ¿cuántas boletas generales se vendieron?",
+   "opciones": [
+    "60",
+    "40",
+    "80",
+    "72"
+   ],
+   "correcta": 0,
+   "resumen": "Son dos incógnitas con dos ecuaciones, una de cantidad y otra de dinero.",
+   "pasos": [
+    "$g+s=120$ y $15g+9s=1440$ (en miles)",
+    "$15g+9(120-g)=1440\\Rightarrow6g=360$",
+    "$g=\\boxed{60}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento variacional",
+   "texto": "¿Cuál es la ecuación de la recta que pasa por los puntos $(-2,\\,1)$ y $(4,\\,4)$?",
+   "opciones": [
+    "$y=\\tfrac{1}{2}x+2$",
+    "$y=2x+5$",
+    "$y=\\tfrac{1}{2}x-2$",
+    "$y=-\\tfrac{1}{2}x$"
+   ],
+   "correcta": 0,
+   "resumen": "Se calcula la pendiente con los dos puntos y luego el corte con el eje $y$.",
+   "pasos": [
+    "$m=\\dfrac{4-1}{4-(-2)}=\\dfrac{3}{6}=\\dfrac12$",
+    "$1=\\tfrac12(-2)+b\\Rightarrow b=2$",
+    "$\\boxed{y=\\tfrac12x+2}$, que también cumple $4=\\tfrac12(4)+2$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento variacional",
+   "texto": "Un cultivo empieza con 500 bacterias y su cantidad se duplica cada 3 horas. ¿Cuántas bacterias habrá al cabo de 12 horas?",
+   "opciones": [
+    "8.000",
+    "2.000",
+    "6.000",
+    "4.000"
+   ],
+   "correcta": 0,
+   "resumen": "En 12 horas hay 4 periodos de 3 horas, así que se duplica 4 veces.",
+   "pasos": [
+    "$N(t)=500\\cdot2^{t/3}$",
+    "$N(12)=500\\cdot2^{4}=500\\cdot16=\\boxed{8000}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento variacional",
+   "texto": "¿Cuál es el conjunto solución de la desigualdad $|2x-3|<5$?",
+   "opciones": [
+    "$-1<x<4$",
+    "$-4<x<1$",
+    "$x<-1$ o $x>4$",
+    "$1<x<4$"
+   ],
+   "correcta": 0,
+   "resumen": "Un valor absoluto menor que 5 significa que la expresión está entre $-5$ y $5$.",
+   "pasos": [
+    "$-5<2x-3<5$",
+    "$-2<2x<8$",
+    "$\\boxed{-1<x<4}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento variacional",
+   "texto": "¿Cuál es el valor mínimo de la función $f(x)=x^2-4x+1$?",
+   "opciones": [
+    "$-3$",
+    "$1$",
+    "$-4$",
+    "$2$"
+   ],
+   "correcta": 0,
+   "resumen": "Es una parábola que abre hacia arriba, así que el mínimo está en el vértice.",
+   "pasos": [
+    "$x_v=-\\dfrac{b}{2a}=\\dfrac{4}{2}=2$",
+    "$f(2)=4-8+1=\\boxed{-3}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento variacional",
+   "texto": "Para $x\\neq-3$ y $x\\neq2$, ¿a qué es igual $\\dfrac{x^2-9}{x^2+x-6}$?",
+   "opciones": [
+    "$\\dfrac{x-3}{x-2}$",
+    "$\\dfrac{x+3}{x-2}$",
+    "$\\dfrac{x-3}{x+2}$",
+    "$\\dfrac{3}{2}$"
+   ],
+   "correcta": 0,
+   "resumen": "Se factorizan numerador y denominador y se cancela el factor común.",
+   "pasos": [
+    "$x^2-9=(x-3)(x+3)$",
+    "$x^2+x-6=(x+3)(x-2)$",
+    "$\\boxed{\\dfrac{x-3}{x-2}}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento espacial y métrico",
+   "texto": "Una escalera de 5 m está apoyada en una pared con su pie a 3 m de la base. Si el pie de la escalera se aleja 1 m más de la pared, ¿cuánto baja el extremo superior?",
+   "opciones": [
+    "1 m",
+    "2 m",
+    "0,5 m",
+    "1,5 m"
+   ],
+   "correcta": 0,
+   "resumen": "La escalera, la pared y el piso forman un triángulo rectángulo antes y después del movimiento.",
+   "pasos": [
+    "Antes $\\sqrt{5^2-3^2}=4$ m de altura",
+    "Después $\\sqrt{5^2-4^2}=3$ m de altura",
+    "Baja $4-3=\\boxed{1}$ m"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento espacial y métrico",
+   "texto": "En la figura, $ABCD$ es un cuadrado de 10 cm de lado y el arco es un cuarto de círculo con centro en $A$. ¿Cuál es el área de la región sombreada?<br><svg viewBox=\"0 0 220 200\" class=\"fig\" role=\"img\" aria-label=\"Cuadrado ABCD de lado 10 cm con un cuarto de círculo de centro A y radio 10 cm; la región sombreada queda fuera del cuarto de círculo\"><path d=\"M40 170 L180 170 L180 30 L40 30 Z\" fill=\"var(--sh)\" stroke=\"var(--t1)\" stroke-width=\"1.6\"/><path d=\"M40 170 L180 170 A140 140 0 0 0 40 30 Z\" fill=\"var(--card)\" stroke=\"var(--acc)\" stroke-width=\"1.8\"/><text x=\"26\" y=\"186\" class=\"fl\">A</text><text x=\"186\" y=\"186\" class=\"fl\">B</text><text x=\"186\" y=\"26\" class=\"fl\">C</text><text x=\"26\" y=\"26\" class=\"fl\">D</text><text x=\"102\" y=\"192\" class=\"fs\">10 cm</text></svg>",
+   "opciones": [
+    "$100-25\\pi\\ \\text{cm}^2$",
+    "$25\\pi\\ \\text{cm}^2$",
+    "$100-10\\pi\\ \\text{cm}^2$",
+    "$100-50\\pi\\ \\text{cm}^2$"
+   ],
+   "correcta": 0,
+   "resumen": "La región sombreada es el cuadrado menos el cuarto de círculo de radio 10 cm.",
+   "pasos": [
+    "Cuadrado $10^2=100$",
+    "Cuarto de círculo $\\tfrac14\\pi(10)^2=25\\pi$",
+    "Sombreada $\\boxed{100-25\\pi}\\approx21{,}5\\ \\text{cm}^2$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento espacial y métrico",
+   "texto": "Un vaso cilíndrico de 3 cm de radio y 10 cm de altura está lleno de agua. Toda el agua se vierte en un recipiente cúbico vacío de 6 cm de arista. ¿Qué pasa con el agua?",
+   "opciones": [
+    "Se derraman unos 67 cm³",
+    "Cabe toda y sobran unos 67 cm³ de espacio",
+    "Se derraman unos 216 cm³",
+    "Cabe toda y el cubo queda lleno justo"
+   ],
+   "correcta": 0,
+   "resumen": "Hay que comparar el volumen del cilindro con el del cubo.",
+   "pasos": [
+    "Cilindro $\\pi(3)^2(10)=90\\pi\\approx282{,}7\\ \\text{cm}^3$",
+    "Cubo $6^3=216\\ \\text{cm}^3$",
+    "Sobran $282{,}7-216\\approx\\boxed{67}\\ \\text{cm}^3$ que se derraman"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento espacial y métrico",
+   "texto": "Desde un punto en el suelo, a 40 m de la base de un edificio, se ve la parte más alta con un ángulo de elevación de $30^\\circ$. ¿Cuál es la altura del edificio?",
+   "opciones": [
+    "$\\dfrac{40\\sqrt{3}}{3}$ m",
+    "$20$ m",
+    "$40\\sqrt{3}$ m",
+    "$80$ m"
+   ],
+   "correcta": 0,
+   "resumen": "La tangente del ángulo relaciona la altura (cateto opuesto) con la distancia (cateto adyacente).",
+   "pasos": [
+    "$\\tan30^\\circ=\\dfrac{h}{40}$ y $\\tan30^\\circ=\\dfrac{1}{\\sqrt3}$",
+    "$h=\\dfrac{40}{\\sqrt3}=\\boxed{\\dfrac{40\\sqrt3}{3}}\\approx23{,}1$ m"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento espacial y métrico",
+   "texto": "A la misma hora, un poste de 3 m proyecta una sombra de 2 m y un edificio proyecta una sombra de 18 m. ¿Cuánto mide el edificio?",
+   "opciones": [
+    "27 m",
+    "12 m",
+    "21 m",
+    "36 m"
+   ],
+   "correcta": 0,
+   "resumen": "Los rayos del sol son paralelos, así que los triángulos son semejantes.",
+   "pasos": [
+    "$\\dfrac{h}{18}=\\dfrac{3}{2}$",
+    "$h=\\boxed{27}$ m"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento espacial y métrico",
+   "texto": "Cada ángulo interior de un polígono regular mide $140^\\circ$. ¿Cuántos lados tiene?",
+   "opciones": [
+    "9",
+    "7",
+    "8",
+    "10"
+   ],
+   "correcta": 0,
+   "resumen": "Cada ángulo exterior mide $180^\\circ-140^\\circ$ y todos los exteriores suman $360^\\circ$.",
+   "pasos": [
+    "Exterior $40^\\circ$",
+    "$n=\\dfrac{360^\\circ}{40^\\circ}=\\boxed{9}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento espacial y métrico",
+   "texto": "En un plano a escala 1:250, una habitación rectangular mide 1,6 cm por 2,4 cm. ¿Cuál es el área real de la habitación?",
+   "opciones": [
+    "24 m²",
+    "9,6 m²",
+    "3,84 m²",
+    "60 m²"
+   ],
+   "correcta": 0,
+   "resumen": "La escala se aplica a cada longitud, no al área directamente.",
+   "pasos": [
+    "$1{,}6\\times250=400$ cm $=4$ m y $2{,}4\\times250=600$ cm $=6$ m",
+    "Área $4\\times6=\\boxed{24}\\ \\text{m}^2$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento aleatorio",
+   "texto": "Una bolsa tiene 4 balotas rojas y 6 azules. Se sacan dos balotas al azar, una tras otra y sin devolver la primera. ¿Cuál es la probabilidad de que ambas sean rojas?",
+   "opciones": [
+    "$\\tfrac{2}{15}$",
+    "$\\tfrac{4}{25}$",
+    "$\\tfrac{1}{5}$",
+    "$\\tfrac{2}{5}$"
+   ],
+   "correcta": 0,
+   "resumen": "Sin reposición, la segunda extracción tiene una balota roja y una balota total menos.",
+   "pasos": [
+    "$P=\\dfrac{4}{10}\\cdot\\dfrac{3}{9}=\\dfrac{12}{90}=\\boxed{\\dfrac{2}{15}}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento aleatorio",
+   "texto": "El promedio de las cinco primeras notas de Laura es 3,6. Después de la sexta nota, su promedio sube a 3,8. ¿Cuánto sacó en la sexta nota?",
+   "opciones": [
+    "4,8",
+    "4,0",
+    "3,7",
+    "5,0"
+   ],
+   "correcta": 0,
+   "resumen": "Se trabaja con las sumas de notas, no con los promedios.",
+   "pasos": [
+    "Suma de 5 notas $5\\times3{,}6=18$",
+    "Suma de 6 notas $6\\times3{,}8=22{,}8$",
+    "Sexta nota $22{,}8-18=\\boxed{4{,}8}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento aleatorio",
+   "texto": "Los goles de un equipo en nueve partidos fueron 2, 3, 3, 5, 7, 8, 8, 8 y 10. ¿Cuál afirmación es correcta?",
+   "opciones": [
+    "La moda es mayor que la mediana",
+    "La media es mayor que la mediana",
+    "La mediana es 5",
+    "La media y la moda son iguales"
+   ],
+   "correcta": 0,
+   "resumen": "Se calculan las tres medidas con los datos ya ordenados.",
+   "pasos": [
+    "Media $\\dfrac{54}{9}=6$",
+    "Mediana (dato 5 de 9) $=7$",
+    "Moda $=8$, así que $\\boxed{\\text{moda}>\\text{mediana}}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento aleatorio",
+   "texto": "Un código tiene 3 letras distintas tomadas de {A, B, C, D, E} seguidas de 2 dígitos del 0 al 9, que sí se pueden repetir. ¿Cuántos códigos se pueden formar?",
+   "opciones": [
+    "6.000",
+    "12.500",
+    "1.200",
+    "600"
+   ],
+   "correcta": 0,
+   "resumen": "Principio de multiplicación, con letras sin repetición y dígitos con repetición.",
+   "pasos": [
+    "Letras $5\\cdot4\\cdot3=60$",
+    "Dígitos $10\\cdot10=100$",
+    "Total $60\\cdot100=\\boxed{6000}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento aleatorio",
+   "texto": "Se lanzan dos dados normales. ¿Cuál es la probabilidad de que la suma sea por lo menos 4?",
+   "opciones": [
+    "$\\tfrac{11}{12}$",
+    "$\\tfrac{3}{4}$",
+    "$\\tfrac{5}{6}$",
+    "$\\tfrac{1}{12}$"
+   ],
+   "correcta": 0,
+   "resumen": "Es más corto contar el caso contrario, que la suma sea 2 o 3.",
+   "pasos": [
+    "Suma 2 con $(1,1)$ y suma 3 con $(1,2),(2,1)$, que son 3 casos de 36",
+    "$P=1-\\dfrac{3}{36}=\\boxed{\\dfrac{11}{12}}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento aleatorio",
+   "texto": "La gráfica muestra las unidades vendidas por una papelería entre enero y abril. ¿Entre qué meses seguidos fue mayor el aumento porcentual de las ventas?<br><svg viewBox=\"0 0 300 200\" class=\"fig\" role=\"img\" aria-label=\"Gráfica de barras: Ene 40, Feb 52, Mar 48, Abr 60\"><line x1=\"46\" y1=\"165.0\" x2=\"290\" y2=\"165.0\" class=\"gl\"/><text x=\"40\" y=\"169.0\" class=\"fs\" text-anchor=\"end\">0</text><line x1=\"46\" y1=\"145.0\" x2=\"290\" y2=\"145.0\" class=\"gl\"/><text x=\"40\" y=\"149.0\" class=\"fs\" text-anchor=\"end\">10</text><line x1=\"46\" y1=\"125.0\" x2=\"290\" y2=\"125.0\" class=\"gl\"/><text x=\"40\" y=\"129.0\" class=\"fs\" text-anchor=\"end\">20</text><line x1=\"46\" y1=\"105.0\" x2=\"290\" y2=\"105.0\" class=\"gl\"/><text x=\"40\" y=\"109.0\" class=\"fs\" text-anchor=\"end\">30</text><line x1=\"46\" y1=\"85.0\" x2=\"290\" y2=\"85.0\" class=\"gl\"/><text x=\"40\" y=\"89.0\" class=\"fs\" text-anchor=\"end\">40</text><line x1=\"46\" y1=\"65.0\" x2=\"290\" y2=\"65.0\" class=\"gl\"/><text x=\"40\" y=\"69.0\" class=\"fs\" text-anchor=\"end\">50</text><line x1=\"46\" y1=\"45.0\" x2=\"290\" y2=\"45.0\" class=\"gl\"/><text x=\"40\" y=\"49.0\" class=\"fs\" text-anchor=\"end\">60</text><line x1=\"46\" y1=\"25.0\" x2=\"290\" y2=\"25.0\" class=\"gl\"/><text x=\"40\" y=\"29.0\" class=\"fs\" text-anchor=\"end\">70</text><rect x=\"64\" y=\"85.0\" width=\"34\" height=\"80.0\" rx=\"5\" fill=\"var(--acc)\"/><text x=\"81\" y=\"80.0\" class=\"fs\" text-anchor=\"middle\">40</text><text x=\"81\" y=\"184\" class=\"fs\" text-anchor=\"middle\">Ene</text><rect x=\"124\" y=\"61.0\" width=\"34\" height=\"104.0\" rx=\"5\" fill=\"var(--acc)\"/><text x=\"141\" y=\"56.0\" class=\"fs\" text-anchor=\"middle\">52</text><text x=\"141\" y=\"184\" class=\"fs\" text-anchor=\"middle\">Feb</text><rect x=\"184\" y=\"69.0\" width=\"34\" height=\"96.0\" rx=\"5\" fill=\"var(--acc)\"/><text x=\"201\" y=\"64.0\" class=\"fs\" text-anchor=\"middle\">48</text><text x=\"201\" y=\"184\" class=\"fs\" text-anchor=\"middle\">Mar</text><rect x=\"244\" y=\"45.0\" width=\"34\" height=\"120.0\" rx=\"5\" fill=\"var(--acc)\"/><text x=\"261\" y=\"40.0\" class=\"fs\" text-anchor=\"middle\">60</text><text x=\"261\" y=\"184\" class=\"fs\" text-anchor=\"middle\">Abr</text><text x=\"8\" y=\"14\" class=\"fs\">Unidades</text></svg>",
+   "opciones": [
+    "De enero a febrero",
+    "De marzo a abril",
+    "Fue igual en los dos casos",
+    "De febrero a marzo"
+   ],
+   "correcta": 0,
+   "resumen": "Los dos aumentos son de 12 unidades, pero el porcentaje depende del valor de partida.",
+   "pasos": [
+    "Enero a febrero $\\dfrac{12}{40}=30\\,\\%$",
+    "Marzo a abril $\\dfrac{12}{48}=25\\,\\%$",
+    "Febrero a marzo bajó. Mayor aumento $\\boxed{\\text{enero a febrero}}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Pensamiento aleatorio",
+   "texto": "En una encuesta a 200 estudiantes sobre la modalidad que prefieren se obtuvo esta tabla.<br><table class=\"tb\"><thead><tr><th></th><th>Virtual</th><th>Presencial</th></tr></thead><tbody><tr><td>Hombres</td><td>50</td><td>40</td></tr><tr><td>Mujeres</td><td>70</td><td>40</td></tr></tbody></table>Si se escoge al azar a una persona que prefiere la modalidad virtual, ¿cuál es la probabilidad de que sea mujer?",
+   "opciones": [
+    "$\\tfrac{7}{12}$",
+    "$\\tfrac{7}{11}$",
+    "$\\tfrac{7}{20}$",
+    "$\\tfrac{11}{20}$"
+   ],
+   "correcta": 0,
+   "resumen": "La condición reduce el total a quienes prefieren lo virtual.",
+   "pasos": [
+    "Prefieren virtual $50+70=120$",
+    "$P=\\dfrac{70}{120}=\\boxed{\\dfrac{7}{12}}$"
+   ]
+  }
+ ]
+}

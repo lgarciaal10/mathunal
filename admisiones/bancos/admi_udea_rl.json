@@ -1,0 +1,542 @@
+{
+ "slug": "admi_udea_rl",
+ "titulo": "Admisión UdeA · Razonamiento lógico",
+ "examen": "UdeA",
+ "desc": "30 preguntas originales de razonamiento lógico, la prueba que desempata en la UdeA cuando hay empate en el límite de cupos.",
+ "tiempo": 70,
+ "tiempoDiag": 23,
+ "nota": "El examen real tiene 80 preguntas en 3 horas, repartidas entre competencia lectora y razonamiento lógico, que pesan 50 % cada una. Este simulacro practica solo razonamiento lógico, al mismo ritmo de la prueba.",
+ "preguntas": [
+  {
+   "tipo": "mcq",
+   "tema": "Sucesiones y patrones",
+   "texto": "¿Qué número sigue en la sucesión 3, 7, 15, 31, 63, …?",
+   "opciones": [
+    "127",
+    "125",
+    "126",
+    "95"
+   ],
+   "correcta": 0,
+   "resumen": "Cada término es el doble del anterior más uno.",
+   "pasos": [
+    "$3\\cdot2+1=7$, $7\\cdot2+1=15$, $15\\cdot2+1=31$",
+    "$63\\cdot2+1=\\boxed{127}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Sucesiones y patrones",
+   "texto": "¿Qué número sigue en la sucesión 2, 6, 12, 20, 30, …?",
+   "opciones": [
+    "42",
+    "40",
+    "36",
+    "44"
+   ],
+   "correcta": 0,
+   "resumen": "Las diferencias crecen de 2 en 2, o bien cada término es $n(n+1)$.",
+   "pasos": [
+    "Diferencias 4, 6, 8, 10, así que la siguiente es 12",
+    "$30+12=\\boxed{42}$, que también es $6\\cdot7$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Sucesiones y patrones",
+   "texto": "¿Qué letra sigue en la sucesión B, E, H, K, …? (usa el alfabeto español)",
+   "opciones": [
+    "N",
+    "Ñ",
+    "M",
+    "O"
+   ],
+   "correcta": 0,
+   "resumen": "Se avanza de tres en tres letras.",
+   "pasos": [
+    "B (+3) E (+3) H (+3) K",
+    "Después de K vienen L, M, N, así que sigue $\\boxed{\\text{N}}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Sucesiones y patrones",
+   "texto": "¿Qué número sigue en la sucesión 5, 10, 8, 16, 14, 28, …?",
+   "opciones": [
+    "26",
+    "56",
+    "30",
+    "24"
+   ],
+   "correcta": 0,
+   "resumen": "Se alternan dos operaciones, multiplicar por 2 y restar 2.",
+   "pasos": [
+    "$5\\times2=10$, $10-2=8$, $8\\times2=16$, $16-2=14$, $14\\times2=28$",
+    "Sigue $28-2=\\boxed{26}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Sucesiones y patrones",
+   "texto": "El número 4 es a 64 como el número 5 es a",
+   "opciones": [
+    "125",
+    "25",
+    "80",
+    "100"
+   ],
+   "correcta": 0,
+   "resumen": "La relación es elevar al cubo.",
+   "pasos": [
+    "$4^3=64$",
+    "$5^3=\\boxed{125}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Proporciones y porcentajes",
+   "texto": "Tres llaves iguales llenan un tanque en 8 horas. ¿En cuánto tiempo lo llenan cuatro llaves iguales a esas?",
+   "opciones": [
+    "6 horas",
+    "10 horas y 40 minutos",
+    "5 horas",
+    "4 horas"
+   ],
+   "correcta": 0,
+   "resumen": "Más llaves llenan más rápido, así que la proporción es inversa.",
+   "pasos": [
+    "$3\\times8=24$ llave-horas",
+    "$24\\div4=\\boxed{6}$ horas"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Proporciones y porcentajes",
+   "texto": "En un curso de 40 estudiantes, el 35 % son mujeres. Si llegan 4 mujeres nuevas, ¿qué porcentaje del curso son mujeres ahora?",
+   "opciones": [
+    "Aproximadamente 41 %",
+    "39 %",
+    "45 %",
+    "35 %"
+   ],
+   "correcta": 0,
+   "resumen": "Cambian tanto la cantidad de mujeres como el total del curso.",
+   "pasos": [
+    "Mujeres al inicio $0{,}35\\times40=14$",
+    "Ahora $\\dfrac{18}{44}\\approx0{,}409=\\boxed{41\\,\\%}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Planteamiento de problemas",
+   "texto": "Ana tiene el triple de la edad de su hijo. Dentro de 12 años tendrá el doble de la edad que tenga su hijo. ¿Cuántos años tiene Ana hoy?",
+   "opciones": [
+    "36",
+    "24",
+    "48",
+    "30"
+   ],
+   "correcta": 0,
+   "resumen": "Se plantea una ecuación con la edad actual del hijo.",
+   "pasos": [
+    "Hijo $x$, Ana $3x$",
+    "$3x+12=2(x+12)\\Rightarrow x=12$",
+    "Ana tiene $\\boxed{36}$ años"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Planteamiento de problemas",
+   "texto": "Un libro y un cuaderno cuestan juntos 50.000 pesos. El libro cuesta 26.000 pesos más que el cuaderno. ¿Cuánto cuesta el cuaderno?",
+   "opciones": [
+    "12.000 pesos",
+    "24.000 pesos",
+    "26.000 pesos",
+    "13.000 pesos"
+   ],
+   "correcta": 0,
+   "resumen": "Si al total se le quita la diferencia, queda el doble del cuaderno.",
+   "pasos": [
+    "$c+(c+26.000)=50.000$",
+    "$2c=24.000\\Rightarrow c=\\boxed{12.000}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Lógica y orden",
+   "texto": "Se sabe que «si llueve, el partido se cancela». Hoy el partido no se canceló. ¿Qué se puede concluir con certeza?",
+   "opciones": [
+    "No llovió",
+    "Llovió, pero el partido se jugó igual",
+    "No se puede concluir nada sobre la lluvia",
+    "Si no llueve, el partido siempre se juega"
+   ],
+   "correcta": 0,
+   "resumen": "Si la consecuencia no ocurrió, la condición tampoco pudo ocurrir.",
+   "pasos": [
+    "$p\\to q$ con $p$ llover y $q$ cancelar",
+    "Se tiene $\\neg q$, así que por contraposición $\\boxed{\\neg p}$, no llovió",
+    "La última opción afirma la inversa, que no se deduce"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Lógica y orden",
+   "texto": "¿Cuál es la negación de «todos los estudiantes aprobaron el examen»?",
+   "opciones": [
+    "Al menos un estudiante no aprobó el examen",
+    "Ningún estudiante aprobó el examen",
+    "Algunos estudiantes aprobaron el examen",
+    "Todos los estudiantes reprobaron el examen"
+   ],
+   "correcta": 0,
+   "resumen": "Para negar «todos» basta un caso que no cumpla.",
+   "pasos": [
+    "$\\neg(\\forall x\\,A(x))\\equiv\\exists x\\,\\neg A(x)$",
+    "$\\boxed{\\text{Al menos uno no aprobó}}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Lógica y orden",
+   "texto": "Todos los ingenieros saben cálculo y algunos músicos son ingenieros. ¿Qué se concluye con certeza?",
+   "opciones": [
+    "Algunos músicos saben cálculo",
+    "Todos los músicos saben cálculo",
+    "Algunas personas que saben cálculo no son ingenieras",
+    "Ningún músico sabe cálculo"
+   ],
+   "correcta": 0,
+   "resumen": "Los músicos que son ingenieros heredan la propiedad de los ingenieros.",
+   "pasos": [
+    "Hay músicos dentro del grupo de ingenieros",
+    "Todo ingeniero sabe cálculo, así que $\\boxed{\\text{algunos músicos saben cálculo}}$",
+    "Las otras opciones no se pueden asegurar con la información dada"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Lógica y orden",
+   "texto": "Uno de tres amigos rompió un vidrio. Ana dice «fue Beto», Beto dice «yo no fui» y Carlos dice «yo no fui». Si solo uno de los tres dice la verdad, ¿quién rompió el vidrio?",
+   "opciones": [
+    "Carlos",
+    "Beto",
+    "Ana",
+    "No se puede saber"
+   ],
+   "correcta": 0,
+   "resumen": "Se prueba cada posible culpable y se cuentan las frases verdaderas.",
+   "pasos": [
+    "Si fue Ana, Beto y Carlos dicen la verdad, son dos",
+    "Si fue Beto, Ana y Carlos dicen la verdad, son dos",
+    "Si fue Carlos, solo Beto dice la verdad, así que fue $\\boxed{\\text{Carlos}}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Lógica y orden",
+   "texto": "Cinco personas, P, Q, R, S y T, hacen una fila numerada del 1 (primera) al 5. R está en la posición 3, P está justo antes de R, T está en un extremo pero no es la primera y S está antes que Q. ¿Quién es la primera de la fila?",
+   "opciones": [
+    "S",
+    "Q",
+    "P",
+    "T"
+   ],
+   "correcta": 0,
+   "resumen": "Se ubica primero lo que está fijo y al final lo que es relativo.",
+   "pasos": [
+    "R en 3, P en 2 y T en 5",
+    "Quedan las posiciones 1 y 4 para S y Q",
+    "Como S va antes que Q, $\\boxed{\\text{S}}$ es la primera"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Conteo, datos y figuras",
+   "texto": "En un grupo de 50 estudiantes, 30 estudian inglés, 25 estudian francés y 8 no estudian ninguno de los dos idiomas. ¿Cuántos estudian ambos?",
+   "opciones": [
+    "13",
+    "5",
+    "17",
+    "8"
+   ],
+   "correcta": 0,
+   "resumen": "Quienes estudian al menos un idioma se cuentan con la fórmula de la unión.",
+   "pasos": [
+    "Al menos un idioma $50-8=42$",
+    "$42=30+25-x\\Rightarrow x=\\boxed{13}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Conteo, datos y figuras",
+   "texto": "¿De cuántas maneras se pueden sentar cuatro personas en una fila de cuatro sillas si dos de ellas, Juan y Sara, deben quedar juntas?",
+   "opciones": [
+    "12",
+    "24",
+    "6",
+    "8"
+   ],
+   "correcta": 0,
+   "resumen": "Se trata a Juan y Sara como un solo bloque y luego se ordenan dentro del bloque.",
+   "pasos": [
+    "Bloque más 2 personas, $3!=6$ ordenamientos",
+    "Dentro del bloque $2!=2$",
+    "Total $6\\cdot2=\\boxed{12}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Conteo, datos y figuras",
+   "texto": "Se lanza una moneda tres veces. ¿Cuál es la probabilidad de obtener exactamente dos caras?",
+   "opciones": [
+    "$\\tfrac{3}{8}$",
+    "$\\tfrac{1}{2}$",
+    "$\\tfrac{1}{4}$",
+    "$\\tfrac{2}{3}$"
+   ],
+   "correcta": 0,
+   "resumen": "Hay 8 resultados igual de probables y se cuentan los que tienen dos caras.",
+   "pasos": [
+    "CCS, CSC y SCC, que son 3 de 8",
+    "$P=\\boxed{\\tfrac38}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Planteamiento de problemas",
+   "texto": "Si el 1 de marzo de cierto año fue martes, ¿qué día de la semana fue el 31 de marzo de ese año?",
+   "opciones": [
+    "Jueves",
+    "Miércoles",
+    "Martes",
+    "Viernes"
+   ],
+   "correcta": 0,
+   "resumen": "Cada 7 días se repite el día de la semana, así que importa el residuo.",
+   "pasos": [
+    "Del 1 al 31 pasan 30 días",
+    "$30=4\\cdot7+2$, así que son dos días después del martes",
+    "$\\boxed{\\text{Jueves}}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Planteamiento de problemas",
+   "texto": "¿Qué ángulo forman las manecillas de un reloj a las 3:30?",
+   "opciones": [
+    "$75^\\circ$",
+    "$90^\\circ$",
+    "$60^\\circ$",
+    "$105^\\circ$"
+   ],
+   "correcta": 0,
+   "resumen": "A las 3:30 la manecilla de la hora ya avanzó la mitad del camino entre el 3 y el 4.",
+   "pasos": [
+    "Horario $3\\cdot30^\\circ+30\\cdot0{,}5^\\circ=105^\\circ$",
+    "Minutero $30\\cdot6^\\circ=180^\\circ$",
+    "Diferencia $180^\\circ-105^\\circ=\\boxed{75^\\circ}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Conteo, datos y figuras",
+   "texto": "La tabla muestra la producción de una panadería en cuatro días.<br><table class=\"tb\"><thead><tr><th>Día</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th></tr></thead><tbody><tr><td>Panes</td><td>120</td><td>150</td><td>90</td><td>140</td></tr></tbody></table>¿En cuántos de esos días la producción estuvo por encima del promedio de los cuatro días?",
+   "opciones": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "correcta": 0,
+   "resumen": "Primero se calcula el promedio y luego se compara cada día.",
+   "pasos": [
+    "Promedio $\\dfrac{120+150+90+140}{4}=125$",
+    "Superan 125 el martes y el jueves, así que son $\\boxed{2}$ días"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Planteamiento de problemas",
+   "texto": "Hay 9 monedas iguales en apariencia y una de ellas pesa más que las demás. Con una balanza de dos platillos, ¿cuál es el menor número de pesadas que garantiza encontrar la moneda pesada?",
+   "opciones": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "correcta": 0,
+   "resumen": "Cada pesada deja tres resultados posibles, así que puede descartar dos tercios de las monedas.",
+   "pasos": [
+    "Se pesan 3 contra 3 y se dejan 3 aparte, así que el grupo pesado queda identificado",
+    "Con ese grupo de 3 se pesa 1 contra 1 y se deja 1 aparte",
+    "Siempre bastan $\\boxed{2}$ pesadas"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Planteamiento de problemas",
+   "texto": "Dos ciclistas salen al mismo tiempo desde dos ciudades separadas 90 km y van uno hacia el otro, a 20 km/h y a 25 km/h. ¿Después de cuánto tiempo se encuentran?",
+   "opciones": [
+    "2 horas",
+    "1,5 horas",
+    "4,5 horas",
+    "2,5 horas"
+   ],
+   "correcta": 0,
+   "resumen": "Cuando van uno hacia el otro, la distancia entre ellos se reduce con la suma de las velocidades.",
+   "pasos": [
+    "Se acercan a $20+25=45$ km/h",
+    "$t=\\dfrac{90}{45}=\\boxed{2}$ horas"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Planteamiento de problemas",
+   "texto": "Andrés pinta una pared en 6 horas y Bernardo pinta la misma pared en 3 horas. Si trabajan juntos, ¿en cuánto tiempo la pintan?",
+   "opciones": [
+    "2 horas",
+    "4,5 horas",
+    "3 horas",
+    "1,5 horas"
+   ],
+   "correcta": 0,
+   "resumen": "Se suman las partes de la pared que cada uno pinta en una hora.",
+   "pasos": [
+    "En una hora $\\tfrac16+\\tfrac13=\\tfrac12$ de la pared",
+    "Tardan $\\boxed{2}$ horas"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Proporciones y porcentajes",
+   "texto": "En un examen, los 20 hombres de un curso tuvieron promedio 3,2 y las 30 mujeres tuvieron promedio 3,7. ¿Cuál fue el promedio de todo el curso?",
+   "opciones": [
+    "3,5",
+    "3,45",
+    "3,4",
+    "3,6"
+   ],
+   "correcta": 0,
+   "resumen": "Es un promedio ponderado, porque los grupos no tienen el mismo tamaño.",
+   "pasos": [
+    "Suma de notas $20\\cdot3{,}2+30\\cdot3{,}7=64+111=175$",
+    "$\\dfrac{175}{50}=\\boxed{3{,}5}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Sucesiones y patrones",
+   "texto": "Las figuras se forman con puntos, como se muestra. Si el patrón continúa, ¿cuántos puntos tendrá la figura 6?<br><svg viewBox=\"0 0 360 120\" class=\"fig\" role=\"img\" aria-label=\"Figuras 1 a 4 formadas por 1, 3, 6 y 10 puntos dispuestos en triángulo\"><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"var(--acc)\"/><text x=\"45\" y=\"110\" class=\"fs\" text-anchor=\"middle\">Figura 1</text><circle cx=\"135\" cy=\"20\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"126\" cy=\"38\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"144\" cy=\"38\" r=\"5\" fill=\"var(--acc)\"/><text x=\"135\" y=\"110\" class=\"fs\" text-anchor=\"middle\">Figura 2</text><circle cx=\"225\" cy=\"20\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"216\" cy=\"38\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"234\" cy=\"38\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"207\" cy=\"56\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"225\" cy=\"56\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"243\" cy=\"56\" r=\"5\" fill=\"var(--acc)\"/><text x=\"225\" y=\"110\" class=\"fs\" text-anchor=\"middle\">Figura 3</text><circle cx=\"315\" cy=\"20\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"306\" cy=\"38\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"324\" cy=\"38\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"297\" cy=\"56\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"315\" cy=\"56\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"333\" cy=\"56\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"288\" cy=\"74\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"306\" cy=\"74\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"324\" cy=\"74\" r=\"5\" fill=\"var(--acc)\"/><circle cx=\"342\" cy=\"74\" r=\"5\" fill=\"var(--acc)\"/><text x=\"315\" y=\"110\" class=\"fs\" text-anchor=\"middle\">Figura 4</text></svg>",
+   "opciones": [
+    "21",
+    "15",
+    "18",
+    "28"
+   ],
+   "correcta": 0,
+   "resumen": "Cada figura agrega una fila con un punto más que la fila anterior.",
+   "pasos": [
+    "Figuras con 1, 3, 6 y 10 puntos, que suman 2, 3 y 4",
+    "Figura 5 $10+5=15$ y figura 6 $15+6=\\boxed{21}$"
+   ],
+   "diag": true
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Conteo, datos y figuras",
+   "texto": "¿Cuántos triángulos hay en total en la figura?<br><svg viewBox=\"0 0 240 190\" class=\"fig\" role=\"img\" aria-label=\"Triángulo con dos segmentos desde el vértice superior hasta la base y un segmento horizontal paralelo a la base que corta todos los lados\"><path d=\"M120 15 L20 175 L220 175 Z\" fill=\"none\" stroke=\"var(--t1)\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><line x1=\"120\" y1=\"15\" x2=\"90\" y2=\"175\" stroke=\"var(--t1)\" stroke-width=\"1.6\"/><line x1=\"120\" y1=\"15\" x2=\"160\" y2=\"175\" stroke=\"var(--t1)\" stroke-width=\"1.6\"/><line x1=\"57.5\" y1=\"115\" x2=\"182.5\" y2=\"115\" stroke=\"var(--acc)\" stroke-width=\"1.8\"/></svg>",
+   "opciones": [
+    "12",
+    "6",
+    "9",
+    "10"
+   ],
+   "correcta": 0,
+   "resumen": "Todo triángulo usa dos de los cuatro segmentos que salen del vértice superior y uno de los dos segmentos horizontales.",
+   "pasos": [
+    "Segmentos que salen del vértice $4$, pares posibles $\\binom42=6$",
+    "Cada par forma un triángulo con la base y otro con el segmento horizontal",
+    "Total $6\\cdot2=\\boxed{12}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Sucesiones y patrones",
+   "texto": "En cierto código, la palabra CASA se escribe DBTB. ¿Cómo se escribe MESA en ese código?",
+   "opciones": [
+    "NFTB",
+    "NETB",
+    "MFTB",
+    "NFSB"
+   ],
+   "correcta": 0,
+   "resumen": "Cada letra se cambia por la que le sigue en el alfabeto.",
+   "pasos": [
+    "C→D, A→B, S→T, A→B",
+    "M→N, E→F, S→T, A→B, así que $\\boxed{\\text{NFTB}}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Lógica y orden",
+   "texto": "Juan es más alto que Pedro, Pedro es más alto que Luis y Mario es más bajo que Luis. ¿Cuál afirmación es necesariamente cierta?",
+   "opciones": [
+    "Juan es más alto que Mario",
+    "Pedro es el más alto",
+    "Mario es más alto que Pedro",
+    "Luis es el más bajo"
+   ],
+   "correcta": 0,
+   "resumen": "Se ordena a todos en una sola línea de mayor a menor.",
+   "pasos": [
+    "Juan $>$ Pedro $>$ Luis $>$ Mario",
+    "Por eso $\\boxed{\\text{Juan es más alto que Mario}}$"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Proporciones y porcentajes",
+   "texto": "Después de un descuento del 20 %, un artículo cuesta 64.000 pesos. ¿Cuánto costaba antes del descuento?",
+   "opciones": [
+    "80.000 pesos",
+    "76.800 pesos",
+    "84.000 pesos",
+    "51.200 pesos"
+   ],
+   "correcta": 0,
+   "resumen": "El precio con descuento es el 80 % del precio original, así que se divide entre 0,8.",
+   "pasos": [
+    "$0{,}8P=64.000$",
+    "$P=\\boxed{80.000}$ pesos",
+    "Sumarle el 20 % a 64.000 da 76.800, que es la trampa"
+   ]
+  },
+  {
+   "tipo": "mcq",
+   "tema": "Sucesiones y patrones",
+   "texto": "Observa la tabla de números. ¿Qué número va en el lugar de la incógnita?<br><table class=\"tb\"><tbody><tr><td>2</td><td>4</td><td>8</td></tr><tr><td>3</td><td>9</td><td>27</td></tr><tr><td>4</td><td>16</td><td>?</td></tr></tbody></table>",
+   "opciones": [
+    "64",
+    "32",
+    "48",
+    "20"
+   ],
+   "correcta": 0,
+   "resumen": "En cada fila se elevan las potencias del primer número.",
+   "pasos": [
+    "Fila 1 $2,\\,2^2,\\,2^3$ y fila 2 $3,\\,3^2,\\,3^3$",
+    "Fila 3 $4,\\,4^2,\\,4^3=\\boxed{64}$"
+   ]
+  }
+ ]
+}
