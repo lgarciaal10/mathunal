@@ -12,7 +12,7 @@ var SECCIONES = [
     {url:'/#simulacros', t:['Simulacros','Practice'], s:['Con cronómetro y calificación','Timed and graded mock exams'], ico:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>'},
     {url:'/#diagnostico', t:['Diagnóstico','Diagnostic'], s:['Descubre qué repasar primero','Find out what to review first'], ico:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'},
     {url:'/rutas-aprendizaje/', t:['Rutas de aprendizaje','Learning paths'], s:['Plan de estudio y repasos','Study plan and reviews'], ico:'<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h6"/>'},
-    {url:'/biblioteca/', t:['Biblioteca','Library (ES)'], s:['Física, química, estadística y más','Physics, chemistry, statistics and more'], ico:'<path d="M4 4v16M9 4v16M14 4l5 15.5"/><path d="M4 8h5M4 16h5"/>'},
+    {url:'/biblioteca/', t:['Biblioteca','Library'], s:['Física, química, estadística y más','Physics, chemistry, statistics and more'], ico:'<path d="M4 4v16M9 4v16M14 4l5 15.5"/><path d="M4 8h5M4 16h5"/>'},
     {url:'/#hoy', t:['Pregunta del día','Question of the day'], s:['Una pregunta corta cada día','One short question every day'], ico:'<circle cx="12" cy="12" r="10"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.4-3 4M12 17.5h.01"/>'},
     {url:'/#juegos', t:['Juegos','Games'], s:['Practica jugando','Practice by playing'], ico:'<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="2"/>'}
   ]},

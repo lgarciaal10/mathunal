@@ -20740,7 +20740,7 @@ customElements.define('glass-element', GlassElement);
   </script>
   <!-- Menú de las cinco secciones: se edita en secciones/secciones.js -->
   <link rel="stylesheet" href="/secciones/secciones.css?v=1">
-  <script src="/secciones/secciones.js?v=1" defer></script>
+  <script src="/secciones/secciones.js?v=2" defer></script>
 </head>
 
 <body>
@@ -35290,7 +35290,7 @@ function setLang(lang){
   var proxH2=document.querySelector('#proximamente h2'); if(proxH2&&L['prox-h']) proxH2.textContent=L['prox-h'];
   var proxP=document.querySelector('#proximamente .prox-header p'); if(proxP&&L['prox-p']) proxP.textContent=L['prox-p'];
   var bibEN=(L['prox-h']==='More subjects to study');
-  [['mu-bib-hero','Nuevas materias →','New subjects (ES) →'],['mu-bib-home','Ver biblioteca nacional →','National library (ES) →'],['mu-bib-unis','Universidades de Colombia →','Colombian universities (ES) →']].forEach(function(b){var a=document.getElementById(b[0]);if(a)a.textContent=b[bibEN?2:1];});
+  [['mu-bib-hero','Nuevas materias →','New subjects →'],['mu-bib-home','Ver biblioteca nacional →','National library →'],['mu-bib-unis','Universidades de Colombia →','Colombian universities →']].forEach(function(b){var a=document.getElementById(b[0]);if(a)a.textContent=b[bibEN?2:1];});
   var proxCards=document.querySelectorAll('#proximamente .prox-card');
   var proxKeys=[['prox-1-cat','prox-1-n','prox-1-d'],['prox-2-cat','prox-2-n','prox-2-d'],['prox-3-cat','prox-3-n','prox-3-d'],['prox-4-cat','prox-4-n','prox-4-d']];
   proxCards.forEach(function(el,i){ if(!proxKeys[i])return;
