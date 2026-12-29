@@ -21,6 +21,8 @@ async function run(){
    const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));const cur=async()=>m.fromLink(await p.locator('#share-url').inputValue(),base+'/docentes/');
    const overflow=async()=>check(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'overflow');
    await p.goto(base+'/docentes/?plantilla=intlin');await p.locator('#topic-suggestion').waitFor();await p.evaluate(()=>document.fonts.ready);
+   await p.waitForFunction(()=>document.activeElement?.id==='topic-title');
+   check(await p.locator('#topic-suggestion').evaluate(e=>{const r=e.getBoundingClientRect(),h=document.querySelector('.mu27-sitehead').getBoundingClientRect().bottom;return r.top>=h-1&&r.bottom<=innerHeight+1}),'invitation fully visible below sticky header');
    check(JSON.stringify(await cur())===JSON.stringify(guide),'suggestion leaves worksheet');check(await p.evaluate(k=>localStorage.getItem(k),key)===JSON.stringify(guide),'no storage mutation');
    check((await p.locator('#topic-title').innerText())===m.labels('intlin',lang).title,'localized contextual title');
    check(await p.locator('#topic-suggestion').evaluate(e=>getComputedStyle(e).animationName)==='none','reduced motion');await overflow();
@@ -42,15 +44,24 @@ async function run(){
    check(await p.evaluate(k=>localStorage.getItem(k),key)===JSON.stringify(guide),'undo restored storage');
    await p.goto(base+'/docentes/?plantilla=ohm');await p.locator('#topic-dismiss').click();check(!(await p.locator('#topic-suggestion').isVisible()),'dismiss');
    check(JSON.stringify(await cur())===JSON.stringify(guide),'dismiss unchanged');
-   await p.goto(base+'/docentes/?plantilla=ohm&plantilla=lin');check(!(await p.locator('#topic-suggestion').isVisible()),'duplicate ignored');
-   await p.goto(base+'/docentes/?plantilla=%3Cscript%3E');check(!(await p.locator('#topic-suggestion').isVisible()),'invalid ignored');
+   await p.goto(base+'/docentes/?plantilla=ohm&plantilla=lin');await p.waitForTimeout(450);check(await p.evaluate(()=>document.activeElement?.id!=='topic-title'&&scrollY<5),'invalid duplicate no jump');check(!(await p.locator('#topic-suggestion').isVisible()),'duplicate ignored');
+   await p.goto(base+'/docentes/?plantilla=%3Cscript%3E');await p.waitForTimeout(450);check(await p.evaluate(()=>document.activeElement?.id!=='topic-title'&&scrollY<5),'invalid no jump');check(!(await p.locator('#topic-suggestion').isVisible()),'invalid ignored');
    const token=m.encode({v:1,items:[['ohm',4,3]]});
-   await p.goto(base+'/docentes/?plantilla=intlin#g='+token);await p.locator('#practice').waitFor();check(!(await p.locator('#topic-suggestion').isVisible()),'shared challenge wins');check((await p.locator('#challenge-list').innerText()).includes('4 Ω'),'shared exercise data');
+   await p.goto(base+'/docentes/?plantilla=intlin#g='+token);await p.locator('#practice').waitFor();await p.waitForTimeout(450);check(await p.evaluate(()=>document.activeElement?.id!=='topic-title'&&scrollY<5),'shared challenge no invitation jump');check(!(await p.locator('#topic-suggestion').isVisible()),'shared challenge wins');check((await p.locator('#challenge-list').innerText()).includes('4 Ω'),'shared exercise data');
    await p.fill('#ans-0','12');await p.locator('#challenge button[type=submit]').click();check((await p.locator('#result-summary').innerText()).includes(lang==='en'?'1 of 1 correct':'1 de 1 correctas'),'shared answer');
    check(JSON.stringify(await cur())===JSON.stringify(guide),'shared no change to saved guide');await overflow();check(errors.length===0,errors.join(';'));
    console.log('PASS context',width,theme,lang);
   }finally{await ctx.close()}
  }
+ // Interaction before the deferred reveal must cancel it. Normal-motion
+ // visitor is simulated with an early pointerdown event before the frame.
+ {const ctx=await browser.newContext({viewport:{width:320,height:650},reducedMotion:'no-preference',serviceWorkers:'block'});
+ try{await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  await ctx.addInitScript(()=>window.addEventListener('DOMContentLoaded',()=>window.dispatchEvent(new Event('pointerdown')),{once:true}));
+  const p=await ctx.newPage();await p.goto(base+'/docentes/?plantilla=intlin');await p.waitForTimeout(500);
+  check(await p.locator('#topic-suggestion').isVisible(),'invitation stays available after interaction');
+  check(await p.evaluate(()=>document.activeElement?.id!=='topic-title'&&scrollY<5),'early interaction prevents focus theft');
+ }finally{await ctx.close()}}
  console.log(checks+' context assertions; '+scans+' axe configurations; '+browser.version());
  }finally{await browser.close();server.close()}
 }

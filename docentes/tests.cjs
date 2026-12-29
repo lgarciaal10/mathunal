@@ -118,7 +118,7 @@ test('public canonical and Open Graph metadata, all own CSS/JS versioned',()=>{
  for(const p of ['title','description','url','type','locale'])assert.ok(html.includes('property="og:'+p+'"'),p);
  assert.match(html,/<meta property="og:url" content="https:\/\/mathunal\.com\/docentes\/">/);
  const own=[...html.matchAll(/(?:src|href)="(\.\/[^"]+?\.(?:js|css)[^"]*)"/g)].map(x=>x[1]);
- assert.equal(own.length,6);assert.ok(own.every(x=>/\?v=[123]$/.test(x)));for(const name of ["locale.js","workspace.css","model.js","workspace.js"])assert.ok(own.includes("./"+name+"?v=3"));
+ assert.equal(own.length,6);assert.ok(own.every(x=>/\?v=[1234]$/.test(x)));for(const name of ["locale.js","model.js"])assert.ok(own.includes("./"+name+"?v=3"));for(const name of ["workspace.css","workspace.js"])assert.ok(own.includes("./"+name+"?v=4"));
  assert.ok(!html.includes('noindex')&&!html.includes('/v11.html'));
 });
 

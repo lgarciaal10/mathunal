@@ -136,4 +136,23 @@ $('topic-dismiss').onclick=()=>{clearTopicSuggestion();$('area').focus()};
 renderTeacher();renderChallenge();
 function openSharedHash(){showTopicSuggestion();if(location.hash.startsWith('#g=')){try{practice=M.fromLink(location.hash,base);renderChallenge();showView('practice')}catch(e){notify(tr('No pude abrir la actividad: ','Unable to open activity: ')+t(e.message))}}}
 openSharedHash();window.addEventListener('hashchange',openSharedHash);
+// A valid initial invitation is a navigation destination, not acceptance.
+// Wait briefly for the layout/fonts, then focus/scroll once. If the visitor
+// begins interacting (or the URL changes), never steal their focus.
+function revealInitialInvitation(){
+ const id=M.requestedTemplate(location.search,location.hash);if(!id)return;
+ let cancelled=false;const events=['pointerdown','keydown','wheel','touchstart'];
+ const cancel=()=>{cancelled=true};
+ events.forEach(name=>window.addEventListener(name,cancel,{capture:true,passive:true,once:true}));
+ const finish=()=>{events.forEach(name=>window.removeEventListener(name,cancel,true));
+  if(cancelled||document.visibilityState==='hidden'||M.requestedTemplate(location.search,location.hash)!==id||topicRequest!==id||$('topic-suggestion').hidden||view!=='teacher')return;
+  if(document.activeElement!==document.body&&document.activeElement!==document.documentElement)return;
+  // Instant movement for all visitors, including reduced-motion settings.
+  $('topic-suggestion').scrollIntoView({block:'start',behavior:'instant'});
+  $('topic-title').focus({preventScroll:true});
+ };
+ const ready=document.fonts?.ready||Promise.resolve();
+ Promise.race([ready.catch(()=>{}),new Promise(resolve=>setTimeout(resolve,350))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(finish)));
+}
+revealInitialInvitation();
 })();

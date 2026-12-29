@@ -76,3 +76,7 @@ No se probó Safari, Firefox, teclado/lector físico, celular físico, impresora
 - `browser-context.cjs` comprueba en Chromium la prioridad de actividad compartida, rechazo de parámetros malformados, persistencia y undo, selección explícita con teclado, enlaces exactos, ausencia en hojas impresas, movimiento reducido, ES/EN y cuatro temas en 320/1366 px. Es reproducible con las mismas dependencias y variables de entorno descritas arriba.
 
 Reversa de esta revisión contextual: revertir únicamente su commit; se conservan las 28 plantillas y formatos de la fase 3. La coordinación y el despliegue de los tres PR se deciden conjuntamente; no se fusiona ni publica aquí.
+
+### Llegada contextual accesible
+
+Con una invitación de plantilla válida, el módulo lleva el foco al título de la sugerencia una sola vez y lo sitúa bajo el menú fijo (desplazamiento instantáneo, también en movimiento reducido). Espera brevemente el layout/fuentes; si la persona empieza a interactuar, cambia URL o ya enfoca otro control, no roba foco ni desplaza. No confirma la sugerencia, no guarda ni modifica la guía. Un enlace inválido, repetido o de actividad `#g=` no salta. `browser-context.cjs` verifica la sugerencia completamente visible, el foco, persistencia, ausencia de salto para casos inválidos y una cancelación anticipada simulada. Activos de interfaz v4. Reversa: revertir solo este ajuste contextual de llegada.

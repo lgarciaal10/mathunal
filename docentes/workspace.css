@@ -56,3 +56,6 @@ main,main section,.panel,.settings,.workspace,.sheet,.edit-body,.edit-row,.panel
 .related-study a{display:inline-flex;align-items:center;min-height:44px;font-size:.86rem;overflow-wrap:anywhere}
 @media(max-width:480px){.topic-suggestion{padding:12px}.topic-suggestion .controls{width:100%}.related-study a{min-width:0}}
 @media(prefers-reduced-motion:no-preference){.topic-suggestion:not([hidden]){animation:sheet-in 180ms var(--ease)}}
+
+/* Keep the invitation below the sticky navigation on deep-link entry. */
+.topic-suggestion{scroll-margin-top:12px}
