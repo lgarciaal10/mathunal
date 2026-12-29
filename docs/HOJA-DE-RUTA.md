@@ -10,7 +10,7 @@ Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditor�
 | Zona | La tiene | Desde | PR |
 |---|---|---|---|
 | `index.html`, `exam-en.json`, `sw.js` | Claude | 27 de diciembre | 22 |
-| `index.html` (calendario y contraste, sin tocar acceso ni pagos) | Claude | 29 de diciembre | NUM |
+| `index.html` (calendario y contraste, sin tocar acceso ni pagos) | Claude | 29 de diciembre | 38 |
 | Supabase y pagos | Claude | 27 de diciembre | |
 | Mallas y horario | Claude | 27 de diciembre | |
 | Resto de los módulos del paso 6 | Libre | | |
@@ -125,9 +125,9 @@ GitHub Pages no hace redirecciones de servidor. Las anclas se redirigen en el en
 | 30 Kinema | Fusionado el 28 de diciembre, con el sí de Luis |
 | 35 Esfera del inicio | Fusionado el 28 de diciembre, con el sí de Luis |
 | 32 Cinco secciones | Fusionado el 28 de diciembre, con el sí de Luis |
-| NUM Calendario, contraste y movimiento | Espera el sí de Luis. Prueba: `tests/portada-accesible.cjs` |
+| 38 Calendario, contraste y movimiento | Espera el sí de Luis. Prueba: `tests/portada-accesible.cjs` |
 | 37 Herramientas y 33 Kinema | Revisados el 29 de diciembre, listos para el sí de Luis |
-| 34 Biblioteca en inglés | Revisado, va después del NUM. Al fusionarlo se quita "(ES)" en `secciones/secciones.js` y se sube su `?v=` |
+| 34 Biblioteca en inglés | Revisado, va después del 38. Al fusionarlo se quita "(ES)" en `secciones/secciones.js` y se sube su `?v=` |
 | 36 Vida universitaria | Revisado. Falta el calendario de pregrado de la UNAL Medellín y quién lo mantiene |
 | 31 Atalaya | Revisado. Sin una revisión nueva, el 12 de enero queda sin convocatorias vigentes. Falta quién la mantiene |
 | 19 Confianza | No fusionar. Rescatar el paso 2 y cerrar |
