@@ -14870,9 +14870,9 @@ img{max-width:100%;display:block}
 
 html[data-theme="gray"]{
   /* Superficies oscurecidas (auditoria a11y 2026-10): con las anteriores (#3C3C46..#585864) t2/t3/acentos
-     quedaban < 4.5:1 sobre --card/--card2. Con estas, t1 10.5 · t2 5.3 · t3 4.55 · acc2 4.9 · grn 5.9 · yel 6.6. */
+     quedaban < 4.5:1 sobre --card/--card2. t2 y t3 subieron el 2026-12-29: sobre las capas --lay1/--lay2 bajaban a 3.7. */
   --bg:#292930;--bg2:#2F2F36;--card:#35353D;--card2:#3C3C44;
-  --t1:#FAFAFC;--t2:#B4B4C2;--t3:#A6A6B5;
+  --t1:#FAFAFC;--t2:#C6C6D2;--t3:#BABAC8;
   --br:rgba(255,255,255,.15);
   --lay1:rgba(255,255,255,.07);--lay2:rgba(255,255,255,.10);--lay3:rgba(255,255,255,.14);--lay4:rgba(255,255,255,.19);
   --br2:rgba(255,255,255,.22);
@@ -14925,7 +14925,7 @@ html[data-theme="light"]{
   --acc:#A63A08;
   --acc2:#FF7A3D;
   --adim:rgba(200,70,10,.08);
-  --grn:#0B7C72;--red:#DC2626;--yel:#B45309;
+  --grn:#0A746B;--red:#DC2626;--yel:#B45309;
   /* --ok/--bad/--warn en tema claro: mismo verde/rojo/ambar "puro" que en oscuro
      pero oscurecidos lo suficiente para pasar WCAG AA (>=4.5:1) contra --bg
      #F5F7FC. Verificado: ok 4.68 · bad 5.54 · warn 4.69. */
@@ -15795,7 +15795,7 @@ html[data-theme="light"] .ht-bot{
 .calc-lbl,.calc-label{font-family:IBM Plex Mono,monospace;font-size:.72rem;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:.3rem}
 .calc-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
 .calc-l{font-size:1.02rem;font-weight:600;color:var(--t1);min-width:80px;flex-shrink:0}.calc-hdr-cell{flex:1;font-size:.72rem;font-weight:700;color:var(--t3);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em}.calc-hdr-lbl{min-width:80px;flex-shrink:0;font-size:.72rem;font-weight:700;color:var(--t3);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
-.calc-inp,.calc-in{flex:1;background:var(--bg2);border:2px solid var(--br);border-radius:8px;padding:.5rem .8rem;color:var(--t1);font-size:1rem;outline:none;transition:border-color .18s;font-family:inherit}
+.calc-inp,.calc-in{flex:1;min-width:0;background:var(--bg2);border:2px solid var(--br);border-radius:8px;padding:.5rem .8rem;color:var(--t1);font-size:1rem;outline:none;transition:border-color .18s;font-family:inherit}
 .calc-inp:focus,.calc-in:focus{border-color:var(--bra)}
 @media(max-width:480px){
   .calc-hdr-lbl,.calc-l{min-width:52px}
@@ -16924,9 +16924,9 @@ html[lang="en"] .sidex-meta-code::before{content:''}
 .scroll-ind{display:flex;flex-direction:column;align-items:center;gap:.25rem;color:var(--t3);animation:scrollBounce 2s ease-in-out infinite}
 
 /* ── LIGHT THEME COMPONENT FIXES ── */
-html[data-theme="light"] .cp-j-step{opacity:.78}
+html[data-theme="light"] .cp-j-step{opacity:.92}
 html[data-theme="light"] .cp-j-step.active{opacity:1}
-html[data-theme="light"] .cp-j-step.done{opacity:.78}
+html[data-theme="light"] .cp-j-step.done{opacity:.92}
 html[data-theme="light"] .mc{background:#fff;border-color:rgba(0,0,0,.08)}
 html[data-theme="light"] .mc:hover{background:#f8f9ff;border-color:rgba(224,93,26,.3)}
 html[data-theme="light"] .sim-card{background:#fff;border-color:rgba(0,0,0,.08)}
@@ -18949,12 +18949,12 @@ body{padding-top:var(--mu-banner-h, 0px);transition:padding-top .2s ease}
 .cp-journey{max-width:640px;margin:0 auto;scroll-margin-top:150px}
 .cp-j-steps{display:flex;flex-direction:column;gap:.5rem}
 .cp-j-step{display:flex;gap:.75rem;padding:.9rem 1rem;background:var(--card);border:2px solid var(--br2);
-           border-radius:var(--radius);cursor:pointer;transition:all .3s;opacity:.78;
+           border-radius:var(--radius);cursor:pointer;transition:all .3s;opacity:.92;
            box-shadow:var(--shadow-card)}
 .cp-j-step.active{opacity:1;pointer-events:auto;
                     border-color:var(--br2);box-shadow:0 0 0 1px var(--br2);background:var(--card2)}
 .cp-j-step.active:hover{border-color:var(--bra);transform:translateX(3px)}
-.cp-j-step.done{opacity:.78}
+.cp-j-step.done{opacity:.92}
 .cp-j-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
            flex-shrink:0;font-size:1rem;font-weight:900;font-family:'Literata',Georgia,serif}
 .cp-j-body{flex:1;min-width:0}
@@ -19919,6 +19919,14 @@ body{animation:pageIn .6s ease}
 .mu-cal-ics:hover{border-color:var(--acc);background:var(--adim,var(--lay1))}
 .mu-cal-ics>svg{color:var(--acc)}
 @media(prefers-reduced-motion:reduce){.mu-cal-seg.on,.mu-cal-next,.mu-cal-more[open] .mu-cal-row,.mu-cal-row.next .mu-cal-row-dot{animation:none}}
+/* Celular: las columnas pueden encoger (1fr a secas no baja del texto mas largo y se salia del marco) */
+@media(max-width:480px){
+  .mu-cal-nexts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mu-cal-wrap{padding:1.1rem}
+  .mu-cal-row{grid-template-columns:48px 9px minmax(0,1fr);gap:.15rem .55rem}
+  .mu-cal-row-cd{grid-column:3}
+}
+@media(max-width:360px){.mu-cal-nexts{grid-template-columns:minmax(0,1fr)}}
 
 /* QR del grupo de WhatsApp en Comunidad */
 .comm-qr{display:flex;align-items:center;gap:1.3rem;max-width:520px;margin:1.5rem auto 0;background:var(--card);border:1px solid var(--br2);border-radius:16px;padding:1.1rem 1.3rem}
@@ -19952,6 +19960,24 @@ html[data-theme="gray"] .cp-j-action,html[data-theme="gray"] #sim-pmode-q,html[d
 html[data-theme="gray"] #q-authentic-badge,html[data-theme="gray"] .rl-hot,html[data-theme="gray"] .smt-leaf-badge,
 html[data-theme="gray"] .diag-mat-sym,html[data-theme="gray"] .sec-label{color:var(--acc-text)}
 html[data-theme="gray"] .mc-tag-item{color:var(--t2)}
+/* Inicio (2026-12-29, tests/portada-accesible.cjs): el naranja de marca en texto pequeno da 3.2-3.9 sobre los grises */
+html[data-theme="gray"] :is(.au-tab.on,.mu-rc-q-badge,.mu-dato-kind,#cpb-sin,.cp-j-switch,.mu-cal-more summary,.calc-tab.on,.aportar-flecha,
+  .cc-link,.prom-add-btn:not(:hover),.smap-hd-tag,.smt-root-ico,.smt-branch-node,.smt-leaf-more,.foot-g h4,.foot-cor,.mu-sprint-cta),.ap-tag,.mc-pop,.aportar-mail-cta{color:var(--acc-text) !important}
+html[data-theme="gray"] :is(.panic-l h4,.panic-l p){color:var(--bad)}
+html[data-theme="gray"] :is(.mu-cal-next-cd,.mu-cal-row .mu-cal-row-cd).u-ok{color:#2ED16B}
+.mu-rc-acct button{background:var(--acc-btn)}
+html:not([data-theme="light"]) .cp-j-num[style*="--bad"]{color:#FCA5A5 !important}
+html[data-theme="gray"] .cp-j-num[style*="--ok"]{color:#4ADE80 !important}
+html[data-theme="light"] :is(.cp-j-num,.cp-j-action)[style*="--ok"]{color:#0F6B32 !important}
+/* verde de WhatsApp: tinta oscura encima (blanco daba 1.98) y verde oscuro como texto en tema claro */
+.wa-lleno{background:#25D366;color:#052E16}
+.wa-texto,html:not([data-theme="light"]) .ap-btn-wa{color:#25D366}
+html[data-theme="gray"] .ap-btn-wa{color:#4ADE80}
+html[data-theme="light"] .wa-texto{color:#0A6E45}
+/* simbolo y flecha de cada materia: mismo tono, aclarado en los temas oscuros */
+.sim-prev-ico,.sim-prev-arr{color:color-mix(in srgb,var(--mc) 45%,#fff)}
+@supports(color:oklch(from red l c h)){.sim-prev-ico,.sim-prev-arr{color:oklch(from var(--mc) .8 c h)}}
+html[data-theme="light"] :is(.sim-prev-ico,.sim-prev-arr){color:color-mix(in srgb,var(--mc) 72%,#000)}
 .diag-mat-sym,.smt-leaf-badge{color:var(--acc2)}
 html[data-theme="light"] .diag-mat-sym,html[data-theme="light"] .smt-leaf-badge{color:var(--acc)}
 html[data-theme="light"] .sim-card-tipo,html[data-theme="gray"] .sim-card-tipo{color:var(--acc-text) !important}
@@ -21527,14 +21553,14 @@ if(!window.__muModalEsc){window.__muModalEsc=true;
       <!-- Card WhatsApp (más rápido) -->
       <div style="background:var(--card);border:1px solid rgba(37,211,102,.25);border-radius:16px;padding:1.8rem;position:relative;overflow:hidden;display:flex;flex-direction:column">
         <div style="position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(37,211,102,.1),transparent 65%);pointer-events:none"></div>
-        <div style="display:inline-flex;align-items:center;gap:.35rem;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.25);border-radius:4px;padding:.18rem .55rem;font-family:IBM Plex Mono,monospace;font-size:.78rem;font-weight:700;color:#25D366;margin-bottom:.9rem">✓ MÁS RÁPIDO</div>
+        <div style="display:inline-flex;align-items:center;gap:.35rem;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.25);border-radius:4px;padding:.18rem .55rem;font-family:IBM Plex Mono,monospace;font-size:.78rem;font-weight:700;margin-bottom:.9rem" class="wa-texto">✓ MÁS RÁPIDO</div>
         <div style="font-family:'Literata',Georgia,serif;font-size:1.25rem;font-weight:700;margin-bottom:.4rem">Por WhatsApp</div>
         <p style="font-size:.82rem;color:var(--t2);line-height:1.7;margin-bottom:1.2rem">Mándanos la foto o PDF directo al chat. Dinos la materia, el año y el tipo de material. Listo.</p>
         <div style="display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.3rem">
-          <div style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--t2)"><span style="color:#25D366">✓</span> Respuesta en menos de 24h</div>
-          <div style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--t2)"><span style="color:#25D366">✓</span> Sin formularios</div>
+          <div style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--t2)"><span class="wa-texto">✓</span> Respuesta en menos de 24h</div>
+          <div style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--t2)"><span class="wa-texto">✓</span> Sin formularios</div>
         </div>
-        <a href="https://wa.me/573163480451?text=Hola%20MathUNAL%2C%20quiero%20aportar%20material%20de%20matemáticas" target="_blank" style="margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;background:#25D366;color:#fff;border:none;border-radius:10px;padding:.85rem;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s;font-family:'Space Grotesk',system-ui,sans-serif" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'"><svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Enviar por WhatsApp →</a>
+        <a class="wa-lleno" href="https://wa.me/573163480451?text=Hola%20MathUNAL%2C%20quiero%20aportar%20material%20de%20matemáticas" target="_blank" style="margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;border:none;border-radius:10px;padding:.85rem;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s;font-family:'Space Grotesk',system-ui,sans-serif" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'"><svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Enviar por WhatsApp →</a>
       </div>
 
       <!-- Card Email / Drive (más formal) -->
@@ -21545,10 +21571,10 @@ if(!window.__muModalEsc){window.__muModalEsc=true;
         <div style="background:var(--bg2);border:1px solid var(--br);border-radius:12px;padding:1rem;margin-bottom:1rem">
           <div style="font-family:IBM Plex Mono,monospace;font-size:.78rem;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.55rem">Qué incluir en tu mensaje</div>
           <div style="display:flex;flex-direction:column;gap:.35rem">
-            <div style="font-size:.78rem;color:var(--t2);display:flex;align-items:flex-start;gap:.5rem"><span style="color:var(--acc);flex-shrink:0">→</span> Materia y semestre (ej: Cálculo Diferencial, 2023-2)</div>
-            <div style="font-size:.78rem;color:var(--t2);display:flex;align-items:flex-start;gap:.5rem"><span style="color:var(--acc);flex-shrink:0">→</span> Tipo: parcial, taller, quiz, notas, libro</div>
-            <div style="font-size:.78rem;color:var(--t2);display:flex;align-items:flex-start;gap:.5rem"><span style="color:var(--acc);flex-shrink:0">→</span> Link de Drive o adjunto en el correo</div>
-            <div style="font-size:.78rem;color:var(--t2);display:flex;align-items:flex-start;gap:.5rem"><span style="color:var(--acc);flex-shrink:0">→</span> Tu nombre (para el crédito, opcional)</div>
+            <div style="font-size:.78rem;color:var(--t2);display:flex;align-items:flex-start;gap:.5rem"><span class="aportar-flecha" style="color:var(--acc);flex-shrink:0">→</span> Materia y semestre (ej: Cálculo Diferencial, 2023-2)</div>
+            <div style="font-size:.78rem;color:var(--t2);display:flex;align-items:flex-start;gap:.5rem"><span class="aportar-flecha" style="color:var(--acc);flex-shrink:0">→</span> Tipo: parcial, taller, quiz, notas, libro</div>
+            <div style="font-size:.78rem;color:var(--t2);display:flex;align-items:flex-start;gap:.5rem"><span class="aportar-flecha" style="color:var(--acc);flex-shrink:0">→</span> Link de Drive o adjunto en el correo</div>
+            <div style="font-size:.78rem;color:var(--t2);display:flex;align-items:flex-start;gap:.5rem"><span class="aportar-flecha" style="color:var(--acc);flex-shrink:0">→</span> Tu nombre (para el crédito, opcional)</div>
           </div>
         </div>
 
@@ -21846,8 +21872,8 @@ if(!window.__muModalEsc){window.__muModalEsc=true;
     </div>
     <div class="foot-b">
       <p>© 2026 MathUNAL · Proyecto estudiantil independiente · No afiliado a la UNAL · <a href="#acerca" style="color:inherit;text-decoration:underline">La historia</a> · <a href="#privacidad" style="color:inherit;text-decoration:underline">Privacidad</a></p>
-      <p class="foot-legal" style="font-size:.82rem;opacity:.8;flex:1 1 100%;max-width:none;line-height:1.55;margin:0">El código, el diseño y los materiales originales de MathUNAL (resúmenes, formularios, juegos, transcripciones) tienen todos los derechos reservados © MathUNAL. Los parciales, talleres y programas son material académico de la Universidad Nacional de Colombia y se comparten sin ánimo de lucro con fines de estudio.</p>
-      <p style="flex:1 1 100%;text-align:right;margin:0">Hecho en Medellín <span style="color:var(--acc)">♥</span></p>
+      <p class="foot-legal" style="font-size:.82rem;flex:1 1 100%;max-width:none;line-height:1.55;margin:0">El código, el diseño y los materiales originales de MathUNAL (resúmenes, formularios, juegos, transcripciones) tienen todos los derechos reservados © MathUNAL. Los parciales, talleres y programas son material académico de la Universidad Nacional de Colombia y se comparten sin ánimo de lucro con fines de estudio.</p>
+      <p style="flex:1 1 100%;text-align:right;margin:0">Hecho en Medellín <span class="foot-cor" style="color:var(--acc)">♥</span></p>
     </div>
   </div>
 </footer>
@@ -22236,12 +22262,12 @@ function renderSimPreview(){
     var nm = en ? (NAME_EN[slug]||slug) : (NAMES[slug]||slug);
     var meta = _isProMat(slug) ? '' : (m.n+(en?' practice exams':' parciales de práctica'));
     return '<a href="#simulacro" class="sim-prev-card'+(_isProMat(slug)?' sim-prev-pro':'')+(hidden?' sim-prev-hid':'')+'"'+(hidden?' hidden':'')+' data-col="'+col+'">'
-      +'<div class="sim-prev-ico" style="background:'+col+'22;color:'+col+'">'+sym+'</div>'
+      +'<div class="sim-prev-ico" style="background:'+col+'22;--mc:'+col+'">'+sym+'</div>'
       +'<div class="sim-prev-info">'
         +'<div class="sim-prev-name">'+nm+(_isProMat(slug)?' <span class="smp-pro">PRO</span>':'')+'</div>'
         +(meta?'<div class="sim-prev-meta">'+meta+'</div>':'')
       +'</div>'
-      +'<span class="sim-prev-arr" style="color:'+col+'">→</span>'
+      +'<span class="sim-prev-arr" style="--mc:'+col+'">→</span>'
     +'</a>';
   }
 
