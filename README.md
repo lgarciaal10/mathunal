@@ -53,6 +53,16 @@ Eventos personalizados de GA4 — un solo punto de entrada, `window.muTrack(nomb
 | `document_download` | Click en un link a un PDF en Supabase Storage | `url`, `file` |
 | `external_link_click` | Click en cualquier otro link externo (Instagram, etc.) | `url`, `domain` |
 | `404_error` | Carga de `404.html` (ruta que no existe ni en el router SPA ni en GitHub Pages) | `path` |
+| `diag_start` / `diag_complete` | Empieza / termina el diagnóstico gratis | `course_id`, `n`, `correctas` |
+| `sim_start` / `sim_complete` | Empieza / termina un simulacro (después del muro Pro) | `course_id`, `exam`, `corte`, `tipo`, `pro`, `nota_entera`, `aprobado` |
+| `reminder_cta_view` / `reminder_optin` | Se muestra / se guarda "Avísame antes del parcial" en los resultados | `course_id` |
+| `paywall_view` | Se abre el muro de Simulacro Pro | `ctx` (`corte`/`analisis`/`solucion`), `course_id` |
+| `paywall_pay_click` | Clic en pagar sin cuenta (lo manda a crear cuenta) | `course_id`, `con_cuenta` |
+| `begin_checkout` | Se abre el widget de Wompi (evento recomendado de GA4) | `currency`, `value`, `items` |
+| `purchase` | Pago aprobado, una sola vez por referencia (widget o regreso de Nequi/PSE) | `transaction_id`, `currency`, `value`, `items` |
+| `subject_page_cta` | Clic en un botón de las páginas `/simulacro/<materia>/` | `cta`, `course_id` |
+
+Embudo sugerido en GA4 (Explorar → Exploración de embudo): `diag_start` → `diag_complete` → `paywall_view` → `begin_checkout` → `purchase`.
 
 `whatsapp_click`/`document_download`/`external_link_click` se capturan con **un solo listener delegado** en `document` (no hay que instrumentar cada link a mano — cualquier link nuevo que apunte a Storage o WhatsApp se trackea automático).
 
