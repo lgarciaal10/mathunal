@@ -94,3 +94,9 @@ CHROMIUM=/ruta/chromium NODE_PATH=/ruta/temporal/node_modules node aprender-inte
 ```
 
 La primera comprueba las 30 combinaciones válidas de URL, casos de entradas malformadas o duplicadas, coincidencia de reto y enlaces de salida permitidos por nivel. La segunda usa Chromium local con estado ficticio de un reto incompleto e historial previo, recarga, rechazo, aceptación, mismo reto, foco, etiquetas ES/EN, todos los temas, 320 y 1366 px, y apertura real de las 30 URLs. La cabecera, persistencia, motor e identidad se conservan; `connections.js?v=1`, `app.js?v=3`, `style.css?v=3`. Los enlaces de navegación global siguen siendo de Claude; no se cambia SW ni se publica este PR. Para revertir solo esta ampliación, revertir su commit y coordinar caché si se publicó posteriormente.
+
+### Pulido de entrada desde enlace (QA conjunta)
+
+La invitación válida se enfoca por su encabezado una sola vez después de renderizar. Si queda fuera del área visible (incluida la cabecera fija), se desplaza a la vista: sin movimiento animado cuando `prefers-reduced-motion` está activo y con desplazamiento nativo suave en el resto de casos. No acepta por el usuario, no mueve la página si el enlace es inválido o no existe y no vuelve a saltar durante las interacciones. El ajuste tampoco interrumpe a quien ya puso el foco en otro control. Se versionan `app.js?v=4` y `style.css?v=4`.
+
+Prueba específica: `CHROMIUM=/ruta/chromium NODE_PATH=/ruta/temporal/node_modules node aprender-interactivo/test-invitation-view.cjs`, con los cuatro temas y ambos idiomas, 320×650 y 1366×900, preferencia de movimiento reducida y dos recorridos suaves. La captura `invitacion-visible-320-es.jpg` documenta la primera vista sin intervención manual. El estado incompleto anterior permanece intacto.

@@ -178,4 +178,18 @@ function render(){const area=L.area(s.current.area),opts=[{id:'base',name:area.l
  model.value=conceptId();$('module-area').textContent=area.name.toUpperCase();$('module-heading').textContent=e.conceptName||area.label;$('module-description').textContent=e.conceptDesc||area.desc;$('difficulty').value=s.current.level;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.area===s.current.area)));renderProblem();renderSteps();renderControls();renderVisual();renderRelated();renderProgress();}
 if(s.session.result==='correct')setFeedback(t('Último ejercicio resuelto. Puedes generar uno nuevo.',"Last exercise solved. You can generate a new one."),'correct');if(s.session.result==='revealed')setFeedback(t('Solución consultada. Genera otro ejercicio para comprobar lo aprendido.',"Solution viewed. Generate another exercise to check your understanding."));
 render();save();
+// Only the validated entry invitation can request this one initial focus/scroll.
+// Subsequent changes, invalid links, and ordinary reloads do not move the page.
+if(suggested&&typeof requestAnimationFrame==='function'){
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!suggested||$('invitation').hidden)return;
+  const active=document.activeElement;
+  // Respect any control that the learner has already focused.
+  if(active&&active!==document.body&&active!==document.documentElement)return;
+  const card=$('invitation'),box=card.getBoundingClientRect(),header=document.querySelector('header');
+  const top=Math.max(0,header?.getBoundingClientRect().bottom||0)+8,view=window.visualViewport?.height||window.innerHeight;
+  $('invitation-heading').focus({preventScroll:true});
+  if(box.top<top||box.bottom>view-8)card.scrollIntoView({block:'start',inline:'nearest',behavior:motion?.matches?'instant':'smooth'});
+ }));
+}
 })();
