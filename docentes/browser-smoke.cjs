@@ -21,7 +21,7 @@ async function test(){
   $('import-data').value=oldLink;submit('import');$('ans-0').value='55';submit('challenge');
   assert.match($('result-summary').textContent,lang==='en'?/1 of 6 correct/:/1 de 6 correctas/);
   w.document.querySelector('[data-view="teacher"]').click();
-  $('area').value='Matemáticas';$('level').value='Universidad';$('count').value='1';submit('generate');
+  $('catalog').value='classic';$('area').value='Matemáticas';$('level').value='Universidad';$('count').value='1';submit('generate');
   assert.ok($('sheet').textContent.includes(lang==='en'?'Let f(x)':'Sea f(x)'));
   const first=$('edit-list').querySelector('input');first.value=5;first.dispatchEvent(new w.Event('change',{bubbles:true}));
   const m=w.MUTeacherWorkspace,guide=m.fromLink($('share-url').value,w.location.href),answer=m.question(guide.items[0]).answer;
@@ -41,6 +41,13 @@ async function test(){
   $('open-practice').click();assert.equal($('practice').hidden,false);$('ans-0').value=String(answer);submit('challenge');
   assert.match($('result-summary').textContent,lang==='en'?/1 of 1 correct/:/1 de 1 correctas/);
   w.location.hash='g='+m.encode({v:1,items:[['lin',3,5,26]]});await new Promise(r=>setTimeout(r,10));assert.equal($('practice').hidden,false);$('ans-0').value='7';submit('challenge');assert.match($('result-summary').textContent,lang==='en'?/1 of 1 correct/:/1 de 1 correctas/);
+  w.document.querySelector('[data-view="teacher"]').click();
+  $('catalog').value='expanded';$('area').value='Materiales';$('level').value='Colegio';$('count').value='2';$('catalog').dispatchEvent(new w.Event('input',{bubbles:true}));submit('generate');
+  const newGuide=m.fromLink($('share-url').value,w.location.href);assert.ok(newGuide.items.every(row=>row[0]==='plateweight'));
+  $('show-student').click();const ref=m.reference(newGuide);assert.ok($('sheet').textContent.includes(ref));assert.equal($('sheet').querySelectorAll('.work-lines span').length,6);
+  $('work-space').value='wide';$('work-space').dispatchEvent(new w.Event('change',{bubbles:true}));assert.equal($('sheet').querySelectorAll('.work-lines span').length,10);
+  $('show-key').click();assert.ok($('sheet').textContent.includes(ref));assert.equal($('sheet').querySelectorAll('.key-value').length,2);assert.ok($('work-space').disabled);
+  $('show-student').click();w.dispatchEvent(new w.Event('beforeprint'));assert.equal($('print-area').querySelectorAll('.key-value').length,0);assert.equal($('print-area').querySelectorAll('.work-lines span').length,10);
   const gray=w.document.querySelector('[data-theme-choice="gray"]');gray.click();assert.equal(w.localStorage.getItem('mu-theme'),'gray');assert.equal(w.document.documentElement.dataset.theme,'gray');
   assert.deepEqual(errors,[]);
   d.window.close();console.log('PASS DOM',lang,theme,'generator, variant topics, legacy link/hash, exact/rounded relations, edit, student/key, score, theme');

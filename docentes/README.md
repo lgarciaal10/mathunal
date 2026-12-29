@@ -38,3 +38,31 @@ Reversa: cerrar este PR en borrador o, después de una fusión autorizada, rever
 - La página tiene URL canónica y Open Graph de `https://mathunal.com/docentes/`, igual estructura que biblioteca. Todos sus cuatro JS y dos CSS propios ahora incluyen `?v=1`. Al modificar un asset, incrementar su versión en el HTML (y mantener referencias internas coherentes) para no mezclar JS/CSS anterior con HTML nuevo en caché.
 - Resultado: 23 grupos del modelo y 8 recorridos DOM (ambos idiomas × cuatro temas), ampliados con variantes, enlace/hash de legado y símbolos de exactitud; sin consultas de red externas. No se probó ni modificó el service worker de producción, no se verificó actualización en una caché real, ni se publicó el módulo. Se requiere revisión visual final tras esta corrección, así como las comprobaciones físicas y de otros navegadores ya descritas.
 
+
+## Ampliación educativa – fase 3 (29 dic. 2026)
+
+Sobre main `3cedd0e36cdc4c6110df9b0030c549482c3d3c8b`, exclusivamente este módulo. El catálogo pasa de 12 a **28 familias originales**; cada enunciado tiene datos acotados, un único resultado numérico, unidad (si aplica), ≥2 pasos y versiones ES/EN:
+
+| Área | Nuevas familias |
+|---|---|
+| Matemáticas | Discriminante, suma aritmética, integral definida lineal |
+| Estadística | Mediana, extracción sin reemplazo, puntuación z |
+| Física | Movimiento acelerado, circuito serie, energía eléctrica, calor sensible |
+| Química | Dilución, presión ideal, porcentaje en masa |
+| Materiales | Módulo de Young, dilatación libre, masa de una placa |
+
+Las constantes y supuestos están en el enunciado cuando se requieren (p. ej. gas ideal, temperatura absoluta, calor específico constante, sin cambio de fase, expansión libre, elasticidad lineal). Se usa la misma regla de 3 decimales en la práctica; los resultados calculados conservan la precisión y los pasos distinguen igualdad/aproximación. El material es educativo y no se presenta como validación de diseño ni ensayo físico.
+
+- **Catálogos** ampliado y clásico: el primero incluye las 28 familias, el segundo conserva la selección de 12 y las semillas de la versión anterior. Los descriptores v1, IDs y sus rangos previos siguen sin cambios. El catálogo es una entrada del generador, no una modificación del enlace ni una nueva persistencia. Las hojas ya guardadas y enlaces anteriores vuelven a abrir por sus datos exactos. La ampliada evita filas idénticas incluso cuando se requieren varios ciclos de familias. Las guías permiten de 1 a 16 ejercicios.
+- **Selección y hoja:** se muestra disponibilidad por filtros, las plantillas editables se agrupan por área y nivel, y se puede elegir 1/3/5 líneas de procedimiento. Nombre y fecha son espacios para diligenciar a mano, no campos de datos. El código de cotejo de ocho caracteres ayuda a identificar el par guía/clave; no es un control de seguridad. Imprimir/descargar utiliza la vista seleccionada y separa la respuesta de la hoja de estudiantes. Ctrl+P reconstruye la hoja vigente (o el reto sin respuestas).
+- **Identidad:** colores, tipografías, radios, navegación y encabezado permanecen. Solo se añadió una transición corta en la vista modificada y la retroalimentación, con progreso animado y respeto a `prefers-reduced-motion`; navegación por teclado y controles nativos. CSS/JS modificados a v2; canonical/OG y ficheros compartidos intactos.
+
+### Pruebas de la fase
+
+Además de las pruebas anteriores, `node docentes/tests.cjs` ahora comprueba 28 familias × 600 escenarios independientes (16.800 casos, límites incluidos, ambos idiomas), ejemplos analíticos de las 16 nuevas familias, semillas, descriptores y 2000 guías ampliadas sin filas duplicadas. No significa 16.800 ejercicios únicos. Comparación temporal adicional de 2550 configuraciones/semillas clásicas con el modelo de main exacto: descriptor idéntico. Se conservó la prueba de enlace completo anterior. `browser-smoke.cjs` cubre la selección ampliada, edición, referencia de cotejo y separación de impresión.
+
+Prueba Chromium local y reproducible: `NODE_PATH=/ruta/dependencias node docentes/browser-expansion.cjs` (Playwright + Chromium y axe-core 4.10.3). Si el navegador no es el de Playwright se puede indicar `CHROMIUM_PATH=/ruta/chromium`; `DOCENTES_CAPTURE_DIR` opcional para capturas/PDF fuera del repo. La prueba recorre 320, 390 y 1366 px × cuatro temas × ES/EN; abre guías, cambia filtros y espacio, descarga archivos HTML reales, comprueba que la guía no contenga claves, imprime, califica un reto, verifica el progreso accesible, teclado y movimiento reducido. Las fuentes ya presentes en main en `malla/fuentes` se sirven localmente durante QA; ningún archivo de malla se modifica. Todas las solicitudes externas están bloqueadas.
+
+### Pendientes y reversa
+
+No se probó Safari, Firefox, teclado/lector físico, celular físico, impresora real, importación externa, CDN/Google Fonts en red, caché/SW ni producción. No se usan cuentas, servidor, tracking, Pro ni pagos. No fusionar hasta revisión de Luis y Claude: las pruebas compartidas y ajuste de caché pertenecen a sus turnos. Revertir únicamente el commit/PR de este módulo, no reemplazar index.html raíz ni resetear main. Las versiones de guías que incluyen nuevas plantillas no las entiende un cliente antiguo; mantener desplegadas las versiones de activos coherentes y no retroceder el formato de enlaces sin advertirlo.

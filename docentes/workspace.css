@@ -10,3 +10,37 @@ main,main section,.panel,.settings,.workspace,.sheet,.edit-body,.edit-row,.panel
 .sheet,.practice-q,footer,.workflow{overflow-wrap:anywhere}
 @media(max-width:800px){.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.field-grid,.params{grid-template-columns:minmax(0,1fr)}.switcher button{flex:1 1 0}.edit-row summary{overflow-wrap:anywhere}.work-head>div{flex-basis:100%}.panel-head>div{flex-basis:auto}}
+
+/* Catalog/print additions use the existing panel, spacing and easing tokens. */
+.catalog-field{grid-column:1/span 2}
+.scope-summary{grid-column:3/-1;align-self:end;margin:0;padding:.6rem .8rem;border-left:2px solid var(--accent);color:var(--muted);font-size:.86rem}
+.sheet-space{margin:0 0 12px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.sheet-space select{width:auto;max-width:100%}
+.sheet-ref{font:500 .78rem/1.5 var(--mono);color:var(--muted);padding-bottom:.55rem;border-bottom:1px solid var(--line)}
+.sheet-fields{font-size:.88rem;color:var(--muted)}
+.work-heading{margin-bottom:0}
+.work-lines span{display:block;height:1.5rem;border-bottom:1px solid var(--line)}
+/* Animate only the changed preview and submitted result, never the whole page. */
+@media(prefers-reduced-motion:no-preference){
+ .sheet>div{animation:sheet-in 180ms var(--ease)}
+ .feedback:not([hidden]){animation:sheet-in 180ms var(--ease)}
+ .meter span{transform-origin:left;animation:meter-in 340ms var(--ease)}
+ @keyframes sheet-in{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:none}}
+ @keyframes meter-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media(max-width:800px){.scope-summary,.catalog-field{grid-column:1/-1}}
+@media(max-width:360px){.segmented{grid-template-columns:minmax(0,1fr)}.segmented button{white-space:normal}.scope-summary{padding-left:.55rem}}
+@media print{
+ @page{margin:16mm}
+ #print-area .sheet-ref{color:#333;border-color:#aaa}
+ #print-area .sheet-fields{color:#333}
+ #print-area .work-lines span{height:18pt;border-color:#aaa}
+ #print-area .steps li{margin:.2rem 0}
+}
+
+.sheet-fields{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.6rem 0}
+.sheet-field{display:flex;align-items:baseline;gap:.4rem;flex:1;min-width:min(100%,9rem)}
+.field-blank{display:inline-block;flex:1;min-width:3rem;border-bottom:1px solid var(--line)}
+@media print{#print-area .field-blank{border-color:#888}}
+.settings>label{justify-content:flex-end}
+.edit-row .qno{flex:0 0 auto;white-space:nowrap}
