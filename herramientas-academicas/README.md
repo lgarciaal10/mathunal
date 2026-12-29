@@ -55,3 +55,24 @@ Chromium real, cabecera final: módulo consistente con las otras tres páginas, 
 - Ángulos cuadrantales exactos en grados (múltiplos de 90, positivos/negativos/periódicos) producen ceros matemáticos sin el residuo de punto flotante de seno/coseno. No se redondean a cero valores pequeños legítimos fuera de los cuadrantes. La tangente de 90° muestra "No definida" en español y "Undefined" en inglés.
 - Canonical y metadatos Open Graph siguiendo la estructura de la biblioteca publicada. Los nueve scripts/estilos propios se enlazan con `?v=1` para la primera publicación; actualizar el número de versión en cada modificación posterior y mantener las pruebas estáticas alineadas.
 - Pruebas reejecutadas después de corregir: 26 casos core + 9 agenda + 21 planificación = 56/56; 8/8 configuraciones DOM ES/EN × cuatro temas con verificación visible de cifras, advertencia ambigua y tangente traducida; prueba estática de enlaces, metadatos y versiones. Media y desviación verificadas de forma independiente mediante `statistics.mean` y `statistics.pstdev` de Python. La comprobación real en navegador de esta revisión la coordina el responsable de integración; no se afirma ejecución de Playwright local.
+
+## Revisión de accesibilidad · 28 de diciembre de 2026
+
+Se reproduce en main `08ec015`: el texto verde de la proyección «Alcanza tu meta» (tema claro, sobre la tarjeta elevada `#F0F2FA`) tenía contraste **4,4869:1**, inferior a 4,5:1. El único cambio visual es su verde local `#147637`, con **5,1101:1** en esa tarjeta; el token global, los demás temas, los estados negativos, estructura, cálculos, enlaces, acciones, almacenamiento y diseño se conservan. El estado sigue comunicándose también por texto y no solo por color. Se versiona únicamente `tools.css?v=2`.
+
+Regresión local reproducible con `playwright`, Chromium y `axe-core`:
+
+```sh
+# Desde herramientas-academicas/
+CHROMIUM=/ruta/chromium node tests/a11y.cjs
+CHROMIUM=/ruta/chromium node tests/browser.cjs
+```
+
+- 24 configuraciones (320/390/1366 px × cuatro temas × ES/EN): 384 aserciones de idioma, tema, proyección con estado positivo/negativo, ratio contra el fondo real, foco por teclado, transiciones con movimiento reducido, 120 paneles y límites físicos, errores JS y recursos del origen sin pérdidas.
+- 80 barridos axe WCAG 2 A/AA en escritorio y móvil 320, con ejemplos sintéticos en los cinco paneles: cero infracciones automáticas. En el original la prueba había reproducido exclusivamente el contraste de `#scenario-status`. Esto no equivale a una certificación de accesibilidad.
+- 56/56 casos matemáticos, agenda y planificación, 8/8 configuraciones DOM, prueba estática; `browser.cjs` ahora sirve los recursos de navegación reales y favicon, añade 320 px y espera el evento asíncrono de cierre del diálogo antes de comprobar la agenda. 120 comprobaciones de paneles y prueba funcional móvil de notas, promedio, horario, cálculos, agenda, persistencia y dos descargas ICS.
+- No se han probado Safari/Firefox, lector de pantalla, dispositivos físicos, importación en aplicaciones de calendario, caché/actualización del service worker ni recursos remotos. Red externa y backend bloqueados en navegador; no se ha tocado producción.
+
+Capturas sintéticas: [cuatro temas, 320 px](capturas/cuatro-temas-320.jpg), [cuatro temas, 1366 px](capturas/cuatro-temas-1366.jpg), [claro a tamaño completo](capturas/scenario-1366-light.jpg).
+
+Avance del paso 6: se documenta aquí y en el PR sin tocar la hoja de ruta común durante los trabajos paralelos. Para revertir tras una eventual fusión, revertir el PR y coordinar incremento de caché con Claude; no cambiar manualmente las claves locales ni la navegación.

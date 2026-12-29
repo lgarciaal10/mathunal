@@ -10,6 +10,7 @@ Reglas de trabajo: [AGENTS.md](../AGENTS.md). Hallazgos con evidencia: [auditor�
 | Zona | La tiene | Desde | PR |
 |---|---|---|---|
 | `index.html`, `exam-en.json`, `sw.js` | Claude | 27 de diciembre | 22 |
+| `index.html` (calendario y contraste, sin tocar acceso ni pagos) | Claude | 29 de diciembre | 38 |
 | Supabase y pagos | Claude | 27 de diciembre | |
 | Mallas y horario | Claude | 27 de diciembre | |
 | Resto de los módulos del paso 6 | Libre | | |
@@ -49,9 +50,9 @@ Quitar de `index.html` y `exam-en.json` los pasos que ya están en `sim_solution
 
 ### 5. Inicio: esfera y buscador
 Lo hace Claude, porque toca `index.html`.
-- Traer `hero-original.js`. En `main` la esfera no se dibuja. V27 lo arregla y conserva la geometría y los colores.
-- Traer el buscador con teclado, con sus textos en inglés.
-- La racha por cuenta solo entra si migra sola lo que cada persona ya tiene y mantiene la sincronización.
+- [x] Esfera (PR 35, 28 de diciembre, con el sí de Luis). No se dibujaba porque el código buscaba el canvas una sola vez, antes de que el inicio estuviera en la página. Se corrigió en `index.html`, sin traer `hero-original.js`: V27 acierta en el montaje, pero sube la intensidad de las líneas y gira casi cuatro veces más rápido que el original. Prueba: `tests/esfera.cjs`.
+- [ ] Traer el buscador con teclado, con sus textos en inglés.
+- [ ] La racha por cuenta solo entra si migra sola lo que cada persona ya tiene y mantiene la sincronización.
 
 ### 6. Módulos nuevos en carpetas propias
 Los hace ChatGPT. En este orden, un PR en borrador por módulo, sin `noindex` y sin los archivos de la vista privada:
@@ -122,7 +123,13 @@ GitHub Pages no hace redirecciones de servidor. Las anclas se redirigen en el en
 | 29 Filtros del Formulario | Fusionado el 28 de diciembre, con el sí de Luis |
 | 27 Malla y horario | Fusionado el 28 de diciembre, con el sí de Luis |
 | 30 Kinema | Fusionado el 28 de diciembre, con el sí de Luis |
+| 35 Esfera del inicio | Fusionado el 28 de diciembre, con el sí de Luis |
 | 32 Cinco secciones | Fusionado el 28 de diciembre, con el sí de Luis |
+| 38 Calendario, contraste y movimiento | Espera el sí de Luis. Prueba: `tests/portada-accesible.cjs` |
+| 37 Herramientas y 33 Kinema | Revisados el 29 de diciembre, listos para el sí de Luis |
+| 34 Biblioteca en inglés | Revisado, va después del 38. Al fusionarlo se quita "(ES)" en `secciones/secciones.js` y se sube su `?v=` |
+| 36 Vida universitaria | Revisado. Falta el calendario de pregrado de la UNAL Medellín y quién lo mantiene |
+| 31 Atalaya | Revisado. Sin una revisión nueva, el 12 de enero queda sin convocatorias vigentes. Falta quién la mantiene |
 | 19 Confianza | No fusionar. Rescatar el paso 2 y cerrar |
 | 18 Admisiones | En espera. Es otro producto |
 | 17 Rediseño del inicio | En pausa. Choca con conservar el diseño original |
