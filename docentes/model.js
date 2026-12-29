@@ -228,6 +228,33 @@ stress:{title:'Axial stress',params:['Force (kN)','Area (mm²)'],text:([n,a])=>[
 strain:{title:'Engineering strain',params:['Initial length (cm)','Elongation (mm)'],text:([l,d])=>['A sample with an initial length of '+l+' cm stretches by '+d+' mm. Calculate the longitudinal strain as a percentage.','Initial length = '+(10*l)+' mm.','ε (%) = ΔL/L₀ × 100 = '+d+'/'+(10*l)+' × 100'+relation(100*d,10*l,'en')+'%.']}
 };
 Object.assign(EN,Object.fromEntries(EXTRA.map(e=>[e.entry.id,e.en])));
+// Only explicitly related topics. Fixed local paths; never use the incoming
+// value as a URL. Routes/labs may be on the previous version: their ordinary
+// landing page remains available if the deep-link support is not yet deployed.
+const routeLinks={
+ lin:'es-mat',pct:'es-mat',mean:'es-est',median:'es-est',prob:'es-est',
+ der:'un-cal',mrua:'un-mec',ohm:'un-ele',mol:'un-qui',stress:'un-mat',
+ young:'un-res',dens:'un-mat',intlin:'un-int',seriesi:'un-circ',
+ elecenergy:'un-circ',sensibleheat:'un-termo',idealgas:'un-termo',
+ masspct:'es-reac',dilute:'un-acid',zscore:'un-normal',thermalexp:'un-res'
+};
+const labLinks={
+ lin:['linear',0],intlin:['linear',2],mrua:['acceleration',1],
+ ohm:['ohm',0],elecenergy:['ohm',2],zscore:['normal',0],
+ sensibleheat:['heat',0],idealgas:['gas',0],thermalexp:['expansion',0]
+};
+function requestedTemplate(search='',hash=''){
+ if(typeof search!=='string'||search.length>2048||typeof hash!=='string'||hash.startsWith('#g='))return null;
+ const ids=new URLSearchParams(search).getAll('plantilla');
+ return ids.length===1&&byId.has(ids[0])?ids[0]:null;
+}
+function relatedResources(id){
+ if(!byId.has(id))return [];
+ const items=[];
+ if(Object.hasOwn(routeLinks,id))items.push({kind:'route',href:'/rutas-aprendizaje/?tema='+routeLinks[id]+'#rutas'});
+ if(Object.hasOwn(labLinks,id)){const [model,level]=labLinks[id];items.push({kind:'lab',href:'/aprender-interactivo/?modelo='+model+'&nivel='+level})}
+ return items;
+}
 function labels(id,lang='es'){const t=byId.get(id);if(!t)throw Error('Plantilla desconocida.');return lang==='en'?{title:EN[id].title,params:EN[id].params}:{title:t.title,params:t.params.map(p=>p.name)}}
 function question(item,lang='es'){const [row]=validate({v:1,items:[item]}).items;const t=byId.get(row[0]);const q={...t.calc(row.slice(1)),title:t.title,area:t.area,level:t.level};if(lang==='en'){const [stem,...steps]=EN[row[0]].text(row.slice(1));return {...q,stem,steps,title:EN[row[0]].title}}return q}
 function numeric(raw){if(typeof raw!=='string'&&typeof raw!=='number')return null;const s=String(raw).trim();if(s.length>50||!/^[-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(s))return null;const n=Number(s.replace(',','.'));return Number.isFinite(n)?n:null;}
@@ -250,5 +277,5 @@ function contribution(x){
  fields[k]=s;}
  return {version:1,status:'borrador-no-enviado',area:x.area,level:x.level,...fields,original:true};
 }
-return {T,byId,areas,MAX,MAX_TOKEN,MAX_URL,CLASSIC_LENGTH,f,validate,eligible,generate,reference,question,labels,numeric,score,encode,decode,fromLink,share,contribution};
+return {T,byId,areas,MAX,MAX_TOKEN,MAX_URL,CLASSIC_LENGTH,f,validate,eligible,generate,reference,requestedTemplate,relatedResources,question,labels,numeric,score,encode,decode,fromLink,share,contribution};
 });

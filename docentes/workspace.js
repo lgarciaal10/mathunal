@@ -35,8 +35,15 @@ function editParam(i,j,value,input){const next=M.validate(guide);const old=next.
  // Keep editing control focus and open row as the preview and share update in place.
  undoGuide=guide;guide=M.validate(next);const ok=saveStore(KEY,guide);renderPreview();renderShare();notify(t('Datos recalculados.')+(ok?'':t(' No se pudo guardar el cambio.')),true)
 }
+function renderRelated(id,body){
+ const links=M.relatedResources(id);if(!links.length)return;
+ const group=el('div',undefined,'related-study');group.append(el('p','Repasar este tema','hint'));
+ for(const link of links){const a=el('a',link.kind==='route'?'Ruta de aprendizaje':'Laboratorio interactivo');a.href=link.href;
+  a.setAttribute('aria-label',t(link.kind==='route'?'Ruta relacionada:':'Laboratorio relacionado:')+' '+M.labels(id,lang).title);group.append(a)}
+ body.append(group);
+}
 function renderEditor(){
- $('editor-count').textContent=guide.items.length+tr(' ejercicios',' exercises');
+ $('editor-count').textContent=guide.items.length+(guide.items.length===1?tr(' ejercicio',' exercise'):tr(' ejercicios',' exercises'));
  const frag=document.createDocumentFragment();
  guide.items.forEach((row,i)=>{
  const t=M.byId.get(row[0]), details=el('details',undefined,'edit-row'),summary=el('summary');
@@ -47,11 +54,11 @@ function renderEditor(){
  const params=el('div',undefined,'params');
  t.params.forEach((p,j)=>{const label=el('label',M.labels(row[0],lang).params[j]),input=el('input'),hint=el('small',tr('Entre '+p.min+' y '+p.max,'Between '+p.min+' and '+p.max));
  input.type='number';input.inputMode='numeric';input.min=p.min;input.max=p.max;input.step='1';input.value=row[j+1];input.setAttribute('aria-label',tr('Ejercicio ','Exercise ')+(i+1)+': '+M.labels(row[0],lang).params[j]);input.addEventListener('change',()=>editParam(i,j,input.value,input));label.append(input,hint);params.append(label)});
- body.append(params);details.append(body);frag.append(details)});
+ body.append(params);renderRelated(row[0],body);details.append(body);frag.append(details)});
  $('edit-list').replaceChildren(frag)
 }
 function sheetContent(d,key,container){const wrap=el('div');
- wrap.append(el('h4',key?'Clave docente · no distribuir':'Guía de práctica'),el('p','MathUNAL · '+d.items.length+tr(' ejercicios originales',' original exercises')));
+ wrap.append(el('h4',key?'Clave docente · no distribuir':'Guía de práctica'),el('p','MathUNAL · '+d.items.length+(d.items.length===1?tr(' ejercicio original',' original exercise'):tr(' ejercicios originales',' original exercises'))));
  wrap.append(el('p',tr('Código de cotejo: ','Matching reference: ')+M.reference(d),'sheet-ref'));
  if(!key){const fields=el('div',undefined,'sheet-fields');for(const text of [tr('Nombre:','Name:'),tr('Fecha:','Date:')]){const field=el('span',text,'sheet-field');field.append(el('span',undefined,'field-blank'));fields.append(field)}wrap.append(fields)}
  wrap.append(el('p',key?'Respuestas y pasos de referencia. Verifica la clave antes de usar la guía en clase.':'Responde con procedimiento. Escribe la respuesta numérica y su unidad cuando aplique.'));
@@ -82,7 +89,7 @@ $('open-practice').onclick=()=>{practice=M.validate(guide);renderChallenge();sho
 $('copy-practice').onclick=()=>copy(M.share(practice,base),$('import-data'));
 $('import').addEventListener('submit',e=>{e.preventDefault();try{const d=M.fromLink($('import-data').value,base);practice=d;renderChallenge();$('import-data').value='';notify('Actividad abierta en este navegador.')}catch(e){notify(e.message)}});
 function renderChallenge(){
- $('practice-count').textContent=practice.items.length+tr(' preguntas',' questions');$('challenge-id').textContent=t('Actividad local');$('result-summary').replaceChildren();const frag=document.createDocumentFragment();
+ $('practice-count').textContent=practice.items.length+(practice.items.length===1?tr(' pregunta',' question'):tr(' preguntas',' questions'));$('challenge-id').textContent=t('Actividad local');$('result-summary').replaceChildren();const frag=document.createDocumentFragment();
  practice.items.forEach((item,i)=>{const q=qFor(item),wrap=el('div',undefined,'practice-q'),fs=el('fieldset'),legend=el('legend',(i+1)+'. '+q.title);
  fs.append(legend,el('p',q.stem+' (MathUNAL)'));const label=el('label',t('Valor numérico')+(q.unit?' ('+q.unit+')':''),'answer-wrap'),input=el('input');input.id='ans-'+i;input.type='text';input.inputMode='decimal';input.autocomplete='off';input.maxLength=50;input.setAttribute('aria-describedby','feed-'+i);label.append(input);fs.append(label);const feed=el('div',undefined,'feedback');feed.id='feed-'+i;feed.hidden=true;fs.append(feed);wrap.append(fs);frag.append(wrap)})
  $('challenge-list').replaceChildren(frag);
@@ -106,7 +113,27 @@ function contributionDraft(exportIt){
 }
 $('contrib-form').addEventListener('submit',e=>{e.preventDefault();contributionDraft(false)});$('export-contrib').onclick=()=>contributionDraft(true);
 const prev=getStore(CK);if(prev)try{const c=M.contribution({area:prev.area,level:prev.level,stem:prev.stem,answer:prev.answer,explanation:prev.explanation,original:prev.original});$('c-area').value=c.area;$('c-level').value=c.level;$('c-stem').value=c.stem;$('c-answer').value=c.answer;$('c-explanation').value=c.explanation;$('c-original').checked=c.original;$('contrib-state').textContent=t('Borrador local recuperado. Ningún aporte enviado.')}catch{}
+let topicRequest=null;
+function showTopicSuggestion(){
+ topicRequest=M.requestedTemplate(location.search,location.hash);
+ $('topic-suggestion').hidden=!topicRequest;
+ $('topic-title').textContent=topicRequest?M.labels(topicRequest,lang).title:'';
+}
+function clearTopicSuggestion(){
+ topicRequest=null;$('topic-suggestion').hidden=true;
+ // Remove only this transient suggestion, keeping unrelated URL state.
+ try{const u=new URL(location.href);u.searchParams.delete('plantilla');history.replaceState(history.state,'',u.href)}catch{}
+}
+$('topic-start').onclick=()=>{
+ // Re-validate the live URL; #g always wins, even if changed since load.
+ const id=M.requestedTemplate(location.search,location.hash);if(!id||id!==topicRequest){showTopicSuggestion();return}
+ const t=M.byId.get(id),item=[id,...t.params.map(p=>Math.floor((p.min+p.max)/2))];
+ openItem=0;updateGuide({v:1,items:[item]},'Guía sugerida creada.');
+ $('area').value=t.area;$('level').value=t.level;$('count').value='1';$('catalog').value='expanded';renderScope();
+ clearTopicSuggestion();$('edit-list').querySelector('summary')?.focus();
+};
+$('topic-dismiss').onclick=()=>{clearTopicSuggestion();$('area').focus()};
 renderTeacher();renderChallenge();
-function openSharedHash(){if(location.hash.startsWith('#g=')){try{practice=M.fromLink(location.hash,base);renderChallenge();showView('practice')}catch(e){notify(tr('No pude abrir la actividad: ','Unable to open activity: ')+t(e.message))}}}
+function openSharedHash(){showTopicSuggestion();if(location.hash.startsWith('#g=')){try{practice=M.fromLink(location.hash,base);renderChallenge();showView('practice')}catch(e){notify(tr('No pude abrir la actividad: ','Unable to open activity: ')+t(e.message))}}}
 openSharedHash();window.addEventListener('hashchange',openSharedHash);
 })();

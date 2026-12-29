@@ -21,7 +21,9 @@ const dictionary={
 'Espacio para resolver':'Working space','Compacto · 1 línea':'Compact · 1 line','Normal · 3 líneas':'Standard · 3 lines','Amplio · 5 líneas':'Spacious · 5 lines',
 'No distribuir':'Do not distribute','Imprimir clave docente':'Print teacher answer key','Imprimir hoja de estudiantes':'Print student worksheet',
 'Descargar clave docente HTML':'Download teacher answer key HTML','Descargar hoja de estudiantes HTML':'Download student worksheet HTML',
-'Regresa a Crear guía para imprimir.':'Return to Build worksheet to print.','Catálogo desconocido.':'Unknown catalog.','No hay suficientes combinaciones distintas.':'There are not enough distinct combinations.'
+'Regresa a Crear guía para imprimir.':'Return to Build worksheet to print.','Tema sugerido':'Suggested topic','Crea una guía de un ejercicio con datos editables. Tu guía actual no cambia hasta que lo confirmes; puedes deshacer el cambio.':'Create a one-exercise worksheet with editable values. Your current worksheet will not change until you confirm; the change can be undone.','Crear guía de este tema':'Create worksheet for this topic','Ahora no':'Not now',
+'Repasar este tema':'Review this topic','Ruta de aprendizaje':'Learning path','Laboratorio interactivo':'Interactive lab','Ruta relacionada:':'Related learning path:','Laboratorio relacionado:':'Related interactive lab:','Guía sugerida creada.':'Suggested worksheet created.',
+'Catálogo desconocido.':'Unknown catalog.','No hay suficientes combinaciones distintas.':'There are not enough distinct combinations.'
 };
 const t=s=>lang==='en'?(dictionary[s]??s):s;
 function applyStatic(){

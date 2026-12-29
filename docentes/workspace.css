@@ -44,3 +44,15 @@ main,main section,.panel,.settings,.workspace,.sheet,.edit-body,.edit-row,.panel
 @media print{#print-area .field-blank{border-color:#888}}
 .settings>label{justify-content:flex-end}
 .edit-row .qno{flex:0 0 auto;white-space:nowrap}
+
+/* Cross-module suggestions are contextual, never a second navigation menu. */
+.topic-suggestion{display:flex;align-items:center;gap:1rem;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;margin:0 0 18px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px}
+.topic-suggestion>div:first-child{flex:1 1 260px;min-width:0}
+.topic-suggestion .controls{margin:0;flex-wrap:wrap}
+.topic-suggestion .eyebrow{margin-bottom:.3rem}
+.topic-suggestion .hint{margin-top:.35rem}
+.related-study{display:flex;align-items:center;flex-wrap:wrap;gap:0 .9rem;margin-top:12px;padding-top:9px;border-top:1px solid var(--line)}
+.related-study .hint{width:100%;margin:0}
+.related-study a{display:inline-flex;align-items:center;min-height:44px;font-size:.86rem;overflow-wrap:anywhere}
+@media(max-width:480px){.topic-suggestion{padding:12px}.topic-suggestion .controls{width:100%}.related-study a{min-width:0}}
+@media(prefers-reduced-motion:no-preference){.topic-suggestion:not([hidden]){animation:sheet-in 180ms var(--ease)}}

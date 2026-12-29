@@ -66,3 +66,13 @@ Prueba Chromium local y reproducible: `NODE_PATH=/ruta/dependencias node docente
 ### Pendientes y reversa
 
 No se probó Safari, Firefox, teclado/lector físico, celular físico, impresora real, importación externa, CDN/Google Fonts en red, caché/SW ni producción. No se usan cuentas, servidor, tracking, Pro ni pagos. No fusionar hasta revisión de Luis y Claude: las pruebas compartidas y ajuste de caché pertenecen a sus turnos. Revertir únicamente el commit/PR de este módulo, no reemplazar index.html raíz ni resetear main. Las versiones de guías que incluyen nuevas plantillas no las entiende un cliente antiguo; mantener desplegadas las versiones de activos coherentes y no retroceder el formato de enlaces sin advertirlo.
+
+## Continuidad entre módulos — 29 dic. 2026
+
+- `/docentes/?plantilla=<id>` acepta exclusivamente un ID existente del catálogo. Si la consulta es inválida, repetida o contiene una actividad compartida `#g=...`, no se aplica. La actividad compartida mantiene prioridad, incluso cuando el parámetro sugiere otra plantilla.
+- La sugerencia contextual solo se muestra; no altera guía guardada, selección ni almacenamiento. **Crear guía de este tema** genera explícitamente un ejercicio con parámetros centrales ajustables. El mismo mecanismo de Deshacer recupera el descriptor anterior y su almacenamiento. **Ahora no** descarta sin cambios. El parámetro transitorio se elimina sin cambiar la ruta ni parámetros ajenos.
+- Dentro de cada ejercicio editable, y solo para coincidencias temáticas verificadas, hay enlaces a rutas (`?tema=<id>#rutas`) o laboratorios (`?modelo=<id>&nivel=<0|1|2>`). Son recursos relacionados, no equivalencias de preguntas. No aparecen en guía, clave, impresión ni descargas. Los destinos ya existen: si todavía no se instala su PR de soporte contextual, abrirán el módulo normal sin garantizar selección de tema/modelo.
+- 21 asociaciones con rutas y nueve con laboratorios; no se inventan destinos. Los activos locales modificados suben a v3, sin cambios en archivos compartidos.
+- `browser-context.cjs` comprueba en Chromium la prioridad de actividad compartida, rechazo de parámetros malformados, persistencia y undo, selección explícita con teclado, enlaces exactos, ausencia en hojas impresas, movimiento reducido, ES/EN y cuatro temas en 320/1366 px. Es reproducible con las mismas dependencias y variables de entorno descritas arriba.
+
+Reversa de esta revisión contextual: revertir únicamente su commit; se conservan las 28 plantillas y formatos de la fase 3. La coordinación y el despliegue de los tres PR se deciden conjuntamente; no se fusiona ni publica aquí.

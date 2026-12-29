@@ -118,7 +118,7 @@ test('public canonical and Open Graph metadata, all own CSS/JS versioned',()=>{
  for(const p of ['title','description','url','type','locale'])assert.ok(html.includes('property="og:'+p+'"'),p);
  assert.match(html,/<meta property="og:url" content="https:\/\/mathunal\.com\/docentes\/">/);
  const own=[...html.matchAll(/(?:src|href)="(\.\/[^"]+?\.(?:js|css)[^"]*)"/g)].map(x=>x[1]);
- assert.equal(own.length,6);assert.ok(own.every(x=>/\?v=[12]$/.test(x)));for(const name of ["locale.js","workspace.css","model.js","workspace.js"])assert.ok(own.includes("./"+name+"?v=2"));
+ assert.equal(own.length,6);assert.ok(own.every(x=>/\?v=[123]$/.test(x)));for(const name of ["locale.js","workspace.css","model.js","workspace.js"])assert.ok(own.includes("./"+name+"?v=3"));
  assert.ok(!html.includes('noindex')&&!html.includes('/v11.html'));
 });
 
@@ -157,4 +157,26 @@ test('expanded catalog never repeats identical worksheet rows (200 seeds per are
   const d=m.generate({area,level,count:16,seed});
   assert.equal(new Set(d.items.map(i=>JSON.stringify(i))).size,16);
  }
+});
+
+test('validated contextual template, duplicated/invalid values and shared challenge precedence',()=>{
+ for(const t of m.T)assert.equal(m.requestedTemplate('?plantilla='+t.id,''),t.id);
+ assert.equal(m.requestedTemplate('?plantilla=%69ntlin',''), 'intlin');
+ for(const url of ['', '?plantilla=','?plantilla=desconocida','?plantilla=__proto__','?plantilla=ohm&plantilla=lin','?plantilla=%3Cscript%3E','?plantilla=https%3A%2F%2Fevil.example','?plantilla='+('x'.repeat(2100))])assert.equal(m.requestedTemplate(url,''),null,url);
+ assert.equal(m.requestedTemplate('?plantilla=ohm','#g=anything'),null);
+});
+test('21 genuine route IDs, 9 lab links and no arbitrary URL generation',()=>{
+ const expected={
+ lin:['/rutas-aprendizaje/?tema=es-mat#rutas','/aprender-interactivo/?modelo=linear&nivel=0'],
+ intlin:['/rutas-aprendizaje/?tema=un-int#rutas','/aprender-interactivo/?modelo=linear&nivel=2'],
+ mrua:['/rutas-aprendizaje/?tema=un-mec#rutas','/aprender-interactivo/?modelo=acceleration&nivel=1'],
+ ohm:['/rutas-aprendizaje/?tema=un-ele#rutas','/aprender-interactivo/?modelo=ohm&nivel=0'],
+ zscore:['/rutas-aprendizaje/?tema=un-normal#rutas','/aprender-interactivo/?modelo=normal&nivel=0'],
+ thermalexp:['/rutas-aprendizaje/?tema=un-res#rutas','/aprender-interactivo/?modelo=expansion&nivel=0'],
+ idealgas:['/rutas-aprendizaje/?tema=un-termo#rutas','/aprender-interactivo/?modelo=gas&nivel=0'],
+ sensibleheat:['/rutas-aprendizaje/?tema=un-termo#rutas','/aprender-interactivo/?modelo=heat&nivel=0'],
+ elecenergy:['/rutas-aprendizaje/?tema=un-circ#rutas','/aprender-interactivo/?modelo=ohm&nivel=2']};
+ for(const [id,links] of Object.entries(expected))assert.deepEqual(m.relatedResources(id).map(x=>x.href),links);
+ const all=m.T.flatMap(t=>m.relatedResources(t.id));assert.equal(all.filter(x=>x.kind==='route').length,21);assert.equal(all.filter(x=>x.kind==='lab').length,9);
+ for(const id of ['disc','arithsum','probpair','var','https://evil.example','__proto__'])assert.deepEqual(m.relatedResources(id),[]);
 });
