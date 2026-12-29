@@ -8,7 +8,9 @@ const ES=['Aprender','Laboratorios','Mi semestre','Herramientas','Docentes'],EN=
 const SPA=['/','/#materia?s=1000004','/#formulas','/#juegos','/#diagnostico','/#privacidad','/#acerca'];
 const MU27=['/rutas-aprendizaje/','/aprender-interactivo/','/herramientas-academicas/','/docentes/'];
 const EXT=['/biblioteca/','/biblioteca/fisica/','/biblioteca/estadistica/','/biblioteca/quimica/','/biblioteca/materiales/','/biblioteca/universidades/','/biblioteca/herramientas/','/malla/','/horario/'];
-const soloES=new Set(EXT);
+// Biblioteca pasa a español e inglés cuando trae su propio locale-v1.js; malla y horario siguen solo en español
+const bibEN=fs.existsSync(archivo('/biblioteca/locale-v1.js'));
+const soloES=new Set(EXT.filter(u=>!(bibEN&&u.startsWith('/biblioteca/'))));
 let hechas=0;const fallas=[];
 const ok=(c,m)=>{hechas++;if(!c)fallas.push(m);};
 const igual=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m+' → '+JSON.stringify(a));
@@ -30,6 +32,8 @@ const igual=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m+' → '+JSON.str
   const existe=u.startsWith('/#')?KNOWN.includes(u.slice(2))||html.includes(`id="${u.slice(2)}"`):fs.existsSync(archivo(u));
   ok(existe!==pend,`${u}: ${pend?'ya existe, quítale "pendiente"':'no existe'}`);}
 
+ ok(/'Library \(ES\)'/.test(src)!==bibEN,bibEN?'Biblioteca ya está en inglés: quita "(ES)" del menú':'Biblioteca sigue solo en español: el menú debe decir "(ES)"');
+
  // 2. Todas las páginas, computador y celular, en los dos idiomas
  const tarea=async(w,lang)=>{const p=await abrir(w,lang);
   for(const u of [...SPA,...MU27,...EXT]){await ir(p,u);const quiere=lang==='en'&&!soloES.has(u)?EN:ES,donde=`${u} ${w} ${lang}`;
@@ -41,7 +45,7 @@ const igual=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m+' → '+JSON.str
     cajas.forEach(([n,a],i)=>{if(a.left<-1||a.right>innerWidth+1)choques.push(n+' se sale');cajas.slice(i+1).forEach(([m,b])=>{if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)choques.push(n+' × '+m);});});
     return {visible:tops.some(vis),nombres:tops.map(e=>e.childNodes[0].textContent),choques,
      ancho:document.documentElement.scrollWidth-document.documentElement.clientWidth,urls:q('[data-mus="barra"] [data-mus-url]').map(a=>a.dataset.musUrl)};});
-   igual(r.nombres,quiere,'orden en '+donde);igual(r.choques,[],'choques en '+donde);ok(r.ancho<=(u==='/'&&w===320?18:0)/* 18 px del calendario del inicio, ya estaban */,`desborde de ${r.ancho}px en ${donde}`);
+   igual(r.nombres,quiere,'orden en '+donde);igual(r.choques,[],'choques en '+donde);ok(r.ancho<=0,`desborde de ${r.ancho}px en ${donde}`);
    ok(!r.urls.includes('/kinema/')||fs.existsSync(archivo('/kinema/')),'Kinema visible en '+donde);
    if(w>=1181)ok(r.visible,'barra oculta en '+donde);
    else{ok(!r.visible,'barra a la vista en '+donde);
