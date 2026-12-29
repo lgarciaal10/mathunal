@@ -4,7 +4,7 @@ Run python3 fuentes/construir.py from any directory. NOMBRE is the visible tool 
 import json
 from pathlib import Path
 NOMBRE = "Kinema"
-VERSION = "1"
+VERSION = "3"
 d = Path(__file__).resolve().parent
 out = d.parent
 r = lambda n: (d/n).read_text(encoding="utf-8")

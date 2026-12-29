@@ -11,6 +11,7 @@
 <meta property="og:title" content="{{NOMBRE}} · mecanismos en movimiento"><meta property="og:description" content="Explora 20 mecanismos y un taller de cinemática interactivo."><meta property="og:url" content="https://mathunal.com/kinema/">
 <meta property="og:image" content="https://mathunal.com/og-image.png">
 <link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/secciones/secciones.css?v=1">
 <script>try{const t=localStorage.getItem('mu-theme')||localStorage.getItem('kinema-tema');if(['dark','gray','black','light'].includes(t))document.documentElement.dataset.theme=t;if(localStorage.getItem('mu-lang')==='en')document.documentElement.lang='en'}catch(e){}</script>
 <style>
 /*FUENTES*/
@@ -159,7 +160,7 @@ body.lock{overflow:hidden}body.lock .top{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Keep original visual identity; permit long English labels and narrow touch targets. */
-.bar{gap:8px}.mainlink{font:700 13px var(--s);text-decoration:none;white-space:nowrap}.mainlink b{color:var(--acc)}#lang{font:600 13px var(--s)}.bar .sp{min-width:0}
+.bar{gap:8px}.mainlink{font:700 13px var(--s);text-decoration:none;white-space:nowrap}.mainlink b{color:var(--acc)}:root[data-theme=gray] .mainlink b{color:#FF9869}#lang{font:600 13px var(--s)}.bar .sp{min-width:0}
 .ro .pill{min-width:0}.pill.lg b{white-space:normal;overflow-wrap:anywhere}.pill.tx b{overflow-wrap:anywhere}
 @media(max-width:600px){
  .ro{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}.pill span{white-space:normal;overflow:visible}.pill b{overflow-wrap:anywhere}
@@ -168,17 +169,91 @@ body.lock{overflow:hidden}body.lock .top{display:none}
 }
 @media(pointer:coarse){.spd .btn{min-height:44px}}
 @media(max-width:340px){.mainlink{font-size:11px}.trans{gap:5px}.spd .btn{min-width:44px}.spd{padding:2px}.c2{padding:16px}.pill span{font-size:12px}.pill b,.pill.tx b{font-size:14px}.stage:not(.fs){position:relative;top:auto}}
+
+
+/* Cabecera MathUNAL: componentes y tokens de main 08ec015; el cuerpo, galería y taller no cambian.
+   El menú se pinta con /secciones/secciones.js (fuente única compartida). */
+:root{--t1:#F0F4FF;--t2:#94ADDA;--t3:#8CA0C4;--br2:rgba(255,255,255,.10);--lay2:rgba(255,255,255,.05)}
+html[data-theme=gray]{--t1:#FAFAFC;--t2:#B4B4C2;--t3:#A6A6B5;--br2:rgba(255,255,255,.22);--lay2:rgba(255,255,255,.10)}
+html[data-theme=black]{--t1:#F5F5F5;--t2:#9A9A9A;--t3:#8A8A8A;--br2:rgba(255,255,255,.12);--lay2:rgba(255,255,255,.06)}
+html[data-theme=light]{--t1:#0A0F1C;--t2:#3A4A65;--t3:#505E75;--br2:rgba(0,0,0,.14);--lay2:rgba(10,15,28,.055)}
+.top{--acc2:#FF9869}
+html[data-theme=light] .top{--acc:#A63A08}
+.top{position:sticky;top:0;left:0;right:0;z-index:180;background:linear-gradient(100deg,rgba(232,99,42,.07) 0%,transparent 34%,transparent 66%,rgba(78,128,220,.06) 100%),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.015) 42%,rgba(0,0,0,.07)),rgba(6,11,30,.10);backdrop-filter:blur(26px) saturate(1.5) brightness(1.07);-webkit-backdrop-filter:blur(26px) saturate(1.5) brightness(1.07);border-bottom:1px solid rgba(255,255,255,.10);border-radius:0 0 22px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),0 10px 30px -8px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.04);transition:background .35s,box-shadow .35s}
+.top.scrolled{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.01) 42%,rgba(0,0,0,.10)),rgba(6,11,30,.28)}
+.top::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(130% 200% at 12% -50%,rgba(255,255,255,.13),transparent 55%)}
+.top::after{content:'';position:absolute;top:0;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.35) 35%,rgba(255,255,255,.22) 65%,transparent 100%);pointer-events:none;border-radius:999px}
+html[data-theme=light] .top{background:linear-gradient(100deg,rgba(232,99,42,.055) 0%,transparent 40%),linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.30) 42%,rgba(0,0,0,.03)),rgba(245,247,252,.5);border-bottom:1px solid rgba(0,0,0,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.04),0 12px 30px -10px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.03)}
+html[data-theme=light] .top.scrolled{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.35) 42%,rgba(0,0,0,.05)),rgba(245,247,252,.55)}
+html[data-theme=black] .top{background:linear-gradient(100deg,rgba(232,99,42,.05) 0%,transparent 38%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.012) 42%,rgba(0,0,0,.12)),rgba(0,0,0,.34);backdrop-filter:blur(24px) saturate(1.1) brightness(1.04)}
+html[data-theme=black] .top.scrolled{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 42%,rgba(0,0,0,.16)),rgba(0,0,0,.55)}
+html[data-theme=gray] .top{background:linear-gradient(100deg,rgba(232,99,42,.05) 0%,transparent 40%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 42%,rgba(0,0,0,.09)),rgba(24,24,27,.40);backdrop-filter:blur(24px) saturate(1.15) brightness(1.04)}
+html[data-theme=gray] .top.scrolled{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.012) 42%,rgba(0,0,0,.13)),rgba(24,24,27,.58)}
+.top .bar{display:flex;align-items:center;gap:1.4rem;padding:.75rem 2.5rem;max-width:none;min-height:0;margin:0;position:relative;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.65rem;flex-shrink:0;text-decoration:none;letter-spacing:normal}
+.logo-ico{background:transparent;box-shadow:none;border-radius:0;flex-shrink:0;display:flex;align-items:center;font-family:'Literata',Georgia,serif;font-style:italic;font-weight:900;font-size:2.1rem;color:var(--acc);line-height:1;padding:0;margin-right:.3rem}
+.logo-m,.logo-u{font-family:'Literata',Georgia,serif;font-weight:900;font-size:1.25rem;letter-spacing:.08em;line-height:1}.logo-m{color:var(--t1)}.logo-u{color:var(--acc)}.logo-txt{display:flex;align-items:baseline;gap:0;line-height:1}
+html[data-theme=gray] .logo-u,html[data-theme=gray] .logo-ico{color:var(--acc2)}
+.top .mus-barra{flex:1;justify-content:center;position:relative;min-width:0}
+.nav-right{display:flex;align-items:center;gap:.8rem;margin-left:auto;flex-shrink:0}
+.nav-more-wrap,.settings-wrap{position:relative;flex-shrink:0}.nav-more-wrap summary,.settings-wrap summary{list-style:none;cursor:pointer}.nav-more-wrap summary::-webkit-details-marker,.settings-wrap summary::-webkit-details-marker{display:none}
+.nav-more-btn{display:flex;align-items:center;gap:.3rem;font-size:1.02rem;font-weight:500;color:var(--t2);padding:.38rem .8rem;border-radius:11px;border:none;background:transparent;transition:all .18s;white-space:nowrap;min-height:44px}
+.nav-more-btn:hover,.nav-more-wrap[open] .nav-more-btn{color:var(--t1);background:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.14)}.nav-more-arr{font-size:.72rem;transition:transform .2s}.nav-more-wrap[open] .nav-more-arr{transform:rotate(180deg)}
+.nav-more-dd{position:absolute;top:calc(100% + .6rem);right:0;min-width:220px;background:var(--card);border:2px solid var(--br2);border-radius:14px;padding:.5rem;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:300;max-height:calc(100vh - 6rem);overflow-y:auto;animation:atalayaDrop .18s ease}
+.nav-more-dd a{display:flex;align-items:center;min-height:44px;gap:.75rem;padding:.6rem .75rem;border-radius:9px;text-decoration:none;transition:background .14s;color:var(--t2)}.nav-more-dd a:hover{background:var(--lay2);color:var(--t1)}
+.nav-icon,.settings-btn,.top .mus-burger{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--t2);font-size:1rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;transition:all .18s;padding:0}
+.nav-icon:hover,.settings-btn:hover,.top .mus-burger:hover{background:rgba(255,255,255,.13);color:var(--t1);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 10px rgba(0,0,0,.18)}
+html[data-theme=light] .nav-icon,html[data-theme=light] .settings-btn,html[data-theme=light] .top .mus-burger{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+
+/* The body keeps its original --acc; the logo and header alone use source parity. */
+.top .mainlink .logo-u{color:var(--acc);font-weight:900}
+html[data-theme=gray] .top .mainlink .logo-u,html[data-theme=gray] .top .logo-ico{color:#FF9869}
+.top .bar{height:auto;min-height:0}
+.top .logo-ico{transition:transform .35s cubic-bezier(.22,1,.36,1);animation:kinemaLogoFloat 5s ease-in-out infinite}
+.top .logo:hover .logo-ico{animation:none;transform:translateY(-2px) rotate(-6deg)}
+@keyframes kinemaLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes kinemaDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.top .nav-more-wrap{border:0;margin:0;padding:0}
+.top .nav-more-btn::before{display:none}
+.top [data-mus="barra"] .mus-top.mus-top{font-size:1.02rem}
+.top .nav-more-dd .mus-l{font:500 1rem/1.4 var(--s);color:var(--t2)}
+.top .nav-right .ib,.top .nav-right .mus-burger{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--t2);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:all .18s;padding:0}
+.top .nav-right .ib:hover,.top .nav-right .mus-burger:hover{background:rgba(255,255,255,.13);color:var(--t1);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 10px rgba(0,0,0,.18)}
+html[data-theme=light] .top .nav-right .ib,html[data-theme=light] .top .nav-right .mus-burger{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.top .mus-burger{display:none}
+.top .mus-dd{max-height:calc(100dvh - 6rem)}
+.module-brand{display:flex;align-items:center;padding-top:10px}
+body.indet .module-brand{display:none} /* Galería ya está en la navegación del detalle. */
+body.lock .module-brand{display:none}
+@media(min-width:1181px) and (max-width:1400px){
+ .top .bar{gap:.8rem;padding-left:1.6rem;padding-right:1.6rem}.top .mus-barra{gap:0}.top [data-mus="barra"] .mus-top.mus-top{padding-left:.6rem;padding-right:.6rem}
+}
+@media(max-width:1180px){
+ .top .bar{padding:.65rem 1.25rem;gap:.5rem}.top .mus-barra,.top .nav-more-wrap{display:none!important}.top .mus-burger{display:flex!important}.top .logo-m,.top .logo-u{font-size:1.15rem}.top .logo-ico{font-size:1.9rem}
+}
+@media(max-width:480px){
+ .top .bar{padding:.55rem .75rem;gap:.25rem}.top .nav-right{gap:.35rem}.top .logo{gap:.3rem}.top .logo-ico{margin-right:0;font-size:1.7rem}.top .logo-m,.top .logo-u{font-size:1.05rem}
+}
+@media(max-width:340px){
+ .top .logo{gap:.2rem}.top .logo-ico{font-size:1.6rem}.top .logo-m,.top .logo-u{font-size:1rem}.top .bar{padding:.45rem .55rem}.top .nav-right{gap:.25rem}
+}
+@media(prefers-reduced-motion:reduce){.top .logo-ico,.top .mus-dd,.top .nav-more-dd{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>/*TRAZOS*/</defs></svg>
-<header class="top"><div class="wrap bar">
-  <a class="brand" href="#galeria" aria-label="{{NOMBRE}}, inicio"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 23 13 9l13 5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 28h10" stroke="var(--mut)" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="23" r="3.2" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="13" cy="9" r="3.2" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="26" cy="14" r="3.6" fill="var(--acc)"/></svg>{{NOMBRE}}</a>
-  <div class="sp"></div>
-  <a class="mainlink" href="/#home" aria-label="Inicio de MathUNAL" title="Inicio de MathUNAL">MATH<b>UNAL</b></a>
+<header class="top"><div class="bar">
+  <a class="logo mainlink" href="/" aria-label="Inicio de MathUNAL" title="Inicio de MathUNAL"><span class="logo-ico" aria-hidden="true">∫</span><span class="logo-txt"><span class="logo-m">MATH</span><b class="logo-u">UNAL</b></span></a>
+  <div class="mus-barra" role="navigation" aria-label="Secciones de MathUNAL" data-mus="barra"><a href="/#materias">Aprender</a><a href="/aprender-interactivo/">Laboratorios</a><a href="/malla/">Mi semestre</a><a href="/herramientas-academicas/">Herramientas</a><a href="/docentes/">Docentes</a></div>
+  <div class="nav-right">
+    <details class="nav-more-wrap" id="more-menu"><summary class="nav-more-btn"><span>Más</span><span class="nav-more-arr" aria-hidden="true">▾</span></summary><div class="nav-more-dd" data-mus="mas"><a href="/#acerca">Acerca de</a></div></details>
   <button id="lang" class="ib" aria-label="Cambiar idioma" title="Cambiar idioma">EN</button>
   <button id="thm" class="ib" aria-label="Cambiar tema" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <button type="button" class="mus-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mob"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
 </div></header>
+<div class="wrap module-brand"><a class="brand" href="#galeria" aria-label="{{NOMBRE}}, inicio"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 23 13 9l13 5" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 28h10" stroke="var(--mut)" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="23" r="3.2" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="13" cy="9" r="3.2" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="26" cy="14" r="3.6" fill="var(--acc)"/></svg>{{NOMBRE}}</a></div>
 
 <main id="gal" class="wrap">
   <section class="hero">
@@ -224,5 +299,6 @@ body.lock{overflow:hidden}body.lock .top{display:none}
 /*ECUACIONES*/
 /*INTERFAZ*/
 </script>
+<script src="/secciones/secciones.js?v=1" defer></script>
 </body>
 </html>
