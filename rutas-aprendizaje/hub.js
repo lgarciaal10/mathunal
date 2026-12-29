@@ -79,7 +79,78 @@ function filtered(level,subject,query){
  const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const needle=norm(query);return routes.filter(r=>(!level||r.level===level)&&(!subject||r.subject===subject)&&norm([r.title,r.context,r.level,r.subject,...r.sequence].join(' ')).includes(needle));
 }
-const model={fresh,normalize,recordAnswer,suggestion,filtered,lookup,bogotaDay,addDays,dailyItem,legacyDailyItem,EXPANDED_FROM,dueItems,historyDays,markDaily,PERIODS};
+// Curated local cross-module links. Only direct topic matches; no remote data or state transfer.
+const lab=(id,es,en,level=0)=>Object.freeze({kind:'lab',href:'/aprender-interactivo/?modelo='+id+'&nivel='+level,es,en});
+const teacher=(id,es,en)=>Object.freeze({kind:'teacher',href:'/docentes/?plantilla='+id,es,en});
+const RES=Object.freeze({
+ linear:lab('linear','Rectas y cambio acumulado','Lines and accumulated change'),
+ growth:lab('growth','Crecimiento compuesto','Compound growth'),
+ acceleration:lab('acceleration','Aceleración constante','Constant acceleration'),
+ ohm:lab('ohm','Circuito resistivo (Ohm)','Resistive circuit (Ohm)'),
+ normal:lab('normal','Probabilidad normal','Normal probability'),
+ binomial:lab('binomial','Esperanza binomial','Binomial expectation'),
+ gas:lab('gas','Gas ideal','Ideal gas'),
+ heat:lab('heat','Calor sensible','Sensible heat'),
+ expansion:lab('expansion','Dilatación térmica','Thermal expansion'),
+ pores:lab('pores','Densidad y porosidad','Density and porosity'),
+ tPct:teacher('pct','Porcentajes','Percentages'),
+ tLin:teacher('lin','Ecuación lineal','Linear equation'),
+ tMean:teacher('mean','Media','Mean'),
+ tMedian:teacher('median','Mediana','Median'),
+ tProb:teacher('prob','Probabilidad simple','Simple probability'),
+ tDer:teacher('der','Derivadas','Derivatives'),
+ tMrua:teacher('mrua','Movimiento uniformemente acelerado','Constant acceleration'),
+ tOhm:teacher('ohm','Ley de Ohm','Ohm’s law'),
+ tMol:teacher('mol','Moles','Moles'),
+ tStress:teacher('stress','Esfuerzo normal','Normal stress'),
+ tYoung:teacher('young','Módulo de Young','Young’s modulus'),
+ tDens:teacher('dens','Densidad','Density'),
+ tInt:teacher('intlin','Integral definida lineal','Definite integral of a linear function'),
+ tSeries:teacher('seriesi','Resistencias en serie','Series resistors'),
+ tHeat:teacher('sensibleheat','Calor sensible','Sensible heat'),
+ tGas:teacher('idealgas','Gas ideal','Ideal gas'),
+ tMass:teacher('masspct','Porcentaje en masa','Mass percentage'),
+ tDilute:teacher('dilute','Diluciones','Dilution'),
+ tZ:teacher('zscore','Puntuación z','z score'),
+ tTherm:teacher('thermalexp','Dilatación térmica','Thermal expansion')
+});
+const relatedByQuestion=Object.freeze({
+ em1:['tPct'],em2:['tLin'],em3:['linear'],
+ ee1:['tMean'],ee2:['tMedian'],ee3:['tProb'],
+ uc2:['tDer'],uc3:['tDer'],
+ um1:['acceleration','tMrua'],
+ ue1:['ohm','tOhm'],uq1:['tMol'],us1:['binomial'],
+ ut1:['tStress'],ut2:['tYoung'],ut3:['pores','tDens'],
+ xp2:['tPct'],
+ 'es-reac-2':['tMass'],
+ 'un-int-1':['tInt'],'un-int-2':['tInt'],
+ 'un-edo-2':['growth'],
+ 'un-termo-1':['gas','tGas'],'un-termo-3':['heat','tHeat'],
+ 'un-circ-1':['ohm','tSeries'],'un-circ-2':['ohm','tSeries'],
+ 'un-acid-1':['tDilute'],
+ 'un-normal-1':['normal','tZ'],'un-normal-2':['normal'],'un-normal-3':['normal'],
+ 'un-res-1':['tYoung'],'un-res-2':['expansion','tTherm']
+});
+function chooseRelated(items){
+ // Keep a predictable, compact one-of-each display. First match retains priority.
+ return ['lab','teacher'].flatMap(kind=>{const chosen=items.find(x=>x.kind===kind);return chosen?[chosen]:[]});
+}
+function relatedLinks(routeId,questionId=null){
+ const route=routes.find(r=>r.id===routeId);
+ if(!route)return [];
+ const items=questionId===null?route.questions:route.questions.filter(q=>q.id===questionId);
+ return chooseRelated(items.flatMap(q=>(relatedByQuestion[q.id]||[]).map(id=>RES[id])));
+}
+function resultRelated(items,answers){
+ // A missed topic is prioritized within each resource type; for a mixed session use
+ // only the questions actually answered, never recommend an unrelated full route.
+ const answered=new Set(answers.map(a=>a.id)),missed=new Set(answers.filter(a=>!a.correct).map(a=>a.id));
+ const attempted=items.filter(x=>answered.has(x.question.id));
+ return chooseRelated([...attempted.filter(x=>missed.has(x.question.id)),...attempted.filter(x=>!missed.has(x.question.id))]
+ .flatMap(x=>relatedLinks(x.route.id,x.question.id)));
+}
+
+const model={relatedLinks,resultRelated,fresh,normalize,recordAnswer,suggestion,filtered,lookup,bogotaDay,addDays,dailyItem,legacyDailyItem,EXPANDED_FROM,dueItems,historyDays,markDaily,PERIODS};
 if(typeof module!=='undefined')module.exports=model;
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id),key='mathunal-learning-routes:v1';
@@ -100,6 +171,7 @@ const iso=()=>new Date().toISOString();
 function save(){try{localStorage.setItem(key,JSON.stringify(st));}catch(e){storageOK=false;}storageNotice='';paintStorageNote();}
 const E=(tag,text,cls)=>{let el=document.createElement(tag);if(text!==null&&text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
 function btn(text,fn,cls='secondary'){let b=E('button',text,cls);b.type='button';b.addEventListener('click',fn);return b;}
+function renderRelated(parent,items,heading=false){if(!items.length)return false;const wrap=E('div',null,'related-resources');wrap.setAttribute('role','group');wrap.setAttribute('aria-label',tr('Recursos relacionados'));if(heading)wrap.append(E('strong',tr('Recursos relacionados'),'related-heading'));for(const item of items){const a=E('a',(item.kind==='lab'?tr('Laboratorio: '):tr('Taller docente: '))+(i18n.lang==='en'?item.en:item.es),'related-link');a.href=item.href;wrap.append(a);}parent.append(wrap);return true;}
 function empty(parent,text){parent.replaceChildren(E('div',text,'empty'));}
 function show(id,focus=true){screen=id;if(focus&&id!=='practice'){const hash={today:'#hoy',routes:'#rutas',review:'#errores',sources:'#icfes',plan:'#plan'}[id];if(hash&&location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash);}['today','routes','practice','review','sources','plan'].forEach(x=>$(x).hidden=x!==id);document.querySelectorAll('[data-screen]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.screen===id)));if(id==='today')renderToday();if(id==='routes')renderRoutes();if(id==='review')renderReview();if(id==='sources')renderSources();if(id==='plan')renderPlan();renderResume();if(focus){const h=$(id).querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'start'});}}}
 function stats(){ $('dueCount').textContent=dueItems(st).length; $('routeTotal').textContent=routes.length; $('questionTotal').textContent=lookup.size; $('completedCount').textContent=Object.keys(st.latest).length; $('reviewCount').textContent=Object.keys(st.errors).length; }
@@ -109,7 +181,7 @@ const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 function renderRoutes(){stats();renderRecommendation();let list=$('routeList'),shown=exactRoute?routes.filter(r=>r.id===exactRoute):filtered($('level').value,$('subject').value,'').filter(r=>{const term=fold($('query').value),[title,context,sequence]=root.MUStudyEnglish.routes[r.id],labels=root.MUStudyEnglish.labels;return fold([r.title,r.context,r.level,r.subject,...r.sequence,title,context,labels[r.level],labels[r.subject],...sequence].join(' ')).includes(term)});$('exactFilter').hidden=!exactRoute;if(exactRoute)$('exactName').textContent=R(routes.find(r=>r.id===exactRoute)).title;$('listCount').textContent=shown.length+' '+(shown.length===1?tr('ruta disponible'):tr('rutas disponibles'));if(!shown.length){empty(list,tr('No encontré rutas con estos filtros. Prueba otra materia o borra la búsqueda.'));return;}list.replaceChildren();for(const r of shown){let row=E('article',null,'route'),detail=E('div'),actions=E('div',null,'route-actions'),latest=st.latest[r.id];detail.append(E('div',R(r).level+' · '+R(r).subject,'tag'),E('h3',R(r).title),E('p',R(r).context),E('p',R(r).sequence.join(' · '),'small'));actions.append(E('span',latest?tr('Último diagnóstico: ')+latest.correct+'/'+latest.total:tr('3 preguntas · sin nota'),'score'),btn(latest?tr('Volver a practicar'):tr('Iniciar diagnóstico'),()=>startRoute(r.id),'primary'));const coverage=planner.topicProgress(st,r);
  if(coverage.attempted){const meter=E('progress',null,'route-progress');meter.max=coverage.total;meter.value=coverage.attempted;
  const label=coverage.attempted+'/'+coverage.total+tr(' preguntas practicadas');meter.setAttribute('aria-label',label);const wrap=E('div',null,'route-coverage');wrap.append(E('span',label,'score'),meter);detail.append(wrap);}
- row.append(detail,actions);list.append(row);}}
+ renderRelated(detail,relatedLinks(r.id));row.append(detail,actions);list.append(row);}}
 function renderToday(){
  renderResume();renderTodayPlan();stats();const day=bogotaDay(),lvl=st.dailyLevel,item=dailyItem(day,lvl,st),done=st.daily[day]?.[lvl||'Todas'],due=dueItems(st,day);
  $('dailyLevel').value=lvl;$('todayDate').dataset.day=day;$('todayDate').textContent=new Intl.DateTimeFormat(i18n.locale,{dateStyle:'full',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'));
@@ -179,11 +251,11 @@ function renderQuestion(){
  const inputs=[],labels=[];
  Q(question).options.forEach((option,i)=>{let label=E('label',null,'option'), input=E('input');input.type='radio';input.name='answer';input.value=String(i);input.required=true;label.append(input,E('span','ABCD'[i]+'.','opt-letter'),E('span',option));answers.append(label);inputs.push(input);labels.push(label);});
  form.append(answers);const feedback=E('div',null,'feedback');feedback.hidden=true;feedback.setAttribute('role','status');form.append(feedback);
- const actions=E('div',null,'action-row'),check=E('button',tr('Comprobar'),'primary'),next=btn(session.index===count-1?tr('Ver resultado'):tr('Siguiente pregunta'),()=>{if(!session?.submitted)return;session.index++;session.submitted=false;session.selected=null;if(session.index>=count)renderResult();else{snapshot();save();renderQuestion();}},'primary');check.type='submit';check.disabled=true;next.hidden=true;actions.append(check,next);form.append(actions);ex.append(form);target.append(ex);
+ const actions=E('div',null,'action-row'),check=E('button',tr('Comprobar'),'primary'),next=btn(session.index===count-1?tr('Ver resultado'):tr('Siguiente pregunta'),()=>{if(!session?.submitted)return;session.index++;session.submitted=false;session.selected=null;if(session.index>=count)renderResult();else{snapshot();save();renderQuestion();}},'primary');check.type='submit';check.disabled=true;next.hidden=true;actions.append(check,next);form.append(actions);ex.append(form);const resources=E('div',null,'question-related');resources.hidden=true;ex.append(resources);target.append(ex);
  function reveal(selected,correct,focus=true){
   inputs.forEach((i,n)=>{i.checked=n===selected;i.disabled=true;});
   labels.forEach((label,i)=>{if(i===question.key)label.classList.add('correct');if(i===selected&&!correct)label.classList.add('wrong');label.append(E('span',(i===question.key?tr('Respuesta correcta. '):'')+Q(question).notes[i],'opt-note'));});
-  feedback.hidden=false;feedback.classList.add(correct?'good':'bad');feedback.append(E('strong',correct?tr('¡Correcto!'):tr('Revisa este paso.'),correct?'good-text':'bad-text'),E('p',Q(question).notes[selected]),E('p',tr('Para reforzar: ')+Q(question).study));progress.value=session.index+1;check.hidden=true;next.hidden=false;if(focus){feedback.classList.add('feedback-enter');next.focus({preventScroll:true});}
+  feedback.hidden=false;feedback.classList.add(correct?'good':'bad');feedback.append(E('strong',correct?tr('¡Correcto!'):tr('Revisa este paso.'),correct?'good-text':'bad-text'),E('p',Q(question).notes[selected]),E('p',tr('Para reforzar: ')+Q(question).study));progress.value=session.index+1;check.hidden=true;next.hidden=false;resources.replaceChildren();resources.hidden=!renderRelated(resources,relatedLinks(route.id,question.id),true);if(focus){feedback.classList.add('feedback-enter');next.focus({preventScroll:true});}
  }
  if(session.submitted){const saved=session.answers[session.index];reveal(saved.selected,saved.correct,false);}
  else if(Number.isInteger(session.selected)&&inputs[session.selected]){inputs[session.selected].checked=true;check.disabled=false;}
@@ -198,9 +270,9 @@ function renderResult(repaint=false){
  if(!session&&!resultSession)return;const s=repaint?resultSession:session,correct=s.answers.filter(a=>a.correct).length,wrong=s.answers.length-correct;
  if(!repaint){st.resume=null;resultSession=s;if(s.kind==='route')st.latest[s.route.id]={correct,total:s.items.length,at:iso()};save();stats();}let target=$('practiceContent'),ex=E('article',null,'exercise'),h=E('h2',s.kind==='daily'?tr('Práctica terminada'):(s.kind==='review'||s.kind==='due')?tr('Repaso terminado'):tr('Diagnóstico terminado'));h.tabIndex=-1;target.replaceChildren(ex);ex.append(E('div',sessionTitle(s)+' · MathUNAL','tag'),h,E('div',correct+' / '+s.items.length,'result-stat'),E('p',wrong===0?tr('Respondiste bien todas las preguntas de esta práctica. Sigue con otro tema.'):(wrong===1?tr('Hay 1 tema pendiente de reforzar.'):tr('Hay ')+wrong+' '+tr('respuestas pendientes de reforzar.')),'muted'));
  const misses=s.answers.filter(a=>!a.correct);if(misses.length){const list=E('div',null,'review-list');misses.forEach(a=>{const {question}=lookup.get(a.id),row=E('div',null,'review-entry');row.append(E('h3',Q(question).skill),E('p',Q(question).study));list.append(row);});ex.append(list);}
- const controls=E('div',null,'action-row');controls.style.marginTop='18px';if(Object.keys(st.errors).length)controls.append(btn(tr('Repasar errores pendientes'),()=>{session=null;show('review');},'primary'));if(s.kind==='plan')controls.append(btn(tr('Volver a mi plan'),()=>leaveSession('plan'),'primary'));else if(s.kind==='daily'||s.kind==='due')controls.append(btn(tr('Volver a mi práctica de hoy'),()=>leaveSession('today'),'primary'));else controls.append(btn(tr('Ver todas las rutas'),()=>leaveSession('routes')));ex.append(controls);if(!repaint)ex.querySelector('.result-stat').classList.add('result-enter');session=null;h.focus({preventScroll:true});h.scrollIntoView({block:'start'});
+ renderRelated(ex,resultRelated(s.items,s.answers),true);const controls=E('div',null,'action-row');controls.style.marginTop='18px';if(Object.keys(st.errors).length)controls.append(btn(tr('Repasar errores pendientes'),()=>{session=null;show('review');},'primary'));if(s.kind==='plan')controls.append(btn(tr('Volver a mi plan'),()=>leaveSession('plan'),'primary'));else if(s.kind==='daily'||s.kind==='due')controls.append(btn(tr('Volver a mi práctica de hoy'),()=>leaveSession('today'),'primary'));else controls.append(btn(tr('Ver todas las rutas'),()=>leaveSession('routes')));ex.append(controls);if(!repaint)ex.querySelector('.result-stat').classList.add('result-enter');session=null;h.focus({preventScroll:true});h.scrollIntoView({block:'start'});
 }
-function renderReview(){stats();const ids=Object.keys(st.errors).filter(id=>lookup.has(id));$('reviewStart').disabled=!ids.length;const list=$('reviewList');if(!ids.length){empty(list,tr('Todavía no hay errores pendientes. Responde un diagnóstico para descubrir qué temas conviene reforzar.'));return;}const box=E('div',null,'review-list');for(const id of ids){const {route,question}=lookup.get(id),row=E('article',null,'review-entry');row.append(E('div',R(route).title+' · '+R(route).level,'tag'),E('h3',Q(question).skill),E('p',Q(question).study),E('p',tr('Intentos incorrectos: ')+st.errors[id].count,'small'),btn(tr('Practicar este tema'),()=>startReview(id),'secondary'));box.append(row);}list.replaceChildren(box);}
+function renderReview(){stats();const ids=Object.keys(st.errors).filter(id=>lookup.has(id));$('reviewStart').disabled=!ids.length;const list=$('reviewList');if(!ids.length){empty(list,tr('Todavía no hay errores pendientes. Responde un diagnóstico para descubrir qué temas conviene reforzar.'));return;}const box=E('div',null,'review-list');for(const id of ids){const {route,question}=lookup.get(id),row=E('article',null,'review-entry');row.append(E('div',R(route).title+' · '+R(route).level,'tag'),E('h3',Q(question).skill),E('p',Q(question).study),E('p',tr('Intentos incorrectos: ')+st.errors[id].count,'small'),btn(tr('Practicar este tema'),()=>startReview(id),'secondary'));renderRelated(row,relatedLinks(route.id,question.id));box.append(row);}list.replaceChildren(box);}
 function renderSources(){const list=$('sourceList');list.replaceChildren();for(const src of sources){let row=E('article',null,'route'),detail=E('div'),link=E('a',tr('Consultar en ICFES'),'secondary');detail.append(E('div',B(src.level)+tr(' · Fuente oficial'),'tag'),E('h3',B(src.title)),E('p',B(src.desc)));link.href=src.url;link.target='_blank';link.rel='noopener noreferrer';row.append(detail,link);list.append(row);}}
 const formatDay=(day,options={day:'numeric',month:'short',weekday:'short'})=>new Intl.DateTimeFormat(i18n.locale,{...options,timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'));
 function clearExact(){exactRoute='';const url=new URL(location.href);url.searchParams.delete('tema');history.replaceState(null,'',url.pathname+url.search+url.hash);renderRoutes();}
