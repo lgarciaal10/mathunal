@@ -39,3 +39,43 @@ node aprender-interactivo/test-dom.cjs
 Claude añadirá el acceso desde la portada si Luis aprueba esta carpeta; ningún cambio a archivos raíz es parte de este PR. No se activa ninguna implementación de cuentas o pagos. Si se integra y hay que revertir, retirar esta carpeta por PR y pedir a Claude que deshaga su enlace de portada y actualice la caché, si llegó a crearlos.
 
 No hay pruebas en teléfono físico, Safari o Firefox, ni pruebas de sincronización, transacciones o producción. No se incluye contenido Pro. No se publica automáticamente al abrir el PR.
+
+## Fase 2 — Laboratorios ampliados (29-dic-2026)
+
+Sobre main `3cedd0e36cdc4c6110df9b0030c549482c3d3c8b`, se amplía el módulo ya integrado; esta revisión entra por un PR en borrador, no por publicación automática. Se conservan los cinco modelos originales y sus 15 retos, el historial local `mu-interactive-v26`, el cálculo de precisión de cuatro cifras significativas y enteros exactos, la estética de MathUNAL y las preferencias compartidas. No hay cambios en otros módulos.
+
+### Diez modelos adicionales / 30 variantes didácticas
+
+| Área | Modelo | Inicio / intermedio / avanzado |
+|---|---|---|
+| Matemáticas | Rectas y cambio acumulado | valor / incremento / integral |
+| Matemáticas | Crecimiento compuesto | factor / cantidad final / aumento |
+| Física | Aceleración constante | velocidad / desplazamiento / velocidad media |
+| Física | Circuito resistivo ideal | corriente / potencia / energía |
+| Estadística | Probabilidad normal | área central / cola superior / número esperado |
+| Estadística | Ensayos binomiales | esperanza / varianza / probabilidad puntual |
+| Química | Gas ideal monoatómico | presión / energía interna / expansión isotérmica |
+| Química | Calor sensible | calor / capacidad calorífica / enfriamiento con signo |
+| Materiales | Dilatación libre | cambio de longitud / longitud final / variación volumétrica aproximada |
+| Materiales | Densidad y porosidad | densidad aparente seca / masa / volumen de vacíos |
+
+En cada nuevo modelo se puede ajustar la entrada con un deslizador o un campo numérico exacto. El reto, gráfico con unidades y explicación se recalculan desde los datos. La guía progresiva no proporciona el resultado antes de pedirlo; el valor numérico del recorrido se habilita al cerrar el intento. El recorrido gráfico es independiente del intento, opcional, tiene reproducción, pausa, reinicio y control manual por teclado o tacto. Se detiene al modificar el modelo, al ocultar la página o al activar la preferencia de movimiento reducido; en ese modo se conserva el control manual. Los modelos son didácticos y no son protocolos de experimentos ni recomendaciones de diseño o seguridad.
+
+`expansion.js` contiene los modelos puros y textos ES/EN, separados del flujo existente. Las variantes nuevas guardan un identificador de concepto junto con área/nivel/parámetros; los IDs anteriores permanecen idénticos. La normal acumula la densidad normal estándar mediante Simpson de 512 intervalos; la binomial es discreta. El modelo de gas fija R = 8,314 kPa·L/(mol·K) y el de dilatación volumétrica explicita la aproximación de deformación pequeña. Los gráficos de crecimiento y binomial marcan períodos/resultados enteros. Las fórmulas y ejemplos son originales de práctica (MathUNAL).
+
+### QA reproducible
+
+```sh
+node aprender-interactivo/test.cjs
+node aprender-interactivo/test-expansion.cjs
+# Dependencias fuera del repo: jsdom@26.1.0, playwright-core, axe-core@4.10.3
+NODE_PATH=/ruta/temporal/node_modules node aprender-interactivo/test-dom.cjs
+CHROMIUM=/ruta/chromium NODE_PATH=/ruta/temporal/node_modules node aprender-interactivo/test-browser.cjs
+```
+
+- 26 grupos del motor original y 6.000 escenarios preexistentes. Prueba de versiones corrige el supuesto anterior de cinco activos con v=1 (locale ya estaba en v=2 en main).
+- 9.000 escenarios nuevos (10 modelos × 3 niveles × 300 semillas), 109.702 comprobaciones con cálculos independientes, tablas numéricas de Φ, recursión Bernoulli para la binomial, ecuaciones en SI, concordancia de idioma, rechazo de desviaciones de ±0,5 % y ±20 %, restauración de estado e IDs.
+- 8 grupos DOM del módulo existente; navegador real verifica 45 variantes por contexto (320, 390 y 1366 px, cuatro temas y ambos idiomas), controles, enunciados, renderizado de SVG, pistas, rechazo/aceptación, persistencia y recorrido. Ocho scans axe en 320 px y una prueba de reproducción/pausa, cambio vivo de prefers-reduced-motion y teclado. Capturas muestran datos ficticios generados durante las pruebas.
+- No se prueba Safari/Firefox, dispositivos físicos, lectores de pantalla reales, fuentes externas en red, caché/SW ni producción; no se manejan cuentas ni sincronización. El sitio base y el menú son ajenos a este PR.
+
+Versiones locales: `style.css?v=2`, `expansion.js?v=1`, `core.js?v=2`, `locale.js?v=3`, `app.js?v=2`; `identity.css?v=1` intacto. Canonical y Open Graph intactos. Si Luis autoriza fusionar, Claude revisa actualización de caché/SW; no se añade navegación común ni datos externos. Reversa: revertir por PR exclusivamente el commit de esta ampliación y coordinar la caché; no reset ni push forzado a main.

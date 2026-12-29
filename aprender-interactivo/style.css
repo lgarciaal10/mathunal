@@ -25,3 +25,21 @@ body.mu27-unified .intro-stats>div{min-width:0}
 body.mu27-unified .module{border-radius:var(--mu27-radius-lg)}
 body.mu27-unified .progress-card{border-radius:var(--mu27-radius)}
 @media(prefers-reduced-motion:no-preference){.intro{animation:mu27-rise .8s cubic-bezier(.16,1,.3,1) both}}
+
+/* Model picker and optional graph trace extend the original visual identity. */
+.module-actions{flex-wrap:wrap;white-space:normal;max-width:100%}
+.module-actions label{min-width:0}
+.module-actions #concept{max-width:235px;min-width:0;width:100%}
+.module-actions select{max-width:100%}
+#trace{margin-top:12px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--mu27-radius,10px)}
+.trace-head,.trace-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.trace-head label{font-size:.88rem;font-weight:600}.trace-head output{font:.8rem var(--mono);color:var(--sub)}
+#trace-position{width:100%;margin:2px 0;min-height:44px;accent-color:var(--brand)}
+.trace-actions{justify-content:flex-start}
+.trace-actions button{font-size:.86rem}
+#trace-note{margin:8px 0 0}
+svg .trace-cursor{stroke:var(--good);stroke-width:1.7;stroke-dasharray:4 4;fill:none}
+svg .trace-point{stroke:var(--bg);stroke-width:2;fill:var(--good)}
+@media(prefers-reduced-motion:no-preference){#final-result:not([hidden]){animation:mu-trace-result .2s var(--ease) both}
+@keyframes mu-trace-result{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media(max-width:710px){.module-actions>label:first-child{grid-column:1/-1}.module-actions #concept{max-width:none}}
