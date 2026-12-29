@@ -19771,6 +19771,9 @@ body{animation:pageIn .6s ease}
 .mu-rc-acct.on{border-style:solid;border-color:color-mix(in srgb,var(--acc) 40%,var(--br2))}
 .mu-rc-acct.on span b{color:var(--t2);font-weight:600}
 .mu-rc-acct button{border:0;background:var(--acc);color:#fff;font-weight:700;font-size:.76rem;padding:.4rem .7rem;border-radius:7px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.mu-rc-acct.sumar{border-style:solid}
+.mu-rc-acct.sumar>div{display:flex;flex-wrap:wrap;gap:.4rem}
+.mu-rc-acct.sumar .no{background:transparent;color:var(--t2);text-decoration:underline}
 .mu-rc-acct.on button{background:transparent;color:var(--t3);text-decoration:underline;padding:.4rem .3rem}
 .mu-auth-ov{position:fixed;inset:0;z-index:9000;background:rgba(10,14,22,.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:1.2rem}
 .mu-auth-box{position:relative;width:100%;max-width:390px;background:var(--card);border:1px solid var(--br2);border-radius:16px;padding:1.5rem 1.4rem;box-shadow:0 24px 60px rgba(0,0,0,.32);animation:muCalRise .28s cubic-bezier(.22,1,.36,1) both}
@@ -30532,7 +30535,7 @@ function vizZoom(dir){
 /* "Aprendida" (marcar fórmula como estudiada) y "Copiar LaTeX": tenían el HTML
    y el CSS listos pero ningún onclick los conectaba -- no hacían nada. */
 function _vfLearnedSet(){
-  try{ return new Set(JSON.parse(localStorage.getItem('mu-formulas-learned')||'[]')); }
+  try{ return new Set(window.__muSync.read('mu-formulas-learned')); }
   catch(e){ return new Set(); }
 }
 function vfIsLearned(i){
@@ -30543,10 +30546,13 @@ function vfToggleLearned(i){
   var f=F[i]; if(!f) return;
   var s=_vfLearnedSet();
   if(s.has(f.name)) s.delete(f.name); else s.add(f.name);
-  try{ localStorage.setItem('mu-formulas-learned', JSON.stringify(Array.from(s))); }catch(e){}
+  try{ window.__muSync.write('mu-formulas-learned', Array.from(s)); }catch(e){}
+  vfPintaAprendida(i);
+}
+function vfPintaAprendida(i){
   var btn=document.querySelector('.dbtn-learn'); if(!btn) return;
   var en=(window.curLang==='en');
-  var on=s.has(f.name);
+  var on=vfIsLearned(i);
   btn.classList.toggle('on', on);
   btn.textContent=(on?'✓ ':'○ ')+(en?'Learned':'Aprendida');
 }
@@ -36279,76 +36285,231 @@ window.__muAuth = (function(){
 
 /* ── SINCRONIZACIÓN DE PROGRESO ─────────────────────────────────────────────── */
 window.__muSync = (function(){
-  var KEYS=['mu-racha','mu-formulas-learned','mu-qotd-log'];
-  function lget(k, def){ try{ return JSON.parse(localStorage.getItem(k)||JSON.stringify(def)); }catch(e){ return def; } }
-  function lset(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-  function snapshot(){
-    return { racha: lget('mu-racha',{}), formulas: lget('mu-formulas-learned',[]),
-             qotd: lget('mu-qotd-log',[]), v:2 };
+  /* El progreso es de UNA cuenta, o del equipo cuando no hay sesión. Nunca se mezclan solos.
+       mu-progreso:<ámbito>:base     lo último confirmado (con cuenta: lo que dijo el servidor)
+       mu-progreso:<ámbito>:op:<id>  cada cambio, en su propia clave: dos pestañas no se pisan
+     Lo que se muestra es base + cambios. Repetir un cambio da lo mismo, así que si se pierde
+     la respuesta del servidor se puede volver a enviar sin duplicar nada. */
+  var PRE='mu-progreso:', VIEJAS={racha:'mu-racha', formulas:'mu-formulas-learned', qotd:'mu-qotd-log'};
+  var CAMPO={'mu-racha':'racha', 'mu-formulas-learned':'formulas', 'mu-qotd-log':'qotd'};
+  var FLAG=PRE+'anterior', INV='invitado', ESPERA=1200, LIMITE=15000;
+  var _mem={}, _subs=[], _seq=0, _t=null, _corre=null, _fallas=0, _estado='', _visto=null;
+
+  function lget(k){ try{ var v=localStorage.getItem(k); if(v!=null) return JSON.parse(v); }catch(e){} return _mem[k]===undefined?null:JSON.parse(_mem[k]); }
+  function lset(k,v){ var s=JSON.stringify(v); try{ localStorage.setItem(k,s); delete _mem[k]; }catch(e){ _mem[k]=s; } }  /* sin espacio: vive en la pestaña */
+  function ldel(k){ delete _mem[k]; try{ localStorage.removeItem(k); }catch(e){} }
+  function keys(pre){
+    var o={}; Object.keys(_mem).forEach(function(k){ o[k]=1; });
+    try{ for(var i=0;i<localStorage.length;i++) o[localStorage.key(i)]=1; }catch(e){}
+    return Object.keys(o).filter(function(k){ return k.indexOf(pre)===0; }).sort();
   }
-  /* merge sin perder nada: hist se unen (true gana), fórmulas se unen */
-  function mergeInto(remote){
-    if(!remote||typeof remote!=='object') return false;
-    var changed=false;
-    // racha: unir hist
-    var lr=lget('mu-racha',{}), rr=remote.racha||{};
-    var lh=(lr.hist&&typeof lr.hist==='object')?lr.hist:{}, rh=(rr.hist&&typeof rr.hist==='object')?rr.hist:{};
-    var mh={}; Object.keys(rh).forEach(function(d){ mh[d]=rh[d]; });
-    Object.keys(lh).forEach(function(d){ mh[d]= (mh[d]===true||lh[d]===true) ? true : lh[d]; });
-    if(JSON.stringify(mh)!==JSON.stringify(lh)) changed=true;
-    lr.hist=mh;
-    if(typeof rr.best==='number') lr.best=Math.max(lr.best||0, rr.best);
-    lr.lastDay = [lr.lastDay, rr.lastDay].filter(Boolean).sort().pop() || lr.lastDay;
-    lset('mu-racha', lr);
-    // fórmulas: unión
-    var lf=lget('mu-formulas-learned',[]), rf=(remote.formulas&&Array.isArray(remote.formulas))?remote.formulas:[];
-    var set={}; lf.concat(rf).forEach(function(x){ set[x]=1; });
-    var mf=Object.keys(set);
-    if(mf.length!==lf.length) changed=true;
-    lset('mu-formulas-learned', mf);
-    // registro de respuestas de la pregunta del día: unión por (fecha|examen)
-    var lq=lget('mu-qotd-log',[]), rq=(remote.qotd&&Array.isArray(remote.qotd))?remote.qotd:[];
-    var seen={}, mq=[];
-    lq.concat(rq).forEach(function(e){
-      if(!e||!e.d) return; var id=e.d+'|'+(e.k||'');
-      if(seen[id]) return; seen[id]=1; mq.push(e);
+  function uid(){ var s=window.__muAuth&&window.__muAuth.session(); return (s&&s.user&&s.user.id)||null; }
+  function amb(u){ return u?'u:'+u:INV; }
+  function obj(x){ return x&&typeof x==='object'&&!Array.isArray(x)?x:{}; }
+  function dia(d){ return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d); }
+  function canon(x){
+    if(Array.isArray(x)) return '['+x.map(canon).join()+']';
+    if(x&&typeof x==='object') return '{'+Object.keys(x).sort().map(function(k){ return JSON.stringify(k)+':'+canon(x[k]); }).join()+'}';
+    return JSON.stringify(x===undefined?null:x);
+  }
+  function idQ(e){ return e.d+'|'+(e.k||''); }
+
+  /* deja solo lo que conocemos, siempre en el mismo orden */
+  function norm(x){
+    x=obj(x); var r=obj(x.racha), h=obj(r.hist), hist={}, best=0, vf={}, vq={};
+    Object.keys(h).sort().forEach(function(d){ if(dia(d)&&typeof h[d]==='boolean') hist[d]=h[d]; });
+    if(typeof r.best==='number'&&r.best>0) best=Math.floor(r.best);
+    var racha={hist:hist}, ds=Object.keys(hist);
+    if(best) racha.best=best;
+    if(ds.length) racha.lastDay=ds[ds.length-1];
+    (Array.isArray(x.formulas)?x.formulas:[]).forEach(function(f){ if(typeof f==='string'&&f) vf[f]=1; });
+    var q=(Array.isArray(x.qotd)?x.qotd:[]).filter(function(e){
+      if(!e||!dia(e.d)||vq[idQ(e)]) return false; vq[idQ(e)]=1; return true;
+    }).sort(function(a,b){ return idQ(a)<idQ(b)?-1:idQ(a)>idQ(b)?1:0; }).slice(-180);
+    return { racha:racha, formulas:Object.keys(vf).sort(), qotd:q, v:2 };
+  }
+  function aplicar(data, ops){
+    var d=norm(data);
+    ops.forEach(function(o){
+      if(o.f==='racha'){
+        var h=obj(o.hist);
+        Object.keys(h).forEach(function(k){ d.racha.hist[k]=(d.racha.hist[k]===true||h[k]===true); });
+        d.racha.best=Math.max(d.racha.best||0, +o.best||0);
+      } else if(o.f==='formulas'){
+        var quita=o.del||[]; d.formulas=d.formulas.filter(function(x){ return quita.indexOf(x)<0; }).concat(o.add||[]);
+      } else if(o.f==='qotd') d.qotd=d.qotd.concat(o.add||[]);
     });
-    mq.sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:0; });
-    if(mq.length>180) mq=mq.slice(-180);
-    if(mq.length!==lq.length) changed=true;
-    lset('mu-qotd-log', mq);
-    return changed;
+    return norm(d);
   }
-  var _t=null;
-  function push(){
-    var s=window.__muAuth&&window.__muAuth.session();
-    if(!s||!s.user||!s.user.id) return;
-    clearTimeout(_t);
-    _t=setTimeout(function(){
-      window.__muAuth.api('/rest/v1/progreso?on_conflict=user_id', {
-        method:'POST',
-        headers:{ Prefer:'resolution=merge-duplicates,return=minimal' },
-        body: JSON.stringify({ user_id: s.user.id, data: snapshot() })
-      }).catch(function(){});
-    }, 1200);
+  /* cambios que llevan de `a` a `b` */
+  function dif(a,b,soloSuma){
+    var ops=[], h={}, n=0;
+    Object.keys(b.racha.hist).forEach(function(k){ if(a.racha.hist[k]===undefined||(b.racha.hist[k]&&!a.racha.hist[k])){ h[k]=b.racha.hist[k]; n++; } });
+    if(n||(b.racha.best||0)>(a.racha.best||0)) ops.push({f:'racha', hist:h, best:b.racha.best||0});
+    var add=b.formulas.filter(function(x){ return a.formulas.indexOf(x)<0; }),
+        del=soloSuma?[]:a.formulas.filter(function(x){ return b.formulas.indexOf(x)<0; });
+    if(add.length||del.length) ops.push({f:'formulas', add:add, del:del});
+    var ya={}; a.qotd.forEach(function(e){ ya[idQ(e)]=1; });
+    var q=b.qotd.filter(function(e){ return !ya[idQ(e)]; });
+    if(q.length) ops.push({f:'qotd', add:q});
+    return ops;
+  }
+  function base(s){ return obj(lget(PRE+s+':base')); }
+  function pend(s){ return keys(PRE+s+':op:'); }
+  function estadoDe(s){ return aplicar(base(s).data, pend(s).map(lget).filter(Boolean)); }
+  function anotar(s, ops){
+    ops.forEach(function(o){
+      lset(PRE+s+':op:'+String(Date.now()).padStart(14,'0')+'-'+String(++_seq).padStart(6,'0')+'-'+Math.random().toString(36).slice(2,8), o);
+    });
+  }
+  function conCandado(s, f){
+    var L=typeof navigator!=='undefined'&&navigator.locks;
+    return L&&L.request ? L.request(PRE+s, f) : Promise.resolve().then(f);
+  }
+
+  /* Lo guardado por versiones anteriores no decía de quién era. No se borra ni se le asigna
+     a nadie: sin sesión sigue siendo el progreso de este equipo; con sesión abierta se le
+     ofrece a esa cuenta, y a ninguna otra. */
+  function viejo(){ var d={}; Object.keys(VIEJAS).forEach(function(f){ d[f]=lget(VIEJAS[f]); }); return norm(d); }
+  function vacio(d){ return !Object.keys(d.racha.hist).length&&!d.formulas.length&&!d.qotd.length; }
+  function estrenar(){
+    if(lget(FLAG)!=null) return;
+    var u=uid();
+    if(!u) lset(PRE+INV+':base', {data:viejo()});
+    lset(FLAG, u||INV);
+  }
+
+  function read(k){ return estadoDe(amb(uid()))[CAMPO[k]]; }
+  function write(k, val){
+    var f=CAMPO[k], u=uid(), s=amb(u); if(!f) return;
+    var a=estadoDe(s), b=norm(a), v={}; v[f]=val; b[f]=norm(v)[f];
+    var ops=dif(a,b,false).filter(function(o){ return o.f===f; });
+    if(!ops.length) return;
+    anotar(s, ops);
+    if(u){ poner('guardando'); push(); } else compactar();
+  }
+  function compactar(){   /* sin cuenta no hay servidor: los cambios se pasan a la base */
+    return conCandado(INV, function(){
+      var ks=pend(INV); if(!ks.length) return;
+      var d=aplicar(base(INV).data, ks.map(lget).filter(Boolean));
+      lset(PRE+INV+':base', {data:d}); ks.forEach(ldel);
+    });
+  }
+
+  function poner(e){ if(e===_estado) return; _estado=e; avisar(false); }
+  function avisar(datos){ _subs.forEach(function(f){ try{ f(datos); }catch(e){} }); }
+  function esperar(p, ms){ return new Promise(function(ok,no){ var t=setTimeout(function(){ no(Error('tiempo')); }, ms); p.then(function(v){ clearTimeout(t); ok(v); }, function(e){ clearTimeout(t); no(e); }); }); }
+
+  /* Una vuelta: leer lo del servidor, sumarle mis cambios y guardarlo solo si nadie lo cambió
+     entre tanto. Si alguien lo cambió, se vuelve a leer. */
+  function vuelta(u, n){
+    var api=window.__muAuth.api, s=amb(u), sigue=function(){ if(uid()!==u) throw Error('cambio de cuenta'); };
+    return api('/rest/v1/progreso?select=*&user_id=eq.'+encodeURIComponent(u), {method:'GET', cache:'no-store'}).then(function(r){
+      if(!r.ok) throw Error('HTTP '+r.status); return r.json();
+    }).then(function(rows){
+      sigue();
+      if(!Array.isArray(rows)||rows.length>1||(rows[0]&&rows[0].user_id!==u)) throw Error('respuesta');
+      var fila=rows[0]||null, ks=pend(s), d=aplicar(fila&&fila.data, ks.map(lget).filter(Boolean));
+      function listo(rev, data){
+        sigue();
+        var antes=canon(estadoDe(s));
+        if(!(rev&&base(s).rev>rev)) lset(PRE+s+':base', {data:norm(data), rev:rev, t:Date.now()});   /* una respuesta tardía no pisa a una más nueva */
+        ks.forEach(ldel);
+        return canon(estadoDe(s))!==antes;
+      }
+      if(!ks.length||(fila&&canon(d)===canon(norm(fila.data)))) return listo(fila?fila.revision:null, d);
+      /* servidor sin la columna `revision`: se guarda como siempre, recién leído y sumado */
+      function comoAntes(){
+        return api('/rest/v1/progreso?on_conflict=user_id', {method:'POST',
+          headers:{Prefer:'resolution=merge-duplicates,return=minimal'}, body:JSON.stringify({user_id:u, data:d})
+        }).then(function(r){ if(!r.ok) throw Error('HTTP '+r.status); return listo(null, d); });
+      }
+      if(fila&&fila.revision===undefined) return comoAntes();
+      return api('/rest/v1/rpc/progreso_guardar', {method:'POST', body:JSON.stringify({p_revision:fila?fila.revision:null, p_data:d})}).then(function(r){
+        if(r.status===404) return comoAntes();
+        if(!r.ok) throw Error('HTTP '+r.status);
+        return r.json().then(function(j){
+          sigue();
+          if(j&&j.ok===true&&j.user_id===u) return listo(j.revision, j.data);
+          if(j&&j.conflicto===true&&n<8) return new Promise(function(ok){ setTimeout(ok, 40+Math.random()*160*(n+1)); }).then(function(){ sigue(); return vuelta(u, n+1); });
+          throw Error('respuesta');
+        });
+      });
+    });
   }
   function pull(){
-    var s=window.__muAuth&&window.__muAuth.session();
-    if(!s||!s.user||!s.user.id) return Promise.resolve(false);
-    return window.__muAuth.api('/rest/v1/progreso?user_id=eq.'+s.user.id+'&select=data', {method:'GET'})
-      .then(function(r){ return r.ok?r.json():[]; })
-      .then(function(rows){
-        var remote = rows&&rows[0]&&rows[0].data;
-        var changed = remote ? mergeInto(remote) : false;
-        push();  /* sube el merge (o el estado local si no había fila) */
-        return changed;
-      }).catch(function(){ return false; });
+    var u=uid(); clearTimeout(_t); _t=null;
+    if(!u) return Promise.resolve(false);
+    if(_corre&&_corre.u===u){ _corre.otra=true; return _corre.p; }
+    var yo={u:u, otra:false};
+    if(pend(amb(u)).length) poner('guardando');
+    yo.p=conCandado(amb(u), function(){ return uid()===u ? esperar(vuelta(u,0), LIMITE) : false; }).then(function(cambio){
+      if(uid()!==u) return false;
+      _fallas=0; poner(pend(amb(u)).length?'guardando':'guardado');
+      if(cambio) avisar(true);
+      return cambio;
+    }, function(){
+      if(uid()===u){ _fallas++; poner('pendiente'); programar(Math.min(300000, 5000*Math.pow(3,_fallas-1))); }
+      return false;
+    }).then(function(r){
+      if(_corre===yo){ _corre=null; if(uid()===u&&_estado!=='pendiente'&&(yo.otra||pend(amb(u)).length)&&pend(amb(u)).length) programar(50); }
+      return r;
+    });
+    _corre=yo; return yo.p;
   }
-  return { snapshot:snapshot, push:push, pull:pull, mergeInto:mergeInto };
+  function programar(ms){ clearTimeout(_t); _t=setTimeout(pull, ms); }
+  function push(){ if(uid()) programar(ESPERA); }
+
+  /* Progreso de este equipo que la cuenta abierta todavía no tiene. Solo se suma si la persona dice que sí. */
+  function fuentes(u){ var l=[estadoDe(INV)]; if(lget(FLAG)===u) l.push(viejo()); return l; }
+  function oferta(){
+    var u=uid(); if(!u||!base(amb(u)).t) return null;            /* primero hay que saber qué tiene la cuenta */
+    var a=estadoDe(amb(u)), b=a;
+    fuentes(u).forEach(function(f){ b=aplicar(b, dif(b,f,true)); });
+    if(canon(a)===canon(b)) return null;
+    var firma=canon(b.racha.hist)+canon(b.formulas)+b.qotd.length;
+    if(lget(PRE+amb(u)+':no')===hash(firma)) return null;
+    var dias=Object.keys(b.racha.hist).length-Object.keys(a.racha.hist).length, form=b.formulas.length-a.formulas.length;
+    if(!dias&&!form) return null;
+    return { dias:dias, formulas:form, ops:dif(a,b,true), firma:hash(firma) };
+  }
+  function hash(s){ var h=5381; for(var i=0;i<s.length;i++) h=((h*33)^s.charCodeAt(i))>>>0; return h; }
+  function sumar(){
+    var u=uid(), o=oferta(); if(!o) return Promise.resolve(false);
+    anotar(amb(u), o.ops);
+    if(lget(FLAG)===u) lset(FLAG,'sumado');
+    pend(INV).forEach(ldel); lset(PRE+INV+':base', {data:norm(null)});
+    avisar(true); return pull();
+  }
+  function descartar(){ var u=uid(), o=oferta(); if(o){ lset(PRE+amb(u)+':no', o.firma); avisar(true); } }
+
+  function alCambiarCuenta(){
+    var u=uid(); if(u===_visto) return;
+    var antes=_visto; _visto=u; _fallas=0; _estado=''; clearTimeout(_t); _t=null;
+    /* al salir no queda copia en el equipo, salvo que falte subir algo */
+    if(antes&&!pend(amb(antes)).length) ldel(PRE+amb(antes)+':base');
+    avisar(true);
+    if(u) programar(0);
+  }
+  estrenar(); _visto=uid();
+  if(window.__muAuth&&window.__muAuth.onChange) window.__muAuth.onChange(alCambiarCuenta);
+  if(window.addEventListener){
+    window.addEventListener('storage', function(e){
+      if(e.key&&e.key.indexOf(PRE+amb(uid())+':')!==0) return;
+      if(!e.key||/:base$|:no$/.test(e.key)) avisar(true);
+    });
+    window.addEventListener('online', function(){ if(uid()&&pend(amb(uid())).length) programar(200); });
+  }
+  if(typeof document!=='undefined'&&document.addEventListener) document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState==='visible'&&uid()&&pend(amb(uid())).length) programar(200);
+  });
+  return { read:read, write:write, push:push, pull:pull, snapshot:function(){ return estadoDe(amb(uid())); },
+           estado:function(){ return _estado; }, oferta:oferta, sumar:sumar, descartar:descartar,
+           onChange:function(f){ _subs.push(f); } };
 })();
 
 /* ── RACHA + PREGUNTA DEL DÍA ────────────────────────────────────────────────
-   El estado vive en localStorage['mu-racha'] y (si hay cuenta) se sincroniza.
+   El estado lo guarda __muSync: por cuenta, o en este equipo si no hay sesión.
    Todo se DERIVA de `hist` {'YYYY-MM-DD': acertó?} → el merge entre dispositivos
    es trivial. Responder = +1 a la racha aunque falles; faltar un día la rompe. */
 window.__muRacha = (function(){
@@ -36379,7 +36540,7 @@ window.__muRacha = (function(){
   /* Estado crudo: solo `hist` importa. Todo lo demás se DERIVA de hist
      → el merge entre dispositivos es una simple unión de hist. */
   function raw(){
-    var s; try{ s=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ s={}; }
+    var s; try{ s=window.__muSync.read(KEY)||{}; }catch(e){ s={}; }
     if(!s.hist||typeof s.hist!=='object') s.hist={};
     return s;
   }
@@ -36388,8 +36549,7 @@ window.__muRacha = (function(){
     var d=derive(hist);
     s.best=d.best; s.lastDay=d.lastDay;            /* se guardan por compat / merge */
     if(extra&&typeof extra==='object') Object.keys(extra).forEach(function(k){ s[k]=extra[k]; });
-    try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
-    if(window.__muSync && window.__muSync.push) try{ window.__muSync.push(); }catch(e){}
+    try{ window.__muSync.write(KEY, s); }catch(e){}
   }
   /* deriva streak / best / precisión a partir de hist */
   function derive(hist){
@@ -36483,12 +36643,11 @@ window.__muRacha = (function(){
      examen / opción, y si acertó). Se sincroniza vía __muSync. */
   function logAnswer(picked, ok){
     try{
-      var log=JSON.parse(localStorage.getItem('mu-qotd-log')||'[]'); if(!Array.isArray(log)) log=[];
+      var log=window.__muSync.read('mu-qotd-log');
       log.push({ d:today(), m:getMat(), k:(_curPD&&_curPD.key)||'',
                  qi:(_curPD&&_curPD.i), pick:picked, ok:ok?1:0 });
       if(log.length>180) log=log.slice(-180);
-      localStorage.setItem('mu-qotd-log', JSON.stringify(log));
-      if(window.__muSync && window.__muSync.push) window.__muSync.push();
+      window.__muSync.write('mu-qotd-log', log);
     }catch(e){}
   }
   /* registra la respuesta de hoy (acumula en hist; el resto se deriva) */
@@ -36499,6 +36658,38 @@ window.__muRacha = (function(){
     saveHist(s.hist);
     return get();
   }
+  /* qué pasa con lo guardado: dicho como es, no "guardado" si todavía falta subirlo */
+  function estadoTxt(en, mail){
+    var e=window.__muSync.estado();
+    if(e==='pendiente') return en?'Not uploaded yet. It is safe on this device and we will retry.':'Falta subirlo. Está guardado en este equipo y lo seguimos intentando.';
+    if(e!=='guardado') return en?'Saving…':'Guardando…';
+    return '✓ '+(en?'Progress saved to ':'Progreso guardado en ')+'<b>'+mail+'</b>';
+  }
+  function ofertaTxt(o, en){
+    var t=[];
+    if(o.dias) t.push('<b>'+o.dias+'</b> '+(en?(o.dias===1?'day answered':'days answered'):(o.dias===1?'día respondido':'días respondidos')));
+    if(o.formulas) t.push('<b>'+o.formulas+'</b> '+(en?(o.formulas===1?'learned formula':'learned formulas'):(o.formulas===1?'fórmula aprendida':'fórmulas aprendidas')));
+    return (en?'This device has progress that is not in your account: ':'En este equipo hay progreso que no está en tu cuenta: ')+t.join(en?' and ':' y ')+'.';
+  }
+  function acctHtml(en){
+    var au=window.__muAuth, mail=au&&au.email&&au.email();
+    if(!mail) return '<div class="mu-rc-acct"><span>'+(en?'Streak lives only on this device.':'Tu racha vive solo en este dispositivo.')+'</span>'+
+      '<button onclick="window.__muAuthUI&&window.__muAuthUI.open()">'+(en?'Save my progress':'Guardar mi progreso')+'</button></div>';
+    var o=window.__muSync.oferta();
+    return '<div class="mu-rc-acct on"><span role="status">'+estadoTxt(en,mail)+'</span>'+
+        '<button onclick="window.__muRacha.logout()">'+(en?'Sign out':'Cerrar sesión')+'</button></div>'+
+      (o?'<div class="mu-rc-acct sumar"><span>'+ofertaTxt(o,en)+'</span><div>'+
+        '<button onclick="window.__muSync.sumar()">'+(en?'It’s mine, add it':'Es mío, sumarlo')+'</button>'+
+        '<button class="no" onclick="window.__muSync.descartar()">'+(en?'Not mine':'No es mío')+'</button></div></div>':'');
+  }
+  window.__muSync.onChange(function(datos){
+    var host=document.getElementById('mu-racha-mount'), en=(window.curLang==='en');
+    if(datos){
+      if(host&&host.innerHTML) try{ render('mu-racha-mount', window.curLang||'es'); }catch(e){}
+      try{ if(typeof _sel==='number'&&_sel>=0) vfPintaAprendida(_sel); }catch(e){}
+    } else if(host) host.querySelectorAll('.mu-rc-acct-box').forEach(function(b){ b.innerHTML=acctHtml(en); });
+    document.querySelectorAll('.mu-acct-sub').forEach(function(b){ b.innerHTML=estadoTxt(en, (window.__muAuth.email&&window.__muAuth.email())||''); });
+  });
   function render(elId, lang){
     var el=document.getElementById(elId); if(!el) return;
     var en=(lang==='en'), s=get(), t=today();
@@ -36529,12 +36720,7 @@ window.__muRacha = (function(){
       '</div>';
 
     /* fila de cuenta: guardar progreso / sesión activa */
-    var au=window.__muAuth, mail=au&&au.email&&au.email();
-    var acct = mail
-      ? '<div class="mu-rc-acct on"><span>✓ '+(en?'Progress saved to ':'Progreso guardado en ')+'<b>'+mail+'</b></span>'+
-          '<button onclick="window.__muRacha.logout()">'+(en?'Sign out':'Cerrar sesión')+'</button></div>'
-      : '<div class="mu-rc-acct"><span>'+(en?'Streak lives only on this device.':'Tu racha vive solo en este dispositivo.')+'</span>'+
-          '<button onclick="window.__muAuthUI&&window.__muAuthUI.open()">'+(en?'Save my progress':'Guardar mi progreso')+'</button></div>';
+    var acct = '<div class="mu-rc-acct-box">'+acctHtml(en)+'</div>';
 
     /* cabecera: racha */
     var flame='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2s4 4 4 8a4 4 0 0 1-8 0c0-1 .5-2 .5-2S6 10 6 14a6 6 0 0 0 12 0c0-6-6-12-6-12z"/></svg>';
@@ -36623,7 +36809,7 @@ window.__muRacha = (function(){
       if(host) render('mu-racha-mount', window.curLang||'es');
     }, 1100);
   }
-  return { get:get, render:render, pick:pick, responder:responder, preguntaDelDia:preguntaDelDia,
+  return { ofertaTxt:ofertaTxt, estadoTxt:estadoTxt, get:get, render:render, pick:pick, responder:responder, preguntaDelDia:preguntaDelDia,
            liveStreak:liveStreak, setMat:setMatAndRender, getMat:getMat, logout:logout,
            MATS:MATS, matName:matName };
 })();
@@ -36694,8 +36880,8 @@ window.__muAuthUI = (function(){
         '<div class="mu-auth-ic">'+(_pro
           ?'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>'
           :'<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2s4 4 4 8a4 4 0 0 1-8 0c0-1 .5-2 .5-2S6 10 6 14a6 6 0 0 0 12 0c0-6-6-12-6-12z"/></svg>')+'</div>'+
-        '<b id="mu-auth-title">'+(_pro?(E?'Your MathUNAL Pro account':'Tu cuenta MathUNAL Pro'):(E?'Save your streak':'Guarda tu racha'))+'</b>'+
-        '<span>'+(_pro
+        '<b id="mu-auth-title">'+(_step==='sumar'?(E?'Is this progress yours?':'¿Este progreso es tuyo?'):_pro?(E?'Your MathUNAL Pro account':'Tu cuenta MathUNAL Pro'):(E?'Save your streak':'Guarda tu racha'))+'</b>'+
+        '<span>'+(_step==='sumar'?(E?'You are signed in as ':'Ya entraste con ')+'<b>'+_email+'</b>':_pro
           ? (E?'Pro is tied to this account, so it works on any device and can’t be shared around. No password — we email you a one-time code.'
               :'El Pro queda ligado a esta cuenta: te funciona en cualquier dispositivo y no se puede regalar por ahí. Sin contraseña: te mandamos un código al correo.')
           : (E?'So it survives if you clear your cache or switch device. No password — we email you a one-time code. Separate from any premium plan.'
@@ -36708,6 +36894,11 @@ window.__muAuthUI = (function(){
                                        :'Usa tu <b>@unal.edu.co</b> si puedes — es más fácil de recuperar y es el que reconocemos. Cualquier correo también sirve.')+'</div>'+
         '<button class="mu-auth-go" onclick="window.__muAuthUI.submitEmail()"'+(_busy?' disabled':'')+'>'+
           (_busy?(E?'Sending…':'Enviando…'):(E?'Send code':'Enviar código'))+'</button>';
+    } else if(_step==='sumar'){
+      var of=window.__muSync.oferta();
+      h+='<p class="mu-auth-lb">'+(of?window.__muRacha.ofertaTxt(of,E):'')+'</p>'+
+        '<button class="mu-auth-go" onclick="window.__muAuthUI.sumar(true)">'+(E?'Yes, add it to my account':'Sí, sumarlo a mi cuenta')+'</button>'+
+        '<button class="mu-auth-alt" onclick="window.__muAuthUI.sumar(false)">'+(E?'No, leave it out':'No, dejarlo por fuera')+'</button>';
     } else {
       h+='<label class="mu-auth-lb" for="mu-auth-cd">'+(E?'Code sent to ':'Código enviado a ')+'<b>'+_email+'</b></label>'+
         '<input id="mu-auth-cd" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••">'+
@@ -36740,7 +36931,7 @@ window.__muAuthUI = (function(){
       if(r.ok){ _step='code'; _msg=en()?'Check your inbox (and spam).':'Revisa tu bandeja (y el spam).'; }
       else _msg='!'+(r.err||(en()?'Could not send the code.':'No se pudo enviar el código.'));
       render();
-    });
+    },sinRed);
   }
   function submitCode(){
     var v=(_wrap.querySelector('#mu-auth-cd')||{}).value||''; v=v.replace(/\D/g,'');
@@ -36750,10 +36941,18 @@ window.__muAuthUI = (function(){
       _busy=false;
       if(r.ok){
         _msg=en()?'Done! Syncing…':'¡Listo! Sincronizando…'; render();
-        if(window.__muSync) window.__muSync.pull().then(function(){ afterLogin(); });
+        if(window.__muSync) window.__muSync.pull().then(function(){
+          if(_ctx!=='pro'&&_wrap.style.display!=='none'&&window.__muSync.oferta()){ _busy=false; _step='sumar'; _msg=''; render(); }
+          else afterLogin();
+        });
         else afterLogin();
       } else { _msg='!'+(r.err||(en()?'Invalid or expired code.':'Código inválido o vencido.')); render(); }
-    });
+    },sinRed);
+  }
+  function sinRed(){ _busy=false; _msg='!'+(en()?'No connection. Try again.':'Sin conexión. Intenta de nuevo.'); render(); }
+  function sumar(si){
+    if(si) window.__muSync.sumar(); else window.__muSync.descartar();
+    afterLogin();
   }
   function afterLogin(){
     close();
@@ -36763,7 +36962,7 @@ window.__muAuthUI = (function(){
     try{ if(window.__simSyncPro) window.__simSyncPro(); }catch(e){}
     if(window.muTrack) try{ window.muTrack('auth_success'); }catch(e){}
   }
-  return { open:open, close:close, back:back, submitEmail:submitEmail, submitCode:submitCode };
+  return { open:open, close:close, back:back, sumar:sumar, submitEmail:submitEmail, submitCode:submitCode };
 })();
 
 /* ── Chip de cuenta en el nav (todas las páginas con .settings-wrap) ──
@@ -36853,7 +37052,7 @@ window.__muAcctChip = (function(){
   function ddHtml(){
     var E=en(), m=mail();
     return '<div class="mu-acct-mail">'+m+'</div>'+
-      '<div class="mu-acct-sub">'+(E?'Progress saved ✓ — streak, formulas & Pro on any device':'Progreso guardado ✓ — racha, fórmulas y Pro en cualquier dispositivo')+'</div>'+
+      '<div class="mu-acct-sub">'+window.__muRacha.estadoTxt(E,m)+'</div>'+
       '<div class="mu-remind-box" id="mu-remind-box">'+(E?'Loading…':'Cargando…')+'</div>'+
       '<button onclick="window.__muAcctChip.signOut()">'+(E?'Sign out':'Cerrar sesión')+'</button>';
   }
@@ -38857,7 +39056,7 @@ window.__muMateriaInit = function(){
       if(a==='dnone'){ delMany(['mu-sim-fecha']); rerender(); render(); return; }
 
       if(a==='setracha'){ setRacha(box.querySelector('#mud-racha').value); reload(); return; }
-      if(a==='racha'){ delMany(['mu-racha','mu-racha-mat']); reload(); return; }
+      if(a==='racha'){ delMany(['mu-racha','mu-racha-mat'].concat(lsKeys().filter(function(k){ return k.indexOf('mu-progreso:')===0; }))); reload(); return; }
 
       if(a.indexOf('go-')===0){ location.hash='#'+a.slice(3); toggle(false); return; }
 

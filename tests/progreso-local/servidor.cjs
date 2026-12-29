@@ -1,0 +1,40 @@
+// Permisos y concurrencia contra Postgres, Auth y PostgREST reales y locales.
+const puerta=require('./puerta.cjs');const B='http://127.0.0.1:54321';let ok=0,n=0;
+const ck=(t,p,x='')=>{n++;if(p)ok++;console.log(p?'PASS':'FAIL',t,p?'':x);};
+(async()=>{const P=await puerta(),run=Date.now();
+ const J=async(u,m,b,t)=>{const r=await fetch(B+u,{method:m,headers:{'content-type':'application/json',...(t?{authorization:'Bearer '+t}:{}),prefer:'return=representation'},body:b&&JSON.stringify(b)});let j=null;try{j=await r.json()}catch(e){}return{s:r.status,j};};
+ const entra=async q=>{const email=`${q}-${run}@example.test`;let r=await J('/auth/v1/otp','POST',{email,create_user:true});if(r.s!==200)throw Error(JSON.stringify(r));
+  r=await J('/auth/v1/verify','POST',{email,token:await P.codigo(email),type:'email'});return{t:r.j.access_token,r:r.j.refresh_token,id:r.j.user.id};};
+ const G=(t,rev,d)=>J('/rest/v1/rpc/progreso_guardar','POST',{p_revision:rev,p_data:d},t),L=(t,id)=>J('/rest/v1/progreso?select=*&user_id=eq.'+id,'GET',null,t);
+ const D=f=>({racha:{hist:{}},formulas:f,qotd:[],v:2});
+ try{P.archivo('reversa.sql')}catch(e){}
+ const V=await entra('vieja');let r=await J('/rest/v1/progreso','POST',{user_id:V.id,data:D(['vieja'])},V.t);ck('Antes de migrar se guarda como hoy',r.s===201,JSON.stringify(r));
+ const antes=P.sql('select md5(string_agg(user_id::text||data::text||updated_at::text,$$|$$ order by user_id)) from progreso');
+ P.archivo('migracion.sql');await new Promise(z=>setTimeout(z,1200));
+ ck('La migración no cambia ninguna fila',antes===P.sql('select md5(string_agg(user_id::text||data::text||updated_at::text,$$|$$ order by user_id)) from progreso'));
+ const a=await entra('ana'),b=await entra('beto');ck('Entran dos cuentas con el código que llegó al correo',a.t&&b.t&&a.id!==b.id);
+ r=await G(a.t,null,D(['A']));ck('Primera vez: crea la fila',r.j.ok&&r.j.revision===1&&r.j.user_id===a.id,JSON.stringify(r));
+ r=await G(a.t,null,D(['X']));ck('Crear dos veces choca, no pisa',r.j.conflicto===true);
+ r=await G(a.t,1,D(['A','B']));ck('Revisión al día: guarda',r.j.ok&&r.j.revision===2);
+ r=await G(a.t,1,D(['X']));ck('Revisión vieja: choca, no pisa',r.j.conflicto===true&&(await L(a.t,a.id)).j[0].data.formulas.join()==='A,B');
+ r=await L(b.t,a.id);ck('B no puede leer lo de A',r.s===200&&r.j.length===0);
+ r=await J('/rest/v1/progreso?user_id=eq.'+a.id,'PATCH',{data:D(['robo'])},b.t);ck('B no puede modificar lo de A',r.j.length===0&&(await L(a.t,a.id)).j[0].data.formulas.join()==='A,B');
+ r=await J('/rest/v1/progreso?on_conflict=user_id','POST',{user_id:a.id,data:D(['robo'])},b.t);ck('B no puede crear a nombre de A',r.s===403,JSON.stringify(r));
+ await G(b.t,null,D(['b']));r=await J('/rest/v1/progreso?user_id=eq.'+b.id,'PATCH',{user_id:a.id},b.t);ck('B no puede pasarle su fila a A',r.s===403||r.s===409,JSON.stringify(r));
+ r=await J('/rest/v1/progreso?user_id=eq.'+a.id,'DELETE',null,b.t);ck('B no puede borrar lo de A',(await L(a.t,a.id)).j.length===1);
+ r=await G(null,1,D([]));ck('Sin cuenta no se guarda',r.s===401||r.s===403||r.s===404,JSON.stringify(r));r=await J('/rest/v1/progreso?select=*','GET');ck('Sin cuenta no se lee nada',r.s!==200||r.j.length===0);
+ r=await J('/rest/v1/progreso?user_id=eq.'+a.id,'PATCH',{data:D(['A','B','vieja']),revision:900},a.t);ck('Una página vieja guarda y la revisión sube sola',r.j[0].revision===3,JSON.stringify(r));
+ r=await G(a.t,2,D(['A']));ck('Y la página nueva se entera',r.j.conflicto===true);
+ r=await G(a.t,3,D(['x'.repeat(300000)]));ck('Rechaza un guardado gigante',r.s===400,r.s);r=await G(a.t,3,[1]);ck('Rechaza datos con otra forma',r.s===400,r.s);
+ // 40 escritores a la vez, cada uno suma lo suyo leyendo y reintentando
+ const c=await entra('cata');let choques=0;
+ const uno=async i=>{for(;;){const f=(await L(c.t,c.id)).j[0];const q=await G(c.t,f?f.revision:null,D([...(f?f.data.formulas:[]),'f'+i]));if(q.j&&q.j.ok)return;if(!q.j||!q.j.conflicto)throw Error(JSON.stringify(q));choques++;await new Promise(z=>setTimeout(z,Math.random()*60));}};
+ await Promise.all(Array.from({length:40},(_,i)=>uno(i)));const f=(await L(c.t,c.id)).j[0];
+ ck(`40 escritores a la vez: no se pierde ninguno (${choques} choques resueltos)`,new Set(f.data.formulas).size===40&&f.revision===40&&choques>0,JSON.stringify([f.revision,f.data.formulas.length]));
+ const rr=await Promise.all(Array.from({length:12},(_,i)=>G(c.t,40,D(['g'+i]))));ck('12 guardados con la misma revisión: gana exactamente uno',rr.filter(x=>x.j.ok).length===1);
+ r=await J('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:a.r});ck('Renueva la sesión y sigue siendo la misma cuenta',r.j.user.id===a.id&&(await L(r.j.access_token,a.id)).j.length===1);
+ const datos=P.sql('select md5(string_agg(user_id::text||data::text,$$|$$ order by user_id)) from progreso');P.archivo('reversa.sql');await new Promise(z=>setTimeout(z,1200));
+ ck('La reversa conserva todo el progreso',datos===P.sql('select md5(string_agg(user_id::text||data::text,$$|$$ order by user_id)) from progreso'));
+ r=await J('/rest/v1/progreso?on_conflict=user_id','POST',{user_id:V.id,data:D(['otra'])},V.t);ck('Después de la reversa se guarda como hoy',[200,201,409].includes(r.s)&&!('revision' in ((await L(V.t,V.id)).j[0])),JSON.stringify(r));
+ P.archivo('migracion.sql');ck('Se puede volver a aplicar',P.sql("select count(*) from information_schema.columns where table_name='progreso' and column_name='revision'")==='1');
+ P.cerrar();console.log(ok+'/'+n);process.exit(ok===n?0:1);})().catch(e=>{console.error(e);process.exit(1)});

@@ -40,7 +40,8 @@ Lo hace Claude en el PR 22.
 Portar a una rama nueva desde `main` lo único del PR 19 que falta: `a162846` y sus 17 pruebas (`18a52f0`). Se toma la versión de V27, que también liga el pago en curso a la cuenta.
 - Dos de los 17 casos se cambiaron a propósito: le quitaban el acceso a quien pagó al vencer el token o al fallar la red. El PR 22 lo explica.
 - Terminado cuando: pasan las pruebas, Luis autoriza publicar y hace una compra real de $12.000 con otra cuenta suya (lo prefirió al sandbox). Los pasos y la reversa están en el PR 22. Luego se cierra el PR 19 como reemplazado.
-- No incluye el cambio de racha y progreso de V27 (ver paso 5).
+- El mismo PR deja la racha, las fórmulas y la pregunta del día guardadas por cuenta. Nadie empieza de cero: sin sesión se sigue viendo lo de este equipo, y al entrar se pregunta antes de sumarlo. Sobre la tabla `progreso` que ya existe, sin mover filas.
+- [ ] Aplicar `tests/progreso-local/migracion.sql` en producción, después de publicar y con el sí de Luis. Mientras tanto la página guarda como hoy. Con ella, dos equipos a la vez no se pisan.
 
 ### 3. PR 20, Geometría Vectorial
 Fusionado el 27 de diciembre. Su SQL también se aplicó y se comprobó ese día.
@@ -52,7 +53,7 @@ Quitar de `index.html` y `exam-en.json` los pasos que ya están en `sim_solution
 Lo hace Claude, porque toca `index.html`.
 - [x] Esfera (PR 35, 28 de diciembre, con el sí de Luis). No se dibujaba porque el código buscaba el canvas una sola vez, antes de que el inicio estuviera en la página. Se corrigió en `index.html`, sin traer `hero-original.js`: V27 acierta en el montaje, pero sube la intensidad de las líneas y gira casi cuatro veces más rápido que el original. Prueba: `tests/esfera.cjs`.
 - [ ] Traer el buscador con teclado, con sus textos en inglés.
-- [ ] La racha por cuenta solo entra si migra sola lo que cada persona ya tiene y mantiene la sincronización.
+- [ ] La racha por cuenta entra con el PR 22 (ver paso 2).
 
 ### 6. Módulos nuevos en carpetas propias
 Los hace ChatGPT. En este orden, un PR en borrador por módulo, sin `noindex` y sin los archivos de la vista privada:
