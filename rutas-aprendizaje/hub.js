@@ -11,10 +11,30 @@ function validDay(day){if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day
 function bogotaDay(value=new Date()){if(validDay(value))return value;let d=new Date(value);if(isNaN(d))d=new Date();const parts=Object.fromEntries(dayFmt.formatToParts(d).map(p=>[p.type,p.value]));return [parts.year,parts.month,parts.day].join('-');}
 function addDays(day,n){if(!validDay(day)||!Number.isInteger(n))throw new Error('Fecha inválida');const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 const daysSince=day=>Math.floor((Date.parse(day+'T00:00:00Z')-Date.UTC(2026,0,1))/86400000);
-function dailyItem(day,level=''){if(!validDay(day))throw new Error('Fecha inválida');const items=[...lookup.values()].filter(x=>!level||x.route.level===level);if(!items.length)throw new Error('Nivel inválido');const i=((daysSince(day)%items.length)+items.length)%items.length;return items[i];}
+// Daily v1 rotation stays reproducible; v2 alternates new and legacy prompts.
+const EXPANDED_FROM='2026-12-30';
+const legacyIds=new Set(bank.legacyQuestionIds||[...lookup.keys()]);
+function dailyPool(level,legacyOnly=false){
+ const items=[...lookup.values()].filter(x=>!level||x.route.level===level);
+ const old=items.filter(x=>legacyIds.has(x.question.id));if(!old.length)throw new Error('Nivel inválido');
+ if(legacyOnly)return old;
+ const added=items.filter(x=>!legacyIds.has(x.question.id));
+ return Array.from({length:Math.max(added.length,old.length)},(_,i)=>[added[i],old[i]]).flat().filter(Boolean);
+}
+const rotate=(items,i)=>items[((i%items.length)+items.length)%items.length];
+function legacyDailyItem(day,level=''){if(!validDay(day))throw new Error('Fecha inválida');return rotate(dailyPool(level,true),daysSince(day));}
+function scheduledDaily(day,level=''){if(!validDay(day))throw new Error('Fecha inválida');return day<EXPANDED_FROM?legacyDailyItem(day,level):rotate(dailyPool(level),daysSince(day)-daysSince(EXPANDED_FROM));}
+function dailyCandidate(day,level,id){return id===scheduledDaily(day,level).question.id||id===legacyDailyItem(day,level).question.id;}
+function dailyItem(day,level='',state=null){
+ const assigned=state?.daily?.[day]?.[level||'Todas']?.id;
+ if(assigned&&dailyCandidate(day,level,assigned))return lookup.get(assigned);
+ const pause=state?.resume;
+ if(pause?.kind==='daily'&&pause.day===day&&pause.level===level&&dailyCandidate(day,level,pause.ids?.[0]))return lookup.get(pause.ids[0]);
+ return scheduledDaily(day,level);
+}
 function dueItems(state,day=bogotaDay()){return Object.keys(state.schedule).filter(id=>lookup.has(id)&&state.schedule[id].due<=day).sort((a,b)=>state.schedule[a].due.localeCompare(state.schedule[b].due)||a.localeCompare(b));}
 function historyDays(state,day=bogotaDay(),n=7){return Array.from({length:n},(_,i)=>{const date=addDays(day,i-n+1);return {date,correct:state.history[date]?.correct||0,total:state.history[date]?.total||0};});}
-function markDaily(state,day,level,id,correct){const item=dailyItem(day,level);if(item.question.id!==id)throw new Error('Pregunta del día inválida');const key=level||'Todas';const record=state.daily[day]||(state.daily[day]={});if(!record[key])record[key]={id,correct:Boolean(correct)};return record[key];}
+function markDaily(state,day,level,id,correct){const item=dailyItem(day,level,state);if(item.question.id!==id)throw new Error('Pregunta del día inválida');const key=level||'Todas';const record=state.daily[day]||(state.daily[day]={});if(!record[key])record[key]={id,correct:Boolean(correct)};return record[key];}
 function updateSchedule(state,id,correct,day){
  const prev=state.schedule[id];
  if(!correct||!prev){state.schedule[id]={due:addDays(day,1),stage:0};}
@@ -33,11 +53,11 @@ function normalize(raw){
   const schedule=raw.schedule?.[id];if(schedule&&validDay(schedule.due)&&Number.isInteger(schedule.stage)&&schedule.stage>=0&&schedule.stage<PERIODS.length)out.schedule[id]={stage:schedule.stage,due:schedule.due};
  }
  for(const [day,e] of Object.entries(raw.history||{})){if(validDay(day)&&e&&Number.isInteger(e.correct)&&Number.isInteger(e.total)&&e.total>=1&&e.total<=999999&&e.correct>=0&&e.correct<=e.total)out.history[day]={correct:e.correct,total:e.total};}
- for(const [day,record] of Object.entries(raw.daily||{})){if(!validDay(day)||!record||typeof record!=='object')continue;for(const level of ['','Colegio','Universidad']){const rec=record[level||'Todas'];if(rec&&typeof rec.correct==='boolean'&&rec.id===dailyItem(day,level).question.id)markDaily(out,day,level,rec.id,rec.correct);}}
+ for(const [day,record] of Object.entries(raw.daily||{})){if(!validDay(day)||!record||typeof record!=='object')continue;for(const level of ['','Colegio','Universidad']){const rec=record[level||'Todas'];if(rec&&typeof rec.correct==='boolean'&&dailyCandidate(day,level,rec.id)){const saved=out.daily[day]||(out.daily[day]={});saved[level||'Todas']={id:rec.id,correct:rec.correct};}}}
  if(['','Colegio','Universidad'].includes(raw.dailyLevel))out.dailyLevel=raw.dailyLevel;
  for(const id of lookup.keys()){const rec=raw.questionResults?.[id];if(out.attempted[id]&&rec&&typeof rec.correct==='boolean'&&validDay(rec.day)&&rec.correct===!Boolean(out.errors[id]))out.questionResults[id]={correct:rec.correct,day:rec.day};}
  out.plan=planner.normalizePlan(raw.plan);out.resume=planner.normalizeResume(raw.resume,out.plan);
- if(out.resume?.kind==='daily'&&(dailyItem(out.resume.day,out.resume.level).question.id!==out.resume.ids[0]||Boolean(out.daily[out.resume.day]?.[out.resume.level||'Todas'])!==out.resume.submitted))out.resume=null;
+ if(out.resume?.kind==='daily'){const r=out.resume,record=out.daily[r.day]?.[r.level||'Todas'];if(!dailyCandidate(r.day,r.level,r.ids[0])||Boolean(record)!==r.submitted||(record&&(record.id!==r.ids[0]||record.correct!==r.answers[0]?.correct)))out.resume=null;}
  return out;
 }
 function recordAnswer(state,id,choice,at=''){
@@ -59,7 +79,7 @@ function filtered(level,subject,query){
  const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const needle=norm(query);return routes.filter(r=>(!level||r.level===level)&&(!subject||r.subject===subject)&&norm([r.title,r.context,r.level,r.subject,...r.sequence].join(' ')).includes(needle));
 }
-const model={fresh,normalize,recordAnswer,suggestion,filtered,lookup,bogotaDay,addDays,dailyItem,dueItems,historyDays,markDaily,PERIODS};
+const model={fresh,normalize,recordAnswer,suggestion,filtered,lookup,bogotaDay,addDays,dailyItem,legacyDailyItem,EXPANDED_FROM,dueItems,historyDays,markDaily,PERIODS};
 if(typeof module!=='undefined')module.exports=model;
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id),key='mathunal-learning-routes:v1';
@@ -86,9 +106,12 @@ function stats(){ $('dueCount').textContent=dueItems(st).length; $('routeTotal')
 function updateSubjects(){let select=$('subject'),cur=select.value;select.replaceChildren(new Option(tr('Todas'),''));[...new Set(routes.filter(r=>!$('level').value||r.level===$('level').value).map(r=>r.subject))].sort((a,b)=>a.localeCompare(b,i18n.locale)).forEach(s=>select.add(new Option(B(s),s)));if([...select.options].some(o=>o.value===cur))select.value=cur;}
 function renderRecommendation(){let target=$('continuePanel');target.replaceChildren();if(exactRoute){target.hidden=true;return;}let next=suggestion(st);if(next.kind==='done'){target.hidden=false;target.append(E('div',tr('Exploraste todas las rutas y aclaraste tus errores pendientes. Puedes repetir cualquier diagnóstico.')));return;}if(next.kind==='route'&&!Object.keys(st.attempted).length){target.hidden=true;return;}target.hidden=false;let wrap=E('div');if(next.kind==='review'){const {question}=lookup.get(next.id);wrap.append(E('strong',tr('Tu siguiente repaso: ')+Q(question).skill),E('p',Q(question).study));target.append(wrap,btn(tr('Repasar mis errores'),()=>startReview(),'primary'));}else{let r=routes.find(x=>x.id===next.id);wrap.append(E('strong',tr('Sigue explorando: ')+R(r).title),E('p',R(r).context));target.append(wrap,btn(tr('Practicar'),()=>startRoute(r.id),'primary'));}}
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-function renderRoutes(){stats();renderRecommendation();let list=$('routeList'),shown=exactRoute?routes.filter(r=>r.id===exactRoute):filtered($('level').value,$('subject').value,'').filter(r=>{const term=fold($('query').value),[title,context,sequence]=root.MUStudyEnglish.routes[r.id],labels=root.MUStudyEnglish.labels;return fold([r.title,r.context,r.level,r.subject,...r.sequence,title,context,labels[r.level],labels[r.subject],...sequence].join(' ')).includes(term)});$('exactFilter').hidden=!exactRoute;if(exactRoute)$('exactName').textContent=R(routes.find(r=>r.id===exactRoute)).title;$('listCount').textContent=shown.length+' '+(shown.length===1?tr('ruta disponible'):tr('rutas disponibles'));if(!shown.length){empty(list,tr('No encontré rutas con estos filtros. Prueba otra materia o borra la búsqueda.'));return;}list.replaceChildren();for(const r of shown){let row=E('article',null,'route'),detail=E('div'),actions=E('div',null,'route-actions'),latest=st.latest[r.id];detail.append(E('div',R(r).level+' · '+R(r).subject,'tag'),E('h3',R(r).title),E('p',R(r).context),E('p',R(r).sequence.join(' · '),'small'));actions.append(E('span',latest?tr('Último diagnóstico: ')+latest.correct+'/'+latest.total:tr('3 preguntas · sin nota'),'score'),btn(latest?tr('Volver a practicar'):tr('Iniciar diagnóstico'),()=>startRoute(r.id),'primary'));row.append(detail,actions);list.append(row);}}
+function renderRoutes(){stats();renderRecommendation();let list=$('routeList'),shown=exactRoute?routes.filter(r=>r.id===exactRoute):filtered($('level').value,$('subject').value,'').filter(r=>{const term=fold($('query').value),[title,context,sequence]=root.MUStudyEnglish.routes[r.id],labels=root.MUStudyEnglish.labels;return fold([r.title,r.context,r.level,r.subject,...r.sequence,title,context,labels[r.level],labels[r.subject],...sequence].join(' ')).includes(term)});$('exactFilter').hidden=!exactRoute;if(exactRoute)$('exactName').textContent=R(routes.find(r=>r.id===exactRoute)).title;$('listCount').textContent=shown.length+' '+(shown.length===1?tr('ruta disponible'):tr('rutas disponibles'));if(!shown.length){empty(list,tr('No encontré rutas con estos filtros. Prueba otra materia o borra la búsqueda.'));return;}list.replaceChildren();for(const r of shown){let row=E('article',null,'route'),detail=E('div'),actions=E('div',null,'route-actions'),latest=st.latest[r.id];detail.append(E('div',R(r).level+' · '+R(r).subject,'tag'),E('h3',R(r).title),E('p',R(r).context),E('p',R(r).sequence.join(' · '),'small'));actions.append(E('span',latest?tr('Último diagnóstico: ')+latest.correct+'/'+latest.total:tr('3 preguntas · sin nota'),'score'),btn(latest?tr('Volver a practicar'):tr('Iniciar diagnóstico'),()=>startRoute(r.id),'primary'));const coverage=planner.topicProgress(st,r);
+ if(coverage.attempted){const meter=E('progress',null,'route-progress');meter.max=coverage.total;meter.value=coverage.attempted;
+ const label=coverage.attempted+'/'+coverage.total+tr(' preguntas practicadas');meter.setAttribute('aria-label',label);const wrap=E('div',null,'route-coverage');wrap.append(E('span',label,'score'),meter);detail.append(wrap);}
+ row.append(detail,actions);list.append(row);}}
 function renderToday(){
- renderResume();renderTodayPlan();stats();const day=bogotaDay(),lvl=st.dailyLevel,item=dailyItem(day,lvl),done=st.daily[day]?.[lvl||'Todas'],due=dueItems(st,day);
+ renderResume();renderTodayPlan();stats();const day=bogotaDay(),lvl=st.dailyLevel,item=dailyItem(day,lvl,st),done=st.daily[day]?.[lvl||'Todas'],due=dueItems(st,day);
  $('dailyLevel').value=lvl;$('todayDate').dataset.day=day;$('todayDate').textContent=new Intl.DateTimeFormat(i18n.locale,{dateStyle:'full',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'));
  $('dailyTopic').textContent=R(item.route).title+' · '+Q(item.question).skill;
  $('dailyDesc').textContent=done?(done.correct?tr('Terminaste esta pregunta correctamente. Puedes practicar otra ruta.'):tr('Terminaste esta pregunta. Encontrarás el tema en tus errores para repasarlo después.')):tr('Una pregunta original para practicar, sin límite de tiempo y sin competir.');
@@ -134,7 +157,7 @@ function begin(newSession){
  if(st.resume&&!confirm(tr('Hay una práctica pausada. ¿Empezar otra? Las respuestas que ya registraste se conservan.')))return;
  session={...newSession,index:0,answers:[],submitted:false,selected:null};snapshot();save();renderQuestion();
 }
-function startDaily(){const day=bogotaDay(),level=st.dailyLevel;if(st.daily[day]?.[level||'Todas'])return;const item=dailyItem(day,level);begin({kind:'daily',day,level,title:tr('Práctica del día · ')+day,items:[item]});}
+function startDaily(){const day=bogotaDay(),level=st.dailyLevel;if(st.daily[day]?.[level||'Todas'])return;const item=dailyItem(day,level,st);begin({kind:'daily',day,level,title:tr('Práctica del día · ')+day,items:[item]});}
 function startDue(){const items=dueItems(st).slice(0,5).map(id=>lookup.get(id));if(!items.length){show('today');return;}begin({kind:'due',title:tr('Repaso programado'),items});}
 function returnScreen(kind){return kind==='plan'?'plan':kind==='review'?'review':(kind==='daily'||kind==='due')?'today':'routes';}
 function leaveSession(id){session=null;resultSession=null;show(id);}
@@ -160,7 +183,7 @@ function renderQuestion(){
  function reveal(selected,correct,focus=true){
   inputs.forEach((i,n)=>{i.checked=n===selected;i.disabled=true;});
   labels.forEach((label,i)=>{if(i===question.key)label.classList.add('correct');if(i===selected&&!correct)label.classList.add('wrong');label.append(E('span',(i===question.key?tr('Respuesta correcta. '):'')+Q(question).notes[i],'opt-note'));});
-  feedback.hidden=false;feedback.classList.add(correct?'good':'bad');feedback.append(E('strong',correct?tr('¡Correcto!'):tr('Revisa este paso.'),correct?'good-text':'bad-text'),E('p',Q(question).notes[selected]),E('p',tr('Para reforzar: ')+Q(question).study));progress.value=session.index+1;check.hidden=true;next.hidden=false;if(focus)next.focus({preventScroll:true});
+  feedback.hidden=false;feedback.classList.add(correct?'good':'bad');feedback.append(E('strong',correct?tr('¡Correcto!'):tr('Revisa este paso.'),correct?'good-text':'bad-text'),E('p',Q(question).notes[selected]),E('p',tr('Para reforzar: ')+Q(question).study));progress.value=session.index+1;check.hidden=true;next.hidden=false;if(focus){feedback.classList.add('feedback-enter');next.focus({preventScroll:true});}
  }
  if(session.submitted){const saved=session.answers[session.index];reveal(saved.selected,saved.correct,false);}
  else if(Number.isInteger(session.selected)&&inputs[session.selected]){inputs[session.selected].checked=true;check.disabled=false;}
@@ -175,7 +198,7 @@ function renderResult(repaint=false){
  if(!session&&!resultSession)return;const s=repaint?resultSession:session,correct=s.answers.filter(a=>a.correct).length,wrong=s.answers.length-correct;
  if(!repaint){st.resume=null;resultSession=s;if(s.kind==='route')st.latest[s.route.id]={correct,total:s.items.length,at:iso()};save();stats();}let target=$('practiceContent'),ex=E('article',null,'exercise'),h=E('h2',s.kind==='daily'?tr('Práctica terminada'):(s.kind==='review'||s.kind==='due')?tr('Repaso terminado'):tr('Diagnóstico terminado'));h.tabIndex=-1;target.replaceChildren(ex);ex.append(E('div',sessionTitle(s)+' · MathUNAL','tag'),h,E('div',correct+' / '+s.items.length,'result-stat'),E('p',wrong===0?tr('Respondiste bien todas las preguntas de esta práctica. Sigue con otro tema.'):(wrong===1?tr('Hay 1 tema pendiente de reforzar.'):tr('Hay ')+wrong+' '+tr('respuestas pendientes de reforzar.')),'muted'));
  const misses=s.answers.filter(a=>!a.correct);if(misses.length){const list=E('div',null,'review-list');misses.forEach(a=>{const {question}=lookup.get(a.id),row=E('div',null,'review-entry');row.append(E('h3',Q(question).skill),E('p',Q(question).study));list.append(row);});ex.append(list);}
- const controls=E('div',null,'action-row');controls.style.marginTop='18px';if(Object.keys(st.errors).length)controls.append(btn(tr('Repasar errores pendientes'),()=>{session=null;show('review');},'primary'));if(s.kind==='plan')controls.append(btn(tr('Volver a mi plan'),()=>leaveSession('plan'),'primary'));else if(s.kind==='daily'||s.kind==='due')controls.append(btn(tr('Volver a mi práctica de hoy'),()=>leaveSession('today'),'primary'));else controls.append(btn(tr('Ver todas las rutas'),()=>leaveSession('routes')));ex.append(controls);session=null;h.focus({preventScroll:true});h.scrollIntoView({block:'start'});
+ const controls=E('div',null,'action-row');controls.style.marginTop='18px';if(Object.keys(st.errors).length)controls.append(btn(tr('Repasar errores pendientes'),()=>{session=null;show('review');},'primary'));if(s.kind==='plan')controls.append(btn(tr('Volver a mi plan'),()=>leaveSession('plan'),'primary'));else if(s.kind==='daily'||s.kind==='due')controls.append(btn(tr('Volver a mi práctica de hoy'),()=>leaveSession('today'),'primary'));else controls.append(btn(tr('Ver todas las rutas'),()=>leaveSession('routes')));ex.append(controls);if(!repaint)ex.querySelector('.result-stat').classList.add('result-enter');session=null;h.focus({preventScroll:true});h.scrollIntoView({block:'start'});
 }
 function renderReview(){stats();const ids=Object.keys(st.errors).filter(id=>lookup.has(id));$('reviewStart').disabled=!ids.length;const list=$('reviewList');if(!ids.length){empty(list,tr('Todavía no hay errores pendientes. Responde un diagnóstico para descubrir qué temas conviene reforzar.'));return;}const box=E('div',null,'review-list');for(const id of ids){const {route,question}=lookup.get(id),row=E('article',null,'review-entry');row.append(E('div',R(route).title+' · '+R(route).level,'tag'),E('h3',Q(question).skill),E('p',Q(question).study),E('p',tr('Intentos incorrectos: ')+st.errors[id].count,'small'),btn(tr('Practicar este tema'),()=>startReview(id),'secondary'));box.append(row);}list.replaceChildren(box);}
 function renderSources(){const list=$('sourceList');list.replaceChildren();for(const src of sources){let row=E('article',null,'route'),detail=E('div'),link=E('a',tr('Consultar en ICFES'),'secondary');detail.append(E('div',B(src.level)+tr(' · Fuente oficial'),'tag'),E('h3',B(src.title)),E('p',B(src.desc)));link.href=src.url;link.target='_blank';link.rel='noopener noreferrer';row.append(detail,link);list.append(row);}}

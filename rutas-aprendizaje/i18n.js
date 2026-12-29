@@ -2,6 +2,7 @@
 (function(root){
 'use strict';
 const ui={
+ ' preguntas practicadas':' questions practiced',
  "Rutas de aprendizaje · MathUNAL": "Learning paths · MathUNAL",
  "Saltar al contenido": "Skip to content",
  "Inicio de MathUNAL": "MathUNAL home",
