@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,json,math,sympy as S
 p=Path(__file__).resolve().parent
-code="""const m=require('./math.js');const o={};for(const [id,t] of Object.entries(m.descriptors)){const keys=Object.keys(t.limits);let combos=[{}];for(const k of keys){const [l,h,s]=t.limits[k];const vals=[];for(let v=l;v<=h+1e-9;v+=s)vals.push(v);combos=combos.flatMap(p=>vals.map(v=>({...p,[k]:v})));}if(id==='fractions')combos=combos.filter((_,i)=>i%1===0);o[id]=combos.map(r=>m[id](r));}console.log(JSON.stringify(o))"""
+code="""const m=require('./math.js');const o={};for(const [id,t] of Object.entries(m.descriptors).filter(([id])=>['implicit','box','fractions','taylor'].includes(id))){const keys=Object.keys(t.limits);let combos=[{}];for(const k of keys){const [l,h,s]=t.limits[k];const vals=[];for(let v=l;v<=h+1e-9;v+=s)vals.push(v);combos=combos.flatMap(p=>vals.map(v=>({...p,[k]:v})));}if(id==='fractions')combos=combos.filter((_,i)=>i%1===0);o[id]=combos.map(r=>m[id](r));}console.log(JSON.stringify(o))"""
 D=json.loads(subprocess.check_output(['node','-e',code],cwd=p,text=True))
 x,y,z,h,a,b,m,q,L=S.symbols('x y z h a b m q L',real=True)
 F=x*x+h*x*y+y*y;N=S.diff(F,x);Den=S.diff(F,y)

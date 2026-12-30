@@ -5,6 +5,7 @@ if(!M||!L||!$('cv-chart'))return;
 const IDS=Object.keys(M.descriptors),KEY='mu-calculo-universitario:v2',T=(es,en)=>L.lang==='en'?en:es;
 let current='implicit',states={},errors={},study={},revealed={},canSave=true;
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.v===2){if(IDS.includes(d.current))current=d.current;for(const id of IDS)states[id]=M.clean(id,d.states?.[id]);}}catch{canSave=false}
+try{const requested=new URLSearchParams(location.search).get('tema');if(IDS.includes(requested))current=requested}catch{}
 for(const id of IDS){states[id]=M.clean(id,states[id]);errors[id]='none';study[id]=false;revealed[id]=0}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:2,current,states}));canSave=true}catch{canSave=false}};
 const E=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
@@ -23,14 +24,18 @@ const errorOptions={
  implicit:[['omit','Omitir el término xy′','Omit the xy′ term'],['sign','Cambiar el signo al despejar','Flip the sign when isolating']],
  box:[['domain','Elegir la raíz fuera del dominio','Choose the root outside the domain'],['factor','Olvidar el factor 2 al derivar','Forget factor 2 when differentiating']],
  fractions:[['sign','Invertir el signo del coeficiente A','Flip the sign of coefficient A'],['bound','Olvidar evaluar el límite inferior','Forget the lower bound']],
- taylor:[['factor','Olvidar el factorial de Taylor','Forget the Taylor factorial'],['twice','Aplicar L’Hôpital sin comprobar','Apply L’Hôpital without checking']]
+ taylor:[['factor','Olvidar el factorial de Taylor','Forget the Taylor factorial'],['twice','Aplicar L’Hôpital sin comprobar','Apply L’Hôpital without checking']],
+ parts:[['sign','Cambiar el signo al cerrar el ciclo','Flip the sign when closing the cycle'],['bound','Olvidar el límite inferior','Forget the lower bound']],
+ improper:[['exponent','Usar p en vez de p − 1','Use p instead of p − 1'],['infinity','Sustituir ∞ sin revisar convergencia','Substitute infinity without checking convergence']],
+ ode:[['factor','Omitir el factor integrante en el segundo miembro','Omit integrating factor on the right-hand side'],['initial','Ignorar la condición inicial','Ignore initial condition']],
+ lagrange:[['mixed','Omitir el término mixto','Omit the mixed term'],['det','Cambiar el signo en el determinante','Flip the determinant sign']]
 };
 function setValue(id,value){states[current]=M.clean(current,{...state(),[id]:value});save();syncControls();render(false)}
 function slider(id,es,en,hintEs,hintEn,range){
  const wrap=E('div','cv-control'),lab=E('label',null,T(es,en)),inp=E('input');lab.htmlFor='cv-'+id;
  inp.type='range';inp.id='cv-'+id;inp.dataset.arg=id;const [lo,hi,st]=range||M.descriptors[current].limits[id];inp.min=lo;inp.max=hi;inp.step=st;inp.addEventListener('input',()=>setValue(id,Number(inp.value)));
- const val=E(id==='h'?'output':'input','cv-param-num');val.id='cv-value-'+id;
- if(id!=='h'){val.type='number';val.min=lo;val.max=hi;val.step=st;val.setAttribute('aria-label',T('Valor exacto de ','Exact value of ')+T(es,en));val.addEventListener('change',()=>{let x=val.valueAsNumber;if(Number.isFinite(x))setValue(id,x);else syncControls()});val.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();val.blur()}})}
+ const val=E(['h','cut'].includes(id)?'output':'input','cv-param-num');val.id='cv-value-'+id;
+ if(!['h','cut'].includes(id)){val.type='number';val.min=lo;val.max=hi;val.step=st;val.setAttribute('aria-label',T('Valor exacto de ','Exact value of ')+T(es,en));val.addEventListener('change',()=>{let x=val.valueAsNumber;if(Number.isFinite(x))setValue(id,x);else syncControls()});val.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();val.blur()}})}
  wrap.append(lab,inp,val);if(hintEs){const small=E('small',null,T(hintEs,hintEn));small.id='cv-help-'+id;inp.setAttribute('aria-describedby',small.id);wrap.append(small)}return wrap;
 }
 function signControl(es,en,neg,pos){const field=E('div','cv-control cv-sign'),lab=E('div',null,T(es,en));lab.id='cv-sign-label';const row=E('div','cv-choice-row');row.setAttribute('role','group');row.setAttribute('aria-labelledby',lab.id);for(const [v,txt] of [[-1,neg],[1,pos]]){const b=E('button','cv-choice',txt);b.type='button';b.dataset.sign=v;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>setValue('s',v));row.append(b)}field.append(lab,row);return field}
@@ -39,13 +44,17 @@ function initControls(){controls.replaceChildren();const grid=E('div','cv-fields
  if(current==='box'){add('a','Largo a (cm)','Length a (cm)');add('b','Ancho b (cm)','Width b (cm)');add('x','Corte x (cm)','Cut x (cm)',null,null,[0,Math.min(state().a,state().b)/2,.25])}
  if(current==='fractions'){add('a','Primer polo −a','First pole −a');add('d','Separación b − a','Gap b − a');add('m','Factor m','Factor m');add('n','Constante n','Constant n');grid.append(signControl('Signo del numerador','Numerator sign','− n','+ n'));add('l','Límite superior L','Upper bound L')}
  if(current==='taylor'){add('a','Factor a','Factor a');add('b','Coeficiente b','Coefficient b');grid.append(signControl('Signo del término ax','Sign of the ax term','− ax','+ ax'));add('h','Distancia ε','Distance ε','Acércate al cero sin alcanzarlo.','Approach zero without reaching it.',[0,3,1])}
+ if(current==='parts'){add('a','Magnitud a','Magnitude a');add('b','Frecuencia b','Frequency b');grid.append(signControl('Exponente k = ±a','Exponent k = ±a','−a','+a'));add('l','Límite superior L','Upper bound L')}
+ if(current==='improper'){add('m','Coeficiente m','Coefficient m');add('n','Constante n','Constant n');grid.append(signControl('Signo de n','Sign of n','−n','+n'));add('p','Exponente p','Exponent p');add('cut','Corte R','Cutoff R','El límite R→∞ se estudia separadamente.','The limit R→∞ is analyzed separately.',[0,5,1])}
+ if(current==='ode'){add('k','Coeficiente k','Coefficient k');add('b','Exponente b','Exponent b');add('c','Amplitud c','Amplitude c');add('y0','Condición inicial y₀','Initial condition y₀');add('t','Tiempo t','Time t')}
+ if(current==='lagrange'){add('a','Coeficiente a','Coefficient a');add('b','Magnitud b','Magnitude b');grid.append(signControl('Término de y²','Term in y²','−b y²','+b y²'));add('c','Término mixto c','Mixed term c');add('r','Radio R','Radius R');add('theta','Ángulo θ (°)','Angle θ (°)')}
  const sel=$('cv-error');sel.replaceChildren();for(const [key,es,en] of [['none','Sin error: procedimiento correcto','No mistake: correct method'],...errorOptions[current]]){const opt=E('option',null,T(es,en));opt.value=key;sel.append(opt)}sel.value=errors[current];syncControls();
 }
-function syncControls(){for(const inp of controls.querySelectorAll('[data-arg]')){const id=inp.dataset.arg,val=$('cv-value-'+id);if(current==='box'&&id==='x'){inp.max=Math.min(state().a,state().b)/2;val.max=inp.max}inp.value=state()[id];if(id==='h'){val.textContent=fmt(M.STEPS[state().h]);inp.setAttribute('aria-valuetext',val.textContent)}else val.value=state()[id];}for(const b of controls.querySelectorAll('[data-sign]'))b.setAttribute('aria-pressed',String(+b.dataset.sign===state().s));}
+function syncControls(){for(const inp of controls.querySelectorAll('[data-arg]')){const id=inp.dataset.arg,val=$('cv-value-'+id);if(current==='box'&&id==='x'){inp.max=Math.min(state().a,state().b)/2;val.max=inp.max}inp.value=state()[id];if(id==='h'||id==='cut'){val.textContent=fmt(id==='h'?M.STEPS[state().h]:M.CUTS[state().cut]);inp.setAttribute('aria-valuetext',val.textContent)}else val.value=state()[id];}for(const b of controls.querySelectorAll('[data-sign]'))b.setAttribute('aria-pressed',String(+b.dataset.sign===state().s));}
 const svg=$('cv-chart'),NS='http://www.w3.org/2000/svg';let mapping=null,dragging=false,dragKey=null;
 function SN(tag,attrs={},txt){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt!==undefined)n.textContent=txt;return n}
 function ticks(min,max,n=5){const raw=(max-min)/n,p=10**Math.floor(Math.log10(raw)),q=raw/p,step=(q<=1?1:q<=2?2:q<=5?5:10)*p,out=[];for(let v=Math.ceil((min-1e-9)/step)*step;v<=max+1e-9;v+=step)out.push(Math.abs(v)<1e-10?0:v);return out}
-function plot(xmin,xmax,ymin,ymax,title){
+function plot(xmin,xmax,ymin,ymax,title,axes=['x','y']){
  const X0=48,X1=464,Y0=18,Y1=278,X=x=>X0+(x-xmin)/(xmax-xmin)*(X1-X0),Y=y=>Y1-(y-ymin)/(ymax-ymin)*(Y1-Y0);
  const visible=(x,y)=>x>=xmin-1e-9&&x<=xmax+1e-9&&y>=ymin-1e-9&&y<=ymax+1e-9;
  svg.replaceChildren();svg.setAttribute('aria-label',title);const defs=SN('defs'),clip=SN('clipPath',{id:'cv-plot-clip'});clip.append(SN('rect',{x:X0,y:Y0,width:X1-X0,height:Y1-Y0}));defs.append(clip);svg.append(defs);
@@ -53,7 +62,7 @@ function plot(xmin,xmax,ymin,ymax,title){
  function line(x1,y1,x2,y2,cls){g.append(SN('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),class:cls}))}
  for(const x of ticks(xmin,xmax)){line(x,ymin,x,ymax,'grid');svg.append(SN('text',{x:X(x),y:Y1+17,'text-anchor':'middle'},fmt(x,2)))}
  for(const y of ticks(ymin,ymax)){line(xmin,y,xmax,y,'grid');svg.append(SN('text',{x:X0-7,y:Y(y)+4,'text-anchor':'end'},fmt(y,2)))}
- if(ymin<=0&&ymax>=0)line(xmin,0,xmax,0,'axis');if(xmin<=0&&xmax>=0)line(0,ymin,0,ymax,'axis');svg.append(SN('text',{x:460,y:309,'text-anchor':'end'},'x'),SN('text',{x:13,y:14},'y'));
+ if(ymin<=0&&ymax>=0)line(xmin,0,xmax,0,'axis');if(xmin<=0&&xmax>=0)line(0,ymin,0,ymax,'axis');svg.append(SN('text',{x:460,y:309,'text-anchor':'end'},axes[0]),SN('text',{x:13,y:14},axes[1]));
  function path(fn,a,b,cls){const points=[];for(let i=0;i<=180;i++){const x=a+(b-a)*i/180,y=fn(x);if(Number.isFinite(y))points.push([X(x),Y(Math.max(ymin-5*(ymax-ymin),Math.min(ymax+5*(ymax-ymin),y)))]);}if(points.length)g.append(SN('path',{d:points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' '),class:cls}))}
  function param(fn,a,b,cls){const pts=Array.from({length:181},(_,i)=>fn(a+(b-a)*i/180)).map(([x,y])=>[X(x),Y(y)]);g.append(SN('path',{d:pts.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' '),class:cls}))}
  function fill(fn,a,b,cls){if(b<=a)return;const pts=[[X(a),Y(0)]];for(let i=0;i<=70;i++){const x=a+(b-a)*i/70;pts.push([X(x),Y(fn(x))])}pts.push([X(b),Y(0)]);g.append(SN('polygon',{points:pts.map(p=>p.join(',')).join(' '),class:cls}))}
@@ -62,14 +71,14 @@ function plot(xmin,xmax,ymin,ymax,title){
  return{line,path,param,fill,point};
 }
 svg.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-drag]'))return;e.preventDefault();dragging=true;dragKey=current;try{svg.setPointerCapture(e.pointerId)}catch{}});
-svg.addEventListener('pointermove',e=>{if(!dragging||dragKey!==current||!mapping)return;let x=mapping.fromClient(e.clientX,e.clientY);if(current==='implicit')setValue('p',x);if(current==='box')setValue('x',x);if(current==='fractions')setValue('l',x);if(current==='taylor'){const v=Math.max(.001,Math.abs(x));let j=0;for(let i=1;i<4;i++)if(Math.abs(Math.log(M.STEPS[i]/v))<Math.abs(Math.log(M.STEPS[j]/v)))j=i;setValue('h',j)}});
+svg.addEventListener('pointermove',e=>{if(!dragging||dragKey!==current||!mapping)return;let x=mapping.fromClient(e.clientX,e.clientY);if(current==='implicit')setValue('p',x);if(current==='box')setValue('x',x);if(current==='fractions')setValue('l',x);if(current==='taylor'){const v=Math.max(.001,Math.abs(x));let j=0;for(let i=1;i<4;i++)if(Math.abs(Math.log(M.STEPS[i]/v))<Math.abs(Math.log(M.STEPS[j]/v)))j=i;setValue('h',j)}if(current==='parts')setValue('l',x);if(current==='improper'){const v=Math.max(2,x);let j=0;for(let i=1;i<M.CUTS.length;i++)if(Math.abs(M.CUTS[i]-v)<Math.abs(M.CUTS[j]-v))j=i;setValue('cut',j)}if(current==='ode')setValue('t',x);if(current==='lagrange')setValue('theta',x)});
 for(const e of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(e,()=>{dragging=false;dragKey=null});
 function legends(items){$('cv-legend').replaceChildren(...items.map(([cls,es,en])=>E('span','cv-key '+cls,T(es,en))))}
 function result(tex,txt,extra=''){const r=$('cv-result');r.replaceChildren(math(tex),E('p',null,txt));if(extra)r.append(E('p',null,extra))}
 function step(title,tex,desc){return{title,tex,desc}}
 function steps(items){const root=$('cv-steps');root.replaceChildren(...items.map((v,i)=>{const row=E('article','cv-step'),body=E('div');row.append(E('span','cv-step-no',String(i+1)),body);body.append(E('h3',null,v.title),math(v.tex),E('p',null,v.desc));row.hidden=study[current]&&i>=revealed[current];return row}));const n=items.length,shown=study[current]?Math.min(revealed[current],n):n;$('cv-step-count').textContent=shown+' / '+n;$('cv-reveal').hidden=!study[current]||shown===n;$('cv-showall').hidden=!study[current]||shown===n;$('cv-result').hidden=study[current]&&shown<n;$('cv-error').disabled=study[current]&&shown<n}
 function mistake(title,tex,desc,trace){const root=$('cv-mistake');root.hidden=errors[current]==='none'||$('cv-error').disabled;root.replaceChildren(E('h3',null,title),math(tex),E('p',null,desc),E('p','cv-error-trace',trace))}
-function question(title,desc,tex,hint){$('cv-number').textContent=String(IDS.indexOf(current)+1).padStart(2,'0');$('cv-kicker').textContent=T('Cálculo · Nivel universitario','Calculus · University level');$('cv-title').textContent=title;$('cv-stem').textContent=desc;putMath('cv-expression',tex);$('cv-hint').textContent=hint+(canSave?'':' '+T('No se pudo guardar el estado local.','Could not save local state.'))}
+function question(title,desc,tex,hint){$('cv-number').textContent=String(IDS.indexOf(current)+1).padStart(2,'0');$('cv-kicker').textContent=current==='ode'?T('Ecuaciones diferenciales · Nivel universitario','Differential equations · University level'):current==='lagrange'?T('Cálculo multivariable · Nivel universitario','Multivariable calculus · University level'):T('Cálculo · Nivel universitario','Calculus · University level');$('cv-title').textContent=title;$('cv-stem').textContent=desc;putMath('cv-expression',tex);$('cv-hint').textContent=hint+(canSave?'':' '+T('No se pudo guardar el estado local.','Could not save local state.'))}
 function renderImplicit(){
  const r=M.implicit(state()),{k,s,p,q,h,c,N,D,slope,omitted,wrongSign}=r,err=errors.implicit,hterm=signedCoef(h),eq='x^2'+hterm+'xy+y^2='+tn(c);
  question(T('Derivación implícita de una cónica rotada','Implicit differentiation of a rotated conic'),T('Sea la curva definida implícitamente por la ecuación y el punto P que pertenece a ella. Obtén dy/dx por derivación implícita, halla la recta tangente en P y decide qué ocurre cuando el denominador se anula.','Consider the implicitly defined curve and point P on it. Find dy/dx by implicit differentiation, obtain the tangent at P, and determine what occurs when the denominator vanishes.'),aligned(eq,'P=('+tn(p)+','+tn(q)+')'),T('Arrastra P horizontalmente: p cambia y la constante C se recalcula para que el punto pertenezca a la cónica.','Drag P horizontally: p changes and C is recomputed so the point remains on the conic.'));
@@ -158,14 +167,15 @@ function renderTaylor(){
  else mistake('','','','');
 }
 let mathFrame=0;
-function updateMathAccess(){cancelAnimationFrame(mathFrame);mathFrame=requestAnimationFrame(()=>{for(const e of document.querySelectorAll('.cv-math')){if(e.clientWidth>0&&e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','region');e.setAttribute('aria-label',T('Expresión matemática desplazable horizontalmente','Horizontally scrollable mathematical expression'))}else{e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-label')}}})}
+function updateMathAccess(){cancelAnimationFrame(mathFrame);mathFrame=requestAnimationFrame(()=>{for(const e of document.querySelectorAll('.cv-math')){if(e.clientWidth>0&&e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','region');e.setAttribute('aria-label',T('Expresión matemática desplazable horizontalmente','Horizontally scrollable mathematical expression'));e.dataset.overflowLabel=T('← Desliza la fórmula →','← Scroll the formula →')}else{e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-label');delete e.dataset.overflowLabel}}})}
 window.addEventListener('resize',updateMathAccess);document.fonts?.ready.then(updateMathAccess);
-const renderers={implicit:renderImplicit,box:renderBox,fractions:renderFractions,taylor:renderTaylor};
+const renderers={implicit:renderImplicit,box:renderBox,fractions:renderFractions,taylor:renderTaylor,...window.MUCalcAdvanced({M,T,fmt,tn,sign,signedCoef,coef,frac,aligned,state,errors,question,plot,legends,result,steps,step,mistake,SN,$})};
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 function animate(target){target.getAnimations().forEach(a=>a.cancel());if(!motion.matches)target.animate([{opacity:.7,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:210,easing:'cubic-bezier(.22,.61,.36,1)'})}
 motion.addEventListener?.('change',()=>{if(motion.matches)for(const el of [$('cv-steps'),$('cv-mistake'),svg])el.getAnimations().forEach(a=>a.cancel())});
-function render(transition){$('cv-visual').replaceChildren();for(const b of document.querySelectorAll('[data-model]'))b.setAttribute('aria-pressed',String(b.dataset.model===current));$('cv-error').value=errors[current];$('cv-study').setAttribute('aria-pressed',String(study[current]));const i=IDS.indexOf(current);$('cv-prev').disabled=i===0;$('cv-next').disabled=i===IDS.length-1;$('cv-counter').textContent=T('Pregunta ','Question ')+(i+1)+' / '+IDS.length;$('cv-progress').textContent=(i+1)+' / '+IDS.length;renderers[current]();updateMathAccess();if(transition){animate($('cv-steps'));animate(svg)}}
-function select(id,focus=false){if(!IDS.includes(id))return;current=id;save();initControls();render(true);if(focus){$('cv-title').focus({preventScroll:true});$('experimento').scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'})}}
+function render(transition){$('cv-visual').replaceChildren();const block=Math.floor(IDS.indexOf(current)/4);for(const b of document.querySelectorAll('[data-model]')){b.setAttribute('aria-pressed',String(b.dataset.model===current));b.hidden=+b.dataset.topicBlock!==block}for(const b of document.querySelectorAll('[data-block]'))b.setAttribute('aria-pressed',String(+b.dataset.block===block));$('cv-error').value=errors[current];$('cv-study').setAttribute('aria-pressed',String(study[current]));const i=IDS.indexOf(current);$('cv-prev').disabled=i===0;$('cv-next').disabled=i===IDS.length-1;$('cv-counter').textContent=T('Pregunta ','Question ')+(i+1)+' / '+IDS.length;$('cv-progress').textContent=(i+1)+' / '+IDS.length;renderers[current]();updateMathAccess();if(transition){animate($('cv-steps'));animate(svg)}}
+function select(id,focus=false){if(!IDS.includes(id))return;current=id;save();try{const u=new URL(location.href);u.searchParams.set('tema',id);history.replaceState(null,'',u)}catch{}initControls();render(true);if(focus){$('cv-title').focus({preventScroll:true});$('experimento').scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'})}}
+for(const b of document.querySelectorAll('[data-block]'))b.addEventListener('click',()=>{const group=+b.dataset.block;if(Math.floor(IDS.indexOf(current)/4)!==group)select(IDS[group*4])});
 for(const b of document.querySelectorAll('[data-model]'))b.addEventListener('click',()=>select(b.dataset.model,true));
 $('cv-pin').addEventListener('click',()=>{const b=$('cv-pin'),v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(v));document.querySelector('.cv-grid').dataset.pinned=String(v)});
 $('cv-reset').addEventListener('click',()=>{states[current]=M.clean(current,null);errors[current]='none';save();syncControls();render(true)});
@@ -175,5 +185,5 @@ $('cv-showall').addEventListener('click',()=>{revealed[current]=100;render(true)
 $('cv-error').addEventListener('change',e=>{errors[current]=e.target.value;render(false);if(e.target.value!=='none'){animate($('cv-mistake'));animate(svg)}});
 $('cv-prev').addEventListener('click',()=>select(IDS[IDS.indexOf(current)-1],true));$('cv-next').addEventListener('click',()=>select(IDS[IDS.indexOf(current)+1],true));
 document.addEventListener('biblioteca:language',()=>{const active=document.activeElement?.id;initControls();render(false);if(active&&$(active))$(active).focus({preventScroll:true})});
-initControls();render(false);
+save();initControls();render(false);
 })();

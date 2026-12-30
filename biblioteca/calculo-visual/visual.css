@@ -88,3 +88,11 @@
 /* Original gray palette retained; these two small text roles need brighter ink on layered surfaces. */
 html[data-theme="gray"] .cv-wrap .cv-pin[aria-pressed="true"]{color:#FFD5BE}
 html[data-theme="gray"] .cv-wrap .cv-mistake h3{color:#FFB7B7}
+/* Two compact blocks extend the same original simulator without eight visible cards on mobile. */
+.cv-blocks{display:flex;gap:.25rem;background:var(--bg2);border:2px solid var(--br2);border-radius:8px;padding:.2rem;margin:0 0 .65rem;width:fit-content;max-width:100%}
+.cv-blocks button{min-height:44px;flex:1 1 auto;background:transparent;color:var(--t2);border:0;border-radius:6px;padding:.35rem .75rem;font:600 .82rem "Space Grotesk",sans-serif;cursor:pointer}
+.cv-blocks button[aria-pressed=true]{background:var(--card);color:var(--t1);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.cv-blocks button:hover{color:var(--t1)}.cv-topic[hidden]{display:none!important}
+@media(max-width:480px){.cv-blocks{width:100%}.cv-blocks button{padding:.35rem .45rem;font-size:.77rem}}
+.cv-key.negative::before{border-color:var(--bad);border-top-style:solid}
+.cv-math[data-overflow-label]::after{content:attr(data-overflow-label);position:sticky;left:0;display:block;width:max-content;max-width:100%;font:500 .72rem "Space Grotesk",sans-serif;color:var(--t3);padding:.2rem 0 0}
