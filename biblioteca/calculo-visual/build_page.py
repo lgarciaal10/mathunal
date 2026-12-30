@@ -1,0 +1,34 @@
+from pathlib import Path
+import re,json,html
+p=Path(__file__).resolve().parent
+base=(p.parent/'fisica/index.html').read_text()
+header=base.split('<main id="contenido"',1)[0]
+footer=base[base.index('</main>'):]
+footer=re.sub(r'<script src="/biblioteca/practica-v2.js[^"]*" defer></script>','',footer)
+title='Parcial visual de Cálculo | MathUNAL'; desc='Cuatro problemas originales de cálculo con soluciones dinámicas: regla de la cadena, optimización, integrales y límites.'
+header=header.replace('Física para colegio y universidad | MathUNAL',title).replace('Física mecánica y electricidad: movimiento, fuerzas, energía y circuitos.',desc).replace('https://mathunal.com/biblioteca/fisica/','https://mathunal.com/biblioteca/calculo-visual/')
+header=re.sub(r'<meta\b[^>]*(?:property="og:image(?::[^"]*)?"|name="twitter:[^"]*")[^>]*>','',header)
+header=header.replace('<script src="/biblioteca/locale-v1.js" defer></script>','<script src="/biblioteca/calculo-visual/i18n.js?v=1" defer></script><script src="/biblioteca/locale-v1.js" defer></script>')
+header=header.replace('</head>','<meta property="og:image" content="https://mathunal.com/biblioteca/calculo-visual/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MathUNAL · Parcial visual de cálculo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mathunal.com/biblioteca/calculo-visual/og.png"><link rel="stylesheet" href="/biblioteca/calculo-visual/visual.css?v=1"><script defer src="/biblioteca/calculo-visual/math.js?v=1"></script><script defer src="/biblioteca/calculo-visual/app.js?v=1"></script></head>')
+d={}
+def tr(es,en):d[es]=en;return html.escape(es)
+tr(title,'Visual Calculus practice exam | MathUNAL');tr(desc,'Four original calculus problems with dynamic solutions: chain rule, optimization, integrals and limits.')
+body=f'''<main id="contenido" class="wrap cv-wrap"><p class="crumb"><a href="/biblioteca/">Biblioteca nacional</a> / {tr('Parcial visual de Cálculo','Visual Calculus practice exam')}</p>
+<div class="intro cv-intro"><span class="eyebrow">{tr('Cálculo · aprende experimentando','Calculus · learn by experimenting')}</span><h1>{tr('El parcial que puedes mover.','A practice exam you can move.')}</h1><p>{tr('Cambia un signo o un dato, arrastra un punto y comprueba cómo se transforma toda la solución. No memorices el resultado: entiende por qué cambia.','Change a sign or a value, drag a point and see how the entire solution changes. Do not memorize the result: understand why it changes.')}</p><div class="stats"><span><strong>4</strong> {tr('problemas originales','original problems')}</span><span><strong>4</strong> {tr('errores típicos visualizados','common mistakes visualized')}</span><span>{tr('Sin cronómetro · acceso libre','No timer · free access')}</span></div></div>
+<section class="cv-course" aria-label="{tr('Elegir ejercicio','Choose exercise')}"><h2>{tr('Escoge un problema','Choose a problem')}</h2><div id="cv-nav" class="cv-nav">'''
+for i,(key,symbol,es,en,subes,suben) in enumerate([
+ ('chain','f′','Derivadas','Derivatives','Regla de la cadena','Chain rule'),
+ ('optimization','max','Optimización','Optimization','Área máxima','Maximum area'),
+ ('area','∫','Integrales','Integrals','Área con signo','Signed area'),
+ ('limit','lim','Límites','Limits','Hueco o asíntota','Hole or asymptote')
+],1):
+ body+=f'<button type="button" class="cv-topic" data-model="{key}" aria-pressed="{str(i==1).lower()}"><span class="cv-num">{i:02d}</span><span class="cv-symbol" aria-hidden="true">{symbol}</span><span><strong>{tr(es,en)}</strong><small>{tr(subes,suben)}</small></span></button>'
+body+=f'''</div></section><section class="cv-work" id="experimento"><div class="cv-problem-hd"><div><span id="cv-kicker" class="eyebrow"></span><h2 id="cv-title" tabindex="-1"></h2></div><button id="cv-reset" class="cv-button" type="button">{tr('Restablecer datos','Reset values')}</button></div><p id="cv-stem"></p><div id="cv-expression" class="cv-expression"></div>
+<div class="cv-grid"><article class="cv-panel cv-graph-panel"><div class="cv-chart-hd"><h3>{tr('Mira lo que sucede','See what happens')}</h3><span class="cv-live"><span aria-hidden="true"></span>{tr('En vivo','Live')}</span><button type="button" class="cv-pin" id="cv-pin" aria-pressed="true" aria-label="{tr('Fijar la gráfica','Pin the graph')}">{tr('Fijar','Pin')}</button></div><svg id="cv-chart" viewBox="0 0 480 320" role="img" aria-label="{tr('Gráfica interactiva del ejercicio','Interactive problem graph')}"></svg><div id="cv-legend" class="cv-legend"></div><p class="muted cv-drag-tip">{tr('Arrastra el punto naranja o usa los controles.','Drag the orange point or use the controls.')}</p><div id="cv-result" role="status" aria-live="polite" class="cv-result"></div></article>
+<article class="cv-panel cv-controls"><h3>{tr('Manipula el ejercicio','Manipulate the problem')}</h3><p class="muted">{tr('Los datos, la gráfica y todos los pasos se actualizan juntos.','Values, graph and all steps update together.')}</p><div id="cv-inputs"></div><div id="cv-extra"></div><div id="cv-visual" class="cv-visual"></div><button type="button" class="cv-button cv-error-toggle" id="cv-error" aria-pressed="false">{tr('Comparar con el error típico','Compare with common mistake')}</button><p id="cv-hint" class="muted"></p></article></div>
+<div class="cv-solution"><div class="cv-solution-hd"><div><span class="eyebrow">{tr('Solución razonada','Worked solution')}</span><h2>{tr('Paso a paso','Step by step')}</h2></div><span class="meta">(MathUNAL)</span></div><div id="cv-steps" class="cv-steps"></div><div id="cv-mistake" class="cv-mistake" hidden></div></div><div class="cv-next"><button class="cv-button" id="cv-prev" type="button">{tr('Anterior','Previous')}</button><button class="button" id="cv-next" type="button">{tr('Siguiente ejercicio','Next problem')}</button></div></section>
+<section class="university-callout"><h2>{tr('Ahora intenta un parcial sin ayuda','Now try a practice exam without help')}</h2><p>{tr('Estos cuatro problemas son originales y gratuitos. Aquí puedes experimentar; en los simulacros prueba lo que aprendiste de forma independiente.','These four problems are original and free. Experiment here, then test what you learned independently in the practice exams.')}</p><a class="button" href="/#simulacros">{tr('Explorar simulacros','Explore practice exams')}</a></section></main>'''
+# footer from source already closes main, remove our duplicate.
+body=body.removesuffix('</main>')
+(p/'index.html').write_text(header+body+footer)
+(p/'i18n.js').write_text("(function(){'use strict';const extra="+json.dumps(d,ensure_ascii=False,indent=2)+";for(const [k,v] of Object.entries(extra))if(!Object.hasOwn(window.BibliotecaEnglish,k))window.BibliotecaEnglish[k]=v;})();\n")
