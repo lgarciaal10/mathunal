@@ -1,25 +1,27 @@
-# Parcial visual de Cálculo · MathUNAL
+# Parcial interactivo universitario de Cálculo · MathUNAL (V2)
 
-Piloto original de cuatro problemas gratuitos, no parciales oficiales ni contenido Pro. El estudiante modifica datos y signos, observa la transformación geométrica, el resultado y tres pasos razonados que se recalculan. La comparación del error se abre de forma voluntaria y no altera la solución correcta.
+Revisión pedida por Luis el 30/12/2026: sustituir los cuatro modelos introductorios por problemas de nivel universitario diferentes y conservar el diseño original de MathUNAL. El commit anterior `7ccb820103ba1d27632e58785d2816606c21d855` conserva la primera versión; esta revisión no toca main.
 
-1. Derivada: regla de la cadena, tangente verdadera y pendiente errónea por omitir el factor interior. Mover el punto, factor y signo.
-2. Optimización: perímetro fijo y máximo del rectángulo, dimensiones a escala, derivada correcta/incorrecta (−2x frente a +2x).
-3. Integral: recta con orientación modificable, regiones por encima/debajo del eje, integral con signo y área geométrica por tramos.
-4. Límite: cambiar x²−a² a x²+a² cambia un hueco con límite finito por una asíntota vertical. Acercamiento por ambos lados y valores fuera de escala informados textualmente.
+## Cuatro problemas originales, 24 pasos, ocho errores
 
-La gráfica naranja se manipula por ratón o tacto y todos los controles tienen alternativas de teclado. En pantallas móviles de suficiente altura puede fijarse la gráfica mientras se cambian los parámetros; se puede desfijar. Transiciones breves y cancelables por reducción de movimiento. Textos y controles ES/EN, cuatro temas, identidad de Biblioteca. Estado local aislado en `mu-calculo-visual:v1`, sin cuenta, red, telemetría, datos personales, credenciales ni backend.
+1. **Derivación implícita de una cónica rotada:** x² ± kxy + y² = C. Producto, agrupación, despeje, sustitución y forma general de la tangente, incluido el caso vertical. Errores: omitir xy′ y perder el signo al despejar.
+2. **Optimización de una caja sin tapa:** V(x)=x(a−2x)(b−2x). Dominio físico, expansión cúbica, derivada cuadrática, dos raíces, segunda derivada y comparación con extremos. Errores: raíz no admisible y olvidar el factor 2 al derivar.
+3. **Integral racional por fracciones parciales:** comparación de coeficientes, verificación del numerador, primitiva logarítmica y límites superior e inferior. Errores: invertir un coeficiente y olvidar F(0).
+4. **Límite por Taylor y L'Hôpital:** expansión de segundo orden, cancelación, término dominante, comprobación tras cada aplicación y límites laterales. Errores: omitir 2! y aplicar por segunda vez cuando ya no hay indeterminación.
 
-## Reproducibilidad
+Todos los enunciados y desarrollos son originales (MathUNAL), no parciales oficiales ni contenido Pro. Se pueden alterar los parámetros mediante sliders, entradas numéricas y controles de signo; la visualización y el desarrollo se recalculan. Hay arrastre de punto/límite, gráfica fijable en móvil, solución completa o revelación individual de pasos, dos errores seleccionables por modelo, y casos especiales donde un error coincide numéricamente sin validar la regla. No es un CAS ni un sistema de calificación.
 
-`python build_page.py` genera HTML e i18n a partir de la cabecera de Biblioteca; `python verify.py` necesita Node y SymPy. `python generate_og.py` necesita Pillow/fontTools/Brotli y `FONT_PACKAGES` con @fontsource OFL. Chromium: `CHROMIUM=/ruta/chromium AXE=/ruta/axe.min.js FONT_PACKAGES=/ruta/@fontsource node test-browser.cjs`. `WIDTH=320` ejecuta ocho combinaciones; sin WIDTH, 24.
+## Fidelidad al original, no rediseño
 
-## QA
+Referencia inspeccionada: [index.html de main 3cedd0e](https://github.com/lgarciaal10/mathunal/blob/3cedd0e36cdc4c6110df9b0030c549482c3d3c8b/index.html) (blob 537e0e330e53258f7ebc65e94d437b43f10e1625). `original-tokens.css` extrae con ámbito propio los valores exactos de `:root` y los cuatro temas, incl. Azul #060B1E, tarjeta #0E1D3C, elevada #132648, acento #E8632A y botón #C2410C. Usa la cabecera Liquid Glass existente de Biblioteca (sin tocarla), Literata, Space Grotesk, IBM Plex Mono. Adaptación explícita de `.sim-strip`, `.q-card`, `.q-num-badge`, `.qbtn`, `.expl-card`, `.ej-paso` y `.vf-shell .viz-box/.param-row`. No hay nuevos colores de marca. En gris solo se aclaran dos textos puntuales sobre capas para AA: pin activo y título de error; se conservan los tokens originales. Las fórmulas usan **KaTeX 0.16.9**, la misma versión exacta de main, MIT; JS oficial y CSS con fuentes WOFF2 locales (sin CDN). JS SRI coincide con main; el CSS fue reducido solo a URLs WOFF2. Se conserva su LICENSE.
 
-- 1.598 combinaciones de entrada (incluye valores ajustados al perímetro) (544 derivadas, 648 optimización, 374 área, 32 límites); 6.618 comparaciones independientes, más ocho pares de límites simbólicos laterales.
-- 1.952 aserciones en Chromium 158, 24 configuraciones (320/390/1366 × cuatro temas × ES/EN), 16 escaneos axe A/AA sin infracciones. Interfaz real: tecla de flecha, botones de signo, drag táctil CDP y ratón, cambio de idioma, persistencia/reset aislado, fijar/desfijar, comparación de error, cambio en vivo de reduced motion, ausencia de desbordamiento y error JS/asset.
-- Dos pruebas de Biblioteca ya existentes aprobadas. Vista privada combinada: entrada desde hub, enlace traducido, cambio de signo, Discretas y Álgebra aún accesibles, fuentes locales, sin solicitudes externas.
-- No comprobado: Safari/Firefox, móvil físico, lector de pantalla manual, WCAG manual completa, suite raíz completa (checkout parcial), SW/caché, entorno de producción, Auth/Pro/pagos. No es solucionador algebraico general: cuatro modelos paramétricos controlados.
+## QA reproducible
+
+- `python build_page.py` genera HTML y traducciones. `python verify.py`: Node y SymPy. 13.562 combinaciones de entrada (incluye cortes ajustados al dominio); 93.284 comparaciones numéricas independientes, 48 pares de límites laterales simbólicos y seis tangentes verticales.
+- `CHROMIUM=/ruta/chromium AXE=/ruta/axe.min.js FONT_PACKAGES=/ruta/@fontsource node test-browser.cjs`. Chromium 158: 3.898 aserciones finales en 24 configuraciones (320/390/1366 × cuatro temas × ES/EN); 16 escaneos axe A/AA sin infracciones. Verifica la paleta del original y el fondo del botón computados, KaTeX sin errores, todos los modelos y ocho errores, teclado, entrada numérica, arrastre táctil CDP/ratón, fijar/desfijar, modo estudio, revelar pasos, idioma, recarga, reset aislado y movimiento reducido. Las fórmulas que requieren desplazamiento horizontal reciben foco accesible.
+- Dos pruebas existentes de Biblioteca aprobadas. Vista privada: acceso desde hub, cálculo, KaTeX y fuentes locales, navegación a Discretas y Álgebra, sin solicitudes externas. Estado nuevo aislado en `mu-calculo-universitario:v2`, sin cuenta, red de datos, Pro, telemetría, Supabase, pagos ni producción.
+- No probado: suite raíz completa (checkout parcial), móvil físico, Safari/Firefox, lector de pantalla, WCAG manual completa, service worker/caché, autenticación y producción. Se conserva reporte de pruebas y capturas de versión 2.
 
 ## Integración
 
-PR aislado en `/biblioteca/calculo-visual/`, desde main, sin editar Biblioteca existente, raíz, pagos, Supabase, SW, sitemap, ni ramas de Claude. Si Luis aprueba, Claude añade enlace bilingüe al hub tras resolver #43/#44/#45, y luego sitemap/caché. Se puede reutilizar el patrón de cuatro componentes (modelo puro, solución, gráfico y error) en otros temas, sin publicar soluciones Pro. Reversa: cerrar este borrador; tras integración, revertir por PR y retirar enlaces. Nunca fusionar o desplegar main automáticamente.
+Solo `/biblioteca/calculo-visual/`, mismo PR #46 en borrador. Sin modificar root, menú, Biblioteca existente, sitemap, SW, pagos ni Supabase. Claude coordina el enlace bilingüe, sitemap y caché al aprobar los PR. Reversa: volver al commit de primera versión por revert dentro de la rama o cerrar el PR; si llega a integrarse, revertir por PR, nunca resetear main.

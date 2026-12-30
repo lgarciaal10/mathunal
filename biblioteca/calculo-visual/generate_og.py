@@ -14,23 +14,26 @@ x=74+d.textlength('MATH',font=font('literata',900,31));d.text((x,65),'UNAL',font
 d.line((74,132,704,132),fill='#344361',width=2)
 d.text((74,169),'BIBLIOTECA · ACCESO LIBRE',font=font('ibm-plex-mono',500,21),fill=orange)
 d.text((74,222),'Parcial',font=font('literata',900,59),fill=white)
-d.text((74,304),'visual de cálculo',font=font('literata',900,49),fill=white)
-d.text((74,411),'4 problemas · paso a paso',font=font('space-grotesk',500,28),fill=muted)
-d.text((74,454),'Cambia los datos y el signo',font=font('space-grotesk',500,28),fill=muted)
+d.text((74,304),'universitario',font=font('literata',900,49),fill=white)
+d.text((74,411),'4 problemas · 24 pasos',font=font('space-grotesk',500,28),fill=muted)
+d.text((74,454),'8 errores comparables',font=font('space-grotesk',500,28),fill=muted)
 d.rounded_rectangle((746,118,1102,527),radius=22,fill=card,outline='#344361',width=2)
 for x0 in range(780,1090,30):d.line((x0,150,x0,490),fill='#25304C')
 for y0 in range(160,500,30):d.line((770,y0,1080,y0),fill='#25304C')
 d.line((790,410,1070,410),fill=muted,width=2);d.line((840,480,840,165),fill=muted,width=2)
-# f(x)=(2x−2)²; at x=2, y=4, the true slope is 8.
-def point(x,y):return (800+50*x,410-4*y)
-pts=[point(k/20,4*(k/20-1)**2) for k in range(101)]
-d.line(pts,fill=orange,width=6)
-d.line((*point(0,-12),*point(5,28)),fill='#79CBA7',width=4)
-# The omitted inner multiplier gives the incorrect slope 4, through the same point.
-for k in range(0,20,2):
- lo=k/4;hi=(k+1)/4
- d.line((*point(lo,4+4*(lo-2)),*point(hi,4+4*(hi-2))),fill='#FF9D9D',width=4)
-cx,cy=point(2,4);d.ellipse((cx-8,cy-8,cx+8,cy+8),fill=orange)
-d.text((794,486),'Cambia la pendiente',font=font('space-grotesk',500,20),fill=muted)
+# Exact conic x²+xy+y²=7 and tangent through P=(1,2), slope -4/5.
+import math
+def point(x,y):return 926+42*x,323-42*y
+u=math.sqrt(7/1.5);v=math.sqrt(7/.5)
+pts=[]
+for i0 in range(181):
+ t=2*math.pi*i0/180;aa=u*math.cos(t);bb=v*math.sin(t);pts.append(point((aa+bb)/math.sqrt(2),(aa-bb)/math.sqrt(2)))
+d.line(pts,fill=orange,width=5)
+d.line((*point(-2,2-.8*(-3)),*point(3,2-.8*2)),fill='#2DD4BF',width=4)
+for i0 in range(10):
+ lo=-1.5+i0*.45;hi=lo+.22
+ d.line((*point(lo,2-(lo-1)),*point(hi,2-(hi-1))),fill='#F87171',width=4)
+cx,cy=point(1,2);d.ellipse((cx-9,cy-9,cx+9,cy+9),fill=orange)
+d.text((790,484),'Tangente y error',font=font('space-grotesk',500,20),fill=muted)
 d.text((74,540),'mathunal.com/biblioteca/calculo-visual/',font=font('ibm-plex-mono',400,19),fill=muted)
 i.save(Path(__file__).with_name('og.png'),optimize=True)
