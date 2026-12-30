@@ -127,3 +127,44 @@ html[data-theme="gray"] .wk-bad,html[data-theme="gray"] .wk-panel[data-wrong=tru
 .wk-graph-link{display:inline-flex;align-items:center;min-height:44px;color:var(--acc-text);font-size:.85rem;font-weight:600}
 .cv-step>.wk-panel{grid-column:1/-1;margin:.45rem 0 .1rem}
 @media(max-width:480px){.cv-step>.wk-panel{padding:.7rem .6rem}.wk-equation{gap:.25rem}}
+/* In-step equation controls use the same original MathUNAL palette and formula typography.
+   Active parameter pieces are actual editable coefficients, not decorative sliders. */
+.cv-step>.eq-lab{grid-column:1/-1;background:var(--bg2);border:1.5px solid var(--br2);border-left:2px solid var(--acc);border-radius:8px;padding:.63rem .8rem;margin:.26rem 0 .1rem;min-width:0;overflow:visible}
+.eq-lab-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem .8rem;flex-wrap:wrap;margin-bottom:.45rem}
+.eq-kicker{font:700 .72rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-text)}
+.eq-hint{font:500 .76rem "Space Grotesk",sans-serif;color:var(--t3)}
+.eq-lines{display:grid;gap:.25rem}
+.eq-line{display:flex;align-items:center;justify-content:center;gap:.2rem .24rem;flex-wrap:wrap;min-width:0;padding:.2rem 0}
+.eq-symbol{display:inline-flex;align-items:center;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;color:var(--t1);font-size:1.02rem;vertical-align:middle}
+.eq-symbol .katex{font-size:1.08em}
+.eq-power{font-family:Literata,serif;font-size:.8rem;align-self:flex-start;margin:.18rem .16rem 0 -.18rem;color:var(--t1)}
+.eq-token{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:44px;padding:.26rem .48rem;position:relative;border:1.5px solid var(--bra);border-bottom:2.5px solid var(--acc);border-radius:6px;background:var(--adim);color:var(--acc-text);cursor:ew-resize;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:background-color 150ms,border-color 150ms,box-shadow 150ms}
+.eq-token .eq-symbol{color:inherit;overflow:visible;font-size:1.01rem;font-weight:600}
+.eq-token[data-kind="sign"]{cursor:pointer;min-width:44px}
+.eq-token:hover,.eq-token[aria-expanded="true"]{background:var(--card2);border-color:var(--acc-text);box-shadow:0 0 0 1px var(--bra)}
+.eq-token:focus-visible,.eq-editor :is(button,input,select):focus-visible{outline:2px solid var(--acc-text);outline-offset:3px}
+.eq-editor{background:var(--card);border:1.5px solid var(--br2);border-radius:8px;padding:.65rem .75rem;margin:.55rem 0 .3rem}
+.eq-editor-label{display:block;color:var(--t1);font-size:.82rem;font-weight:700;margin-bottom:.3rem}
+.eq-editor-row{display:flex;gap:.42rem;align-items:center;flex-wrap:wrap}
+.eq-editor-row .eq-value{min-width:80px;max-width:160px;flex:1 1 92px;height:44px;text-align:center;background:var(--card2);color:var(--t1);border:2px solid var(--br2);border-radius:6px;font:600 .93rem "IBM Plex Mono",monospace;padding:5px 7px}
+.eq-editor-row input::-webkit-inner-spin-button,.eq-editor-row input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.eq-adjust,.eq-done{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:.4rem .7rem;border:2px solid var(--br2);border-radius:7px;background:var(--lay2);color:var(--t1);font:600 .9rem "Space Grotesk",sans-serif;cursor:pointer}
+.eq-done{background:var(--acc-btn);border-color:var(--acc-btn);color:white}
+.eq-adjust:disabled{opacity:.45;cursor:default}
+.eq-editor .eq-editor-range,.eq-lab .eq-note{font-size:.79rem;color:var(--t3);margin:.4rem 0 0;line-height:1.4}
+.eq-result{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.38rem .6rem;border-top:1px solid var(--br);margin-top:.5rem;padding-top:.4rem;color:var(--grn)}
+.eq-result .eq-symbol{color:var(--grn);font-size:.98rem}
+.eq-result-label{font:600 .76rem "IBM Plex Mono",monospace;color:var(--t3);text-transform:uppercase;letter-spacing:.03em}
+.eq-live-status{font:500 .78rem "Space Grotesk",sans-serif;color:var(--t3);margin:0 0 .5rem;min-height:0}
+.eq-live-status:empty{display:none}
+html[data-theme="gray"] .eq-token{color:#FFD5BE}
+html[data-theme="gray"] .eq-result .eq-symbol{color:#83F1D9}
+@media(max-width:480px){.cv-step>.eq-lab{padding:.55rem .48rem}.eq-line{gap:.16rem .2rem}.eq-symbol .katex{font-size:.99em}.eq-token{padding:.23rem .34rem;min-width:44px}.eq-editor{padding:.5rem}.eq-editor-row{gap:.3rem}.eq-editor-row .eq-value{flex:1 1 65px;min-width:62px}.eq-done{flex:1 1 100%}.eq-result{justify-content:flex-start}.eq-lab-head{gap:.2rem}.eq-hint{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){.eq-token{transition:none!important}}
+.eq-comparison{background:var(--lay1);border:1px solid var(--br2);border-radius:7px;padding:.4rem .55rem;margin-top:.5rem;display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .55rem;min-width:0}
+.eq-comparison-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex:1 1 100%}
+.eq-change{font:600 .78rem "IBM Plex Mono",monospace;color:var(--acc-text);overflow-wrap:anywhere}
+.eq-undo{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.2rem .6rem;border:1.5px solid var(--br2);border-radius:6px;background:var(--card2);color:var(--t1);font:600 .8rem "Space Grotesk",sans-serif;cursor:pointer}
+.eq-before-label{font:500 .74rem "IBM Plex Mono",monospace;color:var(--t3);text-transform:uppercase}
+.eq-comparison>.eq-symbol{color:var(--t2);font-size:.85rem}
+html[data-theme="gray"] .eq-change{color:#FFD5BE}

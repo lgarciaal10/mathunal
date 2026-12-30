@@ -40,6 +40,7 @@
   "Restablecer datos": "Reset values",
   "Resolver sin ver los pasos": "Solve without seeing steps",
   "Ir al paso manipulable": "Go to interactive step",
+  "Editar ecuaciones en vivo": "Edit live equations",
   "Visualización interactiva": "Interactive visualization",
   "En vivo": "Live",
   "Fijar la gráfica": "Pin the graph",
