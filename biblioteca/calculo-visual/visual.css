@@ -96,3 +96,34 @@ html[data-theme="gray"] .cv-wrap .cv-mistake h3{color:#FFB7B7}
 @media(max-width:480px){.cv-blocks{width:100%}.cv-blocks button{padding:.35rem .45rem;font-size:.77rem}}
 .cv-key.negative::before{border-color:var(--bad);border-top-style:solid}
 .cv-math[data-overflow-label]::after{content:attr(data-overflow-label);position:sticky;left:0;display:block;width:max-content;max-width:100%;font:500 .72rem "Space Grotesk",sans-serif;color:var(--t3);padding:.2rem 0 0}
+/* Inline equation manipulation: original MathUNAL card/ink tokens, no separate brand. */
+.wk-panel{margin:.9rem 0 .2rem;border:2px solid var(--bra);border-radius:11px;background:var(--card);padding:.75rem .8rem;min-width:0;overflow:visible}
+.wk-head{display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap;border-bottom:1px solid var(--br);padding:0 0 .48rem;margin-bottom:.55rem}
+.wk-tag{font:700 .74rem "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--acc-text)}
+.wk-meta{font:500 .72rem "IBM Plex Mono",monospace;color:var(--t3)}
+.wk-panel .wk-hint,.wk-panel .wk-note{font-size:.91rem;color:var(--t2);margin:.4rem 0;line-height:1.5}
+.wk-equation{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:stretch;gap:.35rem;margin:.7rem 0}
+.wk-side{display:flex;align-items:center;justify-content:center;gap:.4rem;flex-wrap:wrap;border:2px solid var(--br2);background:var(--bg2);border-radius:8px;padding:.55rem;min-width:0;min-height:76px;position:relative}
+.wk-drop{border:2px dashed var(--bra);background:var(--adim)}
+.wk-hot{border-color:var(--acc-text);box-shadow:0 0 0 2px var(--aglow)}
+.wk-equals{display:grid;place-content:center;font:700 1.2rem "IBM Plex Mono",monospace;color:var(--t1)}
+.wk-edit-equation{display:flex;align-items:center;justify-content:center;gap:.45rem;flex-wrap:wrap;padding:.6rem .45rem;background:var(--bg2);border:2px solid var(--br2);border-radius:8px;margin:.7rem 0;min-width:0}
+.wk-math{display:inline-flex;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;color:var(--t1);font-size:1.04rem;vertical-align:middle}
+.wk-math .katex{font-size:1.02em}
+.wk-chip{display:inline-flex;align-items:center;justify-content:center;position:relative;border:2px solid var(--bra);border-radius:8px;background:var(--card2);min-height:48px;max-width:100%;padding:.42rem .55rem;cursor:pointer;touch-action:none;color:var(--acc-text);user-select:none;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:1;font:600 1rem "Space Grotesk",sans-serif}
+.wk-chip .wk-math{color:var(--acc-text);overflow:visible}
+.wk-chip[aria-pressed=true],.wk-panel[data-wrong=true] .wk-chip{border-color:var(--bad);color:var(--bad)}
+.wk-panel[data-wrong=true] .wk-chip .wk-math{color:var(--bad)}
+.wk-chip:is(:hover,:focus-visible){border-color:var(--acc-text)}
+.wk-chip.wk-dragging{z-index:8;cursor:grabbing;box-shadow:0 10px 25px rgba(0,0,0,.4);pointer-events:auto}
+.wk-equation .wk-chip{cursor:grab}
+.wk-actions{display:flex;gap:.4rem;flex-wrap:wrap;margin:.55rem 0}.wk-actions button{min-height:44px;max-width:100%}
+.wk-trace{border-left:3px solid var(--bra);padding:.65rem .7rem;margin-top:.65rem;background:var(--lay1);border-radius:0 7px 7px 0;min-width:0}
+.wk-panel[data-wrong=true] .wk-trace{border-color:var(--bad)}
+.wk-trace h3{font-size:.9rem;color:var(--t1);margin:.4rem 0 .25rem}
+.wk-good{font-size:.85rem;color:var(--grn)}.wk-bad{font-size:.85rem;color:var(--bad)}
+html[data-theme="gray"] .wk-bad,html[data-theme="gray"] .wk-panel[data-wrong=true] .wk-chip .wk-math{color:#FFB7B7}
+@media(max-width:480px){.wk-panel{padding:.6rem .5rem;margin:.75rem -.1rem .2rem}.wk-equation{grid-template-columns:minmax(0,1fr);gap:.2rem}.wk-side{min-height:66px;padding:.5rem}.wk-equals{min-height:24px}.wk-chip{font-size:.92rem;padding:.38rem .45rem}.wk-math .katex{font-size:1em}.wk-panel .wk-hint,.wk-panel .wk-note{font-size:.86rem}.cv-blocks{flex-wrap:wrap}.cv-blocks button{flex:1 1 30%;min-width:0}}
+.wk-graph-link{display:inline-flex;align-items:center;min-height:44px;color:var(--acc-text);font-size:.85rem;font-weight:600}
+.cv-step>.wk-panel{grid-column:1/-1;margin:.45rem 0 .1rem}
+@media(max-width:480px){.cv-step>.wk-panel{padding:.7rem .6rem}.wk-equation{gap:.25rem}}

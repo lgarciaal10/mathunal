@@ -9,7 +9,9 @@ const descriptors={
  parts:{defaults:{a:1,b:1,s:1,l:3},limits:{a:[.5,2,.5],b:[.5,2,.5],s:[-1,1,2],l:[.5,4,.5]}},
  improper:{defaults:{m:2,n:1,s:1,p:2,cut:2},limits:{m:[1,3,1],n:[1,3,1],s:[-1,1,2],p:[.5,4,.5],cut:[0,5,1]}},
  ode:{defaults:{k:1,b:-1,c:2,y0:1,t:2},limits:{k:[.5,2,.5],b:[-3,2,.5],c:[1,4,1],y0:[-2,3,1],t:[0,4,.25]}},
- lagrange:{defaults:{a:3,b:1,s:1,c:2,r:2,theta:30},limits:{a:[1,4,1],b:[1,4,1],s:[-1,1,2],c:[-3,3,1],r:[1,3,1],theta:[0,360,10]}}
+ lagrange:{defaults:{a:3,b:1,s:1,c:2,r:2,theta:30},limits:{a:[1,4,1],b:[1,4,1],s:[-1,1,2],c:[-3,3,1],r:[1,3,1],theta:[0,360,10]}},
+ ode2:{defaults:{r:1,b:1,c:2,y0:1,v0:0,t:2},limits:{r:[-1,1,.5],b:[-2,2,.5],c:[1,3,1],y0:[-1,2,1],v0:[-1,2,1],t:[0,3,.25]}},
+ rational:{defaults:{a:1,d:2,m:2,n:1,s:1,l:2},limits:{a:[1,3,1],d:[1,3,1],m:[1,3,1],n:[1,3,1],s:[-1,1,2],l:[.5,3,.5]}}
 };
 const STEPS=[.2,.05,.01,.001];
 function clean(id,raw){const t=descriptors[id];if(!t)throw Error('model');const r={...t.defaults};for(const [k,[lo,hi,step]] of Object.entries(t.limits)){const v=raw?.[k];if(typeof v==='number'&&Number.isFinite(v))r[k]=Math.max(lo,Math.min(hi,Math.round((v-lo)/step)*step+lo));}if(id==='box')r.x=Math.min(r.x,Math.min(r.a,r.b)/2);return r}
@@ -46,5 +48,13 @@ function lagValue(a,q,c,r,theta){const t=theta*Math.PI/180,u=Math.cos(t),v=Math.
 function lagrange(raw){const{a,b,s,c,r,theta}=clean('lagrange',raw),q=s*b,D=(a-q)**2+c*c,delta=Math.sqrt(D),max=(a+q+delta)/2,min=(a+q-delta)/2,degenerate=D===0,ang=degenerate?null:((Math.atan2(c,a-q)*90/Math.PI)%360+360)%360,badD=(a-q)**2-c*c;
  return{a,b,s,c,r,theta,q,D,degenerate,max,min,maxValue:r*r*max,minValue:r*r*min,angleMax:ang,angleMin:ang===null?null:(ang+90)%360,value:lagValue(a,q,c,r,theta),wrongMax:r*r*Math.max(a,q),wrongMin:r*r*Math.min(a,q),badD,wrongDetMax:badD<0?null:r*r*(a+q+Math.sqrt(badD))/2,wrongDetMin:badD<0?null:r*r*(a+q-Math.sqrt(badD))/2};
 }
-const api={descriptors,STEPS,CUTS,clean,implicit,box,fractions,taylor,taylorValue,parts,powerIntegral,improper,improperValue,phi,ode,odeValue,lagrange,lagValue};root.MUCalcVisualMath=api;if(typeof module!=='undefined')module.exports=api;
+/* Second-order repeated-root operator, and repeated-pole rational integral. */
+function psi(d,t){if(d===0)return t*t/2;return expRemainder(d*t)/(d*d)}
+function ode2Value(r,b,c,y0,v0,t){return Math.exp(r*t)*(y0+(v0-r*y0)*t+c*psi(b-r,t))}
+function ode2(raw){const{r,b,c,y0,v0,t}=clean('ode2',raw),d=b-r,u1=v0-r*y0,u2=c*psi(d,t),factor=Math.exp(r*t),value=ode2Value(r,b,c,y0,v0,t),badPower=factor*(y0+u1*t+(d===0?0:c*expRemainder(d*t)));
+ return {r,b,c,y0,v0,t,d,resonant:d===0,u1,u2,value,derivative:r*value+factor*(u1+c*phi(d,t)),wrongPower:badPower,wrongInitial:factor*(y0+v0*t+u2),residualWrong:d===0?0:c*d*d*Math.exp(b*t)};
+}
+function rationalValue(a,b,m,q,L){const d=b-a,B=(q-m*a)/d,C=(q-m*b)/(d*d),A=-C,la=Math.log((L+a)/a),lb=Math.log((L+b)/b),rep=1/a-1/(L+a);return {A,B,C,la,lb,rep,value:A*la+B*rep+C*lb}}
+function rational(raw){const{a,d,m,n,s,l}=clean('rational',raw),b=a+d,q=s*n,z=rationalValue(a,b,m,q,l);return {a,b,d,m,n,s,q,l,...z,wrongPower:z.A*z.la-z.B*z.rep+z.C*z.lb,wrongCoefficient:z.A*z.la+z.B*z.rep-z.C*z.lb}}
+const api={descriptors,STEPS,CUTS,clean,implicit,box,fractions,taylor,taylorValue,parts,powerIntegral,improper,improperValue,phi,ode,odeValue,lagrange,lagValue,psi,ode2,ode2Value,rational,rationalValue};root.MUCalcVisualMath=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
