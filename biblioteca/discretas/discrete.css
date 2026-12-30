@@ -1,0 +1,57 @@
+/* Biblioteca tokens: no change to shared header, theme, fonts or layout. */
+.discrete-topics{display:grid;gap:12px}
+.discrete-topic{border:1px solid var(--bib-cardborder);border-radius:12px;background:var(--bib-card);overflow-wrap:anywhere}
+.discrete-topic summary{display:flex;align-items:baseline;gap:12px;padding:14px 16px;cursor:pointer;min-height:48px;color:var(--bib-text);font-weight:700;list-style:none}
+.discrete-topic summary::-webkit-details-marker{display:none}
+.discrete-topic summary::before{content:'+';color:var(--bib-accent);font-family:'IBM Plex Mono',monospace}
+.discrete-topic[open] summary::before{content:'−'}
+.discrete-topic .lesson-body{padding:0 16px 16px}
+.discrete-topic h3{margin:1em 0 .35em;font-size:1.05rem}
+.discrete-topic .goal{color:var(--bib-secondary);font-size:.93rem;margin:0 0 .7em}
+.discrete-topic .warning{padding:.65em .85em;border-left:3px solid var(--bib-accent);background:var(--bib-overlay)}
+.discrete-topic .lesson-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.discrete-card{padding:clamp(12px,3vw,24px);background:var(--bib-card);border:1px solid var(--bib-cardborder);border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.discrete-card h3{margin-top:0}
+.discrete-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.discrete-actions button,.discrete-actions a,.discrete-topic button,.discrete-lab button{min-height:44px;font:inherit;font-weight:600;cursor:pointer;border-radius:8px}
+.discrete-alt{padding:8px 13px;color:var(--bib-text);background:var(--bib-overlay);border:1px solid var(--bib-control)}
+.discrete-alt:hover{border-color:var(--bib-accent)}
+.discrete-card button:disabled{opacity:.55;cursor:not-allowed}
+.discrete-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}
+.discrete-controls label{display:grid;gap:4px;min-width:0;max-width:100%;color:var(--bib-secondary)}
+.discrete-controls select,.discrete-controls input[type=number]{min-height:44px;border:1px solid var(--bib-control);border-radius:8px;background:var(--bib-bg);color:var(--bib-text);font:inherit;padding:8px;max-width:100%}
+.discrete-progress{width:100%;height:12px;accent-color:var(--bib-accent);margin:8px 0}
+.discrete-stats{display:flex;gap:8px;flex-wrap:wrap;font-size:.88rem;color:var(--bib-secondary);margin:0}
+.discrete-question fieldset{border:0;margin:0;padding:0;min-width:0}
+.discrete-question legend{font-size:1.1rem;font-weight:700;max-width:100%;padding:0}
+.discrete-option{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--bib-control);background:var(--bib-bg);border-radius:8px;min-height:48px;margin:8px 0;cursor:pointer;overflow-wrap:anywhere}
+.discrete-option input{accent-color:var(--bib-accent);flex-shrink:0}
+.discrete-option:has(input:checked){border-color:var(--bib-accent);box-shadow:inset 0 0 0 1px var(--bib-accent)}
+.discrete-feedback{border-left:3px solid var(--bib-accent);padding:10px 12px;margin:12px 0;background:var(--bib-overlay)}
+.discrete-feedback.good{border-color:var(--bib-ok)}
+.discrete-feedback ol{padding-left:22px;margin:.4em 0}
+.discrete-feedback li{margin:.45em 0}
+.discrete-labs{display:grid;gap:14px}
+.discrete-lab{scroll-margin-top:100px}
+.discrete-table{width:100%;border-collapse:collapse;text-align:center;margin-top:12px;table-layout:fixed}
+.discrete-table td,.discrete-table th{padding:7px 3px;border:1px solid var(--bib-cardborder);color:var(--bib-text);overflow-wrap:anywhere}
+.discrete-table td.false-cell{font-weight:700;background:var(--bib-bg)}
+.discrete-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.discrete-set{border:1px solid var(--bib-control);border-radius:8px;padding:10px;min-width:0}
+.discrete-set legend{padding:0 4px;font-weight:600}
+.discrete-toggle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.discrete-set label{display:flex;gap:4px;min-height:44px;align-items:center;justify-content:center;background:var(--bib-bg);border:1px solid var(--bib-cardborder);border-radius:6px}
+.discrete-set label:has(input:checked){border-color:var(--bib-accent)}
+.discrete-set input{accent-color:var(--bib-accent)}
+.discrete-lab output{display:block;padding:.8em;border-left:3px solid var(--bib-accent);background:var(--bib-bg);font-family:'IBM Plex Mono',monospace;margin-top:12px}
+.discrete-lab output div{overflow-wrap:anywhere}
+.discrete-number{font-family:'IBM Plex Mono',monospace;font-size:1.4rem;font-weight:700}
+#practiceStatus{min-height:1.5em}
+@media(max-width:420px){.discrete-split{grid-template-columns:1fr}.discrete-actions>*{max-width:100%}.discrete-controls label{flex:1 1 120px}}
+@media(prefers-reduced-motion:no-preference){
+ .discrete-option,.discrete-alt,.discrete-set label{transition:border-color 150ms ease,background-color 150ms ease,box-shadow 150ms ease}
+ .discrete-enter{animation:discrete-in 210ms cubic-bezier(.2,.8,.2,1) both}
+ main button:not(:disabled):active{scale:.985}
+ @keyframes discrete-in{from{opacity:.76;translate:0 4px}to{opacity:1;translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){.discrete-enter{animation:none!important}html{scroll-behavior:auto!important}}

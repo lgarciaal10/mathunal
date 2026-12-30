@@ -1,17 +1,17 @@
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
 const base=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(base,f),'utf8');
-const routes=['','fisica/','estadistica/','quimica/','materiales/','universidades/','herramientas/'];
+const routes=['','fisica/','estadistica/','quimica/','materiales/','universidades/','herramientas/','discretas/'];
 function setup(route){
  const html=read(route+'index.html');
  const dom=new JSDOM(html,{url:'https://mathunal.test/biblioteca/'+route,runScripts:'outside-only'}),w=dom.window,d=w.document;
  w.localStorage.setItem('mu-lang','en');w.localStorage.setItem('mu-theme','gray');
- for(const file of ['preferences-v1.js','i18n-v1.js','locale-v1.js'])w.eval(read(file));
+ for(const file of ['preferences-v1.js','i18n-v1.js'])w.eval(read(file));if(route===''||route==='discretas/')w.eval(read('discretas/i18n.js'));w.eval(read('locale-v1.js'));
  return {dom,w,d};
 }
 (async()=>{
 for(const route of routes){
  const {dom,w,d}=setup(route);
- assert.equal(d.documentElement.lang,'en');assert.equal(d.documentElement.dataset.theme,'gray');
+ assert.equal(d.documentElement.lang,'en');assert.equal(d.documentElement.dataset.theme,'gray');assert.equal(d.querySelector('#bib-theme').getAttribute('aria-label'),'Theme');
  assert.equal(d.querySelector('.skip').textContent,'Skip to content');assert.equal(d.querySelector('.subnav').getAttribute('aria-label'),'Library');assert.equal(d.querySelector('meta[property="og:locale"]').content,'en_US');
  const links=[...d.querySelectorAll('a[href]')].map(x=>x.getAttribute('href'));const en=d.querySelector('h1').textContent;
  w.BibliotecaLocale.setLang('es');assert.equal(d.documentElement.lang,'es');assert.equal(w.localStorage.getItem('mu-lang'),'es');assert.notEqual(d.querySelector('h1').textContent,en);assert.deepEqual([...d.querySelectorAll('a[href]')].map(x=>x.getAttribute('href')),links);
