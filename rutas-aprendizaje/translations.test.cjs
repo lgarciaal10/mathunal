@@ -26,7 +26,7 @@ test('SEO canónica, Open Graph y versión vigente de todos los recursos propios
  const d=new JSDOM(html).window.document;assert.equal(d.querySelector('link[rel=canonical]').href,'https://mathunal.com/rutas-aprendizaje/');assert.equal(d.querySelector('meta[property="og:url"]').content,'https://mathunal.com/rutas-aprendizaje/');
  for(const p of ['title','description','type','locale'])assert.ok(d.querySelector('meta[property="og:'+p+'"]').content);
  const assets=[...d.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.getAttribute('src')||x.getAttribute('href')).filter(x=>x.startsWith('./'));
- assert.equal(assets.length,7);for(const asset of assets){const versions={'./hub.css':3,'./identity.css':1,'./bank.js':2,'./bank-en.js':2,'./i18n.js':4,'./planner-core.js':1,'./hub.js':4};const name=asset.split('?')[0];assert.equal(asset,name+'?v='+versions[name]);assert.ok(fs.existsSync(path.join(__dirname,asset.split('?')[0])))}
+ assert.equal(assets.length,7);for(const asset of assets){const versions={'./hub.css':3,'./identity.css':2,'./bank.js':2,'./bank-en.js':2,'./i18n.js':4,'./planner-core.js':1,'./hub.js':4};const name=asset.split('?')[0];assert.equal(asset,name+'?v='+versions[name]);assert.ok(fs.existsSync(path.join(__dirname,asset.split('?')[0])))}
 });
 test('84 claves, 28 rutas y cuatro fuentes en inglés, sin cambios en estructura ni índices',()=>{
  const ids=bank.routes.flatMap(r=>r.questions.map(q=>q.id));assert.deepEqual(Object.keys(en.questions).sort(),ids.sort());assert.deepEqual(Object.keys(en.routes).sort(),bank.routes.map(r=>r.id).sort());assert.equal(en.sources.length,bank.sources.length);
