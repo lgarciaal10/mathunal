@@ -233,3 +233,34 @@ html[data-theme="gray"] .al-piece[aria-pressed="true"],html[data-theme="gray"] .
 .al-droptargets{display:flex;align-items:center;justify-content:space-between;gap:.2rem;height:0;visibility:hidden;overflow:hidden}
 .al-active .al-droptargets{height:auto;visibility:visible;overflow:visible;padding:.2rem 0}
 .al-droptargets .al-side-target{position:static;transform:none;min-height:44px;white-space:normal;padding:.1rem .35rem;font-size:.72rem}
+/* Before/after: full equations, independently calculated values and residual.
+   The result is always visible; the detailed comparison opens after a move. */
+.al-verify{min-width:0;margin:.5rem 0 .65rem}
+.al-result-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding:.55rem .65rem;background:var(--lay1);border:1.5px solid var(--br2);border-radius:7px}
+.al-result-summary{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .65rem;min-width:0}
+.al-live-answer{color:var(--grn);font:600 1rem "Space Grotesk",sans-serif;min-width:0;overflow-wrap:anywhere}
+.al-live-answer .al-tex{font-size:1.13rem}
+.al-compare-toggle{min-height:44px;color:var(--acc-text)!important;border:1.5px solid var(--bra)!important;background:var(--adim)!important;font-weight:700}
+.al-compare-content{margin-top:.5rem;border:1px solid var(--br2);border-radius:8px;background:var(--lay1);padding:.55rem .65rem;min-width:0}
+.al-compare-content[hidden]{display:none!important}
+.al-check-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3rem .6rem}
+.al-check-state{font:700 .84rem "Space Grotesk",sans-serif;color:var(--grn)}
+.al-check-state[data-ok="false"]{color:var(--acc-text)}
+.al-baseline{min-height:44px;font-size:.77rem!important}
+.al-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.5rem}
+.al-result-card{background:var(--bg2);border:1px solid var(--br2);border-radius:7px;padding:.55rem .6rem;min-width:0}
+.al-result-card h4{font:700 .82rem "Space Grotesk",sans-serif;color:var(--t2);margin:0 0 .25rem}
+.al-compare-formula{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.5rem .1rem;min-height:44px;color:var(--t1)}
+.al-compare-formula .al-tex{display:inline-block;max-width:none;font-size:1.06rem;white-space:nowrap}
+.al-compare-formula:focus-visible,.al-compare-toggle:focus-visible,.al-baseline:focus-visible{outline:2px solid var(--acc-text);outline-offset:2px}
+.al-solved{padding:.35rem 0;color:var(--grn);font-size:.92rem;font-weight:600;overflow-wrap:anywhere}
+.al-solved .al-tex{font-size:1.1rem}
+.al-substitution{margin:.2rem 0 0;font-size:.77rem;color:var(--t2)}
+.al-substitution>div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.1rem .4rem;padding:.2rem 0;border-top:1px solid var(--br)}
+.al-substitution dt,.al-substitution dd{margin:0;overflow-wrap:anywhere}
+.al-substitution dd{font-family:"IBM Plex Mono",monospace;color:var(--t1)}
+.al-difference{display:flex;justify-content:space-between;align-items:center;gap:.3rem .6rem;flex-wrap:wrap;border-top:1px solid var(--br2);margin-top:.5rem;padding-top:.5rem}
+.al-difference strong{font:700 1.1rem "IBM Plex Mono",monospace;color:var(--grn)}
+html[data-theme="gray"] :is(.al-live-answer,.al-solved,.al-check-state[data-ok="true"],.al-difference strong){color:#83F1D9}
+html[data-theme="gray"] .al-compare-toggle{color:#FFD5BE!important}
+@media(max-width:620px){.al-result-grid{grid-template-columns:minmax(0,1fr)}.al-result-head,.al-result-card,.al-compare-content{padding:.5rem .45rem}.al-compare-toggle{width:100%;white-space:normal}.al-substitution{font-size:.75rem}}
