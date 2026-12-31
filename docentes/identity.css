@@ -54,7 +54,7 @@ html[data-theme="gray"]{
   /* Superficies oscurecidas (auditoria a11y 2026-10): con las anteriores (#3C3C46..#585864) t2/t3/acentos
      quedaban < 4.5:1 sobre --card/--card2. Con estas, t1 10.5 · t2 5.3 · t3 4.55 · acc2 4.9 · grn 5.9 · yel 6.6. */
   --mu27-bg:#292930;--mu27-bg2:#2F2F36;--mu27-card:#35353D;--mu27-card2:#3C3C44;
-  --mu27-t1:#FAFAFC;--mu27-t2:#B4B4C2;--mu27-t3:#A6A6B5;
+  --mu27-t1:#FAFAFC;--mu27-t2:#C6C6D2;--mu27-t3:#BABAC8;
   --mu27-br:rgba(255,255,255,.15);
   --mu27-lay1:rgba(255,255,255,.07);--mu27-lay2:rgba(255,255,255,.10);--mu27-lay3:rgba(255,255,255,.14);--mu27-lay4:rgba(255,255,255,.19);
   --mu27-br2:rgba(255,255,255,.22);
@@ -107,7 +107,7 @@ html[data-theme="light"]{
   --mu27-acc:#A63A08;
   --mu27-acc2:#FF7A3D;
   --mu27-adim:rgba(200,70,10,.08);
-  --mu27-grn:#0B7C72;--mu27-red:#DC2626;--mu27-yel:#B45309;
+  --mu27-grn:#0A746B;--mu27-red:#DC2626;--mu27-yel:#B45309;
   /* --ok/--bad/--warn en tema claro: mismo verde/rojo/ambar "puro" que en oscuro
      pero oscurecidos lo suficiente para pasar WCAG AA (>=4.5:1) contra --bg
      #F5F7FC. Verificado: ok 4.68 · bad 5.54 · warn 4.69. */
@@ -212,3 +212,38 @@ body.mu27-unified .mu27-sitehead summary:focus-visible{outline:2px solid var(--m
 @media(max-width:480px){.switcher button{white-space:normal!important}.mu27-sitehead .mu27-pop{right:0;width:min(280px,calc(100vw - 32px))}.mu27-sitehead .mu27-menu-pop{right:-48px}.panel-head{flex-wrap:wrap}.badge{white-space:normal;overflow-wrap:anywhere}.params{grid-template-columns:minmax(0,1fr)}}
 /* Same highlight as the original button motif, with the accessible orange base. */
 body.mu27-unified main button.primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.09) 0%,transparent 50%);pointer-events:none}
+
+/* Fidelity contract: current main 3cedd0e (index.html .wrap/.section-pad,
+   .sec-split, .sec-label final, h2 + .sec-split-l h2, .mc, .btn-a/.btn-o,
+   .qbtn, .calc-inp). Preserve module grids, functional controls and content. */
+body.mu27-unified main{max-width:1264px;padding:4.5rem 2rem 3rem}
+body.mu27-unified main .intro{text-align:left;margin:0 0 1.5rem}
+body.mu27-unified .intro .sec-split{display:flex;align-items:center;justify-content:space-between;gap:2.5rem;margin-bottom:1.5rem}
+body.mu27-unified .intro .sec-split-l{flex-shrink:0;max-width:440px}
+body.mu27-unified .intro .sec-split-l h1{font:900 clamp(1.8rem,3.5vw,2.5rem)/1.1 'Literata',Georgia,serif;letter-spacing:-1px;color:var(--mu27-t1);margin:0 0 1.1rem;text-wrap:balance}
+body.mu27-unified .intro .sec-split-l h1 span{font:inherit;color:inherit}
+body.mu27-unified .intro .sec-split-l .eyebrow{color:var(--mu27-acc);font:700 .72rem/1.5 'Space Grotesk',sans-serif;letter-spacing:.12em;margin-bottom:.8rem}
+html[data-theme=gray] body.mu27-unified .intro .sec-split-l .eyebrow{color:var(--mu27-acc-text)}
+body.mu27-unified .intro .sec-split-r{font:400 1.02rem/1.75 'Space Grotesk',sans-serif;color:var(--mu27-t2);max-width:480px;margin:0}
+body.mu27-unified main :is(.today-card,.history-panel,.panel:not(#teacher):not(#practice):not(#contribution),.topic-suggestion){background:var(--mu27-card);border:2px solid var(--mu27-br2);border-radius:var(--mu27-radius);box-shadow:var(--mu27-shadow-card)}
+body.mu27-unified main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){min-width:0;background:var(--mu27-bg2);border:2px solid var(--mu27-br);border-radius:8px;color:var(--mu27-t1);font-family:'Space Grotesk',system-ui,sans-serif;transition:border-color .18s}
+body.mu27-unified main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):focus{border-color:var(--mu27-bra)}
+body.mu27-unified main :is(button.primary,a.primary,button.btn-primary,a.btn-primary){min-height:44px;max-width:100%;border:0;border-radius:var(--mu27-radius);font-family:'Space Grotesk',system-ui,sans-serif;font-size:1.02rem;font-weight:700;box-shadow:0 4px 24px rgba(232,99,42,.3),0 0 0 1px rgba(255,255,255,.06) inset;transition:transform .12s ease,filter .2s,background .2s,box-shadow .2s,border-color .2s}
+body.mu27-unified main :is(button.primary,a.primary,button.btn-primary,a.btn-primary)::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15) 0%,transparent 50%);pointer-events:none}
+body.mu27-unified main :is(button.primary,a.primary,button.btn-primary,a.btn-primary):hover:not(:disabled){box-shadow:0 8px 32px rgba(232,99,42,.4),0 0 0 1px rgba(255,255,255,.1) inset}
+body.mu27-unified main :is(button.secondary,button.quiet,button.ghost,button.subtle,a.secondary){min-height:44px;background:var(--mu27-lay2);color:var(--mu27-t1);border-radius:var(--mu27-radius);border:1.3px solid var(--mu27-br2);font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;transition:transform .12s ease,filter .2s,background .2s,box-shadow .2s,border-color .2s}
+body.mu27-unified main :is(button.secondary,button.quiet,button.ghost,button.subtle,a.secondary):hover:not(:disabled){background:var(--mu27-lay3);border-color:var(--mu27-br2)}
+body.mu27-unified main :is(.section-nav,.switcher,.segmented) button{min-height:44px;border-radius:9px;font-family:'Space Grotesk',system-ui,sans-serif;transition:background .18s,border-color .18s,color .18s}
+body.mu27-unified main :is(.section-nav,.switcher,.segmented) button[aria-pressed=true]{color:var(--mu27-acc-text);border-color:var(--mu27-bra);background:var(--mu27-adim)}
+@media(max-width:900px){body.mu27-unified .intro .sec-split{flex-direction:column;align-items:flex-start;gap:1rem}body.mu27-unified .intro :is(.sec-split-l,.sec-split-r){max-width:100%}}
+@media(max-width:760px){body.mu27-unified main{padding:3.5rem 1.5rem 3rem}body.mu27-unified .intro .sec-split{gap:.8rem}}
+/* Compact field and actions at 320–390 preserve minimum touch target and layout. */
+@media(max-width:480px){body.mu27-unified main{padding-inline:1rem}body.mu27-unified main :is(button.primary,button.secondary,button.subtle){font-size:1rem;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){body.mu27-unified main :is(button,input,select,textarea){transition:none!important}body.mu27-unified main :is(button.primary,a.primary,button.btn-primary,a.btn-primary):hover:not(:disabled){transform:none}}
+
+/* Keep the worksheet workflow and its print layout; only visual surfaces. */
+body.mu27-unified .intro .intro-meta{justify-content:flex-start;gap:.4rem;margin:.6rem 0 0;color:var(--mu27-t3)}
+body.mu27-unified .intro .intro-meta span{font:500 .72rem/1.5 'IBM Plex Mono',monospace;color:var(--mu27-t3);background:var(--mu27-lay1);border:2px solid var(--mu27-br);border-radius:5px;padding:.15rem .5rem}
+body.mu27-unified .panel.edit,body.mu27-unified .panel.preview{padding:1.6rem 1.5rem}
+body.mu27-unified .panel-head h3{font:700 1.08rem/1.25 'Literata',Georgia,serif}
+@media(max-width:620px){body.mu27-unified .panel.edit,body.mu27-unified .panel.preview{padding:1rem .9rem}}

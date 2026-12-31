@@ -39,7 +39,7 @@ function renderRelated(id,body){
  const links=M.relatedResources(id);if(!links.length)return;
  const group=el('div',undefined,'related-study');group.append(el('p','Repasar este tema','hint'));
  for(const link of links){const a=el('a',link.kind==='route'?'Ruta de aprendizaje':'Laboratorio interactivo');a.href=link.href;
-  a.setAttribute('aria-label',t(link.kind==='route'?'Ruta relacionada:':'Laboratorio relacionado:')+' '+M.labels(id,lang).title);group.append(a)}
+  a.setAttribute('aria-label',a.textContent+' — '+M.labels(id,lang).title);group.append(a)}
  body.append(group);
 }
 function renderEditor(){
@@ -71,8 +71,8 @@ function sheetContent(d,key,container){const wrap=el('div');
  ol.append(li)});wrap.append(ol);container.replaceChildren(wrap);return wrap;
 }
 function renderPreview(){const key=preview==='key';$('preview-title').textContent=t(key?'Clave docente':'Hoja de estudiantes');$('preview-label').textContent=t(key?'No distribuir':'Sin clave');$('show-student').setAttribute('aria-pressed',String(!key));$('show-key').setAttribute('aria-pressed',String(key));$('work-space').disabled=key;sheetContent(guide,key,$('sheet'));
- $('print').setAttribute('aria-label',t(key?'Imprimir clave docente':'Imprimir hoja de estudiantes'));
- $('download').setAttribute('aria-label',t(key?'Descargar clave docente HTML':'Descargar hoja de estudiantes HTML'));}
+ $('print').setAttribute('aria-label',t('Imprimir / PDF')+' — '+t(key?'Clave docente':'Hoja de estudiantes'));
+ $('download').setAttribute('aria-label',t('Descargar HTML')+' — '+t(key?'Clave docente':'Hoja de estudiantes'));}
 function renderShare(){$('share-url').value=M.share(guide,base)}
 function renderTeacher(){renderEditor();renderPreview();renderShare()}
 $('work-space').addEventListener('change',renderPreview);
