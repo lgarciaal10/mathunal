@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),m=require('./model.js');
 const test=(title,fn)=>{fn();console.log('PASS',title)};
-test('12 templates each computes finite numeric answer with educational steps',()=>{assert.equal(m.T.length,12);for(const t of m.T){const d=[t.id,...t.params.map(p=>p.min)],q=m.question(d);assert.ok(Number.isFinite(q.answer));assert.ok(q.stem&&q.steps.length>=2);assert.equal(m.score(d,q.answer).correct,true)}});
+test('28 templates each computes finite numeric answer with educational steps',()=>{assert.equal(m.T.length,28);for(const t of m.T){const d=[t.id,...t.params.map(p=>p.min)],q=m.question(d);assert.ok(Number.isFinite(q.answer));assert.ok(q.stem&&q.steps.length>=2);assert.equal(m.score(d,q.answer).correct,true)}});
 test('linear equation recalculated',()=>assert.equal(m.question(['lin',3,5,26]).answer,7));
 test('discount 25 percent 20k',()=>assert.equal(m.question(['pct',20,25]).answer,15000));
 test('derivative',()=>assert.equal(m.question(['der',2,3,4]).answer,19));
@@ -11,13 +11,13 @@ test('chemistry density and molarity',()=>{assert.equal(m.question(['dens',12,5]
 test('materials force unit conversion and percentage strain',()=>{assert.equal(m.question(['stress',2,100]).answer,20);assert.equal(m.question(['strain',20,2]).answer,1)});
 test('3 decimal tolerance and decimal comma',()=>{assert.ok(m.score(['mol',1,3],'0,333').correct);assert.ok(!m.score(['mol',1,3],'0.332').correct);assert.ok(!m.score(['mol',1,3],'').valid);assert.ok(!m.score(['mol',1,3],'1e3').valid);assert.ok(!m.score(['mol',1,3],'1.000,2').valid)});
 test('seed determinism, new seed variation, selection level',()=>{let a=m.generate({area:'Matemáticas',level:'Colegio',seed:8}),b=m.generate({area:'Matemáticas',level:'Colegio',seed:8});assert.deepEqual(a,b);assert.notDeepEqual(a,m.generate({area:'Matemáticas',level:'Colegio',seed:9}));assert.ok(a.items.every(i=>m.byId.get(i[0]).level==='Colegio'))});
-test('invalid count and impossible filters',()=>{assert.throws(()=>m.generate({count:17}));assert.throws(()=>m.generate({area:'Materiales',level:'Colegio'}));assert.throws(()=>m.generate({seed:Infinity}))});
+test('invalid count and impossible filters',()=>{assert.throws(()=>m.generate({count:17}));assert.throws(()=>m.generate({area:'Materiales',level:'Colegio',catalog:'classic'}));assert.throws(()=>m.generate({seed:Infinity}))});
 test('strict descriptor, no names/answer fields allowed',()=>{const d=m.generate();assert.throws(()=>m.encode({...d,name:'Luis'}));assert.throws(()=>m.encode({...d,answers:[3]}));assert.throws(()=>m.validate({v:1,items:[['lin',1,2,3]]}));assert.throws(()=>m.validate({v:1,items:[['lin',2,3,5.5]]}));assert.throws(()=>m.validate({v:1,items:[['bad',2]]}));assert.throws(()=>m.validate({v:1,items:[]}));
 const bad=Buffer.from(JSON.stringify({v:1,items:[['lin',2,2,2]],email:'person@example.com'})).toString('base64url');assert.throws(()=>m.decode(bad))});
 test('canonical share/import roundtrip with edited params',()=>{const d=m.generate({count:16});d.items[0]=['ohm',4,3];const token=m.encode(d);assert.ok(token.length<=m.MAX_TOKEN);assert.deepEqual(m.decode(token),d);let base='https://test.example/docentes/';const link=m.share(d,base);assert.ok(link.startsWith(base+'#g='));assert.deepEqual(m.fromLink(link,base),d);assert.deepEqual(m.fromLink('#g='+token,base),d);assert.deepEqual(m.fromLink(token,base),d)});
 test('malformed payload blocked; no external web lookup',()=>{for(const x of ['a'.repeat(2201),'%%%','e30','Zg=','/',''])assert.throws(()=>m.decode(x));const t=m.encode(m.generate());let b='https://test.example/docentes/';for(const s of ['https://evil.com/#g='+t,'javascript:alert(1)','https://test.example/docentes/?name=someone#g='+t,'https://test.example/other/#g='+t,'https://person@test.example/docentes/#g='+t])assert.throws(()=>m.fromLink(s,b))});
 test('contribution validation, PII examples and ownership',()=>{const c={area:'Matemáticas',level:'Colegio',stem:'Ejercicio original: suma dos y tres.',answer:'5',explanation:'Al sumar los dos valores obtenemos cinco.',original:true};assert.equal(m.contribution(c).status,'borrador-no-enviado');assert.throws(()=>m.contribution({...c,email:'a@b.com'}));assert.throws(()=>m.contribution({...c,stem:c.stem+' abc@example.com'}));assert.throws(()=>m.contribution({...c,stem:c.stem+' 310 123 4567'}));assert.throws(()=>m.contribution({...c,explanation:c.explanation+' https://example.org/'}));assert.throws(()=>m.contribution({...c,original:false}))});
-test('Independent numeric evaluation: 600 cases per template, 7200 total, both languages',()=>{
+test('Independent numeric evaluation: 600 cases per template, 16800 total, both languages',()=>{
  const expected={
  lin:([a,b,c])=>(c-b)/a,
  pct:([price,d])=>price*(100-d)*10,
@@ -30,7 +30,23 @@ test('Independent numeric evaluation: 600 cases per template, 7200 total, both l
  dens:([m,v])=>m/v,
  mol:([n,v])=>n/v,
  stress:([n,a])=>n*1e3/a,
- strain:([l,d])=>d/l*10
+ strain:([l,d])=>d/l*10,
+ disc:([a,b,c])=>4*a*a*((b/(2*a))**2-c/a), // completing square
+ arithsum:([a,d,k])=>Array.from({length:k},(_,i)=>a+i*d).reduce((x,y)=>x+y,0),
+ intlin:([a,b,x])=>x*(b+(a*x+b))/2, // trapezoid area
+ median:xs=>{const ranks=xs.filter(x=>xs.filter(y=>y<=x).length>=3&&xs.filter(y=>y>=x).length>=3);assert.ok(ranks.length);return ranks[0]},
+ probpair:([g,y])=>{const balls=Array.from({length:g+y},(_,i)=>i<g);let success=0,total=0;for(let i=0;i<balls.length;i++)for(let j=0;j<balls.length;j++)if(i!==j){total++;if(balls[i]&&balls[j])success++}return success*100/total},
+ zscore:([x,m,s])=>x/s-m/s,
+ mrua:([v,a,t])=>t*(v+(v+a*t))/2,
+ seriesi:([v,r,s])=>{const drop=v*r/(r+s);return drop/r},
+ elecenergy:([w,t])=>w/1000*t*60,
+ sensibleheat:([m,dt])=>m/1000*4.18*dt,
+ dilute:([c,v,k])=>{const mol=c*(v/1000),vol=v*k/1000;return mol/vol},
+ idealgas:([n,t,v])=>n*(8.314*t)/(v/1000)/1000,
+ masspct:([a,b])=>100/(1+b/a),
+ young:([s,e])=>s*1e6/(e*1e-6)/1e9,
+ thermalexp:([a,l,t])=>((l*t)*a*1e-6)*1000,
+ plateweight:([l,w,t,d])=>l*(w*t*d)
  };
  for(const t of m.T)for(let i=0;i<600;i++){
   const params=t.params.map((p,j)=>i===0?p.min:i===1?p.max:p.min+((i*(17+j*13)+i*i*(j+1))%(p.max-p.min+1)));
@@ -102,6 +118,65 @@ test('public canonical and Open Graph metadata, all own CSS/JS versioned',()=>{
  for(const p of ['title','description','url','type','locale'])assert.ok(html.includes('property="og:'+p+'"'),p);
  assert.match(html,/<meta property="og:url" content="https:\/\/mathunal\.com\/docentes\/">/);
  const own=[...html.matchAll(/(?:src|href)="(\.\/[^"]+?\.(?:js|css)[^"]*)"/g)].map(x=>x[1]);
- assert.equal(own.length,6);assert.ok(own.every(x=>/\?v=1$/.test(x)));
+ assert.equal(own.length,6);assert.ok(own.every(x=>/\?v=[12345]$/.test(x)));for(const name of ["locale.js","model.js"])assert.ok(own.includes("./"+name+"?v=3"));assert.ok(own.includes("./workspace.css?v=4"));assert.ok(own.includes("./workspace.js?v=5"));assert.ok(own.includes("./identity.css?v=2"));
  assert.ok(!html.includes('noindex')&&!html.includes('/v11.html'));
+});
+
+test('classic seeds can be reproduced; expanded adds 16 unique bilingual template IDs',()=>{
+ assert.equal(m.CLASSIC_LENGTH,12);
+ assert.deepEqual(m.T.slice(0,12).map(t=>t.id),['lin','pct','der','mean','prob','var','mr','ohm','dens','mol','stress','strain']);
+ assert.equal(new Set(m.T.map(t=>t.id)).size,28);
+ const old=m.generate({catalog:'classic',count:6,seed:1});assert.equal(m.eligible({catalog:'classic'}).length,12);
+ assert.notDeepEqual(m.generate({count:6,seed:1}),old);
+ for(const area of m.areas)for(const level of ['Colegio','Universidad']){
+  assert.ok(m.eligible({area,level}).length>0);
+  const d=m.generate({area,level,count:16,seed:999999999});
+  assert.deepEqual(m.decode(m.encode(d)),d);assert.equal(m.reference(d),m.reference(m.decode(m.encode(d))));
+ }
+ assert.throws(()=>m.generate({catalog:'unknown'}));
+});
+test('new families match worked numeric examples and grade rounded answers',()=>{
+ const data=[
+  [['disc',2,5,3],1],[['arithsum',2,3,5],40],[['intlin',2,3,4],28],
+  [['median',10,1,5,7,2],5],[['probpair',3,2],30],[['zscore',35,50,5],-3],
+  [['mrua',5,2,4],36],[['seriesi',12,4,8],1],[['elecenergy',100,2],12],
+  [['sensibleheat',200,10],8.36],[['dilute',3,40,2],1.5],
+  [['idealgas',2,300,30],166.28],[['masspct',10,90],10],
+  [['young',100,500],200],[['thermalexp',12,2,30],.72],[['plateweight',10,5,2,4],400]
+ ];
+ for(const [item,expected] of data){const q=m.question(item),en=m.question(item,'en');
+  assert.ok(Math.abs(q.answer-expected)<1e-9,item[0]);assert.ok(m.score(item,q.answer.toFixed(3)).correct,item[0]);assert.ok(q.stem.endsWith('.' )||q.stem.endsWith('?'));assert.ok(en.steps.every(s=>typeof s==='string'));assert.equal(q.unit,en.unit)
+ }
+ const sample={v:1,items:data.map(x=>x[0])},ref=m.reference(sample);
+ assert.equal(ref.length,8);assert.notEqual(m.reference({...sample,items:sample.items.slice(1)}),ref);
+ const token=m.encode(sample);assert.ok(token.length<m.MAX_TOKEN);assert.deepEqual(m.decode(token),sample)
+});
+
+test('expanded catalog never repeats identical worksheet rows (200 seeds per area and level)',()=>{
+ for(let seed=0;seed<200;seed++)for(const area of m.areas)for(const level of ['Colegio','Universidad']){
+  const d=m.generate({area,level,count:16,seed});
+  assert.equal(new Set(d.items.map(i=>JSON.stringify(i))).size,16);
+ }
+});
+
+test('validated contextual template, duplicated/invalid values and shared challenge precedence',()=>{
+ for(const t of m.T)assert.equal(m.requestedTemplate('?plantilla='+t.id,''),t.id);
+ assert.equal(m.requestedTemplate('?plantilla=%69ntlin',''), 'intlin');
+ for(const url of ['', '?plantilla=','?plantilla=desconocida','?plantilla=__proto__','?plantilla=ohm&plantilla=lin','?plantilla=%3Cscript%3E','?plantilla=https%3A%2F%2Fevil.example','?plantilla='+('x'.repeat(2100))])assert.equal(m.requestedTemplate(url,''),null,url);
+ assert.equal(m.requestedTemplate('?plantilla=ohm','#g=anything'),null);
+});
+test('21 genuine route IDs, 9 lab links and no arbitrary URL generation',()=>{
+ const expected={
+ lin:['/rutas-aprendizaje/?tema=es-mat#rutas','/aprender-interactivo/?modelo=linear&nivel=0'],
+ intlin:['/rutas-aprendizaje/?tema=un-int#rutas','/aprender-interactivo/?modelo=linear&nivel=2'],
+ mrua:['/rutas-aprendizaje/?tema=un-mec#rutas','/aprender-interactivo/?modelo=acceleration&nivel=1'],
+ ohm:['/rutas-aprendizaje/?tema=un-ele#rutas','/aprender-interactivo/?modelo=ohm&nivel=0'],
+ zscore:['/rutas-aprendizaje/?tema=un-normal#rutas','/aprender-interactivo/?modelo=normal&nivel=0'],
+ thermalexp:['/rutas-aprendizaje/?tema=un-res#rutas','/aprender-interactivo/?modelo=expansion&nivel=0'],
+ idealgas:['/rutas-aprendizaje/?tema=un-termo#rutas','/aprender-interactivo/?modelo=gas&nivel=0'],
+ sensibleheat:['/rutas-aprendizaje/?tema=un-termo#rutas','/aprender-interactivo/?modelo=heat&nivel=0'],
+ elecenergy:['/rutas-aprendizaje/?tema=un-circ#rutas','/aprender-interactivo/?modelo=ohm&nivel=2']};
+ for(const [id,links] of Object.entries(expected))assert.deepEqual(m.relatedResources(id).map(x=>x.href),links);
+ const all=m.T.flatMap(t=>m.relatedResources(t.id));assert.equal(all.filter(x=>x.kind==='route').length,21);assert.equal(all.filter(x=>x.kind==='lab').length,9);
+ for(const id of ['disc','arithsum','probpair','var','https://evil.example','__proto__'])assert.deepEqual(m.relatedResources(id),[]);
 });
