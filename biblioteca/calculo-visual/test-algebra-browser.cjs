@@ -1,0 +1,47 @@
+/* Browser regression, real pointer/touch events and keyboard alternatives. */
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),http=require('http');
+const root=process.env.REPO||path.resolve(__dirname,'../../'),fonts=process.env.FONTS||'',out=process.env.OUT||path.join(__dirname,'capturas'),axe=process.env.AXE;fs.mkdirSync(out,{recursive:true});
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
+const server=http.createServer((req,res)=>{let p=new URL(req.url,'http://x').pathname;if(p.endsWith('/'))p+='index.html';const f=path.resolve(root,'.'+p);if(!f.startsWith(path.resolve(root)+'/')||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404).end();return}res.setHeader('Content-Type',types[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)});
+let n=0,scans=0;const ck=(v,msg)=>{n++;assert(v,msg)},eq=(a,b,msg)=>{n++;assert.equal(a,b,msg)};
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,b=await chromium.launch({executablePath:process.env.CHROMIUM||'/tmp/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+let configs=(process.env.WIDTH?[+process.env.WIDTH]:[320,390,1366]).flatMap(w=>['dark','gray','black','light'].flatMap(t=>['es','en'].map(l=>[w,t,l])));if(process.env.QUICK)configs=[[1366,'dark','es'],[320,'dark','es']];
+console.log('Chromium '+b.version());
+try{for(const [w,theme,lang] of configs){const tag=w+'-'+theme+'-'+lang,ctx=await b.newContext({viewport:{width:w,height:w===1366?950:844},isMobile:w<700,hasTouch:w<700,reducedMotion:'reduce',serviceWorkers:'block'});let err=[],missing=[],external=[];
+ await ctx.route('**/*',r=>{const u=r.request().url();if(u.startsWith(origin)||u.startsWith('data:'))return r.continue();if(u.startsWith('https://fonts.googleapis.com/')&&fonts){let css='';for(const f of fs.readdirSync(fonts).filter(x=>x.endsWith('.woff2'))){const m=f.match(/(.*)-latin-(\d+)-normal/);if(!m)continue;const name={'literata':'Literata','space-grotesk':'Space Grotesk','ibm-plex-mono':'IBM Plex Mono'}[m[1]];if(name)css+='@font-face{font-family:"'+name+'";font-weight:'+m[2]+';src:url(data:font/woff2;base64,'+fs.readFileSync(path.join(fonts,f)).toString('base64')+')}'}return r.fulfill({status:200,contentType:'text/css',body:css})}external.push(u);return r.abort()})
+ await ctx.addInitScript(([t,l])=>{localStorage.setItem('mu-theme',t);localStorage.setItem('mu-lang',l)},[theme,lang]);
+ const p=await ctx.newPage();p.on('pageerror',e=>err.push(e.message));p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(origin))missing.push(r.url())});const q=s=>p.locator(s).first();let panel='#cv-algebra-ode2';const part=k=>q(panel+' [data-al-key="'+k+'"]'),target=k=>q(panel+' '+(k==='group'?'':'button')+'[data-al-target="'+k+'"]'),formula=()=>q(panel+' .al-equation').getAttribute('data-equality');
+ async function goto(model,key){await p.goto(origin+'/biblioteca/calculo-visual/?tema='+model+'&algebra=1');panel='#cv-algebra-'+(key||model);await q(panel+' .al-equation').waitFor();await p.evaluate(()=>document.fonts.ready);eq(await p.evaluate(()=>document.documentElement.lang),lang,'lang');eq(await p.evaluate(()=>document.documentElement.dataset.theme),theme,'theme');await overflow()}
+ async function overflow(){ck(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),tag+' overflow');eq(await p.locator('.katex-error:visible').count(),0,'TeX')}
+ async function move(a,z){const source=part(a),dest=z.startsWith('side-')||z==='equal'||z==='group'?target(z):part(z);await q(panel).scrollIntoViewIfNeeded();await source.scrollIntoViewIfNeeded();const ab=await source.boundingBox();ck(ab,'piece rect');const start={x:ab.x+ab.width/2,y:ab.y+ab.height/2};let cdp;
+ if(w<700){cdp=await ctx.newCDPSession(p);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[start]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:start.x+10,y:start.y}]})}else{await p.mouse.move(start.x,start.y);await p.mouse.down();await p.mouse.move(start.x+10,start.y,{steps:2})}
+ await q(panel+'.al-active').waitFor();const bb=await dest.boundingBox();ck(bb,'target rect');const end={x:bb.x+bb.width/2,y:bb.y+bb.height/2};ck(start.y>=0&&end.y>=0&&end.y<=(w===1366?950:844),'drag within viewport');
+ if(w<700){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[end]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach()}else{await p.mouse.move(end.x,end.y,{steps:8});await p.mouse.up()}await p.waitForTimeout(70)}
+ async function keyboard(a,z){await part(a).focus();await p.keyboard.press('Enter');const dest=z.startsWith('side-')||z==='equal'||z==='group'?target(z):part(z);await dest.focus();await p.keyboard.press('Enter')}
+ async function tap(a,z){await part(a).click();await part(z).click()}
+ async function photo(name){await q(panel).scrollIntoViewIfNeeded();await q(panel).screenshot({path:path.join(out,tag+'-'+name+'.jpg'),type:'jpeg',quality:86})}
+ try{
+ await goto('ode2');let initial=await formula(),graph=await q('#cv-chart path.curve').getAttribute('d');ck(initial.includes('e^{t}')&&initial.includes('frac{2t^2}{2}'),'initial actual formula');
+ if(w===1366&&theme==='dark'&&lang==='es'||w===320&&theme==='dark'&&lang==='es')await photo('algebra-original');
+ await move('k0','k1');ck((await formula()).includes('-t+1'),'real drag reorder');eq(await q(panel+' .al-status').getAttribute('data-ok'),'true','reorder status');
+ await move('den:p2','p2');ck(!(await formula()).includes('frac{2t^2}{2}'),'real fraction reduction');ck((await formula()).includes('t^2'),'correct power');
+ if((w===1366&&theme==='dark'&&lang==='es')||(w===320&&theme==='gray'&&lang==='en'))await photo('algebra-fraccion');
+ await move('factor','k1');ck(!(await formula()).includes('left('),'distribute');ck((await formula()).includes('te^{t}'),'distributed terms');eq(await q('#cv-chart path.curve').getAttribute('d'),graph,'invariant graph');
+ await move('k1','side-L');ck((await formula()).includes('y+te^{t}='),'transpose signs');if((w===1366&&theme==='dark'&&lang==='es')||(w===320&&theme==='light'&&lang==='en'))await photo('algebra-traslado');
+ await q(panel+' [data-al-action=undo]').click();ck((await formula()).startsWith('y='),'undo');
+ await q(panel+' [data-al-action=reset]').click();eq(await formula(),initial,'reset');
+ await keyboard('factor','side-L');ck((await formula()).includes('e^{-t}'),'divide exponential');
+ await q(panel+' [data-al-action=reset]').click();await move('k0','side-L');eq(await formula(),initial,'invalid action preserves equality');eq(await q(panel+' .al-status').getAttribute('data-ok'),'false');
+ // Condition transformation, separate station within the same problem
+ panel='#cv-algebra-ode2-reduce';await move('factor','side-R');ck((await formula()).includes('e^{-t}'),'exponential crossed');await move('factor','force');ck(!(await formula()).includes('e^{t}'),'exponents cancel');
+ // Non-resonance: t terms and constants actually combine; parameter changes reset only algebra state.
+ panel='#cv-algebra-ode2';await q('#cv-b').evaluate(e=>{e.value='2';e.dispatchEvent(new Event('input',{bubbles:true}))});ck((await formula()).includes('e^{t}'),'new parameter');await move('k2','k0');eq(await part('k2').count(),0,'combined constants');
+ await goto('taylor');initial=await formula();await move('a','sa');eq(await part('a').count(),0,'opposite linear terms combined');ck((await formula()).includes('0'),'zero cancellation');await move('a2','b');eq(await part('a2').count(),0,'quadratic combination');
+ await goto('fractions');await move('q','ma');eq(await part('q').count(),0,'combine constants');await move('coef:dA','side-R');ck((await formula()).startsWith('A='),'divide coefficient');if(w===320&&theme==='black'&&lang==='es')await photo('algebra-despeje');
+ await goto('rational');await keyboard('q','ma');eq(await part('q').count(),0,'rational combine');await keyboard('coef:dB','side-R');ck((await formula()).startsWith('B='),'rational isolate');
+ await goto('implicit');await move('N','side-R');ck((await formula()).includes('y^{\\prime}='),'implicit moved constant');await move('coef:D','side-R');ck((await formula()).startsWith('y^{\\prime}='),'implicit derivative isolation');
+ await q('#cv-study').click();eq(await p.locator('.al-panel').count(),0,'study hides algebra');await q('#cv-showall').click();eq(await p.locator('.al-panel').count(),1,'show all');
+ if(axe&&w===320){await p.addScriptTag({path:axe});const result=await p.evaluate(()=>axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));scans++;eq(result.violations.length,0,tag+' axe '+JSON.stringify(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))))}
+ await overflow();eq(err.length,0,JSON.stringify(err));eq(missing.length,0,JSON.stringify(missing));eq(external.length,0,JSON.stringify(external));console.log(tag+' OK')
+ }catch(e){await p.screenshot({path:path.join(out,tag+'-algebra-error.jpg'),type:'jpeg',quality:85}).catch(()=>{});throw e}finally{await ctx.close()}
+ }}finally{await b.close();server.close()}console.log('FINAL '+n+' checks, '+configs.length+' configs, '+scans+' axe scans')})().catch(e=>{console.error(e);server.close();process.exit(1)});

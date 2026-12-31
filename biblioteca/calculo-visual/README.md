@@ -1,4 +1,4 @@
-# Parcial interactivo universitario de Cálculo · MathUNAL (V5)
+# Parcial interactivo universitario de Cálculo · MathUNAL (V6)
 
 Revisión pedida por Luis el 30/12/2026: sustituir los cuatro modelos introductorios por problemas de nivel universitario diferentes y conservar el diseño original de MathUNAL. El commit anterior `7ccb820103ba1d27632e58785d2816606c21d855` conserva la primera versión; esta revisión no toca main.
 
@@ -55,3 +55,19 @@ Referencia inspeccionada: [index.html de main 3cedd0e](https://github.com/lgarci
 ## Integración
 
 Solo `/biblioteca/calculo-visual/`, mismo PR #46 en borrador. Sin modificar root, menú, Biblioteca existente, sitemap, SW, pagos ni Supabase. Claude coordina el enlace bilingüe, sitemap y caché al aprobar los PR. Reversa: revertir el commit V5 dentro de la rama para recuperar V4, o cerrar el PR; si llega a integrarse, revertir por PR, nunca resetear main.
+
+## V6 · Transformaciones algebraicas por arrastre (31/12/2026)
+
+Luis pidió mover entre sí los números y variables de la propia fórmula, no únicamente cambiar parámetros. En el ejemplo de resonancia de segundo orden, la igualdad manipulable sustituye a la presentación estática principal; el desarrollo y las condiciones originales siguen disponibles en «Ver ecuación original y condiciones iniciales».
+
+- **6 estaciones en 5 problemas:** EDO de segundo orden (pasos 3 y 5), derivación implícita (4), fracciones parciales (3), sustitución logarítmica con polo repetido (3), Taylor (3). Conserva las 30 estaciones V5, los diez talleres V4 y los diez problemas completos.
+- En la ecuación de la captura: arrastrar el sumando 1 sobre −t cambia el orden; arrastrar el 2 del denominador sobre 2t² reduce la fracción; arrastrar e^t sobre un sumando distribuye; pasarlo al otro miembro divide ambos por la exponencial. Después de distribuir, se pueden trasladar los sumandos (invirtiendo el signo). En Taylor y otras estaciones se combinan términos semejantes; al aislar un producto se puede dividir por su coeficiente no nulo.
+- El cambio se ejecuta al soltar, con transición breve (250 ms) y sin volver a solicitar la página. Los destinos válidos aparecen durante el arrastre; toque y teclado permiten seleccionar pieza y destino. Si el movimiento no está definido o no es válido, se explica sin alterar la igualdad. Deshacer o reiniciar recuperan la expresión previa; un parámetro nuevo recalcula la estación desde el modelo.
+- Reglas estructuradas de equivalencia, no un CAS de texto arbitrario. Los números se representan como racionales durante la transformación, y los exponentes de base e se combinan. La solución y gráfica originales **no cambian** al realizar una transformación equivalente. Para explorar cambios del problema y errores, siguen disponibles V5 y V4.
+- Entrada directa: `/biblioteca/calculo-visual/?tema=ode2&algebra=1`. Otras entradas: `tema=taylor`, `implicit`, `fractions`, `rational`. Conserva los accesos V4/V5. La opción «Mover términos de la ecuación» solo aparece cuando la estación se ha revelado.
+
+### Evidencia V6
+- `node verify-algebra.cjs`: 5.370 configuraciones de entrada en seis estaciones, 37.598 movimientos válidos, 128.886 comprobaciones independientes del residuo; 7 reglas representadas. Casos inválidos explícitos adicionalmente verificados. `python verify-algebra.py`: 52 identidades exactas SymPy, verificando que los residuos cambian únicamente por un factor no nulo cuando se divide.
+- `CHROMIUM=/ruta/chromium AXE=/ruta/axe.min.js FONTS=/ruta/fuentes node test-algebra-browser.cjs`: Chromium 158, 2.312 aserciones en 24 configuraciones (320/390/1366 × cuatro temas × ES/EN), ocho escaneos axe A/AA sin infracciones detectadas. Gestos reales de ratón y touch CDP, teclado, arrastre de denominador, agrupación, distribución, transposición, división, bloqueo inválido, deshacer, reiniciar, cambio de parámetro, gráfica invariante, modo estudio, sin error de consola/404 ni desbordamiento.
+- Regresión V5 rápida: 1.823 aserciones, dos configuraciones y siete escaneos axe; no repetida la matriz V5 completa de 24 configuraciones. Vista previa exacta local: 193 aserciones en dos configuraciones y un escaneo axe. Las dos pruebas Biblioteca raíz disponibles pasan. Se conserva el historial V5.
+- No probado: equipo físico, Safari/Firefox, lector de pantalla, WCAG manual, caché/SW, red de producción ni suite raíz completa. No se fusiona. Revertir solo V6 recupera el commit V5 `344aa6bc6ebb1240f30d8203c4ab88942f764af6`. No se cambian otras carpetas, modelos, datos, menú, pagos ni Supabase.

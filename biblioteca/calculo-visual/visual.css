@@ -168,3 +168,68 @@ html[data-theme="gray"] .eq-result .eq-symbol{color:#83F1D9}
 .eq-before-label{font:500 .74rem "IBM Plex Mono",monospace;color:var(--t3);text-transform:uppercase}
 .eq-comparison>.eq-symbol{color:var(--t2);font-size:.85rem}
 html[data-theme="gray"] .eq-change{color:#FFD5BE}
+/* V6: semantic pieces form a real equation, using the original KaTeX face.
+   Thin underlines rather than a grid of control badges. */
+.cv-step>.al-panel{grid-column:1/-1;min-width:0;background:var(--bg2);border:1.5px solid var(--br2);border-left:2px solid var(--acc);border-radius:8px;padding:.7rem .8rem;margin:.3rem 0 .15rem}
+.al-head{display:flex;align-items:center;justify-content:space-between;gap:.3rem .7rem;flex-wrap:wrap;margin-bottom:.5rem}
+.al-equation{display:flex;justify-content:center;align-items:center;gap:.25rem;flex-wrap:wrap;min-width:0;padding:.35rem 0 .15rem;outline:none}
+.al-side,.al-sum{display:flex;align-items:center;justify-content:center;gap:.1rem;flex-wrap:wrap;min-width:0;max-width:100%}
+.al-side{position:relative;border:1px solid transparent;border-radius:6px;padding:.2rem .15rem}
+.al-group{border:1px solid transparent;border-radius:6px}
+.al-term-wrap{display:inline-flex;align-items:center;min-width:0;max-width:100%;gap:.04rem}
+.al-piece,.al-equals,.al-side-target{border:1px solid transparent;border-radius:5px;background:transparent;color:var(--t1);cursor:grab;font:inherit;min-height:44px;min-width:44px;padding:.16rem .24rem;display:inline-flex;align-items:center;justify-content:center;touch-action:none;user-select:none;max-width:100%;-webkit-tap-highlight-color:transparent}
+.al-piece{position:relative;border-bottom:1.5px dashed var(--acc)}
+.al-piece:hover,.al-piece[aria-pressed="true"]{border-color:var(--acc-text);background:var(--adim);color:var(--acc-text)}
+.al-piece:active{cursor:grabbing}
+.al-piece:focus-visible,.al-equals:focus-visible,.al-side-target:focus-visible,.al-tools button:focus-visible{outline:2px solid var(--acc-text);outline-offset:2px}
+.al-tex{display:inline-flex;align-items:center;font-size:1.15rem;min-width:0;max-width:100%}
+.al-tex .katex{font-size:1em}
+.al-equals,.al-side-target{cursor:pointer;color:var(--t2)}
+.al-equals{font:700 1.3rem Literata,serif}
+.al-side-target{font:600 .72rem "Space Grotesk",sans-serif;border:1px dashed var(--br2);font-size:.72rem;color:var(--t3)}
+.al-frac{display:inline-flex;flex-direction:column;align-items:stretch;justify-content:center;min-width:44px;gap:0}
+.al-frac>.al-piece{min-height:44px;padding:.08rem .22rem}
+.al-frac>.al-numerator{border-bottom:1.5px solid var(--t2);border-radius:4px 4px 0 0}
+.al-frac>.al-denominator{border-radius:0 0 4px 4px}
+.al-frac .al-tex{font-size:1em}
+.al-valid{background:var(--lay2)}
+.al-hover{background:var(--adim)}
+.al-ghost{position:fixed!important;z-index:1000;pointer-events:none!important;transform:translate(-50%,-50%);background:var(--card2);border:2px solid var(--acc-text);box-shadow:0 10px 24px #0004;color:var(--t1)}
+.al-status,.al-context{font-size:.83rem;color:var(--t2);margin:.4rem 0;line-height:1.5}
+.al-status[data-ok="false"]{border-left:2px solid var(--acc);padding-left:.45rem}
+.al-before{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .6rem;border-top:1px solid var(--br);padding:.38rem 0;min-width:0;overflow-wrap:anywhere}
+.al-before .al-tex{font-size:.85rem;overflow-x:auto;max-width:100%}
+.al-label,.al-equivalent{font:600 .72rem "IBM Plex Mono",monospace;color:var(--t3)}
+.al-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
+.al-tools .cv-button{min-height:44px;font-size:.78rem}
+.al-equivalent{margin-left:auto}
+html[data-theme="gray"] .al-piece[aria-pressed="true"],html[data-theme="gray"] .al-piece:hover{color:#FFD5BE}
+@media(max-width:480px){.cv-step>.al-panel{padding:.6rem .45rem}.al-equation{justify-content:flex-start;gap:.05rem;flex-wrap:wrap}.al-side{justify-content:flex-start;gap:.12rem}.al-sum{justify-content:flex-start}.al-tex{font-size:1.02rem}.al-equivalent{margin-left:0}.al-side-target{padding:.12rem .24rem}}
+@media(prefers-reduced-motion:reduce){.al-panel *{animation:none!important;transition:none!important}}
+.al-side-target{opacity:0;pointer-events:none;transition:opacity 120ms ease}
+.al-active .al-side-target,.al-side-target:focus-visible{opacity:1;pointer-events:auto}
+.al-reference{border-top:1px solid var(--br);margin-top:.65rem;padding-top:.45rem}
+.al-reference>summary{font:600 .84rem "Space Grotesk",sans-serif;color:var(--t2);cursor:pointer;min-height:44px;display:list-item;padding:.6rem .2rem}
+.al-reference>summary:focus-visible{outline:2px solid var(--acc-text);outline-offset:2px}
+@media(min-width:700px){.al-tex{font-size:1.3rem}}
+/* Targets appear below each side only while moving a piece, without occupying
+   horizontal formula space. The expression itself retains its natural shape. */
+.al-side-target{position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:4;white-space:nowrap;min-height:34px;background:var(--card2)}
+.al-active .al-equation{padding-bottom:39px}
+@media(max-width:480px){
+ .al-equation{justify-content:center;gap:.04rem;padding:.2rem 0 .1rem}
+ .al-side,.al-sum{gap:.04rem;padding:0}
+ .al-side{padding:0 .05rem}
+ .al-piece{min-width:28px;padding:.1rem .12rem}
+ .al-equals{min-width:28px;padding:0 .1rem}
+ .al-frac{min-width:34px}
+ .al-frac>.al-piece{padding:.05rem .1rem;min-width:34px}
+ .al-tools{gap:.25rem}.al-tools button{padding:.35rem .55rem}
+ .al-tex{font-size:1.04rem}
+}
+.al-valid{outline:1.5px dashed var(--grn);outline-offset:-1px}
+.al-hover{outline:2px solid var(--acc-text);outline-offset:-1px}
+.al-active .al-equation{padding-bottom:.15rem}
+.al-droptargets{display:flex;align-items:center;justify-content:space-between;gap:.2rem;height:0;visibility:hidden;overflow:hidden}
+.al-active .al-droptargets{height:auto;visibility:visible;overflow:visible;padding:.2rem 0}
+.al-droptargets .al-side-target{position:static;transform:none;min-height:44px;white-space:normal;padding:.1rem .35rem;font-size:.72rem}
