@@ -1,0 +1,16 @@
+Chromium 158.0.8127.0
+AssertionError [ERR_ASSERTION]: rejected drop retains comparison equation
++ actual - expected
+
++ 'y=e^{t}\\left(1-t+\\frac{2t^2}{2}\\right)'
+- 'y=e^{t}\\left(-t+1+\\frac{2t^2}{2}\\right)'
+
+    at eq (biblioteca/calculo-visual/test-result-browser.cjs:6:81)
+    at biblioteca/calculo-visual/test-result-browser.cjs:41:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'y=e^{t}\\left(1-t+\\frac{2t^2}{2}\\right)',
+  expected: 'y=e^{t}\\left(-t+1+\\frac{2t^2}{2}\\right)',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
