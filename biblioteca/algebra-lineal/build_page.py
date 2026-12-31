@@ -16,6 +16,8 @@ for a,b in replacements.items():header=header.replace(a,b)
 header=re.sub(r'<meta\b[^>]*(?:property="og:image(?::[^"]*)?"|name="twitter:[^"]*")[^>]*>', '', header)
 header=header.replace('</head>', '<meta property="og:image" content="https://mathunal.com/biblioteca/algebra-lineal/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MathUNAL: Álgebra lineal"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mathunal.com/biblioteca/algebra-lineal/og.png"></head>')
 header=header.replace('</head>','<link rel="stylesheet" href="/biblioteca/algebra-lineal/linear.css?v=1"><script defer src="/biblioteca/algebra-lineal/content.js?v=1"></script><script defer src="/biblioteca/algebra-lineal/core.js?v=1"></script><script defer src="/biblioteca/algebra-lineal/app.js?v=1"></script><script defer src="/biblioteca/algebra-lineal/math.js?v=1"></script><script defer src="/biblioteca/algebra-lineal/labs.js?v=1"></script></head>')
+header=re.sub(r'<link[^>]+href="/biblioteca/fidelidad-original\.css[^"]*"[^>]*>','',header)
+header=header.replace('</head>','<link rel="stylesheet" href="/biblioteca/algebra-lineal/fidelidad.css?v=1"></head>')
 dict_entries={}
 def tr(es,en):dict_entries[es]=en;return html.escape(es)
 def pair(x):return tr(x['es'],x['en'])
@@ -60,6 +62,11 @@ document.addEventListener('biblioteca:language',ev=>{for(const [node,raw,key] of
 needle='<script src="/biblioteca/locale-v1.js" defer></script>'
 assert header.count(needle)==1
 header=header.replace(needle,'<script src="/biblioteca/algebra-lineal/i18n.js?v=1" defer></script>'+needle)
+# Visual-only identity adapter; original lesson data and motor are unchanged.
+body=body.replace('class="wrap"','class="wrap mu-original"',1)
+body=body.replace('<div class="intro"><span class="eyebrow">','<div class="intro"><div class="sec-split"><div class="sec-split-l"><span class="eyebrow sec-label">',1).replace('</h1><p>','</h1></div><p class="sec-split-r">',1).replace('</p><div class="stats">','</p></div><div class="stats">',1)
+body=re.sub(r'<div class="stats">((?:<span><strong>[^<]+</strong>[^<]+</span>)+)</div>',lambda m:'<div class="hero-stats">'+''.join('<div class="hs-item"><span class="hs-n">'+n+'</span><span class="hs-l">'+t.strip()+'</span></div>' for n,t in re.findall(r'<span><strong>([^<]+)</strong>([^<]+)</span>',m[1]))+'</div>',body)
+body=body.replace('<a class="button"','<a class="button btn-a"')
 (here/'index.html').write_text(header+body+footer)
 if '--link-hub' in sys.argv:
  hub=root/'index.html';s=hub.read_text();s=re.sub(r'<section class="university-callout" id="nueva-algebra-lineal">.*?</section>','',s,flags=re.S)
