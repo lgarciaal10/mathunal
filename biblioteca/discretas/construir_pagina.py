@@ -12,8 +12,11 @@ replacements={
 'https://mathunal.com/biblioteca/fisica/':'https://mathunal.com/biblioteca/discretas/'
 }
 for a,b in replacements.items():header=header.replace(a,b)
+header=re.sub(r'<meta\b[^>]*(?:property="og:image(?::[^"]*)?"|name="twitter:[^"]*")[^>]*>', '', header)
 header=header.replace('</head>', '<meta property="og:image" content="https://mathunal.com/biblioteca/discretas/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MathUNAL: Matemáticas discretas"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mathunal.com/biblioteca/discretas/og.png"></head>')
 header=header.replace('</head>','<link rel="stylesheet" href="/biblioteca/discretas/discrete.css?v=1"><script defer src="/biblioteca/discretas/content.js?v=1"></script><script defer src="/biblioteca/discretas/core.js?v=1"></script><script defer src="/biblioteca/discretas/app.js?v=1"></script></head>')
+header=re.sub(r'<link[^>]+href="/biblioteca/fidelidad-original\.css[^"]*"[^>]*>','',header)
+header=header.replace('</head>','<link rel="stylesheet" href="/biblioteca/discretas/fidelidad.css?v=1"></head>')
 dict_entries={'30':'30','78':'78'}
 def tr(es,en):dict_entries[es]=en;return html.escape(es)
 def pair(x):return tr(x['es'],x['en'])
@@ -42,6 +45,11 @@ for name,selected in [('A',{1,2,4}),('B',{2,3,4})]:
 body+='</div><output id="setsResult" aria-live="polite"></output></article>'
 body+='<article class="discrete-card discrete-lab" id="lab-count"><h3>'+tr('3. ¿Cuántas posibilidades?','3. How many possibilities?')+'</h3><p>'+tr('Cambia el tamaño del grupo y el número de elecciones. Compara arreglos, combinaciones y códigos con repetición.','Change group size and the number of choices. Compare arrangements, combinations and codes with repetition.')+'</p><div class="discrete-controls"><label for="countN">'+tr('Elementos disponibles (n)','Available elements (n)')+'<select id="countN">'+''.join(f'<option value="{n}"'+(' selected' if n==6 else '')+f'>{n}</option>' for n in range(1,13))+'</select></label><label for="countR">'+tr('Elementos elegidos (r)','Chosen elements (r)')+'<select id="countR"></select></label><label for="countMode">'+tr('Modo de conteo','Counting mode')+'<select id="countMode"><option value="perm">'+tr('Orden importa, sin repetir','Order matters, no repeats')+'</option><option value="comb">'+tr('Orden no importa, sin repetir','Order does not matter, no repeats')+'</option><option value="repeat">'+tr('Orden importa, con repetición','Order matters, repeats allowed')+'</option></select></label></div><output id="countResult" aria-live="polite"></output></article></div></section>'
 body+='<section class="university-callout"><h2>'+tr('Sigue practicando','Keep practicing')+'</h2><p>'+tr('Organiza tu estudio con las rutas y el plan de práctica de MathUNAL.','Organize your study with MathUNAL learning paths and practice planner.')+'</p><a class="button" href="/rutas-aprendizaje/">'+tr('Explorar rutas de aprendizaje','Explore learning paths')+'</a></section>'
+# Visual-only identity adapter; original lesson data and motor are unchanged.
+body=body.replace('class="wrap"','class="wrap mu-original"',1)
+body=body.replace('<div class="intro"><span class="eyebrow">','<div class="intro"><div class="sec-split"><div class="sec-split-l"><span class="eyebrow sec-label">',1).replace('</h1><p>','</h1></div><p class="sec-split-r">',1).replace('</p><div class="stats">','</p></div><div class="stats">',1)
+body=re.sub(r'<div class="stats">((?:<span><strong>[^<]+</strong>[^<]+</span>)+)</div>',lambda m:'<div class="hero-stats">'+''.join('<div class="hs-item"><span class="hs-n">'+n+'</span><span class="hs-l">'+t.strip()+'</span></div>' for n,t in re.findall(r'<span><strong>([^<]+)</strong>([^<]+)</span>',m[1]))+'</div>',body)
+body=body.replace('<a class="button"','<a class="button btn-a"')
 (here/'index.html').write_text(header+body+footer,encoding='utf-8')
 # Minimal hub change + additional exact translations; existing content and links untouched.
 hub=root/'index.html';s=hub.read_text()
