@@ -1,0 +1,1 @@
+(()=>{const themes=['dark','gray','black','light'];let theme='dark',lang='es';try{const t=localStorage.getItem('mu-theme')||localStorage.getItem('vida-theme');if(themes.includes(t))theme=t;lang=localStorage.getItem('mu-lang')==='en'?'en':'es'}catch{}document.documentElement.dataset.theme=theme;document.documentElement.lang=lang;window.VidaPrefs={themes,theme,lang};})();
