@@ -10,11 +10,11 @@
 /* Logo integral: Literata Bold Italic (Google Fonts, SIL OFL), subconjunto U+222B. */
 @font-face{font-family:'Literata';font-weight:700;font-style:italic;font-display:swap;src:url(data:font/woff;base64,d09GRgABAAAAAAU0ABEAAAAABigAAxpeAAAAAAAAAAAAAAAAAAAAAAAAAABHUE9TAAAEaAAAACAAAAAgRHZMdUdTVUIAAASIAAAANQAAADaTFYIWT1MvMgAAAfQAAABKAAAAYDVkhFdTVEFUAAAEwAAAAEYAAABIVls/pmNtYXAAAAJIAAAAKgAAADQADCJ+Z2FzcAAABGAAAAAIAAAACAAAABBnbHlmAAAChAAAAJwAAACcakiDlmhlYWQAAAGAAAAANgAAADYhOV8taGhlYQAAAbgAAAAiAAAAJAbBBLBobXR4AAACQAAAAAgAAAAIA/wAFWxvY2EAAAJ8AAAABgAAAAYATgAAbWF4cAAAAdwAAAAXAAAAIAAEADZuYW1lAAADIAAAAScAAAJSOglXLnBvc3QAAARIAAAAFQAAACD/nQAycHJlcAAAAnQAAAAHAAAAB2gGjIV2aGVhAAAFCAAAACIAAAAkDQkUQXZtdHgAAAUsAAAABgAAAAYHkQHdAAEAAAADGl6ej6cuXw889QADA+gAAAAA2MJ1BQAAAADnWIzf/+L/MwIgAtUAAwAGAAIAAAAAAAB4nGNgZGBgmfnvDAMDE+//R//fMikwv2BQZkAGTACzbQd3AAB4nGNgZGBgYGIwZQDRDFASCQAABcoAOwB4nGNgYapm2sPAysDA1MUU8f8vgzeIZuBhjGMwYjRmwAQOMEZICJBYqKStpM0y898ZBgaWmYwmQBFGkBwTA9NeIKXAwAwAluUMagAAAe4AMwIN/+J4nGNgYGBiYGBgBmIRIMkIplkYFIA0CxAC+Ura//9DyLvXwPIMAFO1BqkAALgB/4WwBI0AAAAAAABOAAAAAf/i/zMCIALVADQAABciJiY1NDY2MzIWFwcGFhYzMj4CJwMmPgIzMhYWFRQGIyImJzc2JiYjIg4CFxMWDgJxI0ErEyMaGCUHEQcCERAWIREFBB0KH0JYLyRELScmFSgIEQYGEg4YHhADBBwJHUFbzRYuIRolFBgPIQ0VCx81RycBGmmTXCsXLyQjKhQOJg8TCyA4Syv+5mSOWyt4nI2RPU7DQBSEv8UhCiIFVUTpCoWCkJ8CCBWhQkICiQgKRBEC2EQGI9sU5AhUHIADII5AlSNwJMbrBYWEAlm7++143uxbG1jmGQ9TWgLeNQo2rGhX8AI1Phx7bPPpuETdVBwv0jVNx2XWzKhg41E1L47L4lfHVVbNm+MaFTNhn5gHnki4JSAkw6dNkxZbor6Ua62HepuJEgZaB1KOxTEjaUNbs8ej1lBaQqp93WZlyk7psqknsBmhfJc0VBVzZ9VYT0CkpBvRvTyp9GjmxPW5HnpyR1zprAO7zyuGdJTdUv8ddtV9X/Ns3cZP5XTd/A3/zj+1nlSc9+r/Oi/QDTJ7n0iOc6kNdjTami/+2ceZHN9/Ylo/0pfMLOWKz4l4LK/L+AJFRVpvAHicY2BmYPj/D4jnMBgxYAEAYTEDzgAAAAABAAH//wAPAAEAAAAKABwAHgABREZMVAAIAAQAAAAA//8AAAAAAAB4nGNgZGBg4GIwYjBhYHFx8wlhkEquLMphUEkvSs1mUMlJLMljUGFgAaph+P+fAQ4A+oUJOgAAAHicY2BkYGTgYGBmYGAQYWACkjoMTPkFxVWMPAwM5ekZJYzMDIyZJYk5jGxAWRYGAQaQegZGMaY9QLWMIB1AGaAIAAOnBpMAAHicY2AUYGD88o+H+QXrWcYjDOmsaQwMDIwMyIARAI6zBWcAAAXNAd0BxAAA) format('woff');unicode-range:U+222B}
 
-:root{--bg:#060B1E;--card:#0E1D3C;--in:#0A1630;--ink:#EEF2FF;--mut:#97A8D4;--line:#1D3159;--acc:#E8632A;--onacc:#060B1E;--b:#7DB0FF;--g:#5BD08A;--w:#EEF2FF;--bad:#E5484D;
+:root{--bg:#060B1E;--card:#0E1D3C;--in:#0A1630;--ink:#F0F4FF;--mut:#94ADDA;--line:#1D3159;--acc:#E8632A;--onacc:#060B1E;--b:#7DB0FF;--g:#5BD08A;--w:#EEF2FF;--bad:#E5484D;
  --t:'Literata',Georgia,serif;--s:'Space Grotesk',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme=gray]{--bg:#292930;--card:#35353D;--in:#2F2F36;--ink:#FAFAFC;--mut:#B4B4C2;--line:#60606A;--b:#8FC1FF;--g:#73DF9B;--w:#FAFAFC;--bad:#F98585}
-:root[data-theme=black]{--bg:#000000;--card:#0D0D0D;--in:#060606;--ink:#F5F5F5;--mut:#A6A6A6;--line:#454545;--b:#7DB0FF;--g:#5BD08A;--w:#F5F5F5;--bad:#F87171}
-:root[data-theme=light]{--bg:#F4F6FB;--card:#FFFFFF;--in:#EDF1F9;--ink:#0B1230;--mut:#4D5C86;--line:#D5DDEE;--acc:#C04309;--onacc:#FFFFFF;--b:#2A5FD8;--g:#0F7A37;--w:#0B1230;--bad:#C62F35;color-scheme:light}
+:root[data-theme=gray]{--bg:#292930;--card:#35353D;--in:#2F2F36;--ink:#FAFAFC;--mut:#C6C6D2;--line:#60606A;--b:#8FC1FF;--g:#73DF9B;--w:#FAFAFC;--bad:#F98585}
+:root[data-theme=black]{--bg:#000000;--card:#0D0D0D;--in:#060606;--ink:#F5F5F5;--mut:#9A9A9A;--line:#454545;--b:#7DB0FF;--g:#5BD08A;--w:#F5F5F5;--bad:#F87171}
+:root[data-theme=light]{--bg:#F5F7FC;--card:#FFFFFF;--in:#ECEEF8;--ink:#0A0F1C;--mut:#3A4A65;--line:#D5DDEE;--acc:#C04309;--onacc:#FFFFFF;--b:#2A5FD8;--g:#0F7A37;--w:#0B1230;--bad:#C62F35;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--s);min-height:100vh;-webkit-font-smoothing:antialiased}
@@ -234,3 +234,20 @@ body.lock .module-brand{display:none}
 }
 @media(prefers-reduced-motion:reduce){.top .logo-ico,.top .mus-dd,.top .nav-more-dd{animation:none!important;transition:none!important}}
 
+
+/* Fidelidad a portada main 3cedd0: catálogo, texto y filtros. El taller no cambia. */
+:root{--kin-main-br2:rgba(255,255,255,.10);--kin-main-br:rgba(255,255,255,.06);--kin-main-lay1:rgba(255,255,255,.03);--kin-main-lay2:rgba(255,255,255,.05);--kin-main-card2:#132648;--kin-shadow-card:0 2px 8px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.04);--kin-shadow-hover:0 12px 40px rgba(0,0,0,.35),0 0 0 1px rgba(232,99,42,.15);--kin-transition:.28s cubic-bezier(.22,.61,.36,1)}
+:root[data-theme=gray]{--kin-main-br2:rgba(255,255,255,.22);--kin-main-br:rgba(255,255,255,.15);--kin-main-lay1:rgba(255,255,255,.07);--kin-main-lay2:rgba(255,255,255,.10);--kin-main-card2:#3C3C44}
+:root[data-theme=black]{--kin-main-br2:rgba(255,255,255,.12);--kin-main-br:rgba(255,255,255,.07);--kin-main-lay1:rgba(255,255,255,.035);--kin-main-lay2:rgba(255,255,255,.06);--kin-main-card2:#141414}
+:root[data-theme=light]{--kin-main-br2:rgba(0,0,0,.14);--kin-main-br:rgba(0,0,0,.08);--kin-main-lay1:rgba(10,15,28,.035);--kin-main-lay2:rgba(10,15,28,.055);--kin-main-card2:#F0F2FA;--kin-shadow-card:0 1px 3px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.04)}
+.hero h1{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:900;line-height:1.1;letter-spacing:-1px}
+.hero p{font-size:1.02rem;line-height:1.75;color:var(--mut)}
+.grid{gap:.9rem}
+.grid .card{position:relative;background:var(--card);border:2px solid var(--kin-main-br2);border-radius:14px;box-shadow:var(--kin-shadow-card);transition:all var(--kin-transition)}
+.grid .card:hover{border-color:var(--acc);background:var(--kin-main-card2);box-shadow:var(--kin-shadow-hover);transform:translateY(-4px)}
+.grid .card::before{content:'';position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--acc),#FF8F5C);opacity:0;transition:opacity .3s;pointer-events:none;z-index:1}.grid .card:hover::before{opacity:1}
+.grid .meta h3{font-family:var(--t);font-weight:700;font-size:1.08rem;line-height:1.25;letter-spacing:normal}
+.grid .meta p{font-size:.81rem;line-height:1.65}
+.chip{background:var(--kin-main-lay1);border:2px solid var(--kin-main-br);font:600 1rem var(--s);padding:.35rem .85rem;min-height:44px}
+.chip:hover{background:var(--kin-main-lay2)}
+@media(prefers-reduced-motion:reduce){.grid .card,.grid .card::before,.chip{transition:none!important}.grid .card:hover{transform:none}}
