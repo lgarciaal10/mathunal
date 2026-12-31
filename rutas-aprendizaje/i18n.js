@@ -2,6 +2,10 @@
 (function(root){
 'use strict';
 const ui={
+ 'Recursos relacionados':'Related resources',
+ 'Laboratorio: ':'Lab: ',
+ 'Taller docente: ':'Teacher workshop: ',
+ ' preguntas practicadas':' questions practiced',
  "Rutas de aprendizaje · MathUNAL": "Learning paths · MathUNAL",
  "Saltar al contenido": "Skip to content",
  "Inicio de MathUNAL": "MathUNAL home",

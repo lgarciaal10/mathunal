@@ -18,9 +18,9 @@ const choose=(dom,index)=>{
  const d=dom.window.document;const input=d.querySelector(`input[name="answer"][value="${index}"]`);assert.ok(input);input.click();
  d.querySelector('#practiceContent form button[type=submit]').click();
 };
-test('Módulo inicia, 12 rutas, cuatro referencias internas verificadas y cuatro temas',()=>{
+test('Módulo inicia, 28 rutas, cuatro referencias internas verificadas y cuatro temas',()=>{
  const dom=open();try{
- const d=dom.window.document;assert.equal(d.querySelectorAll('#routeList .route').length,12);
+ const d=dom.window.document;assert.equal(d.querySelectorAll('#routeList .route').length,28);
  assert.equal(d.querySelectorAll('.mu27-gear [data-theme]').length,4);
  for(const theme of ['black','gray','light','dark']){d.querySelector('.mu27-gear [data-theme="'+theme+'"]').click();assert.equal(d.documentElement.dataset.theme,theme);assert.equal(dom.window.localStorage.getItem('mu-theme'),theme);}
  assert.equal(d.querySelectorAll('a[href*="v11.html"]').length,0);assert.equal(d.querySelectorAll('script[src^="/experiencia/"]').length,0);
