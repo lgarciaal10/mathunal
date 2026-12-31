@@ -26,11 +26,31 @@ try{for(const [w,theme,lang] of configs){const tag=w+'-'+theme+'-'+lang,ctx=awai
  const near=(x,y)=>ck(Math.abs(+x-y)<1e-8*Math.max(1,Math.abs(y)),x+' near '+y);
  async function verified(expected){eq(await detail().isVisible(),true,'comparison expanded');eq(await q(panel+' .al-check-state').getAttribute('data-ok'),'true','verified result');eq(await p.locator(panel+' .al-result-card').count(),2,'before and after cards');for(const f of await p.locator(panel+' .al-solved').all())near(await f.getAttribute('data-value'),expected);near(await now(),expected);await overflow()}
  near(await now(),expected);eq(await detail().isVisible(),false,'compact initial');await toggle().click();await verified(expected);eq(await toggle().getAttribute('aria-expanded'),'true');await toggle().click();eq(await detail().isVisible(),false,'collapse');if(w===1366&&theme==='dark'&&lang==='es')await photo('resultado-inicial');
+ // Rejecting a drop is feedback only; it must not erase the accepted history
+ // or flip an explicitly selected comparison baseline.
+ const baseline=()=>q(panel+' [data-al-action=baseline]');
+ const beforeFormula=()=>q(panel+' .al-result-card .al-compare-formula [data-math]').getAttribute('data-math');
+ await keyboard('k0','k1');const swapped=await formula();await move('factor','k1');await verified(expected);
+ const transformed=await formula(),lastLabel=await q(panel+' .al-result-card h4').textContent();eq(await beforeFormula(),swapped,'last accepted baseline');
+ for(const original of [false,true]) {
+  if(original)await baseline().click();
+  const caption=await baseline().textContent(),label=await q(panel+' .al-result-card h4').textContent(),before=await beforeFormula(),value=await now();
+  await move('den:p2','y');
+  eq(await q(panel+' .al-status').getAttribute('data-ok'),'false','invalid movement feedback');
+  eq(await formula(),transformed,'rejected drop retains equation');eq(await now(),value,'rejected drop retains result');
+  eq(await beforeFormula(),before,'rejected drop retains comparison equation');eq(await q(panel+' .al-result-card h4').textContent(),label,'rejected drop retains selected label');
+  eq(await baseline().count(),1,'rejected drop retains baseline selector');eq(await baseline().textContent(),caption,'rejected drop retains baseline selection');await verified(expected);
+ }
+ await baseline().click();eq(await q(panel+' .al-result-card h4').textContent(),lastLabel,'switch back to accepted move');
+ if(w===1366&&theme==='dark'&&lang==='es'||w===320&&theme==='gray'&&lang==='en')await photo('resultado-rechazo');
+ await q(panel+' [data-al-action=undo]').click();eq(await formula(),swapped,'undo only accepted move');eq(await beforeFormula(),initial,'previous accepted baseline after undo');
+ await q(panel+' [data-al-action=undo]').click();eq(await formula(),initial,'second undo');eq(await baseline().count(),0,'no baseline toggle without accepted history');
+ await q(panel+' [data-al-action=compare]').click();eq(await detail().isVisible(),false,'comparison closed');
  await move('factor','side-L');await verified(expected);ck((await formula()).includes('e^{-t}'),'division happened');let side=await p.locator(panel+' .al-result-card .al-substitution dd').allTextContents();ck(side[0]!==side[3],'members change values');eq(await q('#cv-chart path.curve').getAttribute('d'),graph,'graph unchanged');if(w===1366&&theme==='dark'&&lang==='es'||w===320&&theme==='gray'&&lang==='en')await photo('resultado-comparacion');
  await move('factor','group');await verified(expected);await q(panel+' [data-al-action=baseline]').click();eq(await q(panel+' .al-result-card h4').textContent(),'Original','initial baseline');await q(panel+' [data-al-action=baseline]').click();ck((await q(panel+' .al-result-card h4').textContent())!=='Original','last baseline');
  await q(panel+' [data-al-action=undo]').click();await verified(expected);await q(panel+' [data-al-action=reset]').click();eq(await formula(),initial,'reset equality');eq(await detail().isVisible(),false,'reset comparison');
  await move('factor','k1');await verified(expected);if(w===320&&theme==='dark'&&lang==='es'||w===320&&theme==='light'&&lang==='en')await photo('resultado-distribucion');
- await q('#cv-b').evaluate(e=>{e.value='2';e.dispatchEvent(new Event('input',{bubbles:true}))});ck(Math.abs(+await now()-expected)>1e-5,'changed parameters update result');eq(await detail().isVisible(),false,'new data resets baseline');await toggle().click();eq(await q(panel+' .al-check-state').getAttribute('data-ok'),'true');
+ await q('#cv-b').evaluate(e=>{e.value='2';e.dispatchEvent(new Event('input',{bubbles:true}))});ck(Math.abs(+await now()-expected)>1e-5,'changed parameters update result');eq(await detail().isVisible(),false,'new data resets baseline');eq(await baseline().count(),0,'parameter change clears history');await toggle().click();eq(await q(panel+' .al-check-state').getAttribute('data-ok'),'true');
  panel='#cv-algebra-ode2-reduce';await toggle().click();eq(await q(panel+' .al-check-state').getAttribute('data-ok'),'true');const force=+await now();await keyboard('factor','side-R');await verified(force);
  await goto('taylor');let value=+await now();await move('a','sa');await verified(value);await keyboard('a2','b');await verified(value);
  await goto('fractions');value=+await now();await keyboard('q','ma');await verified(value);await keyboard('coef:dA','side-R');await verified(value);

@@ -79,7 +79,7 @@ function chosen(panel,target){
  if(!selected||selected.key!==key)return;
  const from=selected.source;const v=A.move(o.e,from,target);clear();
  if(!v.ok){o.message={ok:false,txt:invalid[v.why]||invalid.unknown};paint(panel,o);return}
- o.history.push(o.e);if(o.history.length>30)o.history.shift();o.e=v.e;o.compareOpen=true;o.compareInitial=false;o.message={ok:true,txt:rules[v.rule],rule:v.rule,before:o.history[o.history.length-1]};paint(panel,o);
+ o.history.push(o.e);if(o.history.length>30)o.history.shift();o.e=v.e;o.compareOpen=true;o.compareInitial=false;o.message={ok:true,txt:rules[v.rule],rule:v.rule};paint(panel,o);
  const eq=panel.querySelector('.al-equation');if(!motion.matches&&eq.animate)eq.animate([{opacity:.65,transform:'scale(.985)'},{opacity:1,transform:'scale(1)'}],{duration:250,easing:'cubic-bezier(.22,.61,.36,1)'});
  eq.focus({preventScroll:true});
 }
@@ -91,17 +91,18 @@ function resultCard(label,eq,value,c){const card=E('div','al-result-card');card.
  return card
 }
 function resultComparison(p,o){
- const model=current(),r=M[model](state()),c=R.context(o.e.id,r),before=o.compareInitial?o.initial:o.message?.before||o.initial,cmp=R.compare(before,o.e,c),section=E('div','al-verify');
+ // Rejected gestures change feedback, never the accepted comparison history.
+ const model=current(),r=M[model](state()),c=R.context(o.e.id,r),lastBefore=o.history.at(-1),before=o.compareInitial?o.initial:lastBefore||o.initial,cmp=R.compare(before,o.e,c),section=E('div','al-verify');
  const top=E('div','al-result-head'),label=E('span','al-label',T('Resultado','Result')),val=E('div','al-live-answer');val.dataset.value=cmp.after.value===null?'none':String(cmp.after.value);if(cmp.after.kind==='finite')val.append(math(resultLabel(c,cmp.after)));else val.textContent=T('Tangente vertical · sin y′ finita','Vertical tangent · no finite y′');
  const summary=E('div','al-result-summary');summary.append(label,val);const toggle=E('button','cv-button al-compare-toggle',o.compareOpen?T('Ocultar comparación','Hide comparison'):T('Ver resultado y comparar','View result and compare'));toggle.type='button';toggle.dataset.alAction='compare';toggle.setAttribute('aria-expanded',String(o.compareOpen));toggle.setAttribute('aria-controls',p.id+'-comparison');top.append(summary,toggle);section.append(top);
  const content=E('div','al-compare-content');content.id=p.id+'-comparison';content.hidden=!o.compareOpen;content.setAttribute('role','region');content.setAttribute('aria-label',T('Resultado y comparación','Result and comparison'));
  const head=E('div','al-check-head'),check=E('span','al-check-state',cmp.ok?(c.vertical?T('Mismo caso vertical','Same vertical case'):T('Resultado conservado','Result preserved')):T('No se pudo confirmar numéricamente','Could not confirm numerically'));check.dataset.ok=String(cmp.ok);head.append(check);
- if(o.message?.before){const base=E('button','cv-button al-baseline',o.compareInitial?T('Comparar último cambio','Compare last move'):T('Comparar con la original','Compare with original'));base.type='button';base.dataset.alAction='baseline';head.append(base)}
+ if(lastBefore){const base=E('button','cv-button al-baseline',o.compareInitial?T('Comparar último cambio','Compare last move'):T('Comparar con la original','Compare with original'));base.type='button';base.dataset.alAction='baseline';head.append(base)}
  content.append(head);
  if(c.argument)content.append(E('p','al-context',T('Evaluado en ','Evaluated at ')+c.argument+' = '+numeric(c.point)));
  else if(c.vertical)content.append(E('p','al-context',T('El coeficiente de y′ es cero y el término independiente no lo es: la tangente sigue siendo vertical.','The coefficient of y′ is zero while the constant is nonzero: the tangent remains vertical.')));
  else if(o.e.id==='implicit')content.append(E('p','al-context','P = ('+numeric(c.px)+', '+numeric(c.py)+')'));
- const grid=E('div','al-result-grid');grid.append(resultCard(o.compareInitial||!o.message?.before?T('Original','Original'):T('Antes del último cambio','Before last move'),before,cmp.before,c),resultCard(T('Después · ecuación actual','After · current equation'),o.e,cmp.after,c));content.append(grid);
+ const grid=E('div','al-result-grid');grid.append(resultCard(o.compareInitial||!lastBefore?T('Original','Original'):T('Antes del último cambio','Before last move'),before,cmp.before,c),resultCard(T('Después · ecuación actual','After · current equation'),o.e,cmp.after,c));content.append(grid);
  const note=E('div','al-difference');note.append(E('span','al-label',T('Diferencia del resultado','Difference in result')),E('strong',null,cmp.delta===null?'—':(cmp.ok&&Math.abs(cmp.delta)<1e-11?'≈ 0':numeric(cmp.delta))));content.append(note);
  content.append(E('p','al-context',c.vertical?T('No se evalúa una pendiente infinita como un número.','An infinite slope is not evaluated as a number.'):T('Cada igualdad se resolvió por separado. Se sustituyó el valor del modelo para comprobar ambos miembros. Una transformación válida conserva la solución.','Each equality was solved independently. The model value was substituted to check both sides. A valid transformation preserves the solution.')));
  section.append(content);return section

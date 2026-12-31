@@ -1,4 +1,4 @@
-# Parcial interactivo universitario de Cálculo · MathUNAL (V7)
+# Parcial interactivo universitario de Cálculo · MathUNAL (V7.1)
 
 Revisión pedida por Luis el 30/12/2026: sustituir los cuatro modelos introductorios por problemas de nivel universitario diferentes y conservar el diseño original de MathUNAL. El commit anterior `7ccb820103ba1d27632e58785d2816606c21d855` conserva la primera versión; esta revisión no toca main.
 
@@ -82,3 +82,10 @@ Petición de Luis: mostrar claramente el resultado y lo que cambió al arrastrar
 - `node verify-result.cjs`: 57.354 configuraciones en seis estaciones (incluyendo tiempo/epsilon); 229.416 reescrituras, 630.892 comprobaciones; 6 casos verticales, 118.571 movimientos en los que cambia el valor de los miembros, y un candidato no equivalente detectado. Motor de transformaciones V6 y app.js sin cambios.
 - `test-result-browser.cjs`: Chromium 158, 4.080 aserciones en 24 configuraciones (320/390/1366 × cuatro temas × ES/EN), 16 escaneos axe A/AA sin infracciones detectadas. Comparador, resultado, valores de miembros, modo vertical, cambios de datos, baseline original/último, gestos, teclado, deshacer, reiniciar, overflow, KaTeX, consola y 404. Vista privada exacta local: 343 aserciones, 2 configuraciones y 2 scans. Regresión rápida V6: 193 aserciones, 2 configuraciones y 1 scan. Dos pruebas Biblioteca raíz pasan.
 - No se probó suite raíz completa, Safari/Firefox, móvil físico, lector de pantalla, WCAG manual, caché/SW, red de producción, ni autenticación/pagos. La comparación no admite expresiones arbitrarias. Reversa: revertir V7 sobre su rama para recuperar V6 (`7fbc58ab85aa0dc1b18d7d967e845516306f2652`). No se fusiona; ningún archivo fuera del módulo ha cambiado.
+
+### V7.1 · Historial de comparación ante movimientos rechazados
+
+Reproducción: intercambiar 1 y −t, distribuir e^t y arrastrar el denominador 2 sobre y. V7 rechazaba correctamente el movimiento y conservaba la igualdad y el resultado, pero volvía a «Original» y perdía el selector del último paso. V7.1 separa el historial de transformaciones aceptadas del mensaje de feedback: la base se toma del último estado del historial. No cambia el motor, la interacción, el diseño ni el cálculo.
+
+- Reproducción en Chromium antes de corregir: aserción fallida de ecuación anterior (registro `resultado-rechazo-antes.log`). Después: 5.400 aserciones en 24 configuraciones, 16 escaneos axe A/AA sin infracciones detectadas. Rechazo en ambas referencias (original y último cambio), selector, fórmula, resultado, comparación, deshacer únicamente movimientos válidos, reiniciar y cambio de datos. Vista privada exacta local: 453 aserciones en dos configuraciones y dos escaneos. Dos pruebas raíz Biblioteca aprobadas.
+- Caché versionada del controlador a 7.1; no se modifica SW ni la web principal. Sin pruebas de Safari/Firefox, equipo físico, lector de pantalla, producción o suite raíz completa. Reversa: revertir este commit para recuperar V7 `981d9e5df326de169190f297b2906d37200ba234`.
