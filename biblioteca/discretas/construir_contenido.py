@@ -23,7 +23,7 @@ def nums(topic,stem,answer,wrong,why,notes):
 q('logica',('¿En cuál caso p → q es falsa?','In which case is p → q false?'),'TF',[
 ('TF','p=V, q=F','p=T, q=F','Es el único antecedente verdadero con consecuente falso.','This is the only true antecedent with false consequent.'),
 ('FF','p=F, q=F','p=F, q=F','Con antecedente falso, la implicación es verdadera.','An implication with a false antecedent is true.'),
-('TT','p=V, q=V','p=T, q=T','La conclusión se cumple cuando el antecedente es verdadero.','The consequent holds when the antecedent is true.'),
+('TT','p=V, q=V','p=T, q=T','En esta fila el consecuente también es verdadero; por eso la implicación es verdadera.','In this row the consequent is also true, so the implication is true.'),
 ('FT','p=F, q=V','p=F, q=T','El antecedente es falso; la implicación sigue siendo verdadera.','The antecedent is false; the implication remains true.')])
 q('logica',('¿Qué expresión equivale a ¬(p ∧ q)?','Which expression is equivalent to ¬(p ∧ q)?'),'npor nq',[
 ('npor nq','¬p ∨ ¬q','¬p ∨ ¬q','Por De Morgan, al negar una conjunción basta con que una proposición sea falsa.','By De Morgan, negating a conjunction requires at least one proposition false.'),

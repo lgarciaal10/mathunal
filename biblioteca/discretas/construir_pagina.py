@@ -14,7 +14,7 @@ replacements={
 for a,b in replacements.items():header=header.replace(a,b)
 header=re.sub(r'<meta\b[^>]*(?:property="og:image(?::[^"]*)?"|name="twitter:[^"]*")[^>]*>', '', header)
 header=header.replace('</head>', '<meta property="og:image" content="https://mathunal.com/biblioteca/discretas/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MathUNAL: Matemáticas discretas"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mathunal.com/biblioteca/discretas/og.png"></head>')
-header=header.replace('</head>','<link rel="stylesheet" href="/biblioteca/discretas/discrete.css?v=1"><script defer src="/biblioteca/discretas/content.js?v=1"></script><script defer src="/biblioteca/discretas/core.js?v=1"></script><script defer src="/biblioteca/discretas/app.js?v=1"></script></head>')
+header=header.replace('</head>','<link rel="stylesheet" href="/biblioteca/discretas/discrete.css?v=1"><script defer src="/biblioteca/discretas/content.js?v=2"></script><script defer src="/biblioteca/discretas/core.js?v=1"></script><script defer src="/biblioteca/discretas/app.js?v=1"></script></head>')
 header=re.sub(r'<link[^>]+href="/biblioteca/fidelidad-original\.css[^"]*"[^>]*>','',header)
 header=header.replace('</head>','<link rel="stylesheet" href="/biblioteca/discretas/fidelidad.css?v=1"></head>')
 dict_entries={'30':'30','78':'78'}

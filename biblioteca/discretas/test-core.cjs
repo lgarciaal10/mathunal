@@ -9,4 +9,10 @@ const s=C.clean({v:1,selected:'__proto__',current:'fake',answers:{fake:0,[D.item
 for(const q of D.items){s.answers[q.id]=q.key}
 ck(C.score(D.items,s),{correct:30,wrong:0,skipped:0,total:30,answered:30});
 s.answers[D.items[0].id]='skip';s.answers[D.items[1].id]=(D.items[1].key+1)%4;ck(C.score(D.items,s),{correct:28,wrong:1,skipped:1,total:30,answered:30});
+// Truth of p → q depends on both values, not on p being true alone.
+const imp=D.items.find(q=>q.id==='dis-logica-01'),tt=imp.options.find(o=>o.value==='TT');
+ck(imp.options[imp.key].value,'TF');
+ck(tt.why.es,'En esta fila el consecuente también es verdadero; por eso la implicación es verdadera.');
+ck(tt.why.en,'In this row the consequent is also true, so the implication is true.');
+for(const [p,q,r] of [[true,true,true],[true,false,false],[false,true,true],[false,false,true]])ck(C.truth('imp').find(x=>x.p===p&&x.q===q).r,r);
 console.log(n,'core assertions')

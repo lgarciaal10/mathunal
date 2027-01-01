@@ -40,7 +40,7 @@ for(const [width,theme,lang] of configs){
    if(i===0){await q('#bib-lang').selectOption(lang==='es'?'en':'es');same(await q('#answer-'+opt).isChecked(),true,'pending survives language');await q('#bib-lang').selectOption(lang);same(await q('#answer-'+opt).isChecked(),true)}
    ck(!(await q('#confirmAnswer').isDisabled()),'confirm enabled');await q('#confirmAnswer').click();await q('#questionFeedback').waitFor();same((await state()).answers[row.id],opt);
    const text=await q('#questionFeedback').textContent();ck(text.includes(row.options[row.key].text[lang]),'correct option shown');
-   if(i===0){await q('#whyDetails summary').click();same(await p.locator('#whyDetails li').count(),4,'all options explained');await overflow();if(width===320||width===1366&&theme==='dark'&&lang==='es')await p.screenshot({path:path.join(out,tag+'-practica.jpg'),type:'jpeg',quality:82});if(width===320)await scan('feedback')}
+   if(i===0){await q('#whyDetails summary').click();same(await p.locator('#whyDetails li').count(),4,'all options explained');ck((await p.locator('#whyDetails').textContent()).includes(lang==='es'?'En esta fila el consecuente también es verdadero; por eso la implicación es verdadera.':'In this row the consequent is also true, so the implication is true.'),'true consequent is specific to this row');await overflow();if(width===320||width===1366&&theme==='dark'&&lang==='es')await p.screenshot({path:path.join(out,tag+'-practica.jpg'),type:'jpeg',quality:82});if(width===320)await scan('feedback')}
    if(i<pool.length-1)await q('#nextQ').click();
   }
   // Persist both wrong/skip choices and error filter. Return, retry first error.
