@@ -54,7 +54,7 @@ html[data-theme="gray"]{
   /* Superficies oscurecidas (auditoria a11y 2026-10): con las anteriores (#3C3C46..#585864) t2/t3/acentos
      quedaban < 4.5:1 sobre --card/--card2. Con estas, t1 10.5 · t2 5.3 · t3 4.55 · acc2 4.9 · grn 5.9 · yel 6.6. */
   --mu27-bg:#292930;--mu27-bg2:#2F2F36;--mu27-card:#35353D;--mu27-card2:#3C3C44;
-  --mu27-t1:#FAFAFC;--mu27-t2:#B4B4C2;--mu27-t3:#A6A6B5;
+  --mu27-t1:#FAFAFC;--mu27-t2:#C6C6D2;--mu27-t3:#BABAC8;
   --mu27-br:rgba(255,255,255,.15);
   --mu27-lay1:rgba(255,255,255,.07);--mu27-lay2:rgba(255,255,255,.10);--mu27-lay3:rgba(255,255,255,.14);--mu27-lay4:rgba(255,255,255,.19);
   --mu27-br2:rgba(255,255,255,.22);
@@ -107,7 +107,7 @@ html[data-theme="light"]{
   --mu27-acc:#A63A08;
   --mu27-acc2:#FF7A3D;
   --mu27-adim:rgba(200,70,10,.08);
-  --mu27-grn:#0B7C72;--mu27-red:#DC2626;--mu27-yel:#B45309;
+  --mu27-grn:#0A746B;--mu27-red:#DC2626;--mu27-yel:#B45309;
   /* --ok/--bad/--warn en tema claro: mismo verde/rojo/ambar "puro" que en oscuro
      pero oscurecidos lo suficiente para pasar WCAG AA (>=4.5:1) contra --bg
      #F5F7FC. Verificado: ok 4.68 · bad 5.54 · warn 4.69. */

@@ -39,3 +39,64 @@ node aprender-interactivo/test-dom.cjs
 Claude añadirá el acceso desde la portada si Luis aprueba esta carpeta; ningún cambio a archivos raíz es parte de este PR. No se activa ninguna implementación de cuentas o pagos. Si se integra y hay que revertir, retirar esta carpeta por PR y pedir a Claude que deshaga su enlace de portada y actualice la caché, si llegó a crearlos.
 
 No hay pruebas en teléfono físico, Safari o Firefox, ni pruebas de sincronización, transacciones o producción. No se incluye contenido Pro. No se publica automáticamente al abrir el PR.
+
+## Fase 2 — Laboratorios ampliados (29-dic-2026)
+
+Sobre main `3cedd0e36cdc4c6110df9b0030c549482c3d3c8b`, se amplía el módulo ya integrado; esta revisión entra por un PR en borrador, no por publicación automática. Se conservan los cinco modelos originales y sus 15 retos, el historial local `mu-interactive-v26`, el cálculo de precisión de cuatro cifras significativas y enteros exactos, la estética de MathUNAL y las preferencias compartidas. No hay cambios en otros módulos.
+
+### Diez modelos adicionales / 30 variantes didácticas
+
+| Área | Modelo | Inicio / intermedio / avanzado |
+|---|---|---|
+| Matemáticas | Rectas y cambio acumulado | valor / incremento / integral |
+| Matemáticas | Crecimiento compuesto | factor / cantidad final / aumento |
+| Física | Aceleración constante | velocidad / desplazamiento / velocidad media |
+| Física | Circuito resistivo ideal | corriente / potencia / energía |
+| Estadística | Probabilidad normal | área central / cola superior / número esperado |
+| Estadística | Ensayos binomiales | esperanza / varianza / probabilidad puntual |
+| Química | Gas ideal monoatómico | presión / energía interna / expansión isotérmica |
+| Química | Calor sensible | calor / capacidad calorífica / enfriamiento con signo |
+| Materiales | Dilatación libre | cambio de longitud / longitud final / variación volumétrica aproximada |
+| Materiales | Densidad y porosidad | densidad aparente seca / masa / volumen de vacíos |
+
+En cada nuevo modelo se puede ajustar la entrada con un deslizador o un campo numérico exacto. El reto, gráfico con unidades y explicación se recalculan desde los datos. La guía progresiva no proporciona el resultado antes de pedirlo; el valor numérico del recorrido se habilita al cerrar el intento. El recorrido gráfico es independiente del intento, opcional, tiene reproducción, pausa, reinicio y control manual por teclado o tacto. Se detiene al modificar el modelo, al ocultar la página o al activar la preferencia de movimiento reducido; en ese modo se conserva el control manual. Los modelos son didácticos y no son protocolos de experimentos ni recomendaciones de diseño o seguridad.
+
+`expansion.js` contiene los modelos puros y textos ES/EN, separados del flujo existente. Las variantes nuevas guardan un identificador de concepto junto con área/nivel/parámetros; los IDs anteriores permanecen idénticos. La normal acumula la densidad normal estándar mediante Simpson de 512 intervalos; la binomial es discreta. El modelo de gas fija R = 8,314 kPa·L/(mol·K) y el de dilatación volumétrica explicita la aproximación de deformación pequeña. Los gráficos de crecimiento y binomial marcan períodos/resultados enteros. Las fórmulas y ejemplos son originales de práctica (MathUNAL).
+
+### QA reproducible
+
+```sh
+node aprender-interactivo/test.cjs
+node aprender-interactivo/test-expansion.cjs
+# Dependencias fuera del repo: jsdom@26.1.0, playwright-core, axe-core@4.10.3
+NODE_PATH=/ruta/temporal/node_modules node aprender-interactivo/test-dom.cjs
+CHROMIUM=/ruta/chromium NODE_PATH=/ruta/temporal/node_modules node aprender-interactivo/test-browser.cjs
+```
+
+- 26 grupos del motor original y 6.000 escenarios preexistentes. Prueba de versiones corrige el supuesto anterior de cinco activos con v=1 (locale ya estaba en v=2 en main).
+- 9.000 escenarios nuevos (10 modelos × 3 niveles × 300 semillas), 109.702 comprobaciones con cálculos independientes, tablas numéricas de Φ, recursión Bernoulli para la binomial, ecuaciones en SI, concordancia de idioma, rechazo de desviaciones de ±0,5 % y ±20 %, restauración de estado e IDs.
+- 8 grupos DOM del módulo existente; navegador real verifica 45 variantes por contexto (320, 390 y 1366 px, cuatro temas y ambos idiomas), controles, enunciados, renderizado de SVG, pistas, rechazo/aceptación, persistencia y recorrido. Ocho scans axe en 320 px y una prueba de reproducción/pausa, cambio vivo de prefers-reduced-motion y teclado. Capturas muestran datos ficticios generados durante las pruebas.
+- No se prueba Safari/Firefox, dispositivos físicos, lectores de pantalla reales, fuentes externas en red, caché/SW ni producción; no se manejan cuentas ni sincronización. El sitio base y el menú son ajenos a este PR.
+
+Versiones locales: `style.css?v=2`, `expansion.js?v=1`, `core.js?v=2`, `locale.js?v=3`, `app.js?v=2`; `identity.css?v=1` intacto. Canonical y Open Graph intactos. Si Luis autoriza fusionar, Claude revisa actualización de caché/SW; no se añade navegación común ni datos externos. Reversa: revertir por PR exclusivamente el commit de esta ampliación y coordinar la caché; no reset ni push forzado a main.
+
+### Conexión entre módulos (ampliación del mismo PR)
+
+Contrato de entrada: `/aprender-interactivo/?modelo=<id>&nivel=<0|1|2>`. Los IDs admitidos son exactamente `linear`, `growth`, `acceleration`, `ohm`, `normal`, `binomial`, `gas`, `heat`, `expansion` y `pores`. Un parámetro faltante, duplicado o fuera de ese conjunto se ignora. No se introduce un parámetro en el contenido HTML ni en una URL externa. Abrir el enlace no cambia el reto actual ni su historial: aparece una invitación que exige que el usuario elija iniciar. Si ya tiene el mismo modelo y nivel abiertos, continuar conserva el intento exacto (semilla, parámetros, pistas, intentos y resultado). Si elige iniciar otro reto, se advierte qué se sustituye y se conserva todo el historial completado. «Ahora no» descarta la invitación sin modificar el progreso. La invitación está localizada, es operable por teclado y no depende de animaciones.
+
+Los enlaces de salida se limitan a coincidencias pedagógicas reales aprobadas junto con Rutas y Docentes: rutas `es-mat`, `un-edo`, `un-mec`, `un-ele`, `un-normal`, `un-est` (solo esperanza del binomial, nivel 0), `un-termo`, `un-res`, `un-mat` (densidad aparente del modelo de porosidad, nivel 0); plantillas `lin`, `mrua`, `ohm`, `zscore` (estandarización, concepto previo a probabilidad normal), `idealgas`, `sensibleheat` y `thermalexp`. No se inventan plantillas o equivalencias. Los destinos son rutas existentes, así que una versión de la página que aún no reconoce el filtro conserva su navegación normal. La definición de los enlaces permanece en `connections.js`; ninguna URL proviene del texto de la solicitud externa.
+
+Pruebas nuevas:
+
+```sh
+node aprender-interactivo/test-connections.cjs
+CHROMIUM=/ruta/chromium NODE_PATH=/ruta/temporal/node_modules node aprender-interactivo/test-connections-browser.cjs
+```
+
+La primera comprueba las 30 combinaciones válidas de URL, casos de entradas malformadas o duplicadas, coincidencia de reto y enlaces de salida permitidos por nivel. La segunda usa Chromium local con estado ficticio de un reto incompleto e historial previo, recarga, rechazo, aceptación, mismo reto, foco, etiquetas ES/EN, todos los temas, 320 y 1366 px, y apertura real de las 30 URLs. La cabecera, persistencia, motor e identidad se conservan; `connections.js?v=1`, `app.js?v=3`, `style.css?v=3`. Los enlaces de navegación global siguen siendo de Claude; no se cambia SW ni se publica este PR. Para revertir solo esta ampliación, revertir su commit y coordinar caché si se publicó posteriormente.
+
+### Pulido de entrada desde enlace (QA conjunta)
+
+La invitación válida se enfoca por su encabezado una sola vez después de renderizar. Si queda fuera del área visible (incluida la cabecera fija), se desplaza a la vista: sin movimiento animado cuando `prefers-reduced-motion` está activo y con desplazamiento nativo suave en el resto de casos. No acepta por el usuario, no mueve la página si el enlace es inválido o no existe y no vuelve a saltar durante las interacciones. El ajuste tampoco interrumpe a quien ya puso el foco en otro control. Se versionan `app.js?v=4` y `style.css?v=4`.
+
+Prueba específica: `CHROMIUM=/ruta/chromium NODE_PATH=/ruta/temporal/node_modules node aprender-interactivo/test-invitation-view.cjs`, con los cuatro temas y ambos idiomas, 320×650 y 1366×900, preferencia de movimiento reducida y dos recorridos suaves. La captura `invitacion-visible-320-es.jpg` documenta la primera vista sin intervención manual. El estado incompleto anterior permanece intacto.

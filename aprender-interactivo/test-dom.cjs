@@ -9,7 +9,7 @@ for (const lang of ['es','en']) for(const theme of ['dark','gray','black','light
  const w=dom.window,d=w.document;
  d.documentElement.lang=lang;d.documentElement.dataset.theme=theme;
  w.localStorage.setItem('mu-lang',lang);w.localStorage.setItem('mu-theme',theme);
- for(const f of ['core.js','locale.js','app.js']) w.eval(read(f));
+ for(const f of ['expansion.js','core.js','locale.js','connections.js','app.js']) w.eval(read(f));
  const $=id=>d.getElementById(id),C=w.MUInteractive,key='mu-interactive-v26';
  const checkEvent=(el,event='change')=>el.dispatchEvent(new w.Event(event,{bubbles:true,cancelable:true}));
  assert.equal(d.documentElement.dataset.theme,theme);

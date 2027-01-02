@@ -1,5 +1,5 @@
 /* Práctica interactiva · ejercicios paramétricos originales. No usa red, eval ni datos de cuentas. */
-(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.MUInteractive=api;})(globalThis,function(){
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./expansion.js'):root.MUPracticeExpansion);if(typeof module==='object'&&module.exports)module.exports=api;else root.MUInteractive=api;})(globalThis,function(Expansion){
 'use strict';
 const fields={
  math:[['a','Coeficiente a',1,5,1],['b','Coeficiente b',-8,8,1],['x','Punto x',1,5,1],['c','Término independiente c',-4,4,1]],
@@ -13,20 +13,23 @@ const levels=['Inicial','Intermedio','Avanzado'];
 const fmt=(n,p=3)=>Number(n).toLocaleString('es-CO',{maximumFractionDigits:p,useGrouping:false});
 const f=fmt, rnd=(n,p=8)=>+Number(n).toFixed(p);
 function makeRng(seed){let x=seed>>>0||1;return()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};}
-function create(area,level=0,seed=Date.now()>>>0){
+function create(area,level=0,seed=Date.now()>>>0,concept='base'){
  if(!areas[area]||!Number.isInteger(level)||level<0||level>2)throw Error('Ejercicio inválido');
- const random=makeRng(seed);let p={};for(const [key,,min,max,step] of fields[area])p[key]=rnd(min+Math.floor(random()*(Math.round((max-min)/step)+1))*step);
- return {area,level,seed:seed>>>0,p};
+ const rows=concept==='base'?fields[area]:Expansion.fields(area,concept);if(!rows)throw Error('Concepto inválido');
+ const random=makeRng(seed);let p={};for(const [key,,min,max,step] of rows)p[key]=rnd(min+Math.floor(random()*(Math.round((max-min)/step)+1))*step);
+ return {area,level,seed:seed>>>0,p,...(concept==='base'?{}:{concept})};
 }
 function normalizeChallenge(c){
  if(!c||!Object.hasOwn(areas,c.area)||!Number.isInteger(c.level)||c.level<0||c.level>2||!Number.isInteger(c.seed)||c.seed<0||c.seed>0xffffffff||!c.p)return null;
- let p={};for(const [key,,min,max,step] of fields[c.area]){const v=c.p[key];if(typeof v!=='number'||!Number.isFinite(v)||v<min-1e-8||v>max+1e-8||Math.abs((v-min)/step-Math.round((v-min)/step))>1e-6)return null;p[key]=rnd(v);}
- return {area:c.area,level:c.level,seed:c.seed,p};
+ const concept=c.concept===undefined?'base':c.concept,rows=concept==='base'?fields[c.area]:typeof concept==='string'?Expansion.fields(c.area,concept):null;if(!rows)return null;
+ let p={};for(const [key,,min,max,step] of rows){const v=c.p[key];if(typeof v!=='number'||!Number.isFinite(v)||v<min-1e-8||v>max+1e-8||Math.abs((v-min)/step-Math.round((v-min)/step))>1e-6)return null;p[key]=rnd(v);}
+ return {area:c.area,level:c.level,seed:c.seed,p,...(concept==='base'?{}:{concept})};
 }
 const active={math:[['a','b','x','c'],['a','b','c'],['a','b','x','c']],physics:[['v','a'],['v','a'],['v','a','r']],stats:[['mu','sigma','x'],['mu','sigma','z'],['mu','sigma','x','n']],chemistry:[['c','v','V'],['c','V','target'],['c','v','target']],materials:[['f','A'],['f','A','E'],['f','A','E','L']]};
-function exercise(challenge){
+function exercise(challenge,lang='es'){
  const c=normalizeChallenge(challenge);if(!c)throw Error('Parámetros inválidos');
- const {area,level,p}=c;let title,story,unit,answer,hints,error,assume,givens,visual;
+ const {area,level,p}=c;if(c.concept){const e=Expansion.exercise(c,lang);const integer=Math.round(e.answer);if(integer!==0&&Math.abs(e.answer-integer)<=8*Number.EPSILON*Math.abs(integer))e.answer=integer;return {...e,precision:answerPrecision(e.answer),id:[area,c.concept,level,...e.givens.map(row=>p[row[0]])].join(':')};}
+ let title,story,unit,answer,hints,error,assume,givens,visual;
  if(area==='math'){
   const {a,b,x,c:k}=p,fn=t=>a*t*t+b*t+k;
   const expression=`${f(a)}x² ${b>=0?'+':'−'} ${f(Math.abs(b))}x ${k>=0?'+':'−'} ${f(Math.abs(k))}`;
@@ -124,5 +127,5 @@ function complete(s,e,result,day=dayKey()){
  const previous=s.history.findIndex(x=>x.id===e.id);if(previous<0){s.history.push(record);s.history=s.history.slice(-300);}else if(s.history[previous].result==='revealed'&&result==='correct'){s.history[previous]={...record,tries:Math.min(9999,s.history[previous].tries+record.tries),first:false};}
  return true;
 }
-return {areas,fields,levels,fmt,create,normalizeChallenge,exercise,answerPrecision,roundAnswer,displayAnswer,parseAnswer,grade,dayKey,fresh,normalizeState,start,complete};
+return {areas,fields,levels,conceptOptions:Expansion.options,fmt,create,normalizeChallenge,exercise,answerPrecision,roundAnswer,displayAnswer,parseAnswer,grade,dayKey,fresh,normalizeState,start,complete};
 });
