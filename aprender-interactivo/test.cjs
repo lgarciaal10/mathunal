@@ -93,7 +93,7 @@ check('Canonical, Open Graph y versiones de los ocho activos propios',()=>{
  for(const key of ['title','description','url','type','locale'])assert.ok(html.includes('property="og:'+key+'"'));
  assert.match(html,/property="og:url" content="https:\/\/mathunal\.com\/aprender-interactivo\/"/);
  const own=[...html.matchAll(/(?:href|src)="\.\/([^"]+\.(?:css|js))(\?v=\d+)?"/g)];
- assert.deepEqual(Object.fromEntries(own.map(x=>[x[1],x[2]])),{'style.css':'?v=4','identity.css':'?v=2','fidelidad.css':'?v=1','expansion.js':'?v=1','core.js':'?v=2','locale.js':'?v=3','connections.js':'?v=1','app.js':'?v=4'});
+ assert.deepEqual(Object.fromEntries(own.map(x=>[x[1],x[2]])),{'style.css':'?v=4','identity.css':'?v=2','fidelidad.css':'?v=1','expansion.js':'?v=2','core.js':'?v=2','locale.js':'?v=3','connections.js':'?v=1','app.js':'?v=4'});
  assert.ok(!html.includes('/v11.html'));assert.ok(!html.includes('noindex'));
 });
 check('Valores fuera de rango y paso no entero rechazados',()=>{assert.equal(C.normalizeChallenge({...C.create('math'),p:{...m,a:0}}),null);assert.equal(C.normalizeChallenge({...C.create('math'),p:{...m,a:1.1}}),null);assert.equal(C.normalizeChallenge({...C.create('math'),area:'__proto__'}),null);assert.throws(()=>C.exercise(null));});

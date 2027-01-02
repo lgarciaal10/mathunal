@@ -39,6 +39,30 @@ for(const area of Object.keys(C.areas))for(const opt of C.conceptOptions(area)){
   if(seed===1){let s=C.fresh();C.start(s,c);s.session.tries=1;ok(C.complete(s,e,'correct','2027-01-01'));assert.deepEqual(C.normalizeState(JSON.parse(JSON.stringify(s))),s);}
  }
 }
+
+// The reference explicitly recommends enough CDF digits for the strict 4-significant-figure grader.
+// Exhaust all permitted k values, using the actual third hint and the stated formula.
+const cases=[.5,1,1.5,2,2.5],formula=(level,cdf)=>[100*(2*cdf-1),100*(1-cdf),1000*(2*cdf-1)][level];
+let hintAccepted=0,fourRejected=0;
+for(const lang of ['es','en']) for(const k of cases) for(let level=0;level<3;level++){
+ const c={...C.create('stats',level,1,'normal'),p:{mu:60,sd:8,k}},e=C.exercise(c,lang);
+ const m=e.hints[2].match(/≈\s*(0[.,]\d{7})(?!\d)/);
+ ok(!!m,'third hint supplies 7 CDF decimals');
+ const cdf=Number(m[1].replace(',','.'));
+ ok(Math.abs(cdf-normal(k))<=5.1e-8,'rounded CDF agrees with independent reference');
+ ok(e.story.includes(lang==='es'?'al menos 7 decimales':'at least 7 decimal places'),'precision visible before answering');
+ ok(e.assume.includes(lang==='es'?'al menos 7 decimales':'at least 7 decimal places'),'assumptions consistent');
+ const ref=e.assume.match(/≈\s*(0[.,]\d{7})(?!\d)/);
+ ok(!!ref&&ref[1]===m[1],'optional reference matches hint without using one');
+ ok(e.error.includes(lang==='es'?'precisión de Φ':'precision of Φ'),'error feedback mentions precision');
+ const rounded=C.roundAnswer(formula(level,cdf),e.precision.decimals);
+ const raw=String(rounded).replace('.',lang==='es'?',':'.');
+ ok(C.grade(e,raw).correct,'answer derived from the actual hint');hintAccepted++;
+ const from4=C.roundAnswer(formula(level,Number(normal(k).toFixed(4))),e.precision.decimals);
+ if(!C.grade(e,String(from4)).correct)fourRejected++;
+}
+assert.equal(hintAccepted,30);assert.equal(fourRejected,18);
+console.log('PASS normal: '+hintAccepted+'/30 accepted with 7-decimal hint in both locales; four-decimal table reproduces '+fourRejected+'/30 rejections without changing grading.');
 assert.equal(ids.size,10);
 const c=C.create('math',0,3,'linear');assert.equal(C.normalizeChallenge({...c,concept:'ohm'}),null);assert.equal(C.normalizeChallenge({...c,concept:'__proto__'}),null);
 const old=C.create('math',0,3);assert.ok(!Object.hasOwn(old,'concept'));assert.deepEqual(C.normalizeChallenge(old),old);assert.ok(C.exercise(old).id.startsWith('math:0:'));
